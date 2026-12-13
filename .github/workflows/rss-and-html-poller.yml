@@ -1,0 +1,75 @@
+name: Staging • RSS and advisory intake
+'on':
+  push:
+    branches: [staging]
+    paths:
+      - '.github/workflows/rss-and-html-poller.yml'
+      - 'pipeline/**'
+      - 'tests/pipeline_test.py'
+  workflow_dispatch:
+    inputs:
+      run_staging:
+        description: Run the authorized staging job after offline checks
+        required: true
+        type: boolean
+        default: false
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rsi-staging-poll
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    if: >-
+      github.ref == 'refs/heads/staging' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.RSI_STAGING_SCHEDULES == 'enabled' && vars.RSI_STAGING_FREE_TIER_CONFIRMED == 'true' && vars.RSI_STAGING_POLLING_APPROVED == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pipeline
+            tests
+      - name: Validate locally without credentials
+        run: python3 -B tests/pipeline_test.py
+
+  poll:
+    needs: offline
+    if: >-
+      github.ref == 'refs/heads/staging' &&
+      (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.run_staging))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: pipeline
+      - name: Provide PDF text extraction
+        if: github.event_name == 'schedule' || inputs.run_staging
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Run staging poll
+        env:
+          RSI_STAGING_REPOSITORY: ${{ vars.RSI_STAGING_REPOSITORY }}
+          RSI_STAGING_SCHEDULES: ${{ vars.RSI_STAGING_SCHEDULES }}
+          RSI_STAGING_FREE_TIER_CONFIRMED: ${{ vars.RSI_STAGING_FREE_TIER_CONFIRMED }}
+          RSI_STAGING_ACCOUNT_ID: ${{ vars.RSI_STAGING_ACCOUNT_ID }}
+          RSI_STAGING_API_TOKEN: ${{ secrets.RSI_STAGING_POLL_API_TOKEN }}
+          RSI_STAGING_POLLING_APPROVED: ${{ vars.RSI_STAGING_POLLING_APPROVED }}
+          RSI_STAGING_EDGE_ORIGIN: ${{ vars.RSI_STAGING_EDGE_ORIGIN }}
+          RSI_STAGING_INGEST_SECRET: ${{ secrets.RSI_STAGING_INGEST_SECRET }}
+        run: python3 -B pipeline/run.py poll

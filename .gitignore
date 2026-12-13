@@ -155,3 +155,45 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Cloudflare Local
+node_modules/
+.wrangler/
+.cloudflare/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Pipeline Temporary Cache
+pipeline/raw_cache/
+pipeline/*.tmp
+*.log
+
+# Local handoff PDF (transcribed cleanly to docs/MASTER_SPEC.md)
+Red Sea Intelligence Mark-Down.pdf
+
+# RSI v1.3.1 local-only source archives, private records and build files
+RSI-Final-Website-Blueprint-Anti-Gravity.zip
+*.[zZ][iI][pP]
+Red Sea Intelligence Legal/
+Red Sea Intelligence Organization Paperwork/
+.rsi-build/
+.dev.vars.*
+Red Sea Intelligence Media/*.mp4

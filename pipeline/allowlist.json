@@ -1,0 +1,472 @@
+{
+  "feeds": {
+    "RSS-001": {
+      "interval": 10,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://feeds.bbci.co.uk/news/world/africa/rss.xml"
+    },
+    "RSS-002": {
+      "interval": 10,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
+    },
+    "RSS-003": {
+      "interval": 10,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    "RSS-004": {
+      "interval": 10,
+      "languages": [
+        "AR"
+      ],
+      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"
+    },
+    "RSS-005": {
+      "interval": 10,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://news.google.com/rss/search?q=site:reuters.com+(%22Red+Sea%22+OR+Sudan+OR+Yemen+OR+Eritrea+OR+Ethiopia+OR+Somalia+OR+Djibouti)&hl=en-US&gl=US&ceid=US:en"
+    },
+    "RSS-006": {
+      "interval": 10,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://news.google.com/rss/search?q=site:apnews.com+(%22Red+Sea%22+OR+Sudan+OR+Yemen+OR+Eritrea+OR+Ethiopia+OR+Somalia+OR+Djibouti)&hl=en-US&gl=US&ceid=US:en"
+    },
+    "RSS-007": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "FR"
+      ],
+      "url": "https://www.africanews.com/feed/rss"
+    },
+    "RSS-008": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "FR"
+      ],
+      "url": "https://www.france24.com/en/africa/rss"
+    },
+    "RSS-009": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.france24.com/en/middle-east/rss"
+    },
+    "RSS-010": {
+      "interval": 60,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.thenewhumanitarian.org/rss/all.xml"
+    },
+    "RSS-011": {
+      "interval": 60,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.unhcr.org/rss/news.xml"
+    },
+    "RSS-012": {
+      "interval": 120,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.crisisgroup.org/rss.xml"
+    },
+    "RSS-013": {
+      "interval": 120,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.hrw.org/rss/news"
+    },
+    "RSS-014": {
+      "interval": 15,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://gcaptain.com/feed/"
+    },
+    "RSS-015": {
+      "interval": 20,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://splash247.com/feed/"
+    },
+    "RSS-016": {
+      "interval": 20,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://maritime-executive.com/rss"
+    },
+    "RSS-017": {
+      "interval": 15,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://sudantribune.com/feed/"
+    },
+    "RSS-018": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.dabangasudan.org/en/feed"
+    },
+    "RSS-019": {
+      "interval": 20,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.altaghyeer.info/en/feed/"
+    },
+    "RSS-020": {
+      "interval": 20,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://radiotamazuj.org/en/feed"
+    },
+    "RSS-021": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://allafrica.com/tools/headlines/rdf/sudan/headlines.rdf"
+    },
+    "RSS-022": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.eyeradio.org/feed/"
+    },
+    "RSS-023": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "TI",
+        "AR"
+      ],
+      "url": "https://shabait.com/feed/"
+    },
+    "RSS-024": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "AM"
+      ],
+      "url": "https://addisstandard.com/feed/"
+    },
+    "RSS-025": {
+      "interval": 20,
+      "languages": [
+        "EN",
+        "AM"
+      ],
+      "url": "https://borkena.com/feed/"
+    },
+    "RSS-026": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "AM"
+      ],
+      "url": "https://www.thereporterethiopia.com/feed/"
+    },
+    "RSS-027": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "AM"
+      ],
+      "url": "https://www.ena.et/web/eng/feed"
+    },
+    "RSS-028": {
+      "interval": 60,
+      "languages": [
+        "FR",
+        "AR"
+      ],
+      "url": "https://www.adi.dj/feed/"
+    },
+    "RSS-029": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://allafrica.com/tools/headlines/rdf/eastafrica/headlines.rdf"
+    },
+    "RSS-030": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "SO"
+      ],
+      "url": "https://www.garoweonline.com/en/rss"
+    },
+    "RSS-031": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "SO"
+      ],
+      "url": "https://www.hiiraan.com/rss/news.xml"
+    },
+    "RSS-032": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "SO"
+      ],
+      "url": "https://sonna.so/en/feed/"
+    },
+    "RSS-033": {
+      "interval": 20,
+      "languages": [
+        "EN",
+        "SO"
+      ],
+      "url": "https://shabellemedia.com/feed/"
+    },
+    "RSS-034": {
+      "interval": 15,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://al-masdaronline.net/rss"
+    },
+    "RSS-035": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.sabanew.net/rss.php"
+    },
+    "RSS-036": {
+      "interval": 30,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.spa.gov.sa/rss/all"
+    },
+    "RSS-037": {
+      "interval": 20,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.arabnews.com/rss.xml"
+    },
+    "RSS-038": {
+      "interval": 20,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://english.ahram.org.eg/RSS.aspx"
+    },
+    "RSS-039": {
+      "interval": 60,
+      "languages": [
+        "EN",
+        "AR"
+      ],
+      "url": "https://www.madamasr.com/en/feed/"
+    },
+    "RSS-040": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.theeastafrican.co.ke/tea/rss"
+    },
+    "RSS-041": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.monitor.co.ug/uganda/rss"
+    },
+    "RSS-042": {
+      "interval": 20,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.middleeasteye.net/rss"
+    },
+    "TEL-002": {
+      "interval": 360,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://stac.dataspace.copernicus.eu/v1/search"
+    },
+    "TEL-005": {
+      "interval": 5,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.ukmto.org/"
+    },
+    "TEL-006": {
+      "interval": 60,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.maritime.dot.gov/msci-advisories"
+    },
+    "TEL-007": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://msi.nga.mil/NavWarnings"
+    },
+    "TEL-008": {
+      "interval": 30,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://eunavfor.eu/"
+    },
+    "TEL-009": {
+      "interval": 1440,
+      "languages": [
+        "EN"
+      ],
+      "url": "https://www.opensanctions.org/docs/bulk/"
+    },
+    "TEL-012": {
+      "interval": 15,
+      "languages": [
+        "Multilingual"
+      ],
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=(Red+Sea+OR+Sudan+OR+Ethiopia+OR+Somalia+OR+Yemen+OR+Eritrea)&mode=artlist&format=json"
+    }
+  },
+  "registry": "a358604ba093dbd8a473adee1dd69f391243c6158ae9e304645a26f310992acb",
+  "rules": [
+    [
+      "adu",
+      15,
+      "5b683fa37495c69214b0cb8e522130d455daf716e15e48fbc1df1a9c97220fa5"
+    ],
+    [
+      "adu",
+      18,
+      "75bdb6cdfddd25698d54b8c5bdc40151727119d20717bd05835c283887cf4210"
+    ],
+    [
+      "eri",
+      11,
+      "49bae0bd02b48261410a6c71488e339200a975ff39cea059d5a78a5c3f6012d4"
+    ],
+    [
+      "red",
+      18,
+      "5ee94f2044ab4519d0c517e6013fe25fd6e28cbdfaff6a6e2ef80f2cc8cd9bf3"
+    ],
+    [
+      "con",
+      32,
+      "d0b564a598ba5da6e1ba58d5d8aa2abccd18de66224b0fe8991459ad4f6fc10b"
+    ],
+    [
+      "geb",
+      13,
+      "1c7cf5f31c20c235e70b9a5e0aba63110a7f0451ed179e30f6bba28c6600a963"
+    ],
+    [
+      "bar",
+      9,
+      "84120c6b8e14d489984ca9b05a4754b71496d3a189403d540a9670e1c8b5f4ad"
+    ],
+    [
+      "eri",
+      17,
+      "5426c6521e47b067825735ef08cf86988778df98af6ed1c711a3e7349303a424"
+    ],
+    [
+      "ori",
+      22,
+      "735192c18bab77c7bc78e78ca3fd571b8e4577f65e0506b0cac995232200fa92"
+    ],
+    [
+      "adu",
+      11,
+      "f4adc7f52d280c8d38e38d5d6aa3dbe2fb19a0043285c425185ae0749158b4e1"
+    ],
+    [
+      "tek",
+      10,
+      "82e500fc9c1a51b4eee9eb6347084a49c8b0efc866255236436a60dac3c6b3a9"
+    ],
+    [
+      "sha",
+      14,
+      "99de6ae898683a57f1dcba2cf5809aa3bf163a1da108f0dee3a11faebf8ee108"
+    ],
+    [
+      "adu",
+      9,
+      "e4a0644bab404e70a6f5f2c73c42ae56a85c64a7cb1883e1f26684e796b989de"
+    ],
+    [
+      "pap",
+      11,
+      "22b9cd7209288b88bb4414ef812be6af329fae25e9c059204a31ffd3f58f4859"
+    ],
+    [
+      "adu",
+      18,
+      "0965ba68a9cb146969952be84019c1df65c370e052ff589a8aa49a5c8cd847d5"
+    ],
+    [
+      "adu",
+      21,
+      "5c37b85819dcd737c2119023a4a083c34ee45b990283b2ee2fda712c2cbe8325"
+    ],
+    [
+      "pro",
+      18,
+      "167cf55894a7fb64d7906cb9118a0c484d4592847dba89d51a3ca3afe4fecb5c"
+    ],
+    [
+      "geb",
+      32,
+      "055219c0f02616b8bf3ed920590e7cb258dc809c686fea378e9168793850f839"
+    ],
+    [
+      "sam",
+      19,
+      "7621605785f94857980e838ab2565a9265d3b2c33645f215af00889951e3b434"
+    ],
+    [
+      "sam",
+      11,
+      "d686a7a891b231a181bd3162438e5d0a7a9fdf8e49cbe63cd9430b94c9b830dd"
+    ]
+  ]
+}
