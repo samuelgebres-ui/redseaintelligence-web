@@ -1,0 +1,13 @@
+{
+  "snapshots/geo/admin1-substate-horn.geojson": "15020807d32ed25d5acc4be258f9d1f4a785a2ed2d6dca472b7fb239e17c5038",
+  "snapshots/geo/military-control.geojson": "9e1cde6bbd051d943fe5034ae2c9be1390f4ae41b004989ba407cd09250323df",
+  "snapshots/geo/control-defacto.geojson": "f241f0f388fc0e5327c193900c6a15e2a75112164b0a74a1aa3516b119265d85",
+  "data/v1/geo/priority-subunits.geojson": "8df600329bcab1f8292e406ad9962d730a33a7033b3ce5de6f78ce75ab4ab28d",
+  "data/v1/geo/eth-woredas-admin3.geojson": "db5b78d3e1b3b4f8579408286cba245d05bb8743de0dc0d002736307fb104a8c",
+  "data/v1/geo/arteries.geojson": "a82d15206f86e9ef9accd6eb158df4d1e89e52155a8fba9b12de1c1db5d47685",
+  "data/v1/geo/admin1-substate-horn.geojson": "15020807d32ed25d5acc4be258f9d1f4a785a2ed2d6dca472b7fb239e17c5038",
+  "config/source-registry-v1.3.json": "01aab44dd38121f5d943a6f7564eb938e62e91c82ac50cfdb971bd34e11f8fd7",
+  "config/map-layers-manifest.json": "b93b3bde60e570c633dc1dd3e55e49aa6418dc6f39e369af7a3a469b25d5f4ea",
+  "data/v1/geo/military-control.geojson": "9e1cde6bbd051d943fe5034ae2c9be1390f4ae41b004989ba407cd09250323df",
+  "data/v1/geo/control-defacto.geojson": "f241f0f388fc0e5327c193900c6a15e2a75112164b0a74a1aa3516b119265d85"
+}

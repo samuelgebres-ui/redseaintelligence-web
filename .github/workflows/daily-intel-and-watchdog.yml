@@ -1,0 +1,42 @@
+name: Daily Intel Sync & Health Watchdog
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: daily-intel-and-watchdog
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Refresh available keyless daily sources
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          for job in sentinel2_stac opensanctions portwatch; do
+            script="scripts/sync_$job.py"
+            if test -f "$script"; then
+              timeout 85 python3 "$script" || echo "::warning::$job refresh unavailable"
+            else
+              echo "Skipping absent $script"
+            fi
+          done
+      - name: Summarize freshness, geography and firewall checks
+        run: |
+          failed=()
+          python3 scripts/sync_gate.py health || failed+=(freshness)
+          python3 scripts/sync_gate.py geo || failed+=(inputs)
+          python3 scripts/verify_geo_precision.py || failed+=(geography)
+          python3 scripts/qa_firewall_audit.py || failed+=(firewall)
+          if (( ${#failed[@]} )); then
+            echo "::error::Failed checks — ${failed[*]}"
+            exit 1
+          fi

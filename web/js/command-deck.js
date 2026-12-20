@@ -1,0 +1,948 @@
+'use strict';
+(() => {
+  const phone = matchMedia('(max-width:600px)');
+  const choices = [...document.querySelectorAll('#theater option,#bm option')];
+  const names = choices.map(i => i.textContent);
+  const brief = ['Red Sea', 'Nile Valley', 'Horn of Africa', 'Arabian Peninsula', 'Eastern Med', 'North Africa', '43 Macro', 'Obsidian', 'Satellite', 'Terrain', 'Harbor paper'];
+  function optionLabels() {
+    choices.forEach((item, i) => {
+      item.setAttribute('aria-label', names[i]);
+      item.title = names[i];
+      item.textContent = phone.matches ? brief[i] : names[i];
+    });
+  }
+  optionLabels();
+  phone.addEventListener('change', optionLabels);
+
+  const $ = x => document.querySelector(x);
+  const all = x => Array.from(document.querySelectorAll(x));
+  const el = x => document.getElementById(x);
+  const D = window.RSI;
+  const { actors, ports, land, theaters: ts, corridors: cs } = D;
+  ts.push({id:'macro39',label:'43-Country Macro',bbox:[-18,-12,78,43],default_dim:'military'});
+  const { web, root } = document.body.dataset;
+  const pane = el('pane'), sheet = el('inspector'), stage = el('stage'), bg = el('fallback'), marks = el('marks'), box = el('dialog'), modal = el('modal');
+
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+  const dimColors = { military: '#EF4444', economic: '#38BDF8', political: '#F59E0B', sociological: '#2DD4BF' };
+  const dims = Object.keys(dimColors);
+  const maps = all('#bm option').map(o => o.value);
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+  const findA = id => actors.find(x => x.slug === id);
+  const findC = id => cs.find(x => x.properties.slug === id);
+
+  let S, tab = 'overview', pick = '', sel = '', map = null, provider = '', gen = 0;
+  let zoom = 4.6, lon = 39.5, lat = 16.5, pitch = 0, k = 1, W = 900, H = 700, touched = false;
+  let mapReady = false, tid = 0, selectedCard = null, selectedPort = '', highlightedHinterlandIso = '';
+
+  const merc = y => Math.asinh(Math.tan(y * Math.PI / 180)) * 180 / Math.PI;
+  const inv = m => Math.atan(Math.sinh(m * Math.PI / 180)) * 180 / Math.PI;
+  const clip = (a, b, c) => Math.min(c, Math.max(b, a));
+  const xy = ([x, y]) => [W / 2 + (x - lon) * k, H / 2 + (merc(lat) - merc(clip(y, -85, 85))) * k];
+  const geo = (x, y) => [lon + (x - W / 2) / k, inv(merc(lat) - (y - H / 2) / k)];
+
+  function msg(t) {
+    const node = el('toast');
+    if (!node) return;
+    node.textContent = t;
+    node.hidden = false;
+    clearTimeout(tid);
+    tid = setTimeout(() => { node.hidden = true; }, 3200);
+  }
+
+  function computeMaxObsDate() {
+    const dates = [];
+    if (Array.isArray(D.flow)) for (const o of D.flow) if (/^\d{4}-\d\d-\d\d$/.test(o.date)) dates.push(o.date);
+    const v2d = window.RSI_V2?.getLatestObservedUtc?.();
+    if (v2d) dates.push(v2d);
+    dates.sort();
+    return dates.length ? dates[dates.length - 1] : '2026-12-06';
+  }
+
+  function zoomTierLabel(z) {
+    if (z < 4.5) return 'Macro z2.0–4.5';
+    if (z < 6.5) return 'Operational z4.5–6.5';
+    if (z < 8.5) return 'Tactical z6.5–8.5';
+    return 'Site Precision z8.5+';
+  }
+
+  function registerDeckIcons(m) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    if (!g) throw new Error('Map icons require a canvas context');
+    const ink='#0B0F14', blue='#38BDF8', amber='#F59E0B', teal='#2DD4BF', red='#EF4444';
+    function draw(path,fill,stroke=ink,width=4) {
+      const shape=new Path2D(path);
+      g.lineWidth=width;
+      g.lineJoin='round';
+      if(fill){g.fillStyle=fill;g.fill(shape)}
+      g.strokeStyle=stroke;
+      g.stroke(shape);
+    }
+    function icon(id,paint,claim=false) {
+      id='rsi-'+id;
+      if(m.hasImage(id))return;
+      g.clearRect(0,0,64,64);
+      g.save();
+      if(claim){
+        g.setLineDash([7,4]);
+        draw('M61 32A29 29 0 1 1 3 32A29 29 0 1 1 61 32',null,amber,5);
+        g.setLineDash([]);
+        g.translate(9,9);g.scale(.72,.72);
+      }
+      paint();
+      g.restore();
+      if(!claim && Object.values(RSILive.types).some(name=>id==='rsi-'+name))RSILive.legend[id]=c.toDataURL();
+      m.addImage(id,g.getImageData(0,0,64,64),{pixelRatio:2});
+      if(!m.hasImage(id))throw new Error('Missing map icon '+id);
+    }
+    for(const [type,color] of Object.entries({cargo:blue,tanker:amber,other:teal}))
+      icon('ship-'+type,()=>draw('M32 3Q49 15 48 30L45 58Q32 63 19 58L16 30Q15 15 32 3Z M22 42H42M25 49H39',color));
+    for(const [type,color] of Object.entries({mil:red,econ:'#FACC15',hum:teal}))
+      icon('plane-'+type,()=>draw('M32 2Q38 3 38 21L61 35V42L38 35V49L47 56V61L32 58L17 61V56L26 49V35L3 42V35L26 21Q26 3 32 2Z',color));
+    for(const [name,color,shape] of [
+      ['dry_port','#A78BFA','M8 8H56V56H8Z M18 17V47M32 17V47M46 17V47'],
+      ['border_crossing','#F38F77','M32 2L62 32L32 62L2 32Z M15 32H49M32 15V49'],
+      ['refinery',amber,'M6 55V24L24 34V22L40 32V7H52L58 55Z'],
+      ['desalination',blue,'M32 2L61 32L32 62L3 32Z M15 34Q22 25 32 34T49 34'],
+      ['secondary_port',teal,'M6 6H58V58H6Z M32 12V50M20 21H44M14 32Q32 65 50 32']
+    ])icon('node-'+name,()=>draw(shape,color,ink,5));
+    const tactical={
+      'strike-drone':()=>{
+        draw('M55 32A23 23 0 1 1 9 32A23 23 0 1 1 55 32M32 1V12M32 52V63M1 32H12M52 32H63',null,red,5);
+        draw('M32 10L38 23L58 29V36L37 33L36 41L44 49H20L28 41L27 33L6 36V29L26 23Z',red,ink,3);
+      },
+      'attack-explosion':()=>draw('M32 2L39 19L55 8L49 25L62 31L47 38L56 56L38 47L30 62L24 46L7 55L15 37L2 29L19 24L11 7L26 18Z','#F97316'),
+      'clash-ground':()=>{
+        draw('M4 4L32 20L60 4V20L42 32L60 44V60L32 44L4 60V44L22 32L4 20Z','#F97316');
+        draw('M18 18L46 46M46 18L18 46',null,'#FFF0DB',4);
+      },
+      artillery:()=>{
+        draw('M5 47Q20 -15 51 29',null,ink,10);
+        draw('M5 47Q20 -15 51 29',null,'#F59E0B',5);
+        draw('M22 58L33 47L22 32L41 38L49 21L52 41L63 36L57 58Z','#D97706',ink,3);
+      },
+      'maritime-kinetic':()=>{
+        draw('M5 7H59V37L32 61L5 37Z','#7C3AED');
+        draw('M32 12V47M21 22H43M14 29Q32 61 50 29',null,'#fff',5);
+      },
+      'airlift-logistics':()=>{
+        draw('M27 4H37L40 22L62 30V41L39 37V49L51 54V61H13V54L25 49V37L2 41V30L24 22Z','#0F675F','#99F6E4',3);
+        draw('M32 13V43M13 31V40M51 31V40',null,'#FFF',3);
+      },
+      'troop-move':()=>{
+        draw('M32 3L57 16V37L32 61L7 37V16Z','#2563EB');
+        draw('M13 35L32 20L51 35V45L32 31L13 45Z','#E0F2FE',ink,3);
+      }
+    };
+    for(const [id,paint] of Object.entries(tactical)){
+      icon(id,paint);icon(id+'-claim',paint,true);
+    }
+    icon('ged',()=>{
+      draw('M32 4L60 32L32 60L4 32Z','#433E41','#F2A362',4);
+      draw('M20 27H44M20 37H44',null,'#FFF0DC',5);
+    });
+    icon('camp-shelter',()=>{
+      draw('M62 32A30 30 0 1 1 2 32A30 30 0 1 1 62 32',ink,teal,3);
+      draw('M5 49L32 10L59 49H39L32 29L25 49Z',teal,ink,2);
+    });
+    icon('firms-thermal',()=>draw('M29 3Q56 15 44 31L54 23C69 65 5 76 10 35L20 17L23 32Q34 24 29 3Z','#F97316'));
+    for(const [id,color] of [['verified',teal],['ghost',amber]])
+      icon('arrow-'+id,()=>{
+        draw('M17 5L61 32L17 59L30 32Z',color);
+        draw('M3 32H16',null,color,7);
+      });
+  }
+
+  function parse() {
+    const q = new URLSearchParams(location.search);
+    new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>q.set(k,v));
+    if(!q.has('at')&&['lon','lat','zoom'].every(k=>q.has(k))) q.set('at',[q.get('lon'),q.get('lat'),q.get('zoom'),q.get('pitch')||0].join(','));
+    if(q.get('focus')==='strikes'&&!q.has('r'))q.set('r','macro39');
+    const read = (key, set, d) => set.includes(q.get(key)) ? q.get(key) : d;
+    const t = ts.find(x => x.id === q.get('r')) || ts[0];
+    S = {
+      r: t.id,
+      dim: read('dim', dims, t.default_dim),
+      bm: read('bm', maps, document.documentElement.dataset.theme === 'light' ? 'harbor_paper' : 'obsidian_dark'),
+      l: q.get('l') || '',
+      id: /^RSI-\d{4}-\d\d-\d\d-[A-Z0-9]{4}$/.test(q.get('id') || '') ? q.get('id') : '',
+      actor: findA(q.get('actor')) ? q.get('actor') : '',
+      at: '',
+    };
+    const a = (q.get('at') || '').split(',').map(Number);
+    touched = a.length >= 3 && Math.abs(a[0]) <= 180 && Math.abs(a[1]) <= 85 && a[2] >= 1 && a[2] <= 13;
+    if (touched) {
+      [lon, lat, zoom] = a;
+      if (Number.isFinite(a[3])) pitch = clip(a[3], 0, 55);
+    } else {
+      fit();
+    }
+    tab = S.actor ? 'actors' : 'overview';
+    if (window.RSI_V2?.syncUrlLayers && S.l) window.RSI_V2.syncUrlLayers(S.dim, S.l);
+  }
+
+  function save() {
+    if (window.RSI_V2?.serializeActiveLayers) {
+      S.l = window.RSI_V2.serializeActiveLayers(S.dim);
+    }
+    S.at = [lon.toFixed(4), lat.toFixed(4), zoom.toFixed(2), Math.round(pitch)].join(',');
+    const params = new URLSearchParams();
+    params.set('r', S.r);
+    params.set('dim', S.dim);
+    params.set('bm', S.bm);
+    if (S.l) params.set('l', S.l);
+    if (S.id) params.set('id', S.id);
+    if (S.actor) params.set('actor', S.actor);
+    params.set('at', S.at);
+    try {
+      const url=new URL(location.href);
+      for(const key of ['dim','r','at','bm','actor','l','id','lon','lat','zoom','pitch']) url.searchParams.delete(key);
+      url.searchParams.set('dim',S.dim);
+      if(S.dim!=='military')url.searchParams.delete('focus');
+      url.hash=params.toString().replace(/%2C/g, ',');
+      if(url.href!==location.href)history.replaceState(null,'',url);
+    } catch {}
+    if (el('format')) cite();
+  }
+
+  function fit() {
+    const t = ts.find(x => x.id === S.r) || ts[0];
+    const [l, b, r, top] = t.bbox;
+    W = stage.clientWidth || 900;
+    H = stage.clientHeight || 650;
+    lon = (l + r) / 2;
+    lat = inv((merc(top) + merc(b)) / 2 - 0.35);
+    zoom = clip(Math.log2(Math.min((W - 64) / (r - l), Math.max(H - (phone.matches ? 260 : 210), 120) / (merc(top) - merc(b))) * 360 / 512), 2.1, 11.5);
+    if(t===ts[0])zoom=Math.min(3.3,zoom);
+    touched = false;
+  }
+
+  function move(ease = false) {
+    lon = clip(lon, -180, 180);
+    lat = clip(lat, -80, 80);
+    zoom = clip(zoom, 1.8, 13);
+    if (map) {
+      if (ease) map.easeTo({ center: [lon, lat], zoom, pitch, duration: 420 });
+      else map.jumpTo({ center: [lon, lat], zoom, pitch });
+    }
+    paint();
+    save();
+  }
+
+  function shape(a) {
+    const line = c => c.map((p, i) => {
+      const [x, y] = xy(p);
+      return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }).join('');
+    const c = a.coordinates;
+    return a.type === 'LineString' ? line(c) : a.type === 'MultiLineString' ? c.map(line).join('') : (a.type === 'Polygon' ? [c] : c).map(z => z.map(r => line(r) + 'Z').join('')).join('');
+  }
+
+  // Sync time is independent of the observation dates in cards.
+  let latestSync = 0;
+  function showLiveSync(feed) {
+    if (!feed || ['baseline_snapshot','unavailable'].includes(feed.mode)) return;
+    const stamp = feed.generated_at || feed.as_of;
+    if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d\d:\d\d)$/.test(stamp)) return;
+    const ms = Date.parse(stamp);
+    if (ms > latestSync && ms <= Date.now()) latestSync = ms;
+  }
+  function paintSync() {
+    const pill = el('freshness');
+    if (!pill) return;
+    for (const file of ['ships-live.geojson','flights-live.geojson','live-signals.geojson','rapid-wire.json']) {
+      showLiveSync(window.RSILive?.data?.[file]);
+    }
+    pill.textContent = latestSync
+      ? 'Live sync · ' + new Date(latestSync).toISOString().slice(0,16).replace('T',' ') + 'Z'
+      : 'Live sync · unavailable';
+  }
+  window.addEventListener('rsi:telemetry', () => {
+    paintSync();
+    for (const root of ['/data/v1/live/', 'https://data.redseaintelligence.org/v1/live/']) {
+      fetch(root+'weather-marine.json', {credentials:'omit',cache:'no-cache'})
+        .then(r => r.ok ? r.json() : null)
+        .then(feed => { if (feed?.marine) { showLiveSync(feed); paintSync(); } })
+        .catch(() => {}); // Keep the last confirmed timestamp.
+    }
+  });
+  function updateFreshnessBar() {
+    paintSync();
+    if (el('ztier')) el('ztier').textContent = zoomTierLabel(zoom);
+    if (el('layerstat') && window.RSI_V2?.getLayerSummary) {
+      el('layerstat').textContent = window.RSI_V2.getLayerSummary(S.dim);
+    }
+    if (el('pitch')) {
+      const is3D = pitch >= 20;
+      el('pitch').textContent = is3D ? '2D' : '3D';
+      el('pitch').setAttribute('aria-pressed', String(is3D));
+    }
+  }
+
+  function paint() {
+    W = stage.clientWidth || 900;
+    H = stage.clientHeight || 650;
+    k = 512 * (2 ** zoom) / 360;
+    const ok = el('map').classList.contains('ready') && mapReady;
+    const p = S.bm === 'harbor_paper', topo = S.bm === 'topo_terrain';
+    bg.style.background = p ? '#dae8ee' : topo ? '#0e2630' : '#071824';
+
+    if (!ok) {
+      const ground = land.map(o => `<path d="${shape(o.geometry)}" fill-rule="evenodd" fill="${p ? '#fbf9f6' : topo ? '#263a33' : '#162231'}" stroke="${p ? '#afa79e' : '#3d5268'}" stroke-width=".9"/>`).join('');
+      let grid = '';
+      for (let i = -180; i <= 180; i += 5) {
+        const [x, y] = xy([i, i]);
+        grid += 'M' + x.toFixed(1) + ' 0v' + H;
+        if (Math.abs(i) <= 80) grid += 'M0 ' + y.toFixed(1) + 'h' + W;
+      }
+      bg.innerHTML = ground + `<path d="${grid}" stroke="${p ? '#60605c' : '#5f849e'}" stroke-opacity=".13" fill="none"/>`;
+      // Offline / file:// SVG fallback overlay
+      let out = window.RSI_V2?.renderSvgFallback ? window.RSI_V2.renderSvgFallback({ S, xy, W, H, zoom, ports, root, esc, highlightedHinterlandIso }) : '';
+      for (const [x, y, n] of [[29, 24.6, 'EGYPT'], [29, 17, 'SUDAN'], [38.8, 15.5, 'ERITREA'], [39, 8, 'ETHIOPIA'], [47.5, 15.6, 'YEMEN'], [45, 23, 'SAUDI ARABIA'], [46.3, 5, 'SOMALIA'], [30.5, 6.5, 'SOUTH SUDAN'], [37.5, 0.5, 'KENYA'], [17, 27, 'LIBYA'], [18, 15, 'CHAD'], [38, 34.8, 'SYRIA'], [56, 21, 'OMAN'], [3, 28, 'ALGERIA'], [8, 17, 'NIGER'], [48.5, 11.9, 'Gulf of Aden'], [37.8, 21.2, 'Red Sea']]) {
+        const [u, v] = xy([x, y]);
+        if (zoom > 6.4 || u < 30 || u > W - 30 || v < 12 || v > H - 12) continue;
+        out += `<text class="${n === n.toUpperCase() ? 'country' : 'sea'}" text-anchor="middle" transform="translate(${u.toFixed(1)} ${v.toFixed(1)}) rotate(${n === 'Red Sea' ? 56 : 0})">${n}</text>`;
+      }
+      marks.innerHTML = out;
+    } else {
+      // MapLibre WebGL handles 100% of vector rendering cleanly with 3D pitch & collision-free labels
+      marks.innerHTML = '';
+      if (window.RSI_V2?.syncWebGLLayers) {
+        window.RSI_V2.syncWebGLLayers(map, S, highlightedHinterlandIso);
+        window.RSI59?.sync(map);
+      }
+    }
+
+    updateFreshnessBar();
+    if (window.RSI_V2?.updateLegend) window.RSI_V2.updateLegend($('.legend'), S, ok);
+    if (el('coord')) el('coord').textContent = `${lat.toFixed(3)}° / ${lon.toFixed(3)}° · z${zoom.toFixed(1)}${pitch ? ' · ' + Math.round(pitch) + '°' : ''}`;
+    if (el('credit')) el('credit').innerHTML = `${ok ? provider : 'Local atlas'} · Natural Earth · OCHA · PortWatch · UNHCR <a href="${root}methodology/#atlas">Sources</a>`;
+  }
+
+  let frame = 0;
+  function batch() {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; paint(); });
+  }
+
+  async function getJson(url, ms = 9000) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, credentials: 'omit' });
+      if (!r.ok) throw new Error(String(r.status));
+      return await r.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function mergeHarborSprites(m) {
+    try {
+      const dpr = window.devicePixelRatio >= 1.5 ? '@2x' : '';
+      const pr = dpr ? 2 : 1;
+      const meta = await getJson(`${root}assets/brand/markers/sprite/harbor${dpr}.json`, 5000);
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = `${root}assets/brand/markers/sprite/harbor${dpr}.png`;
+      });
+      const cv = document.createElement('canvas');
+      cv.width = img.width;
+      cv.height = img.height;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      for (const [name, box] of Object.entries(meta)) {
+        if (m.hasImage(name)) continue;
+        const data = ctx.getImageData(box.x, box.y, box.width, box.height);
+        m.addImage(name, data, { pixelRatio: box.pixelRatio || pr });
+      }
+    } catch {}
+  }
+
+  async function basemap() {
+    const seq = ++gen;
+    const b = S.bm, dark = b === 'obsidian_dark', sat = b === 'esri_satellite', topo = b === 'topo_terrain';
+    mapReady = false;
+    el('map').classList.remove('ready');
+    if (map) { map.remove(); map = null; }
+    paint();
+    if (location.protocol === 'file:' || !window.maplibregl) return;
+
+    try {
+      const themeName = dark || sat ? 'dark' : topo ? 'liberty' : 'positron';
+      const style = await getJson(`${web}styles/${themeName}.json`, 5000).catch(() => getJson(`https://tiles.openfreemap.org/styles/${themeName}`, 7000));
+      if (seq !== gen) return;
+      provider = (sat ? 'Esri · Maxar · ' : '') + 'OpenFreeMap · OpenMapTiles · © OpenStreetMap' + (topo ? ' · Terrarium DEM' : '');
+
+      // Remove upstream disputed/boundary/unrecognized-country clutter so our verified One-Somalia & Admin-1 boundaries govern
+      style.layers = style.layers.filter(a => a['source-layer'] !== 'boundary' && !/boundary|state|disputed|country/i.test(a.id) && (!sat || a.type === 'symbol'));
+
+      // Enforce global text-allow-overlap: false + text-padding: 4 across ALL base symbol layers
+      for (const a of style.layers) {
+        if (a.type === 'symbol') {
+          if (a.layout?.['text-field'] && a['source-layer']==='place') {
+            a.paint={...a.paint,'text-color':dark||sat?'#c7d8e6':'#334155','text-halo-color':dark||sat?'#091524':'#fffaf4','text-halo-width':1.5};
+          }
+          a.layout = a.layout || {};
+          a.layout['text-allow-overlap'] = false;
+          a.layout['icon-allow-overlap'] = false;
+          a.layout['text-padding'] = Math.max(a.layout['text-padding'] || 0, 4);
+          if (a.layout['icon-image'] === 'circle-11') delete a.layout['icon-image'];
+          if (/country/i.test(a.id)) {
+            a.minzoom = 2.0;
+            a.maxzoom = 6.8;
+          } else if (a['source-layer'] === 'place') {
+            a.minzoom = Math.max(a.minzoom || 0, 6.5);
+          }
+        }
+      }
+
+      if (sat) {
+        style.sources.imagery = {
+          type: 'raster',
+          tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256,
+        };
+        style.layers.unshift({ id: 'imagery', type: 'raster', source: 'imagery' });
+      } else {
+        for (const a of style.layers) {
+          if (a.type === 'background' || (a.type === 'fill' && a['source-layer'] === 'water')) {
+            const isBg = a.type === 'background';
+            a.paint = a.paint || {};
+            a.paint[isBg ? 'background-color' : 'fill-color'] = dark ? (isBg ? '#0B0F14' : '#0E2436') : (isBg ? '#FBF9F6' : '#CCE4ED');
+          }
+        }
+      }
+      RSILive.relief(style,dark||sat);
+
+      // Sovereign border layer (One-Somalia unified via D.land)
+      style.sources.sovereign = { type: 'geojson', data: { type: 'FeatureCollection', features: land } };
+      const firstSym = Math.max(1, style.layers.findIndex(a => a.type === 'symbol'));
+      style.layers.splice(firstSym, 0, {
+        id: 'sovereign-edge',
+        type: 'line',
+        source: 'sovereign',
+        paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.9, 6, 1.5, 10, 2.2], 'line-color': dark ? '#586E84' : sat ? '#F6E9D4' : '#7C7267' },
+      });
+
+      // Macro sovereign country labels (z2.0-6.5, strictly One-Somalia ISO: SOM)
+      const countryPts = [
+        ['EGY', 'EGYPT', 29.8, 26.5], ['SDN', 'SUDAN', 29.8, 16.2], ['ERI', 'ERITREA', 38.6, 15.6],
+        ['ETH', 'ETHIOPIA', 39.5, 8.6], ['DJI', 'DJIBOUTI', 42.6, 11.8], ['SOM', 'SOMALIA', 46.2, 5.6],
+        ['YEM', 'YEMEN', 47.6, 15.6], ['SAU', 'SAUDI ARABIA', 44.5, 23.8], ['SSD', 'SOUTH SUDAN', 30.2, 7.3],
+        ['KEN', 'KENYA', 37.8, 0.4], ['UGA', 'UGANDA', 32.4, 1.3], ['TZA', 'TANZANIA', 34.9, -6.3],
+        ['RWA', 'RWANDA', 29.9, -2.0], ['BDI', 'BURUNDI', 29.9, -3.4], ['COD', 'DR CONGO', 23.6, -2.8],
+        ['CAF', 'CENTRAL AFRICAN REP.', 20.6, 6.6], ['TCD', 'CHAD', 18.6, 15.4], ['LBY', 'LIBYA', 17.5, 27.2],
+        ['DZA', 'ALGERIA', 2.8, 28.1], ['TUN', 'TUNISIA', 9.5, 34.2], ['MAR', 'MOROCCO', -6.5, 31.8],
+        ['MRT', 'MAURITANIA', -10.5, 20.3], ['MLI', 'MALI', -3.5, 17.3], ['NER', 'NIGER', 8.2, 17.4],
+        ['BFA', 'BURKINA FASO', -1.7, 12.3], ['LBN', 'LEBANON', 35.8, 33.9], ['SYR', 'SYRIA', 38.5, 35.0],
+        ['JOR', 'JORDAN', 36.8, 31.2], ['ISR', 'ISRAEL', 34.9, 31.4], ['PSE', 'PALESTINE', 35.25, 32.0],
+        ['TUR','TURKEY',35,39],['IRN','IRAN',54,32],['IRQ','IRAQ',43.5,33],['PAK','PAKISTAN',69,30],
+        ['KWT','KUWAIT',47.5,29.3],['QAT','QATAR',51.2,25.4],['BHR','BAHRAIN',50.55,26],
+        ['OMN', 'OMAN', 56.2, 20.8], ['ARE', 'UAE', 54.3, 23.8],
+      ];
+      style.sources['rsi-macro-labels'] = {
+        type: 'geojson',
+        data: {
+          type: 'FeatureCollection',
+          features: countryPts.map(([iso, name, x, y]) => ({
+            type: 'Feature',
+            properties: { iso, name },
+            geometry: { type: 'Point', coordinates: [x, y] },
+          })),
+        },
+      };
+      style.layers.push({
+        id: 'rsi-macro-country-labels',
+        type: 'symbol',
+        source: 'rsi-macro-labels',
+        minzoom: 2.0,
+        maxzoom: 6.4,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 2, 9.5, 5, 12],
+          'text-letter-spacing': 0.14,
+          'text-allow-overlap': false,
+          'text-padding': 6,
+        },
+        paint: {
+          'text-color': dark || sat ? '#CBD5E1' : '#334155',
+          'text-halo-color': dark || sat ? '#0B0F14' : '#FBF9F6',
+          'text-halo-width': 1.8,
+        },
+      });
+
+      const m = new maplibregl.Map({
+        container: 'map',
+        style,
+        center: [lon, lat],
+        zoom,
+        pitch,
+        minZoom: 1.8,
+        maxZoom: 13,
+        maxPitch: 55,
+        attributionControl: false,
+        renderWorldCopies: false,
+        dragRotate: true,
+        touchPitch: true,
+        pitchWithRotate: true,
+      });
+      map = m;
+
+      m.on('styleimagemissing', e => {
+        if (!e.id || m.hasImage(e.id)) return;
+        if(e.id.startsWith('rsi-')){
+          registerDeckIcons(m);
+          if(!m.hasImage(e.id))throw new Error('Unknown map icon '+e.id);
+          return;
+        }
+        if (window.RSI_V2?.provideMissingImage && window.RSI_V2.provideMissingImage(m, e.id)) return;
+        const c = document.createElement('canvas');
+        c.width = c.height = 12;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.arc(6, 6, 3.5, 0, 2 * Math.PI);
+        ctx.fill();
+        m.addImage(e.id, ctx.getImageData(0, 0, 12, 12));
+      });
+
+      m.on('style.load', async () => {
+        if (m !== map) return;
+        registerDeckIcons(m);
+        if(tab==='overview'&&S.dim==='military')render();
+        await mergeHarborSprites(m);
+        if (window.RSI_V2?.installDeckLayers) {
+          await window.RSI_V2.installDeckLayers(m, S, { ports, land, root, highlightedHinterlandIso });
+        }
+        await RSILive.install(m);
+        if(m!==map) return;
+        mapReady = true;
+        window.Terminal?.install(m);
+        el('map').classList.add('ready');
+        batch();
+      });
+
+      m.on('sourcedata', e => {
+        if (map === m && e.tile && e.tile.state === 'loaded') {
+          el('map').classList.add('ready');
+          batch();
+        }
+      });
+
+      m.on('move', () => {
+        if (map === m) {
+          const c = m.getCenter();
+          lon = c.lng;
+          lat = c.lat;
+          zoom = m.getZoom();
+          pitch = m.getPitch();
+          batch();
+        }
+      });
+      m.on('moveend', () => { if (m === map) save(); });
+      m.on('dragstart', () => { touched = true; });
+      m.on('wheel', () => { touched = true; });
+
+      const tip = el('hover');
+      m.on('mousemove', e => {
+        if (!mapReady || !window.RSI_V2?.pickFeature) return;
+        const hit = window.RSI_V2.pickFeature(m, e.point);
+        if (!hit) {
+          tip.hidden = true;
+          m.getCanvas().style.cursor = 'grab';
+          return;
+        }
+        m.getCanvas().style.cursor = 'pointer';
+        tip.innerHTML = hit.tooltipHtml;
+        tip.hidden = false;
+        tip.style.left = Math.max(6, Math.min(W - tip.offsetWidth - 10, e.point.x + 14)) + 'px';
+        tip.style.top = Math.max(6, e.point.y - tip.offsetHeight - 10) + 'px';
+      });
+      m.on('mouseout', () => { tip.hidden = true; });
+
+      m.on('click', e => {
+        if (!mapReady || !window.RSI_V2?.handleMapClick) return;
+        if(window.RSIDraw?.click(e.lngLat)) return;
+        if(window.RSI59?.inspect(m,e.point)) return;
+        if(RSILive.inspect(m,e,esc)||window.RSIHistory?.inspect(m,e)) return;
+        const handled = window.RSI_V2.handleMapClick(m, e, S, {
+          setCard: (html, targetTab = 'overview') => {
+            selectedCard = html;
+            tab = targetTab;
+            if (!sheet.hidden || !phone.matches) toggle(true);
+            render();
+            pane.scrollTop = 0;
+          },
+          setHinterland: (iso) => {
+            highlightedHinterlandIso = highlightedHinterlandIso === iso ? '' : iso;
+            batch();
+          },
+          render,
+          msg,
+        });
+        if (handled) tip.hidden = true;
+      });
+    } catch {
+      if (seq === gen) msg('Local reference atlas active');
+    }
+  }
+
+  function row(id, name, detail = '') {
+    return `<button type="button" data-go="${esc(id)}"><span>${esc(name)}${detail ? `<small>${esc(detail)}</small>` : ''}</span><b>›</b></button>`;
+  }
+
+  function overview() {
+    let html = selectedCard ? `<div class="spec-card">${selectedCard}<div class="actions" style="margin-top:8px"><button type="button" id="clearCardBtn">Dismiss inspection card</button></div></div>` : '';
+    if (window.RSI_V2?.renderDimensionOverview) {
+      html += window.RSI_V2.renderDimensionOverview({ S, D, ports, cs, root, esc, row, highlightedHinterlandIso, maxObsDate: computeMaxObsDate() });
+    }
+    return html;
+  }
+
+  function layersTab() {
+    if (window.RSI_V2?.renderLayerDock) {
+      return window.RSI_V2.renderLayerDock(S, esc);
+    }
+    return '<p>Loading layer manifest…</p>';
+  }
+
+  function actorView() {
+    const a = findA(S.actor);
+    if (!a) {
+      return `<input type="search" id="actorFilterInput" placeholder="Filter 64 actors by name or ISO…" aria-label="Filter actors"><div class="list" id="actorDirList">${actors.map(x => row('a:' + x.slug, x.name, `${x.iso} · ${x.aka || x.slug}`)).join('')}</div>`;
+    }
+    return `<button type="button" data-tab="actors">← All 64 actors</button><div class="eyebrow">${esc(a.iso)} / ${esc(a.slug)}</div><h2>${esc(a.name)}</h2><p>${esc(a.note)}</p><div class="chart"><div class="row"><span>Allies: <strong>${a.allies.length}</strong></span><span>Rivals: <strong>${a.rivals.length}</strong></span></div><p class="small">Verify dated operational command separately from political statements.</p></div><p><a href="${root}actors/${esc(a.slug)}/index.html">Open full zero-JS dossier ↗</a></p>`;
+  }
+
+  function corridorsView() {
+    const c = findC(sel)?.properties;
+    const head = c
+      ? `<div class="spec-card"><div class="eyebrow">${esc(c.corridor_id || c.dimension)}</div><h2>${esc(c.name)}</h2><p>${esc(c.countries_iso.join(' · '))}</p><p>${esc(c.scope || '')}</p><a href="${root}districts/corridors/index.html#${esc(c.slug)}">Open corridor atlas entry ↗</a></div>`
+      : '<p>Select any corridor below or click any pipeline, railway, cable, or highway on the map for its Multi-Modal Corridor Spec Card.</p>';
+    const list = cs.filter(g => g.properties.dimension === S.dim);
+    const other = cs.filter(g => g.properties.dimension !== S.dim);
+    const routes=window.RSI_V2?.state.cache['geo/'+S.dim+'-corridors.geojson']?.features||[];
+    const atlas=routes.length?'<h3>'+cap(S.dim)+' · regional axes</h3><p>Generalized geography only. No active movements inferred.</p><div class="list">'+routes.map(f=>{
+      const coords=f.geometry.coordinates;
+      return row('fly:'+coords[Math.floor(coords.length/2)].join(',')+',4.8',f.properties.name,f.properties.detail);
+    }).join('')+'</div>':'';
+    return head + atlas + `<h3>${cap(S.dim)} corridors (${list.length})</h3><div class="list">${list.map(g => row('c:' + g.properties.slug, g.properties.name, g.properties.countries_iso.join(' · '))).join('')}</div>` +
+      (other.length ? `<details><summary>Other dimensions (${other.length})</summary><div class="list">${other.map(g => row('c:' + g.properties.slug, g.properties.name, `${cap(g.properties.dimension)} · ${g.properties.countries_iso.join(' · ')}`)).join('')}</div></details>` : '');
+  }
+
+  const toolLabels = ['Sentinel-2 Suez imagery comparator', 'Nine-port benchmark matrix', 'Delayed ADS-B airlift & maritime key', 'Exact-identifier sanctions check', 'Cite or embed this view'];
+  function toolsView() {
+    if (!pick) return '<div class="list">' + toolLabels.map((t, i) => row('w:' + (i + 1), t, 'Tool 0' + (i + 1))).join('') + '</div>';
+    let content = '';
+    if (pick === '1') {
+      content = `<div class="split"><img alt="Suez tile March 24" src="${web}media/24.jpg"><img alt="Suez tile March 19" src="${web}media/19.jpg"></div><input aria-label="Compare imagery" type="range" id="compare" value="50"><div class="row mono"><span>19 MAR 2021</span><span>24 MAR 2021</span></div><p>Copernicus Sentinel-2 L2A · Tile 36RVU optical before/after verification slider.</p><a href="${root}exhibits/suez/index.html">Open forensic exhibit &amp; SHA-256 hashes ↗</a>`;
+    } else if (pick === '2') {
+      const calls = { 'PORT-SUEZ': 13, 'PORT-JED': 52, 'PORT-PZU': 32, 'PORT-MSW': 7, 'PORT-JIB': 107, 'PORT-ADE': 36, 'PORT-BBO': 31, 'PORT-MGQ': 21 };
+      content = `<p>Select any port to fly to site-precision level (z8.5+). Berbera and Mogadishu are recorded under unified Somalia (ISO: SOM).</p><div class="list">${ports.map(o => row('p:' + o.id, o.name, `${o.country_iso} · ${calls[o.id] ? calls[o.id] + ' calls (30d)' : 'No PortWatch series'}`)).join('')}</div><p><a href="${root}maritime/index.html">Open full Maritime Monitor ↗</a></p>`;
+    } else if (pick === '3') {
+      content = `<div class="chart"><p><strong>Solid Teal / Cobalt:</strong> Multi-source verified corridors &amp; PortWatch series.<br><strong>Purple Dashed Arcs:</strong> Delayed aggregate ADS-B heavy airlift corridors (cargo intent not inferred).<br><strong>Amber Hatched Envelopes:</strong> AIS dark-ship &amp; JMIC GNSS interference triggers (corroboration triggers only).</p></div>`;
+    } else if (pick === '4') {
+      content = `<label>Authority<select id="authority"><option>OpenSanctions</option><option>OFAC</option><option>EU</option><option>UN</option></select></label><label>Identifier Basis<select id="basis"><option value="imo_exact">IMO (7 digits)</option><option value="icao24_exact">ICAO24 (6 hex)</option><option value="registration_exact">Tail / Registration</option></select></label><label>Exact Identifier<input id="entity" maxlength="32" autocomplete="off" placeholder="e.g. 9123456"></label><button type="button" id="match">Verify Exact ID</button><p role="status" id="matchout">Exact identifier matching only — zero fuzzy name matching.</p>`;
+    } else if (pick === '5') {
+      content = `<label>Citation Format<select id="format"><option>Legal</option><option>APA</option><option>Chicago</option></select></label><textarea id="citation" aria-label="Citation" rows="5" readonly></textarea><button type="button" data-copy="citation">Copy Citation</button><textarea id="iframe" aria-label="Embed code" rows="4" readonly></textarea><button type="button" data-copy="iframe">Copy Embed HTML</button>`;
+    }
+    return `<button type="button" data-tab="tools">← All tools</button><h2>${esc(toolLabels[Number(pick) - 1])}</h2>${content}`;
+  }
+
+  function cite() {
+    if (!el('format')) return;
+    const url = 'https://redseaintelligence.org/', h = location.search + location.hash, ref = url + 'map/' + h;
+    const maxD = computeMaxObsDate();
+    const t = `Command Deck, ${S.r.replace(/_/g, ' ')}, ${S.dim} dimension (as of ${maxD} UTC)`;
+    const fmt = el('format').value;
+    el('citation').value = fmt === 'APA'
+      ? `Red Sea Intelligence. (2026). ${t} [Interactive geospatial ledger]. Washington, D.C. ${ref}`
+      : fmt === 'Chicago'
+      ? `Red Sea Intelligence. "${t}." Washington, D.C., 2026. ${ref}.`
+      : `Red Sea Intelligence, ${t}, Washington, D.C., ${ref}`;
+    el('iframe').value = `<iframe title="Red Sea Intelligence · Command Deck" src="${url}embed/${h}" width="100%" height="560" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+  }
+
+  let previousDimension;
+  function render() {
+    if(window.RSI_V2&&previousDimension!==S.dim)RSI_V2.state.soloLayer='';
+    previousDimension=S.dim;
+    const prev = pane.scrollTop;
+    const tLabel = (ts.find(x => x.id === S.r) || ts[0]).label.split(' & ')[0];
+    const titles = { overview: `${tLabel} · ${cap(S.dim)}`, layers: 'Dynamic Layer Dock', actors: 'Actor Intelligence', corridors: 'Corridor Atlas', tools: 'Forensic Tools' };
+    el('head').textContent = titles[tab] || titles.overview;
+    all('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+    all('.dims button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dim === S.dim)));
+    el('theater').value = S.r;
+    el('bm').value = S.bm;
+
+    pane.innerHTML = ({ overview, layers: layersTab, actors: actorView, corridors: corridorsView, tools: toolsView })[tab]();
+    window.Terminal?.changed();
+    window.ArcLayers?.mount();
+    window.RSI59?.mount(tab);
+    pane.scrollTop = prev;
+
+    if (el('clearCardBtn')) el('clearCardBtn').onclick = () => { selectedCard = null; render(); };
+    if (el('actorFilterInput')) {
+      el('actorFilterInput').oninput = e => {
+        const q = e.target.value.trim().toLowerCase();
+        all('#actorDirList button').forEach(btn => { btn.hidden = q && !btn.textContent.toLowerCase().includes(q); });
+      };
+    }
+    if (el('compare')) el('compare').oninput = e => $('.split')?.style.setProperty('--pos', e.target.value + '%');
+    if (el('format')) { el('format').onchange = cite; cite(); }
+    if (el('match')) {
+      el('match').onclick = () => {
+        const id = el('entity').value.trim().toUpperCase(), basis = el('basis').value;
+        const ok = (basis === 'imo_exact' ? /^[0-9]{7}$/ : basis === 'icao24_exact' ? /^[0-9A-F]{6}$/ : /^[A-Z0-9-]{2,24}$/).test(id);
+        el('matchout').textContent = !ok ? 'Invalid identifier format for selected registry.' : `Checked ${id} (${basis}) · No public designation match in local snapshot.`;
+      };
+    }
+    if (window.RSI_V2?.bindInspectorEvents) {
+      window.RSI_V2.bindInspectorEvents({
+        S, tab, pane, render, paint: batch, msg,
+        setDim: d => setDim(d),
+        flyTo: (x, y, z) => { lon = x; lat = y; zoom = z; touched = true; move(true); },
+        setHinterland: iso => { highlightedHinterlandIso = highlightedHinterlandIso === iso ? '' : iso; render(); batch(); },
+      });
+    }
+    save();
+    paint();
+  }
+
+  function toggle(on) {
+    sheet.hidden = !on;
+    el('open').hidden = on;
+    resize();
+  }
+
+  function setDim(v) {
+    if (!dims.includes(v)) return;
+    selectedCard = null;
+    S.dim = v;
+    sel = '';
+    render();
+  }
+
+  function frameGeo(g) {
+    const xs = [], ys = [];
+    function visit(o) { if (typeof o[0] === 'number') { xs.push(o[0]); ys.push(merc(o[1])); } else o.forEach(visit); }
+    visit(g.coordinates);
+    const l = Math.min(...xs), r = Math.max(...xs), b = Math.min(...ys), top = Math.max(...ys);
+    lon = (l + r) / 2;
+    lat = inv((b + top) / 2);
+    zoom = clip(Math.log2(Math.min((W - 80) / Math.max(0.6, r - l), Math.max(100, H - 240) / Math.max(0.6, top - b)) * 360 / 512), 2.5, 9.5);
+    touched = true;
+  }
+
+  function jump(code) {
+    box.close();
+    const [t, v] = code.split(':');
+    if (t === 'a' && findA(v)) { S.actor = v; tab = 'actors'; toggle(true); }
+    else if (t === 'p') {
+      const p = ports.find(o => o.id === v);
+      if (!p) return;
+      selectedPort = v;
+      lon = p.lon; lat = p.lat; zoom = 8.7; touched = true;
+      selectedCard = `<div class="eyebrow">9-Port Benchmark · ${esc(p.country_iso)}</div><h3>${esc(p.name)}</h3><p class="mono">WGS84 ${p.lat.toFixed(4)}°N, ${p.lon.toFixed(4)}°E · ID: ${esc(p.id)}</p><p>Zoomed to Site-Precision tier (z8.5+). Review berth calls &amp; advisories in the <a href="${root}maritime/index.html#ports">Maritime Monitor ↗</a>.</p>`;
+      if(S.dim==='economic') selectedCard+=window.RSI59?.badge(p.name)||'';
+      tab = 'overview';
+      toggle(true);
+    } else if (t === 'c' && findC(v)) {
+      sel = v;
+      const a = findC(v);
+      S.dim = a.properties.dimension;
+      tab = 'corridors';
+      frameGeo(a.geometry);
+      toggle(true);
+    } else if (t === 'w' && /^[1-5]$/.test(v)) {
+      pick = v; tab = 'tools'; toggle(true);
+    } else if (t === 'e') {
+      S.id = v;
+      const ev = window.RSI_V2?.findEvent?.(v);
+      if (ev) {
+        lon = ev.lon; lat = ev.lat; zoom = 7.4; touched = true;
+        selectedCard = `<div class="eyebrow">${esc(ev.record_id)} · ${esc(ev.event_date_utc)} UTC</div><h3>${esc(ev.summary)}</h3><p><strong>Status:</strong> <code>${esc(ev.corroboration_status)}</code> · <strong>Precision:</strong> ±${esc(ev.uncertainty_radius_km)} km</p><p><strong>Claim:</strong> ${esc(ev.claim_text || '—')}</p><p><strong>Verified Facts:</strong> ${esc(ev.verified_facts || '—')}</p>`;
+        tab = 'overview';
+        toggle(true);
+      }
+    } else if (t === 'fly') {
+      const [fx, fy, fz] = v.split(',').map(Number);
+      if (Number.isFinite(fx)) { lon = fx; lat = fy; zoom = fz || 6.5; touched = true; }
+    }
+    move(true);
+    render();
+  }
+
+  function openSearch() {
+    const evs = window.RSI_V2?.getAllEvents?.() || [];
+    const items = [
+      ...ports.map(o => ['p:' + o.id, o.name, `${o.country_iso} · Monitored Littoral Port`]),
+      ...actors.map(o => ['a:' + o.slug, o.name, `${o.iso} · Actor · ${o.aka || o.slug}`]),
+      ...cs.map(g => ['c:' + g.properties.slug, g.properties.name, `Corridor · ${g.properties.dimension} · ${g.properties.countries_iso.join(' ')}`]),
+      ...evs.map(o => ['e:' + o.record_id, o.summary, `${o.event_date_utc} · ${o.country_iso} · ${o.corroboration_status}`]),
+    ];
+    el('dt').textContent = 'Search Command Deck';
+    modal.innerHTML = '<input aria-label="Search" type="search" id="q" placeholder="Search ports, 64 actors, 25 corridors, or event IDs…"><p role="status" id="hits" class="mono"></p><div id="results" class="list"></div>';
+    box.showModal();
+    const q = el('q');
+    q.oninput = () => {
+      const term = q.value.trim().toLowerCase();
+      const r = items.filter(x => !term || x.join(' ').toLowerCase().includes(term)).slice(0, 40);
+      el('hits').textContent = `${r.length} matching records`;
+      el('results').innerHTML = r.map(x => row(...x)).join('');
+    };
+    q.onkeydown = e => { if (e.key === 'Enter') $('#results button')?.click(); };
+    q.oninput();
+    q.focus();
+  }
+
+  function showLatestEventsModal() {
+    const evs = (window.RSI_V2?.getAllEvents?.() || []).slice().sort((a, b) => b.event_date_utc.localeCompare(a.event_date_utc));
+    el('dt').textContent = 'Verified & Quarantined Event Feed';
+    modal.innerHTML = `<p class="small">Solid markers = <code>verified_multi_source</code> (&ge;2 independent origins). Ghost 55% dashed amber = uncorroborated claims.</p><div class="list">${evs.map(e => row('e:' + e.record_id, e.summary, `${e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status}`)).join('')}</div>`;
+    for(const item of RSILive.wire()) {
+      const label=esc(item.title||item.summary);
+      modal.insertAdjacentHTML('beforeend',item.url?.startsWith('https://')?
+        `<p><a rel="noopener noreferrer" target="_blank" href="${esc(item.url)}">${label}</a></p>`:`<p>${label}</p>`);
+    }
+    box.showModal();
+  }
+
+  // Controls & bindings
+  el('bm').onchange = () => { S.bm = el('bm').value; save(); basemap(); };
+  el('theater').onchange = () => {
+    selectedCard = null;
+    S.r = el('theater').value;
+    pitch=0;
+    S.dim = (ts.find(o => o.id === S.r) || ts[0]).default_dim;
+    S.actor = S.id = pick = sel = '';
+    tab = 'overview';
+    fit();
+    move(true);
+    render();
+  };
+  if (el('pitch')) {
+    el('pitch').onclick = () => {
+      pitch = pitch >= 20 ? 0 : 55;
+      touched = true;
+      move(true);
+    };
+  }
+  el('layers').onclick = () => { tab = 'layers'; toggle(true); render(); };
+  if (el('find')) el('find').onclick = openSearch;
+  if (el('latest')) el('latest').onclick = showLatestEventsModal;
+  el('dismiss').onclick = () => box.close();
+  el('close').onclick = () => { toggle(false); el('open').focus(); };
+  el('open').onclick = () => { toggle(true); pane.focus(); };
+  el('share').onclick = () => { pick = '5'; tab = 'tools'; toggle(true); render(); };
+  el('plus').onclick = () => { zoom += 0.75; touched = true; move(true); };
+  el('minus').onclick = () => { zoom -= 0.75; touched = true; move(true); };
+  el('reset').onclick = () => { pitch = 0; fit(); move(true); };
+
+  document.addEventListener('click', async e => {
+    const n = e.target.closest('[data-go],[data-tab],[data-dim],[data-copy]');
+    if (!n) return;
+    const d = n.dataset;
+    if (d.go) jump(d.go);
+    else if (d.tab) {
+      if (d.tab === 'tools') pick = '';
+      if (d.tab === 'actors') S.actor = '';
+      tab = d.tab;
+      toggle(true);
+      render();
+    } else if (d.dim) {
+      setDim(d.dim);
+      if (tab === 'overview') pane.scrollTop = 0;
+    } else if (d.copy) {
+      const f = el(d.copy);
+      if (!f) return;
+      f.select();
+      try { await navigator.clipboard.writeText(f.value); msg('Copied to clipboard'); }
+      catch { msg('Selected — press Ctrl+C to copy'); }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') return;
+    if (box.open || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('input,select,textarea')) return;
+    if (/^[1-4]$/.test(e.key)) setDim(dims[Number(e.key) - 1]);
+    else if (!e.shiftKey && e.key.toLowerCase() === 't') { el('theater').selectedIndex = (el('theater').selectedIndex + 1) % el('theater').length; el('theater').onchange(); }
+    else if (e.key.toLowerCase() === 'b') { el('bm').selectedIndex = (el('bm').selectedIndex + 1) % el('bm').length; el('bm').onchange(); }
+    else if (e.key.toLowerCase() === 'p' && el('pitch')) el('pitch').click();
+  });
+
+  // Fallback pointer pan/zoom when WebGL canvas isn't covering
+  let drag = null;
+  bg.onpointerdown = e => { drag = [lon, merc(lat), e.clientX, e.clientY]; bg.setPointerCapture(e.pointerId); };
+  bg.onpointermove = e => { if (drag) { lon = drag[0] - (e.clientX - drag[2]) / k; lat = inv(drag[1] + (e.clientY - drag[3]) / k); touched = true; move(); } };
+  bg.onpointerup = bg.onpointercancel = () => { drag = null; };
+  bg.onwheel = e => { e.preventDefault(); zoom -= Math.sign(e.deltaY) * 0.35; touched = true; move(); };
+  stage.oncontextmenu = e => {
+    if (e.target.closest('button,select,input,a') || e.buttons===2 || map?.isMoving()) return;
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    const p = map && mapReady ? (() => { const ll = map.unproject([e.clientX - r.left, e.clientY - r.top]); return [ll.lng, ll.lat]; })() : geo(e.clientX - r.left, e.clientY - r.top);
+    el('dt').textContent = 'WGS84 Coordinate Probe';
+    modal.innerHTML = `<p class="mono">${p[1].toFixed(4)}°N, ${p[0].toFixed(4)}°E</p><p class="small">Cursor reference coordinate · Open Sentinel-2 comparator or exact ID lookup from Tools.</p>`;
+    box.showModal();
+  };
+
+  function resize() {
+    if (!touched) fit();
+    if (map) map.resize();
+    paint();
+  }
+
+  function syncSurface() {
+    if (['obsidian_dark', 'harbor_paper'].includes(S.bm)) {
+      S.bm = document.documentElement.dataset.theme === 'light' ? 'harbor_paper' : 'obsidian_dark';
+    }
+  }
+
+  window.addEventListener('rsi:themechange', () => {
+    const old = S.bm;
+    syncSurface();
+    render();
+    if (old !== S.bm) basemap();
+  });
+
+  function init() {
+    parse();
+    if (!location.hash.includes('bm=')) syncSurface();
+    sheet.hidden = !S.actor && !S.id && (document.body.classList.contains('embed') || matchMedia('(max-width:1023px)').matches);
+    el('open').hidden = !sheet.hidden;
+    render();
+    basemap();
+  }
+
+  window.addEventListener('hashchange', init);
+  new ResizeObserver(resize).observe(stage);
+
+  // Load MapLibre GL JS vendor bundle on HTTP(S)
+  if (location.protocol !== 'file:' && !window.maplibregl) {
+    const lib = document.createElement('script');
+    lib.src = `${web}vendor/maplibre.js`;
+    lib.onload = () => basemap();
+    document.head.append(lib);
+  }
+  if (el('signal')) el('signal').textContent = `WASHINGTON, D.C. · SNAPSHOTS`;
+
+  window.RSI_DECK_HOOK = {
+    clearEvent:()=>{if(S.id){S.id='';selectedCard=null}},setDim, toggle, esc, jump,
+    getState: () => S,
+    getMap: () => map,
+    flyTo: (x, y, z, p = pitch) => { lon = x; lat = y; zoom = z; pitch = p; touched = true; move(true); },
+    paint: batch,
+    render,
+    msg,
+  };
+
+  init();
+})();

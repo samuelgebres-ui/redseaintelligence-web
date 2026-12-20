@@ -1,0 +1,83 @@
+name: Live Telemetry 20m
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-telemetry-20m
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Prepare verified event inputs
+        id: inputs
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/sync_gate.py live
+      - name: Refresh live ships
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          OPENWATERS_AIS_TOKEN: ${{ secrets.OPENWATERS_AIS_TOKEN }}
+        run: python3 scripts/sync_live_ships.py
+      - name: Refresh live flights
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/sync_live_flights.py
+      - name: Refresh live events and wire
+        continue-on-error: true
+        timeout-minutes: 6
+        if: steps.inputs.outcome == 'success'
+        env:
+          NASA_FIRMS_MAP_KEY: ${{ secrets.NASA_FIRMS_MAP_KEY }}
+        run: python3 scripts/sync_live_events_and_wire.py
+      - name: Refresh open meteo marine
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/sync_open_meteo_marine.py
+      - name: Refresh cisa kev infra
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/sync_cisa_kev_infra.py
+      - name: Validate publication set
+        run: |
+          python3 scripts/sync_gate.py stage
+          python3 scripts/qa_firewall_audit.py data/v1/live
+          git diff --cached --name-only > "$RUNNER_TEMP/changed"
+      - name: Commit validated changes only
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(live): 20m telemetry sync [skip ci]'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Mirror refreshed files to R2 if configured
+        if: ${{ !cancelled() }}
+        timeout-minutes: 2
+        env:
+          ACCOUNT: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          if [[ -z "$ACCOUNT" || -z "$AWS_ACCESS_KEY_ID" || -z "$AWS_SECRET_ACCESS_KEY" || -z "$BUCKET" ]]; then
+            echo "R2 not configured. Using the Git mirror."
+            exit 0
+          fi
+          test -s "$RUNNER_TEMP/changed" || exit 0
+          while read -r file; do
+            aws s3 cp "$file" "s3://$BUCKET/${file#data/}" --endpoint-url "https://$ACCOUNT.r2.cloudflarestorage.com" --content-type application/json --cache-control public,max-age=60
+          done < "$RUNNER_TEMP/changed"

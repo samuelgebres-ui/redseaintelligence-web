@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+Live Ship Tracker via Open Waters AIS (https://ais.openwaters.io/v1/stream?bbox=...&snapshot=1
+with optional OPENWATERS_AIS_TOKEN Bearer auth).
+Uses SSE snapshot + live stream via curl (TLS 1.3 safe on macOS & Ubuntu) + IMF PortWatch chokepoint sync.
+"""
+from live_common import *
+import re
+import subprocess
+
+UA = "RedSeaIntelligence/1.4 (https://redseaintelligence.org)"
+
+# Only use an approved, dated local OpenSanctions vessel index. No fuzzy name screening.
+index = ROOT / "pipeline/opensanctions-imo.json"
+screen = json.loads(index.read_text()) if index.exists() else {}
+imo_set = {str(v) for v in screen.get("imos", [])}
+
+def exact_imo(value):
+    imo = str(value or "")
+    if not re.fullmatch(r"[0-9]{7}", imo) or not imo_set or not screen.get("as_of"):
+        return "Unchecked"
+    return ("Exact match" if imo in imo_set else "No exact match") + " · " + screen["as_of"]
+
+def classify_hull(raw):
+    s = str(raw or "").strip()
+    if s.isdigit():
+        c = int(s)
+        if c == 35:
+            return "Naval"
+        if 70 <= c <= 79:
+            return "Cargo"
+        if 80 <= c <= 89:
+            return "Tanker"
+        if 60 <= c <= 69:
+            return "Passenger"
+        if 30 <= c <= 39:
+            return "Special / Fishing"
+        if 50 <= c <= 59:
+            return "Tug / Escort"
+    return 'Other' if s.isdigit() else s or 'Vessel'
+
+# Independent caps. South,west,north,east, <=100 square degrees per request.
+CORRIDORS = [
+    ("Red Sea & Suez", 180, [(29,32,31.4,32.8),(23,32,29,38),(17,35,23,41),(13,38,17,43)]),
+    ("Bab el-Mandeb & Gulf of Aden", 120, [(11,42,14,47),(10,47,16,53)]),
+    ("Somali, Kenyan & Tanzanian coast", 105, [(3,44,11,53),(-4,39,4,48),(-12,38,-4,45)]),
+    ("Hormuz & Persian Gulf", 155, [(23,49,30,59),(25,47,31,49)]),
+    ("Mediterranean & Maghreb", 180, [(31.4,28,36.5,36),(30,18,37,28),(31,8,39,18),(34,-3,38,8)]),
+]
+token = os.getenv("OPENWATERS_AIS_TOKEN") or os.getenv("OPENWATERS_TOKEN") or ""
+records, static = {}, {}
+
+def collect(label, box):
+    south,west,north,east=box
+    url = "https://ais.openwaters.io/v1/stream?bbox=" + ",".join(map(str,box)) + "&snapshot=1"
+    cmd=["curl","-fsSN","--max-time","7","-A",UA,"-H","Accept: text/event-stream",url]
+    if token:
+        cmd.extend(["-H","@-"])
+    try:
+        response = subprocess.run(cmd, input=("Authorization: Bearer "+token+"\n") if token else "",
+                                  capture_output=True,text=True,timeout=11)
+    except (OSError,subprocess.TimeoutExpired,UnicodeError) as err:
+        print(label,type(err).__name__)
+        return
+    if response.returncode not in (0,28):
+        print(label,"stream unavailable",response.returncode)
+        return
+    for line in response.stdout.splitlines():
+        if not line.startswith("data:"):
+            continue
+        try:
+            msg=json.loads(line[5:])
+            v=msg.get('vessel') or msg.get('data') or msg
+            # https://openwaters.io/updates/ais-coverage-is-changing/
+            if (v.get('source')=='aishub' or v.get('license')=='aishub-terms') and utc()[:10]>='2027-01-01':
+                continue
+            m=str(v.get('mmsi') or v.get('MMSI') or '').strip()
+            if not re.fullmatch('[0-9]{9}',m):
+                continue
+            d=v.get('message') or {}
+            if d.get('MessageID') in (5,24) or v.get('msg_type')=='ShipStaticData':
+                static[m]=(d.get('Type'),d.get('ImoNumber'))
+                continue
+            lat,lon=float(v.get('lat',v.get('latitude'))),float(v.get('lon',v.get('longitude')))
+            if not (south<=lat<=north and west<=lon<=east):
+                continue
+            stamp=v.get('time') or v.get('timestamp') or v.get('ts')
+            ts=datetime.fromisoformat(str(stamp).replace('Z','+00:00')).timestamp()
+            if not -120<=time.time()-ts<=3600 or (m in records and records[m]['properties']['observed']>=utc(ts)):
+                continue
+            hdg=v.get('heading',d.get('TrueHeading'))
+            if hdg is None or not 0<=hdg<360:
+                hdg=v.get('cog',d.get('Cog'))
+            speed=v.get('sog',v.get('speed',d.get('Sog')))
+            if d.get('MessageID') not in (None,1,2,3,18,19,27):continue
+            f=point(lon,lat,name='MMSI '+m,mmsi=m,corridor=label,heading_deg=hdg if hdg and 0<=hdg<360 else 0,
+                    speed=speed if speed is not None and 0<=speed<102.3 else None,
+                    observed=utc(ts),source='Open Waters AIS',source_type='technical_telemetry',
+                    attribution=v.get('attribution','Open Waters AIS'),license=v.get('license'),
+                    synthesized=bool(v.get('synthesized')),hull=classify_hull(v.get('ship_type')),imo=v.get('imo'))
+            if f:records[m]=f
+        except (AttributeError,ValueError,TypeError,OverflowError):
+            continue
+
+if not os.getenv('RSI_OFFLINE'):
+    last=0
+    for label,cap,boxes in CORRIDORS:
+        for box in boxes:
+            time.sleep(max(0,last+6.2-time.monotonic())) # anonymous limit 10 connects per minute
+            last=time.monotonic()
+            collect(label,box)
+        print(label,sum(x['properties']['corridor']==label for x in records.values()),flush=True)
+
+def credit(p):
+    p['attribution'] += (' · Source-reconstructed AIS' if p['synthesized'] else '') + ' · Not for navigation'
+
+for m,f in records.items():
+    p=f['properties']
+    credit(p)
+    ship_type,imo=static.get(m,(None,p.get('imo')))
+    if ship_type:p['hull']=classify_hull(ship_type)
+    p.update(imo=imo or None,screen=exact_imo(imo))
+
+features=[]
+coverage={}
+for label,cap,boxes in CORRIDORS:
+    found=[f for f in records.values() if f['properties']['corridor']==label]
+    found.sort(key=lambda f:f['properties']['observed'],reverse=True)
+    selected=balanced(found,lambda f:tuple(math.floor(v*4) for v in f['geometry']['coordinates']),cap)
+    coverage[label]=dict(available=len(found),quota=cap,retained=len(selected))
+    features.extend(selected)
+if features:
+    port=fetch("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query"
+               "?where=1%3D1&outFields=portname,date,n_total&orderByFields=date%20DESC&resultRecordCount=30&returnGeometry=false&f=json")
+    write('ships-live',features,mode='live',coverage=coverage,portwatch=[f['attributes'] for f in port.get('features',[])])
+elif not (OUT/'ships-live.geojson').exists():
+    write('ships-live',[],mode='unavailable',coverage=coverage)
+else:
+    print("No fresh positions. Preserving the last snapshot and its timestamp.")
