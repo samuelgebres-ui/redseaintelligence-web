@@ -3,17 +3,23 @@ const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signal
 export default {
   async fetch(request, env, ctx) {
     const {pathname, origin} = new URL(request.url);
-    const fallback = () => env.ASSETS.fetch(request);
+    const fallback = async (reason='static') => {
+      const result=await env.ASSETS.fetch(request);
+      if (!allowed.test(pathname)) return result;
+      const response=new Response(result.body,result);
+      response.headers.set('X-Snapshot-Origin','bundle-'+reason);
+      return response;
+    };
     if (!allowed.test(pathname) || !['HEAD','GET'].includes(request.method)) return fallback();
-    const key = new Request(origin + pathname);
+    const key = new Request(origin + '/__sync_cache_v2' + pathname);
     const cache = caches.default;
     const send = r => request.method === 'HEAD' ? new Response(null, r) : r;
     try {
       const saved = await cache.match(key);
       if (saved) return send(saved);
       const raw = await fetch('https://raw.githubusercontent.com/samuelgebres-ui/redseaintelligence-web/main'+pathname,
-        {redirect:'error',signal:AbortSignal.timeout(4500)});
-      if (!raw.ok) return fallback();
+        {redirect:'manual',signal:AbortSignal.timeout(4500)});
+      if (!raw.ok) return fallback(raw.status);
       const body = await raw.text();
       const value = JSON.parse(body);
       if (pathname.includes('/live/')) {
@@ -30,8 +36,8 @@ export default {
       }});
       ctx.waitUntil(cache.put(key,result.clone()));
       return send(result);
-    } catch {
-      return fallback();
+    } catch (error) {
+      return fallback(error.name);
     }
   }
 };
