@@ -10,10 +10,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   run:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 2
       - run: python3 scripts/sync_ucdp_full.py

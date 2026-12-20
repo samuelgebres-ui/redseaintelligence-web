@@ -1,0 +1,37 @@
+// Only fixed public telemetry paths can reach the Git mirror.
+const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signals)\.geojson|(?:weather-marine|rapid-wire|cisa-kev-infra)\.json)|events\/ucdp-43-(?:events\.geojson|rollups\.json))$/;
+export default {
+  async fetch(request, env, ctx) {
+    const {pathname, origin} = new URL(request.url);
+    const fallback = () => env.ASSETS.fetch(request);
+    if (!allowed.test(pathname) || !['HEAD','GET'].includes(request.method)) return fallback();
+    const key = new Request(origin + pathname);
+    const cache = caches.default;
+    const send = r => request.method === 'HEAD' ? new Response(null, r) : r;
+    try {
+      const saved = await cache.match(key);
+      if (saved) return send(saved);
+      const raw = await fetch('https://raw.githubusercontent.com/samuelgebres-ui/redseaintelligence-web/main'+pathname,
+        {redirect:'error',signal:AbortSignal.timeout(4500)});
+      if (!raw.ok) return fallback();
+      const body = await raw.text();
+      const value = JSON.parse(body);
+      if (pathname.includes('/live/')) {
+        const time = Date.parse(value.generated_at);
+        if (!(time > 0 && time <= Date.now()) || (value.mode && value.mode !== 'live')) return fallback();
+        if (Date.now()-time > 1200000) {
+          const bundled = await fallback();
+          if (request.method === 'GET' && bundled.ok && Date.parse((await bundled.clone().json()).generated_at)>time) return bundled;
+        }
+      } else if (!value.features && !value.countries) return fallback();
+      const result = new Response(body,{headers:{
+        'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60',
+        'X-Content-Type-Options':'nosniff','X-Snapshot-Origin':'main'
+      }});
+      ctx.waitUntil(cache.put(key,result.clone()));
+      return send(result);
+    } catch {
+      return fallback();
+    }
+  }
+};

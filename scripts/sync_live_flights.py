@@ -119,7 +119,11 @@ if not os.getenv('RSI_OFFLINE'):
     adsb('mil','adsb.lol',True)
     # Cool down an unavailable endpoint rather than repeating denied requests.
     failures={'adsb.lol':0,'adsb.one':0}
+    deadline=time.monotonic()+305
     for region,name,lat,lon in hubs:
+        if time.monotonic()>=deadline:
+            print('Flight sweep budget reached. Publishing retained observations.')
+            break
         for provider in failures:
             if failures[provider]>=3:continue
             time.sleep(6.2 if provider=='adsb.lol' else 1.2)

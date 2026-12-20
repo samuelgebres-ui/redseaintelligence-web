@@ -1,0 +1,29 @@
+{
+  "name": "redseaintelligence-web",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/data/v1/live/ships-live.geojson",
+      "/data/v1/live/flights-live.geojson",
+      "/data/v1/live/live-signals.geojson",
+      "/data/v1/live/rapid-wire.json",
+      "/data/v1/live/weather-marine.json",
+      "/data/v1/live/cisa-kev-infra.json",
+      "/data/v1/events/ucdp-43-events.geojson",
+      "/data/v1/events/ucdp-43-rollups.json"
+    ]
+  },
+  "routes": [
+    {
+      "pattern": "redseaintelligence.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.redseaintelligence.org",
+      "custom_domain": true
+    }
+  ],
+  "main": "live-delivery.mjs"
+}
