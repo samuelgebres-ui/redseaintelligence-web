@@ -12,7 +12,7 @@ jobs:
   run:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 19
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,17 +24,17 @@ jobs:
         run: python3 scripts/sync_gate.py live
       - name: Refresh live ships
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 2
         env:
           OPENWATERS_AIS_TOKEN: ${{ secrets.OPENWATERS_AIS_TOKEN }}
         run: python3 scripts/sync_live_ships.py
       - name: Refresh live flights
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 2
         run: python3 scripts/sync_live_flights.py
       - name: Refresh live events and wire
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 2
         if: steps.inputs.outcome == 'success'
         env:
           NASA_FIRMS_MAP_KEY: ${{ secrets.NASA_FIRMS_MAP_KEY }}
