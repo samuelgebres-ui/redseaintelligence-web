@@ -241,33 +241,11 @@
   }
 
   // Sync time is independent of the observation dates in cards.
-  let latestSync = 0;
-  function showLiveSync(feed) {
-    if (!feed || ['baseline_snapshot','unavailable'].includes(feed.mode)) return;
-    const stamp = feed.generated_at || feed.as_of;
-    if (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d\d:\d\d)$/.test(stamp)) return;
-    const ms = Date.parse(stamp);
-    if (ms > latestSync && ms <= Date.now()) latestSync = ms;
-  }
   function paintSync() {
-    const pill = el('freshness');
-    if (!pill) return;
-    for (const file of ['ships-live.geojson','flights-live.geojson','live-signals.geojson','rapid-wire.json']) {
-      showLiveSync(window.RSILive?.data?.[file]);
-    }
-    pill.textContent = latestSync
-      ? 'Live sync · ' + new Date(latestSync).toISOString().slice(0,16).replace('T',' ') + 'Z'
-      : 'Live sync · unavailable';
+    const pill=el('freshness'),ms=window.RSILive?.newest();
+    if(pill)pill.textContent='Live sync · '+(ms?new Date(ms).toISOString().slice(0,16).replace('T',' ')+'Z':'unavailable');
   }
-  window.addEventListener('rsi:telemetry', () => {
-    paintSync();
-    for (const root of ['/data/v1/live/', 'https://data.redseaintelligence.org/v1/live/']) {
-      fetch(root+'weather-marine.json', {credentials:'omit',cache:'no-cache'})
-        .then(r => r.ok ? r.json() : null)
-        .then(feed => { if (feed?.marine) { showLiveSync(feed); paintSync(); } })
-        .catch(() => {}); // Keep the last confirmed timestamp.
-    }
-  });
+  window.addEventListener('rsi:telemetry',paintSync);
   function updateFreshnessBar() {
     paintSync();
     if (el('ztier')) el('ztier').textContent = zoomTierLabel(zoom);

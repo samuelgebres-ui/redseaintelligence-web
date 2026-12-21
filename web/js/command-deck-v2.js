@@ -1,0 +1,1416 @@
+'use strict';
+(() => {
+  const root = document.body.dataset.root || '';
+  const FONT = ['Noto Sans Regular'];
+
+  const state = {
+    unit: 'both',           // 'both' | 'ships' | 'tons'
+    darkZonesOn: true,
+    controlMode: 'split',   // 'sovereign' | 'split' | 'defacto'
+    activeBlocs: new Set(), // combinable 15 geopolitical blocs
+    milFilter: 'all',       // 'all' | 'airstrike_uav' | 'ground_clash' | 'artillery_missile' | 'territorial_shift' | 'maritime_kinetic'
+    showCaution: true,      // Treat With Caution quarantine switch
+    showGhostArcs: true,
+    socMetric: 'idps',      // 'idps' | 'poverty' | 'hdi' | 'ipc'
+    selectedCountryIso: 'SDN',
+    compareA: 'ERI',
+    compareB: 'ETH',
+    compareNextSlot: 'A',
+    activeLayers: new Map(), // dim -> Set(layerId)
+    soloLayer: '',
+    manifest: null,
+    cache: {},              // path -> parsed JSON
+    counts: {},             // layerId -> feature count
+    installedMap: null,
+  };
+
+  const COUNTRY_PROFILES = {
+    ERI: { name: 'Eritrea', tier: 'Tier 1 (Red Sea 7)', ports: 'Massawa, Assab', blocs: 'IGAD, Mecca/RSC, CEN-SAD', note: '1,150+ km sovereign Red Sea coastline; 6 zobas under 100% EDF control.' },
+    ETH: { name: 'Ethiopia', tier: 'Tier 2 (Eritrean Region 11)', ports: 'Landlocked (Djibouti / Berbera)', blocs: 'IGAD, COMESA, Nile Basin', note: '88%+ maritime trade transits Addis–Djibouti SGR & A1 corridor.' },
+    SDN: { name: 'Sudan', tier: 'Tier 1 (Red Sea 7)', ports: 'Port Sudan (PORT-PZU)', blocs: 'Arab League, Mecca/RSC, AU Suspended', note: 'Port Sudan calls 55 → 32; active SAF vs. RSF hostilities.' },
+    EGY: { name: 'Egypt', tier: 'Tier 1 (Red Sea 7)', ports: 'Suez / Port Said, Sokhna', blocs: 'Arab League, Hexagon, Mecca/RSC', note: 'Suez ~45.5 ships/d (-38.5% vs 2023); SUMED twin crude bypass.' },
+    DJI: { name: 'Djibouti', tier: 'Tier 1 (Red Sea 7)', ports: 'Djibouti / Doraleh (PORT-JIB)', blocs: 'IGAD, Arab League, Mecca/RSC', note: '107 port calls (30d); hosts 5 bilateral foreign military bases.' },
+    SOM: { name: 'Somalia (ISO: SOM)', tier: 'Tier 1 (Red Sea 7)', ports: 'Berbera, Mogadishu', blocs: 'IGAD, EAC, Arab League, OIC', note: 'Unified sovereign borders enforced (ISO: SOM); ~3.30M IDPs.' },
+    YEM: { name: 'Yemen', tier: 'Tier 1 (Red Sea 7)', ports: 'Aden, Al Hudaydah', blocs: 'Arab League, Mecca/RSC, OIC', note: 'De facto Ansar Allah north / PLC & STC south; MARAD 2026-013 active.' },
+    SAU: { name: 'Saudi Arabia', tier: 'Tier 1 (Red Sea 7)', ports: 'Jeddah Islamic Port, Yanbu', blocs: 'GCC, Arab League, IMEC, Mecca/RSC', note: '52 Jeddah calls (+20); 5.0M b/d Petroline & Red Sea RO desalination.' },
+    SSD: { name: 'South Sudan', tier: 'Tier 2 (Eritrean Region 11)', ports: 'Landlocked (Mombasa / Port Sudan)', blocs: 'IGAD, EAC, Nile Basin', note: 'Crude exports tied to Bashayer pipeline; imports via Nimule.' },
+    KEN: { name: 'Kenya', tier: 'Tier 2 (Eritrean Region 11)', ports: 'Mombasa, Lamu', blocs: 'IGAD, EAC, COMESA', note: 'Northern Corridor SGR & highway anchor for Great Lakes hinterland.' },
+    UGA: { name: 'Uganda', tier: 'Tier 2 (Eritrean Region 11)', ports: 'Landlocked (Mombasa / Dar)', blocs: 'IGAD, EAC, COMESA, OIC', note: 'Hosts ~1.7M refugees; linked via Malaba & EACOP corridor.' },
+    COD: { name: 'DR Congo', tier: 'Tier 3 (Extended Corridor)', ports: 'Matadi (Atlantic) / Dar & Mombasa (East)', blocs: 'EAC, COMESA, Nile Basin', note: '6.10M+ IDPs; active M23/AFC & ADF hostilities in North/South Kivu.' },
+    RWA: { name: 'Rwanda', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Dar / Mombasa)', blocs: 'EAC, COMESA, Nile Basin', note: 'Central & Northern Corridor intermodal freight links.' },
+    BDI: { name: 'Burundi', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Dar es Salaam)', blocs: 'EAC, COMESA, Nile Basin', note: 'Lake Tanganyika & Central Corridor transit.' },
+    TZA: { name: 'Tanzania', tier: 'Tier 3 (Extended Corridor)', ports: 'Dar es Salaam, Tanga', blocs: 'EAC, Nile Basin', note: 'Central Corridor SGR & EACOP marine export terminus.' },
+    TCD: { name: 'Chad', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Douala / Port Sudan)', blocs: 'CEN-SAD, OIC', note: 'Hosts >1.08M Sudanese refugees across Ouaddaï / Adré frontier.' },
+    CAF: { name: 'Central African Rep.', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Douala)', blocs: 'CEN-SAD', note: 'FACA garrison consolidation with peripheral border friction.' },
+    LBY: { name: 'Libya', tier: 'Tier 3 (Extended Corridor)', ports: 'Tripoli, Misrata, Benghazi', blocs: 'Arab League, COMESA, CEN-SAD, OIC', note: 'Tripoli GNU west vs. eastern administration & Kufra corridor.' },
+    DZA: { name: 'Algeria', tier: 'Tier 3 (Extended Corridor)', ports: 'Algiers, Oran, Skikda', blocs: 'Arab League, OIC', note: 'Trans-Med & Medgaz gas pipelines to southern Europe.' },
+    TUN: { name: 'Tunisia', tier: 'Tier 3 (Extended Corridor)', ports: 'Rades, Sfax, Bizerte', blocs: 'Arab League, COMESA, CEN-SAD, OIC', note: 'Central Mediterranean maritime & coastal highway junction.' },
+    MAR: { name: 'Morocco', tier: 'Tier 3 (Extended Corridor)', ports: 'Tangier Med, Casablanca', blocs: 'Arab League, Abraham Accords, CEN-SAD', note: 'Tangier Med transshipment hub & Atlantic-Sahel trade initiative.' },
+    MRT: { name: 'Mauritania', tier: 'Tier 3 (Extended Corridor)', ports: 'Nouakchott, Nouadhibou', blocs: 'Arab League, CEN-SAD, OIC', note: 'Hosts Mbera refugee settlement along Malian frontier.' },
+    MLI: { name: 'Mali', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Dakar / Conakry)', blocs: 'AES (Sahel), AU Suspended, OIC', note: 'AES Confederation member; northern Saharan regions contested.' },
+    NER: { name: 'Niger', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Lomé / Cotonou)', blocs: 'AES (Sahel), AU Suspended, OIC', note: 'AES member; tri-border & Lake Chad security operations.' },
+    BFA: { name: 'Burkina Faso', tier: 'Tier 3 (Extended Corridor)', ports: 'Landlocked (Tema / Lomé)', blocs: 'AES (Sahel), AU Suspended, OIC', note: 'AES member; ~2.0M internally displaced persons.' },
+    LBN: { name: 'Lebanon', tier: 'Tier 3 (Extended Corridor)', ports: 'Beirut, Tripoli', blocs: 'Arab League, OIC', note: 'Eastern Med littoral; LAF & UNIFIL southern monitoring.' },
+    SYR: { name: 'Syria', tier: 'Tier 3 (Extended Corridor)', ports: 'Latakia, Tartus', blocs: 'Arab League, OIC', note: 'Post-transition governance & northeastern SDF security zone.' },
+    JOR: { name: 'Jordan', tier: 'Tier 3 (Gulf of Aqaba)', ports: 'Port of Aqaba', blocs: 'Arab League, IMEC, Hexagon, Mecca/RSC', note: 'Aqaba outlet impacted by southern Red Sea diversions (outside 7-state core).' },
+    ISR: { name: 'Israel', tier: 'Tier 3 (Eastern Med / Aqaba)', ports: 'Haifa, Ashdod, Eilat', blocs: 'IMEC, Abraham Accords', note: 'Mediterranean terminals handle primary trade (excluded from 7-state core).' },
+    PSE: { name: 'Palestine', tier: 'Tier 3 (Levant)', ports: 'Gaza Coast (Restricted)', blocs: 'Arab League, OIC', note: 'West Bank & Gaza monitored via UN OCHA verified sitreps.' },
+  };
+
+  const fetchJson = async (relPath) => {
+    if (state.cache[relPath]) return state.cache[relPath];
+    const urls = relPath.startsWith('config/')
+      ? [`${root}${relPath}`]
+      : [
+          `${root}snapshots/${relPath}`,
+          `${root}data/v1/${relPath}`,
+          `${root}${relPath}`,
+        ];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { credentials: 'omit' });
+        if (r.ok) {
+          const j = await r.json();
+          if (relPath === 'events.geojson') {
+            acceptLedger(j);
+            return state.cache[relPath];
+          }
+          state.cache[relPath] = j;
+          return j;
+        }
+      } catch {}
+    }
+    return null;
+  };
+
+  // A successful request can still be an uninitialized R2 collection.
+  // A dated empty edition can withdraw records. An undated stub cannot.
+  function acceptLedger(collection) {
+    if(collection?.type!=='FeatureCollection'||!Array.isArray(collection.features))return false;
+    const stamp=fc=>Date.parse(fc?.as_of_utc||fc?.generated_at||fc?.as_of)||0;
+    const current=state.cache['events.geojson'];
+    if(!stamp(collection)&&!collection.features.length)return false;
+    if(stamp(collection)<stamp(current))return false;
+    const features=collection.features.filter(f=>{
+      const p=f?.properties, xy=f?.geometry?.coordinates;
+      return p?.record_id && (p.public_display===1||p.public_display===true) && !p.is_training_example &&
+        f.geometry?.type==='Point' && Array.isArray(xy) && xy.length>=2 && xy.every(Number.isFinite);
+    }).map(f=>({...f,properties:{...f.properties,sub_type:RSILive.subtype(f.properties),sprite:RSILive.tactical(f.properties)}}));
+    const ledger={...collection,features};
+    state.cache['events.geojson']=ledger;
+    const rings=buildPrecisionRingsGeoJSON(ledger);
+    state.counts['events-kinetic']=features.length;
+    state.counts['precision-rings']=rings.features.length;
+    const m=window.RSI_DECK_HOOK?.getMap();
+    m?.getSource('src-events')?.setData({...ledger,features:features.filter(f=>window.RSIHistory?.include(f.properties)??true).map(f=>({...f,properties:RSILive.ranked(f.properties)}))});
+    m?.getSource('src-precision-rings')?.setData(rings);
+    return true;
+  }
+
+  function geodesicRingCoords(lon, lat, radiusKm, steps = 48) {
+    const pts = [];
+    const latR = lat * Math.PI / 180;
+    for (let i = 0; i <= steps; i++) {
+      const a = (2 * Math.PI * i) / steps;
+      const dLat = (radiusKm / 110.574) * Math.sin(a);
+      const dLon = (radiusKm / (111.320 * Math.max(0.15, Math.cos(latR)))) * Math.cos(a);
+      pts.push([+(lon + dLon).toFixed(4), +(lat + dLat).toFixed(4)]);
+    }
+    return pts;
+  }
+
+  function interpLane(pts, t) {
+    if (!pts || pts.length < 2) return [38.5, 18.0];
+    const seg = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1)));
+    const loc = (t * (pts.length - 1)) - seg;
+    return [
+      +(pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * loc).toFixed(4),
+      +(pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * loc).toFixed(4),
+    ];
+  }
+
+  // Preload core manifest + telemetry datasets immediately
+  Promise.all([
+    fetchJson('config/map-layers-manifest.json'),
+    fetchJson('maritime/portwatch-tonnage.json'),
+    fetchJson('maritime/vessels-hourly.json'),
+    fetchJson('geo/maritime-dark-zones.geojson'),
+    fetchJson('events.geojson'),
+    fetchJson('geo/military-control.geojson'),
+    fetchJson('geo/control-defacto.geojson'),
+    fetchJson('geo/admin1-substate-horn.geojson'),
+    fetchJson('geo/admin1-labels.geojson'),
+    fetchJson('geo/political-pins.geojson'),
+    fetchJson('geo/treaty-arcs.geojson'),
+    fetchJson('geo/sociological-refugees.geojson'),
+    fetchJson('geo/human-terrain.geojson'),
+  ]).then(([man]) => {
+    if (man) {
+      state.manifest = man;
+      for (const d of ['economic', 'military', 'political', 'sociological']) {
+        if (!state.activeLayers.has(d)) {
+          state.activeLayers.set(d, new Set(man.layers.filter(l => l.dim === d && l.default_on).map(l => l.id)));
+        }
+      }
+    }
+    const hook = window.RSI_DECK_HOOK;
+    if (hook) {
+      const m = hook.getMap();
+      if (m && m.isStyleLoaded()) {
+        installDeckLayers(m, hook.getState(), { ports: window.RSI?.ports || [], land: window.RSI?.land || [], root, highlightedHinterlandIso: '' });
+      }
+      hook.render();
+      if (typeof hook.paint === 'function') hook.paint();
+    }
+  });
+
+  function getActiveSet(dim) {
+    if (!state.activeLayers.has(dim)) {
+      if (!state.manifest) return new Set();
+      const defaults = state.manifest.layers.filter(l => l.dim === dim && l.default_on).map(l => l.id);
+      state.activeLayers.set(dim, new Set(defaults));
+    }
+    return state.activeLayers.get(dim);
+  }
+
+  function isLayerVisible(dim, layerId, currentDim) {
+    if (dim !== currentDim) return false;
+    if(state.soloLayer)return state.soloLayer===layerId;
+    if (layerId === 'dark-zones' && !state.darkZonesOn) return false;
+    if (layerId === 'control-defacto' && state.controlMode === 'sovereign') return false;
+    return getActiveSet(dim).has(layerId);
+  }
+
+  function serializeActiveLayers(dim) {
+    if (state.soloLayer) return state.soloLayer;
+    return [...getActiveSet(dim)].join(',');
+  }
+
+  function syncUrlLayers(dim, csv) {
+    if (!csv || !state.manifest) return;
+    const valid = new Set(state.manifest.layers.filter(l => l.dim === dim).map(l => l.id));
+    const picked = csv.split(',').filter(x => valid.has(x));
+    if (picked.length) state.activeLayers.set(dim, new Set(picked));
+  }
+
+  function getLatestObservedUtc() {
+    const S = window.RSI_DECK_HOOK?.getState?.();
+    const ton = state.cache['maritime/portwatch-tonnage.json'];
+    const evs = state.cache['events.geojson'];
+    const dates = [];
+    if (ton?.suez?.length) dates.push(...ton.suez.map(r => r.date));
+    if (S?.dim === 'military' && evs?.features?.length) {
+      dates.push(...evs.features.map(f => String(f.properties.event_date_utc || '').slice(0, 10)).filter(d => /^\d{4}-\d\d-\d\d$/.test(d)));
+    }
+    dates.sort();
+    return dates.length ? dates[dates.length - 1] : (ton?.latest_complete_utc || '2026-12-06');
+  }
+
+  function getLayerSummary(dim) {
+    const total = state.manifest ? state.manifest.layers.filter(l => l.dim === dim).length : 0;
+    const on = state.soloLayer ? 1 : getActiveSet(dim).size;
+    return `${on}/${total} ${dim} layers${state.activeBlocs.size ? ` · ${state.activeBlocs.size} bloc(s)` : ''}`;
+  }
+
+  function getAllEvents(archive=false) {
+    const evFc = state.cache['events.geojson'];
+    if (!evFc?.features) return (window.RSI?.events || []).filter(e=>window.RSIHistory?.include(e)??true);
+    return evFc.features.filter(f=>archive||(window.RSIHistory?.include(f.properties)??true)).map(f => ({
+      ...f.properties,
+      lon: f.geometry.coordinates[0],
+      lat: f.geometry.coordinates[1],
+    }));
+  }
+
+  function findEvent(id) {
+    return getAllEvents().find(e => e.record_id === id);
+  }
+
+  // Generate diagonal hatch pattern & sovereign flag badges into MapLibre WebGL atlas
+  function ensureCanvasPatterns(m) {
+    const patterns = [
+      ['hatch-amber', '#F59E0B', 'rgba(245,158,11,0.14)'],
+      ['hatch-crimson', '#EF4444', 'rgba(239,68,68,0.14)'],
+      ['hatch-violet', '#8B5CF6', 'rgba(139,92,246,0.14)'],
+      ['hatch-oxide', '#AE3929', 'rgba(245,158,11,0.18)'],
+      ['hatch-slate', '#94A3B8', 'rgba(148,163,184,0.12)'],
+    ];
+    for (const [id, stroke, bg] of patterns) {
+      if (m.hasImage(id)) continue;
+      const c = document.createElement('canvas');
+      c.width = c.height = 16;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 16, 16);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-4, 16); ctx.lineTo(16, -4);
+      ctx.moveTo(0, 20); ctx.lineTo(20, 0);
+      ctx.stroke();
+      m.addImage(id, ctx.getImageData(0, 0, 16, 16));
+    }
+    // Crisp vessel triangle icons
+    for (const [id, fill] of [['vessel-container', '#38BDF8'], ['vessel-tanker', '#F59E0B'], ['vessel-bulk', '#2DD4BF']]) {
+      if (m.hasImage(id)) continue;
+      const c = document.createElement('canvas');
+      c.width = c.height = 20;
+      const ctx = c.getContext('2d');
+      ctx.translate(10, 10);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = '#0B0F14';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -7); ctx.lineTo(5.5, 6); ctx.lineTo(0, 3); ctx.lineTo(-5.5, 6); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      m.addImage(id, ctx.getImageData(0, 0, 20, 20), { pixelRatio: 1.25 });
+    }
+  }
+
+  function loadFlagIcon(m, flagCode, contested = false) {
+    const id = contested ? `flag-contested-${flagCode}` : `flag-${flagCode}`;
+    if (m.hasImage(id)) return;
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      if (m.hasImage(id)) return;
+      const w = contested ? 38 : 30, h = contested ? 30 : 22;
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      if (contested) {
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 2]);
+        ctx.strokeRect(2, 2, w - 4, h - 4);
+        ctx.setLineDash([]);
+        ctx.drawImage(im, 6, 6, w - 12, h - 12);
+      } else {
+        ctx.fillStyle = '#0B0F14';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(im, 2, 2, w - 4, h - 4);
+        ctx.strokeStyle = '#CFC7BD';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(1, 1, w - 2, h - 2);
+      }
+      try { m.addImage(id, ctx.getImageData(0, 0, w, h), { pixelRatio: 1.3 }); m.triggerRepaint(); } catch {}
+    };
+    im.src = `${root}assets/flags/${flagCode}.svg`;
+  }
+
+  function provideMissingImage(m, id) {
+    if (id.startsWith('flag-contested-')) {
+      loadFlagIcon(m, id.replace('flag-contested-', ''), true);
+      return true;
+    }
+    if (id.startsWith('flag-')) {
+      loadFlagIcon(m, id.replace('flag-', ''), false);
+      return true;
+    }
+    return false;
+  }
+
+  function buildVesselsGeoJSON(vesData) {
+    if (!vesData?.vessels) return { type: 'FeatureCollection', features: [] };
+    const laneMap = new Map((vesData.lanes || []).map(l => [l.id, l.points]));
+    return {
+      type: 'FeatureCollection',
+      features: vesData.vessels.map(v => ({
+        type: 'Feature',
+        properties: {
+          id: v.id,
+          name: v.label,
+          vessel_type: v.type,
+          icon: `vessel-${v.type}`,
+          detail: `${v.label} · Hourly consolidated position (${vesData.as_of_utc}) · Source: ${vesData.source}.`,
+        },
+        geometry: { type: 'Point', coordinates: interpLane(laneMap.get(v.lane), v.phase) },
+      })),
+    };
+  }
+
+  function buildPrecisionRingsGeoJSON(eventsFc) {
+    if (!eventsFc?.features) return { type: 'FeatureCollection', features: [] };
+    return {
+      type: 'FeatureCollection',
+      features: eventsFc.features
+        .filter(f => Number(f.properties.uncertainty_radius_km) > 0)
+        .map(f => ({
+          type: 'Feature',
+          properties: {
+            record_id: f.properties.record_id,
+            sub_type: RSILive.subtype(f.properties),
+            corroboration_status: f.properties.corroboration_status,
+            radius_km: f.properties.uncertainty_radius_km,
+            name: `${f.properties.record_id} (±${f.properties.uncertainty_radius_km} km geodesic uncertainty)`,
+          },
+          geometry: { type: 'Polygon', coordinates: [geodesicRingCoords(f.geometry.coordinates[0], f.geometry.coordinates[1], f.properties.uncertainty_radius_km)] },
+        })),
+    };
+  }
+
+  async function installDeckLayers(m, S, ctx) {
+    ensureCanvasPatterns(m);
+    const light = document.documentElement.dataset.theme === 'light' && S.bm !== 'obsidian_dark' && S.bm !== 'esri_satellite';
+    const textInk = light ? '#1E293B' : '#F1F5F9';
+    const haloInk = light ? '#FBF9F6' : '#0B0F14';
+
+    // Load all manifest GeoJSONs in parallel
+    const paths = [
+      'corridors/lanes.geojson', 'geo/straits.geojson', 'geo/maritime-dark-zones.geojson',
+      'maritime/vessels-hourly.json', 'geo/subsea-cables.geojson', 'geo/cable-landings.geojson',
+      'geo/oil.geojson', 'geo/gas.geojson', 'geo/regional-rail.geojson', 'geo/arteries.geojson',
+      'geo/connectors.geojson', 'geo/hinterland-links.geojson', 'geo/econ-nodes.geojson', 'geo/nile.geojson',
+      'geo/military-control.geojson', 'events.geojson', 'geo/orbat-bases.geojson', 'corridors/arcs.geojson',
+      'geo/gnss-jamming.geojson', 'geo/firms.geojson', 'geo/admin1-substate-horn.geojson',
+      'geo/admin1-labels.geojson', 'geo/control-defacto.geojson', 'geo/treaty-arcs.geojson',
+      'geo/political-pins.geojson', 'geo/human-terrain.geojson', 'geo/sociological-refugees.geojson',
+      'geo/cities.geojson','geo/military-corridors.geojson','geo/sociological-corridors.geojson',
+    ];
+    await Promise.all(paths.map(fetchJson));
+    if (m !== window.RSI_DECK_HOOK?.getMap?.()) return;
+
+    const addGeo = (srcId, fc) => {
+      const safe = fc && fc.type === 'FeatureCollection' ? fc : { type: 'FeatureCollection', features: [] };
+      if (!m.getSource(srcId)) m.addSource(srcId, { type: 'geojson', data: safe, tolerance: 0.35 });
+      return safe.features.length;
+    };
+
+    // Record live feature counts for Dynamic Layer Dock
+    state.counts['lanes'] = addGeo('src-lanes', state.cache['corridors/lanes.geojson']);
+    state.counts['straits'] = addGeo('src-straits', state.cache['geo/straits.geojson']);
+    state.counts['dark-zones'] = addGeo('src-dark-zones', state.cache['geo/maritime-dark-zones.geojson']);
+    const portsFc = {
+      type: 'FeatureCollection',
+      features: (ctx.ports || []).map(p => ({
+        type: 'Feature',
+        properties: { id: p.id, name: p.name, short: p.name.replace('Port of ', '').split(' /')[0], country_iso: p.country_iso, detail: `${p.name} (${p.country_iso}) · 9-Port Benchmark Matrix` },
+        geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+      })),
+    };
+    state.counts['ports-9'] = addGeo('src-ports-9', portsFc);
+
+    state.counts['subsea-cables'] = addGeo('src-subsea-cables', state.cache['geo/subsea-cables.geojson']);
+    state.counts['cable-landings'] = addGeo('src-cable-landings', state.cache['geo/cable-landings.geojson']);
+    state.counts['oil'] = addGeo('src-oil', state.cache['geo/oil.geojson']);
+    state.counts['gas'] = addGeo('src-gas', state.cache['geo/gas.geojson']);
+    state.counts['regional-rail'] = addGeo('src-regional-rail', state.cache['geo/regional-rail.geojson']);
+    state.counts['arteries'] = addGeo('src-arteries', state.cache['geo/arteries.geojson']);
+    state.counts['connectors'] = addGeo('src-connectors', state.cache['geo/connectors.geojson']);
+    state.counts['hinterland-links'] = addGeo('src-hinterland-links', state.cache['geo/hinterland-links.geojson']);
+    state.counts['econ-nodes'] = addGeo('src-econ-nodes', state.cache['geo/econ-nodes.geojson']);
+    state.counts['nile'] = addGeo('src-nile', state.cache['geo/nile.geojson']);
+
+    state.counts['military-control'] = addGeo('src-military-control', state.cache['geo/military-control.geojson']);
+    state.counts['events-kinetic'] = addGeo('src-events',state.cache['events.geojson']);
+    const ringsFc = buildPrecisionRingsGeoJSON(state.cache['events.geojson']);
+    state.counts['precision-rings'] = addGeo('src-precision-rings', ringsFc);
+    state.counts['orbat-bases'] = addGeo('src-orbat-bases', state.cache['geo/orbat-bases.geojson']);
+    state.counts['adsb-arcs'] = addGeo('src-adsb-arcs', state.cache['corridors/arcs.geojson']);
+    state.counts['gnss-jamming'] = addGeo('src-gnss-jamming', state.cache['geo/gnss-jamming.geojson']);
+    state.counts['firms'] = addGeo('src-firms', state.cache['geo/firms.geojson']);
+
+    state.counts['admin1'] = addGeo('src-admin1', state.cache['geo/admin1-substate-horn.geojson']);
+    state.counts['admin1-soc'] = state.counts['admin1'];
+    addGeo('src-admin1-labels', state.cache['geo/admin1-labels.geojson']);
+    state.counts['control-defacto'] = addGeo('src-control-defacto', state.cache['geo/control-defacto.geojson']);
+    state.counts['treaty-arcs'] = addGeo('src-treaty-arcs', state.cache['geo/treaty-arcs.geojson']);
+    state.counts['political-pins'] = addGeo('src-political-pins', state.cache['geo/political-pins.geojson']);
+
+    state.counts['human-terrain'] = addGeo('src-human-terrain', state.cache['geo/human-terrain.geojson']);
+    state.counts['sociological-refugees'] = addGeo('src-sociological-refugees', state.cache['geo/sociological-refugees.geojson']);
+    for(const key of ['military-corridors','sociological-corridors']){
+      state.counts[key]=addGeo('src-'+key,state.cache['geo/'+key+'.geojson']);
+    }
+    state.counts['cities'] = addGeo('src-cities', state.cache['geo/cities.geojson']);
+
+    // Preload all flag SVGs for capitals & contested zones
+    const pins = state.cache['geo/political-pins.geojson']?.features || [];
+    for (const f of pins) {
+      if (f.properties.flag) {
+        loadFlagIcon(m, f.properties.flag, f.properties.kind === 'contested');
+      }
+    }
+
+    const beforeEdge = m.getLayer('sovereign-edge') ? 'sovereign-edge' : undefined;
+    const addL = (def, before) => { if (!m.getLayer(def.id)) m.addLayer(def, before); };
+
+    // --- POLYGON UNDERLAYS (Below sovereign borders) ---
+    // Sociological Human-Terrain Choropleth
+    addL({
+      id: 'lyr-human-terrain-fill',
+      type: 'fill',
+      source: 'src-human-terrain',
+      meta: { dim: 'sociological', key: 'human-terrain' },
+      paint: {
+        'fill-color': ['interpolate', ['linear'], ['get', 'idps'], 0, '#0F172A', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'],
+        'fill-opacity': 0.22,
+      },
+    }, beforeEdge);
+
+    // Military Irregular Admin-1 Control (Solid verified + Hatched contested; 100% ERI = EDF solid)
+    addL({
+      id: 'lyr-military-control-solid',
+      type: 'fill',
+      source: 'src-military-control',
+      paint: {
+        'fill-color': ['get', 'color'],
+        'fill-opacity': ['case', ['==', ['get', 'fill_style'], 'solid'], 0.22, (light ? 0.14 : 0.18)],
+      },
+    }, beforeEdge);
+    addL({
+      id: 'lyr-military-control-hatch',
+      type: 'fill',
+      source: 'src-military-control',
+      filter: ['==', ['get', 'fill_style'], 'hatched'],
+      paint: { 'fill-pattern': 'hatch-crimson', 'fill-opacity': 0.05 },
+    }, beforeEdge);
+    addL({
+      id: 'lyr-military-control-line',
+      type: 'line',
+      source: 'src-military-control',
+      paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate',['linear'],['zoom'],3,0.45,6,1.5], 'line-opacity': 0.65 },
+    }, beforeEdge);
+
+    // Political De Facto Control Split-View Hatched Polygons
+    addL({
+      id: 'lyr-control-defacto-fill',
+      type: 'fill',
+      source: 'src-control-defacto',
+      paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.22 },
+    }, beforeEdge);
+    addL({
+      id: 'lyr-control-defacto-hatch',
+      type: 'fill',
+      source: 'src-control-defacto',
+      paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.05 },
+    }, beforeEdge);
+    addL({
+      id: 'lyr-control-defacto-line',
+      type: 'line',
+      source: 'src-control-defacto',
+      paint: { 'line-color': ['get', 'color'], 'line-width': 1.6, 'line-dasharray': [4, 2] },
+    });
+
+    // Geopolitical Bloc Highlight Ring (works across Political, Military & Economic when any bloc chip is active)
+    addL({
+      id: 'lyr-bloc-highlight',
+      type: 'line',
+      source: 'sovereign',
+      filter: ['in', ['get', 'iso'], ['literal', ['__NONE__']]],
+      paint: { 'line-color': '#38BDF8', 'line-width': 2.8, 'line-opacity': 0.92 },
+    });
+
+    // Admin-1 Sub-National Boundaries & Collision-Free Labels (Political & Sociological)
+    addL({
+      id: 'lyr-admin1-line',
+      type: 'line',
+      source: 'src-admin1',
+      minzoom: 3.2,
+      paint: {
+        'line-color': ['case', ['==', ['get', 'country_iso'], 'ERI'], (light ? '#AE3929' : '#2DD4BF'), (light ? '#64748B' : '#64829E')],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3.2, 0.55, 6, 1.15, 9, 1.7],
+        'line-opacity': 0.82,
+      },
+    });
+    addL({
+      id: 'lyr-admin1-labels',
+      type: 'symbol',
+      source: 'src-admin1-labels',
+      minzoom: 5.5,
+      filter: ['<=', ['get', 'priority'], 2],
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': FONT,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4.5, 10, 7, 12.5],
+        'symbol-sort-key': ['get', 'priority'],
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: {
+        'text-color': ['case', ['==', ['get', 'country_iso'], 'ERI'], (light ? '#8B2518' : '#5EEAD4'), textInk],
+        'text-halo-color': haloInk,
+        'text-halo-width': 1.8,
+      },
+    });
+
+    // --- ECONOMIC INFRASTRUCTURE & MARITIME LAYERS ---
+    addL({ id: 'lyr-nile', type: 'line', source: 'src-nile', minzoom: 2.5, paint: { 'line-color': '#379BCC', 'line-width': 1.7, 'line-opacity': 0.82 } });
+    const isDark = S.bm !== 'harbor_paper';
+    addL({id:'cable-glow',type:'line',source:'src-subsea-cables',minzoom:2,paint:{'line-color':'#22D3EE','line-width':6,'line-blur':4,'line-opacity':.35}});
+    addL({ id: 'lyr-subsea-cables', type: 'line', source: 'src-subsea-cables', minzoom: 2.0, paint: { 'line-color': isDark ? '#22D3EE' : '#0284C7', 'line-width': ['interpolate', ['linear'], ['zoom'], 2.5, 1.4, 8, 2.6], 'line-opacity': 0.85 } });
+    addL({ id: 'lyr-lanes', type: 'line', source: 'src-lanes', minzoom: 2.0, paint: { 'line-color': '#38BDF8', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.8, 6, 3.0], 'line-dasharray': [3, 2], 'line-opacity': 0.9 } });
+    addL({ id: 'lyr-dark-zones-fill', type: 'fill', source: 'src-dark-zones', minzoom: 2.5, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
+    addL({ id: 'lyr-dark-zones-line', type: 'line', source: 'src-dark-zones', minzoom: 2.5, paint: { 'line-color': '#F59E0B', 'line-width': 2.6, 'line-dasharray': [4, 2] } });
+    addL({
+      id: 'lyr-dark-zones-label', type: 'symbol', source: 'src-dark-zones', minzoom: 4.3,
+      layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 10.5, 'text-allow-overlap': false, 'text-padding': 4 },
+      paint: { 'text-color': '#F59E0B', 'text-halo-color': haloInk, 'text-halo-width': 1.7 },
+    });
+
+    addL({ id: 'lyr-connectors', type: 'line', source: 'src-connectors', minzoom: 5.5, paint: { 'line-color': light ? '#7E8E9C' : '#5B7898', 'line-width': 1.0, 'line-opacity': 0.68 } });
+    addL({ id: 'lyr-arteries', type: 'line', source: 'src-arteries', minzoom: 3.5, paint: { 'line-color': light ? '#986A33' : '#D4AF7D', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 0.55, 7, 1.65, 10, 3.1], 'line-opacity': 0.88 } });
+    addL({ id: 'lyr-regional-rail', type: 'line', source: 'src-regional-rail', minzoom: 3, paint: { 'line-opacity':['match',['get','status'],'shelved',.36,'construction',.64,.94], 'line-color': light ? '#273244' : '#AFBDCF', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.5, 8, 2.5], 'line-dasharray': [3, 1, 1, 1] } });
+    addL({ id: 'lyr-oil', type: 'line', source: 'src-oil', minzoom: 2.5, paint: { 'line-opacity':['match',['get','status'],'shelved',.36,'construction',.64,.94], 'line-color': '#F59E0B', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1.2, 8, 2.6] } });
+    addL({ id: 'lyr-gas', type: 'line', source: 'src-gas', minzoom: 2.5, paint: { 'line-opacity':['match',['get','status'],'shelved',.36,'construction',.64,.94], 'line-color': light?'#5B21B6':'#B69BFF', 'line-width': 1.8, 'line-dasharray': [5, 2] } });
+    addL({
+      id: 'lyr-hinterland-links', type: 'line', source: 'src-hinterland-links', minzoom: 3.2,
+      paint: { 'line-color': '#A78BFA', 'line-width': 2.0, 'line-dasharray': [4, 3], 'line-opacity': 0.78 },
+    });
+
+    addL({ id: 'lyr-straits-glow', type: 'circle', source: 'src-straits', minzoom: 2.0, paint: { 'circle-radius': 11, 'circle-color': '#38BDF8', 'circle-opacity': 0.2, 'circle-stroke-color': '#38BDF8', 'circle-stroke-width': 1.2 } });
+    addL({
+      id: 'lyr-cable-landings', type: 'circle', source: 'src-cable-landings', minzoom: 2.0,
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2.5, 2.6, 8, 5.0], 'circle-color': isDark ? '#67E8F9' : '#0369A1', 'circle-stroke-color': isDark ? '#0B0F14' : '#FBF9F6', 'circle-stroke-width': 1.1 },
+    });
+    addL({
+      id:'lyr-econ-nodes',type:'symbol',source:'src-econ-nodes',minzoom:2.5,
+      layout:{'icon-image':['match',['get','kind'],...['dry_port','border_crossing','refinery','desalination','secondary_port'].flatMap(k=>[k,'rsi-node-'+k]),'rsi-node-border_crossing'],
+        'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],2.5,.32,8,.76]}
+    });
+    addL({
+      id: 'lyr-econ-nodes-label', type: 'symbol', source: 'src-econ-nodes', minzoom: 6.5,
+      layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 4 },
+      paint: { 'text-color': textInk, 'text-halo-color': haloInk, 'text-halo-width': 1.6 },
+    });
+
+
+    addL({
+      id: 'lyr-ports-9', type: 'symbol', source: 'src-ports-9', minzoom: 3.0,
+      layout: {
+        'icon-image': m.hasImage('marker-port') ? 'marker-port' : 'vessel-container',
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.78, 7, 1.0],
+        'text-field': ['step', ['zoom'], ['get', 'short'], 6.5, ['get', 'name']],
+        'text-font': FONT,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10.5, 7, 12],
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+        'text-radial-offset': 0.85,
+        'icon-allow-overlap': false,
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: { 'text-color': textInk, 'text-halo-color': haloInk, 'text-halo-width': 1.8 },
+    });
+
+    // --- MILITARY TACTICAL OVERLAYS ---
+    addL({ id: 'lyr-gnss-fill', type: 'fill', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
+    addL({ id: 'lyr-gnss-line', type: 'line', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'line-color': '#F59E0B', 'line-width': 1.6, 'line-dasharray': [5, 3] } });
+    addL({ id: 'lyr-adsb-arcs', type: 'line', source: 'src-adsb-arcs', minzoom: 5.5, paint: { 'line-color': '#E879F9', 'line-width': 2.1, 'line-dasharray': [4, 3], 'line-opacity': 0.88 } });
+    addL({
+      id: 'lyr-orbat-bases', type: 'symbol', source: 'src-orbat-bases', minzoom: 4.5, maxzoom: 7.5,
+      layout: {
+        'icon-image': m.hasImage('marker-aviation-adsb') ? 'marker-aviation-adsb' : 'vessel-container',
+        'icon-size': 0.85,
+        'text-field': ['step', ['zoom'], '', 6.5, ['get', 'name']],
+        'text-font': FONT,
+        'text-size': 10.5,
+        'text-offset': [0, 1.1],
+        'text-anchor': 'top',
+        'icon-allow-overlap': false,
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: { 'text-color': '#38BDF8', 'text-halo-color': haloInk, 'text-halo-width': 1.6 },
+    });
+    addL({
+      id:'lyr-firms',type:'symbol',source:'src-firms',minzoom:2,
+      layout:{'icon-image':'rsi-firms-thermal','symbol-sort-key':RSILive.order,'icon-size':RSILive.size(.72),'icon-allow-overlap':true},paint:{'icon-opacity':RSILive.ghost}
+    });
+    addL({
+      id: 'lyr-precision-rings', type: 'line', source: 'src-precision-rings', minzoom: 4.8,
+      paint: {
+        'line-color': ['case', ['==', ['get', 'corroboration_status'], 'verified_multi_source'], '#EF4444', '#F59E0B'],
+        'line-width': 1.5,
+        'line-dasharray': [3, 2],
+        'line-opacity': ['case', ['==', ['get', 'corroboration_status'], 'verified_multi_source'], 0.88, 0.5],
+      },
+    });
+    for(const kind of ['verified','ghost']){
+      addL({id:'lyr-events-'+kind,source:'src-events',type:'symbol',minzoom:2,
+        layout:RSILive.tacticalLayout,paint:RSILive.tacticalPaint});
+    }
+
+    // --- POLITICAL DIPLOMACY, TREATY ARCS & ZOOM-ADAPTIVE FLAGS ---
+    addL({
+      id: 'lyr-treaty-arcs', type: 'line', source: 'src-treaty-arcs', minzoom: 5.5,
+      paint: {
+        'line-color': ['match', ['get', 'category'], 'defense', '#2DD4BF', 'port_lease', '#F59E0B', 'dispute', '#EF4444', '#38BDF8'],
+        'line-width': 1.9,
+        'line-dasharray': [4, 2],
+        'line-opacity': 0.82,
+      },
+    });
+    // Capital dots at Operational zoom (z3.5-6.5), upgrading to Sovereign Flags at Tactical zoom (z6.5+)
+    addL({
+      id: 'lyr-political-capitals-dot', type: 'circle', source: 'src-political-pins', minzoom: 3.2, maxzoom: 6.5,
+      filter: ['==', ['get', 'kind'], 'capital'],
+      paint: { 'circle-radius': 4.5, 'circle-color': '#F38F77', 'circle-stroke-color': '#0B0F14', 'circle-stroke-width': 1.3 },
+    });
+    addL({
+      id: 'lyr-political-flags', type: 'symbol', source: 'src-political-pins', minzoom: 6.3,
+      filter: ['in', ['get', 'kind'], ['literal', ['capital', 'contested']]],
+      layout: {
+        'icon-image': ['case', ['==', ['get', 'kind'], 'contested'], ['concat', 'flag-contested-', ['get', 'flag']], ['concat', 'flag-', ['get', 'flag']]],
+        'icon-size': 1.0,
+        'text-field': ['get', 'name'],
+        'text-font': FONT,
+        'text-size': 11,
+        'text-offset': [0, 1.25],
+        'text-anchor': 'top',
+        'icon-allow-overlap': false,
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: {
+        'text-color': ['case', ['==', ['get', 'kind'], 'contested'], '#F59E0B', textInk],
+        'text-halo-color': haloInk,
+        'text-halo-width': 1.8,
+      },
+    });
+    addL({
+      id: 'lyr-political-gov', type: 'symbol', source: 'src-political-pins', minzoom: 4.5,
+      filter: ['in', ['get', 'kind'], ['literal', ['sanctions', 'election_gov']]],
+      layout: {
+        'icon-image': m.hasImage('marker-diplomatic-sanctions') ? 'marker-diplomatic-sanctions' : 'vessel-tanker',
+        'icon-size': 0.85,
+        'text-field': ['step', ['zoom'], '', 6.8, ['get', 'name']],
+        'text-font': FONT,
+        'text-size': 10,
+        'text-offset': [0, 1.1],
+        'text-anchor': 'top',
+        'icon-allow-overlap': false,
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: { 'text-color': '#F59E0B', 'text-halo-color': haloInk, 'text-halo-width': 1.6 },
+    });
+
+    // --- SOCIOLOGICAL FLOWS, PROPORTIONAL CAMP CLUSTERS & URBAN CONTEXT ---
+    addL({
+      id: 'lyr-cities', type: 'circle', source: 'src-cities', minzoom: 4.8,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['get', 'pop'], 50000, 1.8, 500000, 3.4, 5000000, 7.5],
+        'circle-color': '#E6C7A7',
+        'circle-opacity': 0.65,
+      },
+    });
+    for(const [id,ink,arrow] of [['military-corridors','#F59E0B','ghost'],['sociological-corridors',light?'#075B83':'#38BDF8','verified']]){
+      const source='src-'+id;
+      addL({id,type:'line',source,minzoom:2,paint:{'line-color':ink,'line-width':['interpolate',['linear'],['zoom'],2,2.4,7,4],'line-dasharray':[5,2]}});
+      addL({id:id+'-direction',type:'symbol',source,minzoom:2,layout:{'symbol-placement':'line','symbol-spacing':88,
+        'icon-image':'rsi-arrow-'+arrow,'icon-size':.63,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}});
+    }
+    for(const kind of ['verified','ghost']){
+      const ghost=kind==='ghost', color=ghost?'#F59E0B':'#2DD4BF';
+      const base={source:'src-sociological-refugees',minzoom:2,
+        filter:['all',['==',['geometry-type'],'LineString'],[ghost?'!=':'==',['get','corroboration_status'],'verified_multi_source']]};
+      addL({...base,id:'flow-glow-'+kind,type:'line',paint:{'line-width':8,'line-blur':5,'line-color':color,'line-opacity':.35}});
+      addL({...base,id:'lyr-refugee-flows-'+kind,type:'line',paint:{
+        'line-color':color,'line-width':['interpolate',['linear'],['get','volume'],30000,2.5,1200000,4.5],
+        ...(ghost?{'line-dasharray':[4,3]}:{})}});
+      addL({...base,id:'flow-arrow-'+kind,type:'symbol',layout:{
+        'symbol-placement':'line','symbol-spacing':65,'icon-image':'rsi-arrow-'+kind,
+        'icon-size':.5,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}});
+    }
+    addL({id:'lyr-refugee-camps',type:'symbol',source:'src-sociological-refugees',minzoom:2,
+      filter:['==',['geometry-type'],'Point'],layout:{'icon-image':'rsi-camp-shelter',
+        'icon-size':['interpolate',['linear'],['zoom'],2,.55,7,.92],'icon-allow-overlap':true}});
+    addL({
+      id: 'lyr-refugee-camps-label', type: 'symbol', source: 'src-sociological-refugees', minzoom: 4.5,
+      filter: ['==', ['get', 'kind'], 'camp_cluster'],
+      layout: {
+        'text-field': ['step', ['zoom'], ['get', 'tier'], 6.5, ['concat', ['get', 'name'], ' (', ['get', 'tier'], ')']],
+        'text-font': FONT,
+        'text-size': 10.5,
+        'text-offset': [0, 1.15],
+        'text-anchor': 'top',
+        'text-allow-overlap': false,
+        'text-padding': 4,
+      },
+      paint: { 'text-color': textInk, 'text-halo-color': haloInk, 'text-halo-width': 1.7 },
+    });
+
+    state.installedMap = m;
+    syncWebGLLayers(m, S, ctx.highlightedHinterlandIso || '');
+  }
+
+  const LAYER_BINDINGS = [
+    ['political','priority-subunits',['priority-fill','priority-line','woreda-fill','woreda-line']],
+    ...['military','sociological'].map(d=>[d,d+'-corridors',[d+'-corridors',d+'-corridors-direction']]),
+    ...['military','economic'].map(d=>[d,'vessels',['ships']]),
+    ...['military','economic','sociological'].map(d=>[d,'flights',['flights','trails']]),
+    ['political','admin1',['lyr-admin1-line','lyr-admin1-labels']],
+    ['sociological','admin1-soc',['lyr-admin1-line','lyr-admin1-labels']],
+    ['economic', 'lanes', ['lyr-lanes']],
+    ['economic', 'straits', ['lyr-straits-glow']],
+    ['economic', 'dark-zones', ['lyr-dark-zones-fill', 'lyr-dark-zones-line', 'lyr-dark-zones-label']],
+    ['economic', 'ports-9', ['lyr-ports-9']],
+
+    ['economic', 'subsea-cables', ['lyr-subsea-cables','cable-glow']],
+    ['economic', 'cable-landings', ['lyr-cable-landings']],
+    ['economic', 'oil', ['lyr-oil']],
+    ['economic', 'gas', ['lyr-gas']],
+    ['economic', 'regional-rail', ['lyr-regional-rail']],
+    ['economic', 'arteries', ['lyr-arteries']],
+    ['economic', 'connectors', ['lyr-connectors']],
+    ['economic', 'hinterland-links', ['lyr-hinterland-links']],
+    ['economic', 'econ-nodes', ['lyr-econ-nodes', 'lyr-econ-nodes-label']],
+    ['economic', 'nile', ['lyr-nile']],
+
+    ['military', 'military-control', ['lyr-military-control-solid', 'lyr-military-control-hatch', 'lyr-military-control-line']],
+    ['military', 'events-kinetic', ['lyr-events-verified','lyr-events-ghost','live-signals','ucdp-backbone','ged-history','strike-claim','strike-verified']],
+    ['military', 'precision-rings', ['lyr-precision-rings']],
+    ['military', 'orbat-bases', ['lyr-orbat-bases','units','uncertainty']],
+    ['military', 'adsb-arcs', ['lyr-adsb-arcs']],
+    ['military', 'gnss-jamming', ['lyr-gnss-fill', 'lyr-gnss-line']],
+    ['military', 'firms', ['lyr-firms']],
+
+    ['political', 'control-defacto', ['lyr-control-defacto-fill', 'lyr-control-defacto-hatch', 'lyr-control-defacto-line']],
+    ['political', 'treaty-arcs', ['lyr-treaty-arcs']],
+    ['political', 'political-pins', ['lyr-political-capitals-dot', 'lyr-political-flags', 'lyr-political-gov']],
+
+    ['sociological', 'human-terrain', ['lyr-human-terrain-fill']],
+    ['sociological', 'sociological-refugees', ['lyr-refugee-flows-verified', 'lyr-refugee-flows-ghost', 'lyr-refugee-camps', 'lyr-refugee-camps-label','flow-arrow-verified','flow-glow-verified','flow-arrow-ghost','flow-glow-ghost']],
+    ['sociological', 'cities', ['lyr-cities']],
+  ];
+
+  const boundIds=new Set(LAYER_BINDINGS.flatMap(row=>row[2]));
+
+  function syncWebGLLayers(m, S, highlightedHinterlandIso = '') {
+    if (!m || state.installedMap !== m) return;
+    RSILive.sync(m,S,isLayerVisible,geodesicRingCoords);
+    const visible=new Set();
+    for(const [dim,key,ids] of LAYER_BINDINGS){
+      if(!isLayerVisible(dim,key,S.dim))continue;
+      for(const id of ids){
+        if(!state.showCaution&&['lyr-events-ghost','strike-claim'].includes(id))continue;
+        if(!state.showGhostArcs&&id.includes('flow')&&id.endsWith('-ghost'))continue;
+        visible.add(id);
+      }
+    }
+    if(S.dim==='military'&&!state.soloLayer){
+      visible.add('woreda-fill');visible.add('woreda-line');
+    }
+    if(m.getLayer('wx-radar'))m.setLayoutProperty('wx-radar','visibility',state.soloLayer?'none':'visible');
+    for(const id of boundIds){
+      const value=visible.has(id)?'visible':'none';
+      if(m.getLayer(id)&&m.getLayoutProperty(id,'visibility')!==value)m.setLayoutProperty(id,'visibility',value);
+    }
+
+    // Kinetic Event-Type Quick-Filter
+    if (m.getLayer('lyr-events-verified')) {
+      const baseVer = ['==', ['get', 'corroboration_status'], 'verified_multi_source'];
+      const baseGhost = ['!=', ['get', 'corroboration_status'], 'verified_multi_source'];
+      const filters = state.milFilter === 'all' ? [] : [['==',['get','sub_type'],state.milFilter]];
+      const ids = window.RSIHistory?.focused()?[]:window.Terminal?.allowed();
+      if(ids) filters.push(['in',['get','record_id'],['literal',ids]]);
+      const kCond = filters.length ? ['all',...filters] : null;
+      m.setFilter('lyr-events-verified', kCond ? ['all', baseVer, kCond] : baseVer);
+      if (m.getLayer('lyr-events-ghost')) m.setFilter('lyr-events-ghost', kCond ? ['all', baseGhost, kCond] : baseGhost);
+      if (m.getLayer('lyr-precision-rings')) {
+        const pConds = [];
+        if (!state.showCaution) pConds.push(baseVer);
+        if (kCond) pConds.push(kCond);
+        m.setFilter('lyr-precision-rings', pConds.length ? ['all', ...pConds] : null);
+      }
+    }
+
+    // Hinterland filter highlight
+    if (m.getLayer('lyr-hinterland-links')) {
+      m.setPaintProperty('lyr-hinterland-links', 'line-width',
+        highlightedHinterlandIso ? ['case', ['==', ['get', 'capital_iso'], highlightedHinterlandIso], 3.8, 1.3] : 2.0);
+      m.setPaintProperty('lyr-hinterland-links', 'line-color',
+        highlightedHinterlandIso ? ['case', ['==', ['get', 'capital_iso'], highlightedHinterlandIso], '#FFD487', '#A78BFA'] : '#A78BFA');
+    }
+
+    // Combinable Geopolitical Blocs highlight across Political, Military & Economic
+    if (m.getLayer('lyr-bloc-highlight')) {
+      if (!state.soloLayer && state.activeBlocs.size && state.manifest) {
+        const members = new Set();
+        let col = '#38BDF8';
+        for (const bid of state.activeBlocs) {
+          const b = state.manifest.blocs.find(x => x.id === bid);
+          if (b) { col = b.color; b.members.forEach(iso => members.add(iso)); }
+        }
+        m.setFilter('lyr-bloc-highlight', ['in', ['get', 'iso'], ['literal', [...members]]]);
+        m.setPaintProperty('lyr-bloc-highlight', 'line-color', col);
+        m.setPaintProperty('lyr-bloc-highlight', 'line-opacity', S.dim === 'political' ? 0.95 : 0.45);
+        m.setLayoutProperty('lyr-bloc-highlight', 'visibility', 'visible');
+      } else {
+        m.setLayoutProperty('lyr-bloc-highlight', 'visibility', 'none');
+      }
+    }
+
+    // Sociological Choropleth Metric Switcher
+    if (m.getLayer('lyr-human-terrain-fill')) {
+      const expr = state.socMetric === 'poverty'
+        ? ['interpolate', ['linear'], ['get', 'wb_poverty_pct'], 0, '#0F172A', 15, '#0F766E', 35, '#D97706', 60, '#EF4444']
+        : state.socMetric === 'hdi'
+        ? ['interpolate', ['linear'], ['get', 'undp_hdi'], 0.35, '#EF4444', 0.50, '#F59E0B', 0.70, '#14B8A6', 0.90, '#38BDF8']
+        : state.socMetric === 'ipc'
+        ? ['interpolate', ['linear'], ['get', 'ipc_phase3_pct'], 0, '#0F172A', 15, '#0D9488', 35, '#F59E0B', 55, '#EF4444']
+        : ['interpolate', ['linear'], ['get', 'idps'], 0, '#0F172A', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'];
+      m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', expr);
+    }
+  }
+
+  const INTERACTIVE_LAYERS = [
+    'lyr-events-verified', 'lyr-events-ghost', 'lyr-ports-9','lyr-lanes',
+    'military-corridors','sociological-corridors','lyr-econ-nodes', 'lyr-cable-landings', 'lyr-orbat-bases', 'lyr-firms',
+    'lyr-political-flags', 'lyr-political-capitals-dot', 'lyr-political-gov',
+    'lyr-refugee-camps', 'lyr-dark-zones-fill', 'lyr-gnss-fill',
+    'lyr-hinterland-links', 'lyr-subsea-cables', 'lyr-oil', 'lyr-gas',
+    'lyr-regional-rail', 'lyr-arteries', 'lyr-treaty-arcs', 'lyr-adsb-arcs',
+    'lyr-refugee-flows-verified', 'lyr-refugee-flows-ghost',
+    'lyr-control-defacto-fill', 'lyr-military-control-solid', 'lyr-human-terrain-fill',
+  ];
+
+  function pickFeature(m, pt) {
+    const avail = INTERACTIVE_LAYERS.filter(id => m.getLayer(id) && m.getLayoutProperty(id, 'visibility') !== 'none');
+    if (!avail.length) return null;
+    const pad = 5;
+    const feats = m.queryRenderedFeatures([[pt.x - pad, pt.y - pad], [pt.x + pad, pt.y + pad]], { layers: avail });
+    if (!feats.length) return null;
+    const f = feats.find(f=>f.layer.id==='lyr-refugee-camps')||feats.find(f=>f.layer.id.endsWith('-corridors'))||feats[0];
+    const p = f.properties || {};
+    let badge = '';
+    if(f.layer.id==='lyr-firms'){
+      const esc=window.RSI_DECK_HOOK.esc;
+      badge='<strong>'+esc(p.name)+'</strong> · '+esc(p.observed||p.date)+'<br>'+esc(p.detail);
+    } else if(f.layer.id==='lyr-refugee-camps'){
+      const esc=window.RSI_DECK_HOOK.esc;
+      badge='<strong>'+esc(p.name)+'</strong> · '+esc(p.country_iso)+'<br>UNHCR 2025 stock · '+(p.population>0?Number(p.population).toLocaleString('en-US'):'unavailable')+'<br>SHELTER-72H · Approximate reception area<br>'+esc(p.detail||'');
+    } else if (f.layer.id.startsWith('lyr-dark-zones')) {
+      badge = `<div style="color:#F59E0B;font-weight:700">AIS Signal-Loss Trigger</div><div>${p.name}</div><small>AIS Transponder Deactivation / Signal-Loss Zone — Corroboration Trigger Only (Not Standalone Proof of Illicit Activity).</small>`;
+    } else if (f.layer.id.startsWith('lyr-events')) {
+      const ver = p.corroboration_status === 'verified_multi_source';
+      badge = `<div style="color:${ver ? '#2DD4BF' : '#F59E0B'};font-weight:700">${ver ? 'VERIFIED MULTI-SOURCE' : 'UNCORROBORATED CLAIM (GHOST)'}</div><div>${p.summary}</div><small>${p.record_id} · ${p.event_date_utc} UTC · ±${p.uncertainty_radius_km} km</small>`;
+    } else if (p.kind === 'capital') {
+      badge = `<div style="color:#F38F77;font-weight:700">${p.name} (${p.country_iso}) · Capital Live Wire</div><small>Click for Claim vs. Verified Facts separation</small>`;
+    } else if (p.kind === 'contested') {
+      badge = `<div style="color:#F59E0B;font-weight:700">${p.name}</div><small>Click for forensic legal-status card</small>`;
+    } else {
+      badge = `<div><strong>${p.name || p.region_name || p.country_iso || 'Feature'}</strong></div>${p.detail ? `<small>${String(p.detail).slice(0, 120)}</small>` : ''}`;
+    }
+    return { feature: f, tooltipHtml: badge };
+  }
+
+  function handleMapClick(m, e, S, cb) {
+    const hit = pickFeature(m, e.point);
+    // Shift+Click Country Comparison on Political (or any polygon with country_iso)
+    if (e.originalEvent?.shiftKey) {
+      const iso = hit?.feature?.properties?.country_iso ||
+                  m.queryRenderedFeatures(e.point, { layers: m.getLayer('lyr-admin1-line') ? ['lyr-human-terrain-fill', 'lyr-military-control-solid'] : [] })[0]?.properties?.country_iso;
+      if (iso && COUNTRY_PROFILES[iso]) {
+        if (state.compareNextSlot === 'A') { state.compareA = iso; state.compareNextSlot = 'B'; }
+        else { state.compareB = iso; state.compareNextSlot = 'A'; }
+        cb.msg(`Compared ${COUNTRY_PROFILES[state.compareA].name} vs. ${COUNTRY_PROFILES[state.compareB].name}`);
+        cb.render();
+        return true;
+      }
+    }
+    if (!hit) return false;
+    const f = hit.feature, p = f.properties || {}, lid = f.layer.id;
+
+    if (lid==='lyr-ports-9' && S.dim==='economic' && window.RSI59) {
+      const {esc}=window.RSI_DECK_HOOK;
+      cb.setCard('<div class="eyebrow">9-Port Benchmark · '+esc(p.country_iso)+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.detail)+'</p>'+RSI59.badge(p.name));
+      return true;
+    }
+    if(lid.endsWith('-corridors')){
+      const {esc}=window.RSI_DECK_HOOK;
+      cb.setCard(`<div class="eyebrow">${lid==='military-corridors'?'Terrain &amp; Constraint Inspector':'Displacement corridor'}</div><h3>${esc(p.name)}</h3><p>${esc(p.detail)}</p><p>Regional schematic only · No current movement, site or passage inferred.</p><small>${esc(p.source)}</small>`);
+      return true;
+    }
+    if(lid==='lyr-refugee-camps'||lid==='lyr-firms'){
+      new maplibregl.Popup().setLngLat(e.lngLat).setHTML(hit.tooltipHtml).addTo(m);
+      return true;
+    }
+    if(lid==='lyr-econ-nodes'||lid==='lyr-lanes'){
+      const {esc}=window.RSI_DECK_HOOK;
+      cb.setCard(`<div class="eyebrow">${esc((p.kind||'Shipping lane').replace(/_/g,' '))} · ${esc(p.country_iso||'Regional')}</div><h3>${esc(p.name)}</h3><p>${esc(p.detail)}</p>`);
+      return true;
+    }
+    if (lid.startsWith('lyr-dark-zones')) {
+      cb.setCard(`<div class="eyebrow">Berkeley Protocol Maritime Advisory · ${p.country_iso}</div><h3>${p.name}</h3><p style="color:var(--a);font-weight:600">AIS Transponder Deactivation / Signal-Loss Zone — Corroboration Trigger Only (Not Standalone Proof of Illicit Activity).</p><p>${p.detail || ''}</p>`);
+      return true;
+    }
+    if (lid.startsWith('lyr-events')) {
+      cb.setCard(`<div class="eyebrow">${p.record_id} · ${p.event_date_utc} UTC · ${p.country_iso}</div><h3>${p.summary}</h3><p><strong>Status:</strong> <code>${p.corroboration_status}</code> · <strong>Source Type:</strong> <code>${p.source_type}</code> · <strong>Precision:</strong> ±${p.uncertainty_radius_km} km</p><p><strong>Reported Claim:</strong> ${p.claim_text}</p><p><strong>Verified Facts:</strong> ${p.verified_facts}</p>`);
+      return true;
+    }
+    if (p.kind === 'capital') {
+      if (S.dim === 'economic') cb.setHinterland(p.country_iso);
+      cb.setCard(`<div class="eyebrow">Capital Live Wire · ${p.country_iso}</div><h3>${p.name}</h3><p><strong>Attributed Claim:</strong> ${p.claim_text}</p><p><strong>Verified Record:</strong> ${p.verified_facts}</p>`);
+      return true;
+    }
+    if (p.kind === 'contested') {
+      cb.setCard(`<div class="eyebrow">Forensic Legal &amp; Boundary Status · ${p.country_iso}</div><h3>${p.name}</h3><p>${p.legal_status || p.detail}</p>`);
+      return true;
+    }
+    if (['lyr-oil', 'lyr-gas', 'lyr-regional-rail', 'lyr-subsea-cables', 'lyr-arteries', 'lyr-hinterland-links'].includes(lid)) {
+      const mode = lid.replace('lyr-', '').toUpperCase();
+      if (p.capital_iso) cb.setHinterland(p.capital_iso);
+      cb.setCard(`<div class="eyebrow">Multi-Modal Corridor Spec Card · ${mode}</div><h3>${p.name || 'Regional Infrastructure Trunk'}</h3><p>${p.detail || 'Mapped regional trade, energy, or telecommunications artery. Physical presence does not establish real-time throughput without operator telemetry.'}</p>`);
+      return true;
+    }
+    if (lid === 'lyr-human-terrain-fill') {
+      state.selectedCountryIso = p.country_iso || 'SDN';
+      cb.render();
+      return true;
+    }
+    cb.setCard(`<div class="eyebrow">${p.country_iso || p.category || 'Geospatial Record'}</div><h3>${p.name || p.region_name || 'Mapped Feature'}</h3><p>${p.detail || ''}</p>`);
+    return true;
+  }
+
+  // Offline / file:// SVG fallback renderer
+  function renderSvgFallback({ S, xy, W, H, ports, esc }) {
+    let svg = '';
+    if (S.dim === 'economic') {
+      for (const p of ports) {
+        const [x, y] = xy([p.lon, p.lat]);
+        if (x >= 0 && x <= W && y >= 0 && y <= H) {
+          svg += `<g data-go="p:${esc(p.id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="6" fill="#0B0F14" stroke="#38BDF8" stroke-width="1.6"/><text x="9" y="4">${esc(p.name.replace('Port of ', '').split(' /')[0])}</text></g>`;
+        }
+      }
+    }
+    if (S.dim === 'military') {
+      for (const e of getAllEvents()) {
+        if (!Number.isFinite(e.lon)) continue;
+        const ver = e.corroboration_status === 'verified_multi_source';
+        if (!ver && !state.showCaution) continue;
+        const [x, y] = xy([e.lon, e.lat]);
+        if (x < 0 || x > W || y < 0 || y > H) continue;
+        svg += ver
+          ? `<g data-go="e:${esc(e.record_id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><polygon points="0,-7 6,5 -6,5" fill="#EF4444" stroke="#FBF9F6" stroke-width="1.2"/></g>`
+          : `<g data-go="e:${esc(e.record_id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="0.45"><circle r="9" fill="none" stroke="#F59E0B" stroke-dasharray="3 2"/><polygon points="0,-6 5,4 -5,4" fill="none" stroke="#F59E0B" stroke-width="1.4"/></g>`;
+      }
+    }
+    return svg;
+  }
+
+  // Export Weekly Maritime Chart Card (1200x675 X or 1080x1350 TikTok)
+  function exportMaritimeCard(W, H) {
+    const ton = state.cache['maritime/portwatch-tonnage.json'];
+    const suezArr = ton?.suez || [];
+    const capeArr = ton?.cape_of_good_hope || [];
+    const l7s = suezArr.slice(-7), l7c = capeArr.slice(-7);
+    const sShips = l7s.length ? l7s.reduce((a, r) => a + r.n_total, 0) / l7s.length : 45.5;
+    const sTons = l7s.length ? l7s.reduce((a, r) => a + r.capacity, 0) / l7s.length : 2800000;
+    const cShips = l7c.length ? l7c.reduce((a, r) => a + r.n_total, 0) / l7c.length : 71.4;
+    const cTons = l7c.length ? l7c.reduce((a, r) => a + r.capacity, 0) / l7c.length : 6230000;
+    const sDelta = ((sShips / 74 - 1) * 100).toFixed(1);
+    const cDelta = ((cShips / 48 - 1) * 100).toFixed(1);
+    const maxD = ton?.latest_complete_utc || '2026-12-06';
+    const vert = H > W;
+
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#0B0F14'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#AE3929'; ctx.fillRect(0, 0, W, 10);
+    const pad = 48;
+    ctx.fillStyle = '#2DD4BF'; ctx.font = 'bold 18px monospace';
+    ctx.fillText('RED SEA INTELLIGENCE  ·  WEEKLY MARITIME TELEMETRY', pad, 56);
+    ctx.fillStyle = '#F1F5F9'; ctx.font = `bold ${vert ? 36 : 32}px Georgia, serif`;
+    ctx.fillText('Suez Canal vs. 2023 Baseline & Cape Diversion', pad, 102);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '15px monospace';
+    ctx.fillText(`Latest complete UTC day: ${maxD}  |  Source: IMF PortWatch  |  ISO: SOM`, pad, 134);
+
+    const drawPanel = (x, y, w, h, lbl, main, sub, col) => {
+      ctx.fillStyle = '#121821'; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = '#94A3B8'; ctx.font = 'bold 14px monospace'; ctx.fillText(lbl, x + 20, y + 32);
+      ctx.fillStyle = '#F1F5F9'; ctx.font = 'bold 32px sans-serif'; ctx.fillText(main, x + 20, y + 78);
+      ctx.fillStyle = col; ctx.font = 'bold 15px monospace'; ctx.fillText(sub, x + 20, y + 112);
+    };
+
+    if (vert) {
+      drawPanel(pad, 175, W - 2 * pad, 145, 'SUEZ CANAL (7D AVG VS ~74/D 2023 BASELINE)', `${sShips.toFixed(1)} ships/d · ${(sTons / 1e6).toFixed(2)}M MT/d`, `${sDelta}% vs 2023 baseline (74 ships/day)`, '#EF4444');
+      drawPanel(pad, 345, W - 2 * pad, 145, 'CAPE OF GOOD HOPE DIVERSION MIRROR', `${cShips.toFixed(1)} ships/d · ${(cTons / 1e6).toFixed(2)}M MT/d`, `+${cDelta}% vs 2023 baseline (48 ships/day)`, '#2DD4BF');
+      drawPanel(pad, 515, W - 2 * pad, 145, 'AIS SIGNAL-LOSS WATCH (CORROBORATION TRIGGER ONLY)', 'Al Hudaydah (YEM) & Assab Flank (ERI)', 'Not standalone proof of illicit activity · Berkeley Protocol', '#F59E0B');
+    } else {
+      const bw = (W - 3 * pad) / 2;
+      drawPanel(pad, 170, bw, 140, 'SUEZ CANAL (7D AVG)', `${sShips.toFixed(1)} ships/d · ${(sTons / 1e6).toFixed(2)}M MT`, `${sDelta}% vs 2023 baseline (74/d)`, '#EF4444');
+      drawPanel(pad * 2 + bw, 170, bw, 140, 'CAPE OF GOOD HOPE MIRROR', `${cShips.toFixed(1)} ships/d · ${(cTons / 1e6).toFixed(2)}M MT`, `+${cDelta}% vs 2023 baseline (48/d)`, '#2DD4BF');
+      drawPanel(pad, 335, W - 2 * pad, 120, 'AIS DARK-SHIP CORRIDORS (CORROBORATION TRIGGER ONLY)', 'Al Hudaydah Offshore (YEM) & Assab Flank (ERI)', 'Signal-loss zones require multi-source optical/radar corroboration', '#F59E0B');
+    }
+
+    // Mini sparkline of 30d Suez vs 2023 dashed baseline
+    const cy = vert ? 700 : 480, ch = vert ? 480 : 110, cw = W - 2 * pad;
+    ctx.fillStyle = '#121821'; ctx.fillRect(pad, cy, cw, ch);
+    ctx.strokeStyle = '#233041'; ctx.strokeRect(pad, cy, cw, ch);
+    const baseY = cy + ch - (74 / 100) * (ch - 24) - 12;
+    ctx.strokeStyle = '#94A3B8'; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(pad + 12, baseY); ctx.lineTo(pad + cw - 12, baseY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '12px monospace'; ctx.fillText('2023 Baseline (74/d)', pad + 18, baseY - 6);
+    if (suezArr.length > 1) {
+      ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 2.5; ctx.beginPath();
+      suezArr.forEach((r, idx) => {
+        const px = pad + 14 + ((cw - 28) * idx) / (suezArr.length - 1);
+        const py = cy + ch - (Math.min(95, r.n_total) / 100) * (ch - 24) - 12;
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#16202C'; ctx.fillRect(0, H - 64, W, 64);
+    ctx.fillStyle = '#F1F5F9'; ctx.font = 'bold 17px monospace';
+    ctx.fillText('@redseaintel  ·  redseaintelligence.org  ·  Washington, D.C.', pad, H - 26);
+
+    const a = document.createElement('a');
+    a.download = `RSI-Maritime-Card-${vert ? 'TikTok-1080x1350' : 'X-1200x675'}-${maxD}.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    window.RSI_DECK_HOOK?.msg?.(`Exported ${W}×${H} Maritime Telemetry PNG`);
+  }
+
+  function renderBaselineChartSvg(suezArr, capeArr, unit) {
+    if (suezArr.length < 2) return '';
+    const isTons = unit === 'tons';
+    const maxV = isTons ? 9.0 : 95;
+    const valS = r => isTons ? r.capacity / 1e6 : r.n_total;
+    const valC = r => isTons ? r.capacity / 1e6 : r.n_total;
+    const baseS = isTons ? 5.18 : 74;
+    const yOf = v => (86 - (Math.min(maxV, v) / maxV) * 74).toFixed(1);
+    const ptsS = suezArr.map((r, i) => `${(6 + (288 * i) / (suezArr.length - 1)).toFixed(1)},${yOf(valS(r))}`).join(' ');
+    const ptsC = capeArr.map((r, i) => `${(6 + (288 * i) / Math.max(1, capeArr.length - 1)).toFixed(1)},${yOf(valC(r))}`).join(' ');
+    const by = yOf(baseS);
+    return `<svg viewBox="0 0 300 98" role="img" aria-label="30-day Suez vs 2023 baseline and Cape diversion">
+      <line x1="6" y1="${by}" x2="294" y2="${by}" stroke="var(--m)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="8" y="${Math.max(10, Number(by) - 3)}" font-size="8.5" fill="var(--m)">2023 Suez Baseline (${isTons ? '5.18M MT/d' : '74 ships/d'})</text>
+      <polyline fill="none" stroke="var(--t)" stroke-width="1.8" points="${ptsC}"/>
+      <polyline fill="none" stroke="var(--ox)" stroke-width="2.1" points="${ptsS}"/>
+    </svg>
+    <div class="row mono"><span><i style="display:inline-block;width:8px;height:8px;background:var(--ox);border-radius:50%;margin-right:4px"></i>Suez</span><span><i style="display:inline-block;width:8px;height:8px;background:var(--t);border-radius:50%;margin-right:4px"></i>Cape Mirror</span><span>${suezArr[suezArr.length - 1].date} UTC</span></div>`;
+  }
+
+  function renderDimensionOverview({ S, ports, root, esc, row, highlightedHinterlandIso, maxObsDate }) {
+    // --- A. ECONOMIC & TRADE DIMENSION ---
+    if (S.dim === 'economic') {
+      const ton = state.cache['maritime/portwatch-tonnage.json'];
+      const suezArr = ton?.suez || [];
+      const capeArr = ton?.cape_of_good_hope || [];
+      const l7s = suezArr.slice(-7), l7c = capeArr.slice(-7);
+      const sShips = l7s.length ? l7s.reduce((a, r) => a + r.n_total, 0) / l7s.length : 45.5;
+      const sTons = l7s.length ? l7s.reduce((a, r) => a + r.capacity, 0) / l7s.length : 2800000;
+      const sCont = l7s.length ? Math.round(100 * l7s.reduce((a, r) => a + r.capacity_container, 0) / Math.max(1, l7s.reduce((a, r) => a + r.capacity, 0))) : 30;
+      const sTank = l7s.length ? Math.round(100 * l7s.reduce((a, r) => a + r.capacity_tanker, 0) / Math.max(1, l7s.reduce((a, r) => a + r.capacity, 0))) : 38;
+      const cShips = l7c.length ? l7c.reduce((a, r) => a + r.n_total, 0) / l7c.length : 71.4;
+      const cTons = l7c.length ? l7c.reduce((a, r) => a + r.capacity, 0) / l7c.length : 6230000;
+      const sDelta = Math.round((sShips / 74 - 1) * 100);
+      const cDelta = Math.round((cShips / 48 - 1) * 100);
+      const sTonDelta = Math.round((sTons / 5180000 - 1) * 100);
+      const cTonDelta = Math.round((cTons / 3420000 - 1) * 100);
+
+      const landlocked = [
+        ['ETH', 'Addis Ababa → Djibouti/Berbera'], ['SSD', 'Juba → Mombasa/Port Sudan'],
+        ['UGA', 'Kampala → Mombasa/Dar'], ['RWA', 'Kigali → Dar/Mombasa'],
+        ['TCD', "N'Djamena → Port Sudan/Douala"], ['MLI', 'Bamako → Dakar/Conakry'],
+      ];
+
+      return `
+        <div class="chart">
+          <div class="row"><h3>Chokepoint &amp; Diversion Telemetry</h3><span class="mono">IMF PortWatch</span></div>
+          <div class="seg-toggle" role="group" aria-label="Telemetry unit">
+            <button type="button" data-unit="both" aria-pressed="${state.unit === 'both'}">Dual</button>
+            <button type="button" data-unit="ships" aria-pressed="${state.unit === 'ships'}">Ships</button>
+            <button type="button" data-unit="tons" aria-pressed="${state.unit === 'tons'}">Metric Tons</button>
+          </div>
+          <div class="mirror-grid">
+            <div class="mirror-col">
+              <span class="k-lbl">Suez Canal (Base ~74/d)</span>
+              <strong class="tabnum">${state.unit === 'tons' ? (sTons / 1e6).toFixed(2) + 'M MT/d' : sShips.toFixed(1) + ' ships/d'}</strong>
+              <small class="tabnum">${state.unit === 'both' ? (sTons / 1e6).toFixed(2) + 'M MT/d · ' : ''}Mean ${Math.round(sTons / Math.max(1, sShips) / 1000)}k MT/hull</small>
+              <span class="k-delta k-neg">${state.unit === 'tons' ? sTonDelta + '% MT' : sDelta + '% ships'} vs 2023</span>
+            </div>
+            <div class="mirror-col">
+              <span class="k-lbl">Cape of Good Hope</span>
+              <strong class="tabnum">${state.unit === 'tons' ? (cTons / 1e6).toFixed(2) + 'M MT/d' : cShips.toFixed(1) + ' ships/d'}</strong>
+              <small class="tabnum">${state.unit === 'both' ? (cTons / 1e6).toFixed(2) + 'M MT/d · ' : ''}Mean ${Math.round(cTons / Math.max(1, cShips) / 1000)}k MT/hull</small>
+              <span class="k-delta k-pos">+${state.unit === 'tons' ? cTonDelta + '% MT' : cDelta + '% ships'} vs 2023</span>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-box"><span class="k-lbl">Container MT Share</span><span class="k-val">${sCont}%</span><span class="k-delta k-warn">ULCVs diverted</span></div>
+            <div class="kpi-box"><span class="k-lbl">Tanker MT Share</span><span class="k-val">${sTank}%</span><span class="k-delta k-pos">Petroline/SUMED</span></div>
+          </div>
+          ${renderBaselineChartSvg(suezArr, capeArr, state.unit)}
+          <div class="actions" style="margin-top:8px">
+            <button type="button" id="toggleDarkZones" aria-pressed="${state.darkZonesOn}">AIS Dark Zones: ${state.darkZonesOn ? 'ON' : 'OFF'}</button>
+            <button type="button" id="exportCardX">Export X Card (1200×675)</button>
+            <button type="button" id="exportCardTT">Export TikTok (1080×1350)</button>
+          </div>
+          <p class="small" style="margin-top:6px">Latest complete UTC day: <code>${esc(maxObsDate)}</code> · Open Waters AIS / Global Fishing Watch / IMF PortWatch.</p>
+        </div>
+        <div class="chart">
+          <h3>Hinterland-to-Chokepoint Dependency Links</h3>
+          <p class="small">Select a landlocked capital to highlight its maritime trade &amp; pipeline lifelines:</p>
+          <div class="filter-pills">
+            ${landlocked.map(([iso, lbl]) => `<button type="button" data-hinter="${iso}" aria-pressed="${highlightedHinterlandIso === iso}">${esc(lbl)}</button>`).join('')}
+          </div>
+        </div>
+        <h3>Nine Monitored Littoral Ports</h3>
+        <div class="list">${ports.map(p => row('p:' + p.id, p.name, `${p.country_iso} · Fly to berth precision (z8.7)`)).join('')}</div>
+      `;
+    }
+
+    // --- B. MILITARY DIMENSION ---
+    if (S.dim === 'military') {
+      const signals=(RSILive.data['live-signals.geojson']?.features||[]).filter(f=>f.properties.dim==='military'&&window.RSIHistory?.overlaps(f.properties.date)&&window.Terminal?.accept(f))
+        .map(({properties:p,geometry:g})=>({...p,summary:p.headline||p.name,event_date_utc:p.date,fly:'fly:'+g.coordinates.slice(0,2).join(',')+',7'}));
+      const evs = [...signals,...getAllEvents()].sort((a,b)=>RSILive.ranked(b).recency_rank-RSILive.ranked(a).recency_rank).filter(e => (state.showCaution || e.corroboration_status === 'verified_multi_source') && (state.milFilter === 'all' || RSILive.subtype(e) === state.milFilter));
+      const filters = [
+        ['all', 'All Events'], ['airstrike_uav', 'Airstrike / UAV'], ['ground_clash', 'Ground Clash'],
+        ['artillery_missile', 'Artillery / Missile'], ['territorial_shift', 'Territorial / Border'], ['maritime_kinetic', 'Maritime Kinetic'], ['aviation_airlift','Airlift'],
+      ];
+      const quickZones = [
+        ['Eritrea (6 Zobas · 100% EDF)', '39.6,15.2,6.2'], ['Sudan (SAF vs RSF)', '30.5,15.6,5.0'],
+        ['Southern Red Sea & Yemen', '44.2,14.4,5.7'], ['Somalia (ISO: SOM)', '45.5,5.4,5.1'],
+        ['Eastern DRC (North Kivu)', '29.1,-1.6,6.8'], ['Sahel & Libya-Chad', '14.5,17.5,4.2'],
+      ];
+      return `
+        <div class="chart">
+          <div class="row"><h3>Berkeley Protocol Kinetic Ledger</h3><span class="mono">43 States · Irregular Geo</span></div>
+          <p class="small">Solid fill/icons = <code>verified_multi_source</code> (100% of Eritrea = EDF). Hatched / translucent ghost wireframe = contested or uncorroborated claims.</p>
+          <div class="actions" style="margin:8px 0">
+            <button type="button" id="toggleCaution" aria-pressed="${state.showCaution}">Treat With Caution (Ghost): ${state.showCaution ? 'VISIBLE' : 'QUARANTINED'}</button>
+          </div>
+          <span class="k-lbl">Kinetic Event-Type Quick-Filter</span>
+          <div class="filter-pills">
+            ${filters.map(([id, lbl]) => `<button type="button" data-milf="${id}" aria-pressed="${state.milFilter === id}">${RSILive.types[id]?`<img width="22" height="22" alt="" src="${RSILive.legend['rsi-'+RSILive.types[id]]||''}"> `:''}${lbl}</button>`).join('')}
+          </div>
+          <p class="small">Diamond · UCDP history. Burst · unspecified violence or rapid cluster. A thermal anomaly alone cannot confirm a strike.</p>
+        </div>
+        <div class="chart">
+          <h3>Regional Theater Focus</h3>
+          <div class="actions">${quickZones.map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
+        </div>
+        <h3>Filtered Operational Records (${evs.length})</h3>
+        <div class="list" id="recentEvents">${evs.map(e => row(e.fly||'e:' + e.record_id, e.summary, `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
+      `;
+    }
+
+    // --- C. POLITICAL DIMENSION ---
+    if (S.dim === 'political') {
+      const blocs = state.manifest?.blocs || [];
+      const a = COUNTRY_PROFILES[state.compareA] || COUNTRY_PROFILES.ERI;
+      const b = COUNTRY_PROFILES[state.compareB] || COUNTRY_PROFILES.ETH;
+      return `
+        <div class="chart">
+          <div class="row"><h3>Sovereign vs. De Facto Split-View</h3><span class="mono">ISO: SOM Enforced</span></div>
+          <div class="seg-toggle" role="group" aria-label="Control polarity">
+            <button type="button" data-ctrl="sovereign" aria-pressed="${state.controlMode === 'sovereign'}">Sovereign</button>
+            <button type="button" data-ctrl="split" aria-pressed="${state.controlMode === 'split'}">Split-View</button>
+            <button type="button" data-ctrl="defacto" aria-pressed="${state.controlMode === 'defacto'}">De Facto</button>
+          </div>
+          <p class="small">Zoom to <code>z4.5+</code> for verified Admin-1 names (including all 6 Eritrea zobas) and <code>z6.5+</code> for sovereign capital &amp; contested-zone flags.</p>
+          <div class="actions" style="margin-top:6px">
+            <button type="button" data-go="fly:39.5,15.35,6.4">Inspect Eritrea 6 Zobas</button>
+            <button type="button" data-go="fly:42.74,13.01,7.4">Inspect Assab Status</button>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="row"><h3>15 Combinable Geopolitical Blocs</h3><button type="button" id="clearBlocsBtn" class="solo-btn">Clear</button></div>
+          <div class="bloc-chips">
+            ${blocs.map(bl => `<button type="button" data-bloc="${bl.id}" aria-pressed="${state.activeBlocs.has(bl.id)}"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${bl.color};margin-right:4px"></i>${esc(bl.label)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="chart">
+          <h3>Side-by-Side Country Comparison <span class="mono">(or Shift-Click 2 States)</span></h3>
+          <div class="row" style="gap:6px;margin:6px 0">
+            <select id="cmpA" aria-label="Country A">${Object.entries(COUNTRY_PROFILES).map(([k, v]) => `<option value="${k}" ${k === state.compareA ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+            <select id="cmpB" aria-label="Country B">${Object.entries(COUNTRY_PROFILES).map(([k, v]) => `<option value="${k}" ${k === state.compareB ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+          </div>
+          <div class="mirror-grid">
+            <div class="mirror-col"><strong>${esc(a.name)}</strong><small>${esc(a.tier)}</small><small><strong>Ports:</strong> ${esc(a.ports)}</small><small><strong>Blocs:</strong> ${esc(a.blocs)}</small><small>${esc(a.note)}</small></div>
+            <div class="mirror-col"><strong>${esc(b.name)}</strong><small>${esc(b.tier)}</small><small><strong>Ports:</strong> ${esc(b.ports)}</small><small><strong>Blocs:</strong> ${esc(b.blocs)}</small><small>${esc(b.note)}</small></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- D. SOCIOLOGICAL DIMENSION (ZERO STRAY MARITIME / SUEZ WIDGETS!) ---
+    const htFc = state.cache['geo/human-terrain.geojson'];
+    const selFeat = htFc?.features?.find(f => f.properties.country_iso === state.selectedCountryIso) || htFc?.features?.find(f => f.properties.country_iso === 'SDN');
+    const hp = selFeat?.properties || {
+      country_iso: 'SDN', name: 'Sudan', idps: 9139309, refugees_out: 2820737,
+      wb_poverty_pct: 37.4, undp_hdi: 0.516, ipc_phase3_pct: 52.0,
+      geoepr_groups: 'Sudanese Arab, Fur, Beja, Nuba, Zaghawa, Masalit', religious_profile: 'Sunni Islam majority',
+    };
+    const camps = (state.cache['geo/sociological-refugees.geojson']?.features || []).filter(f => f.properties.kind === 'camp_cluster');
+
+    return `
+      <div class="chart">
+        <div class="row"><h3>Human-Terrain Choropleth &amp; UNHCR Flows</h3><span class="mono">SHELTER-72H</span></div>
+        <div class="seg-toggle" role="group" aria-label="Choropleth indicator">
+          <button type="button" data-socm="idps" aria-pressed="${state.socMetric === 'idps'}">UNHCR IDPs</button>
+          <button type="button" data-socm="poverty" aria-pressed="${state.socMetric === 'poverty'}">WB Poverty</button>
+          <button type="button" data-socm="hdi" aria-pressed="${state.socMetric === 'hdi'}">UNDP HDI</button>
+          <button type="button" data-socm="ipc" aria-pressed="${state.socMetric === 'ipc'}">IPC Food 3+</button>
+        </div>
+        <div class="actions" style="margin-top:6px">
+          <button type="button" id="toggleGhostArcs" aria-pressed="${state.showGhostArcs}">Uncorroborated Flow Arcs: ${state.showGhostArcs ? 'VISIBLE' : 'HIDDEN'}</button>
+        </div>
+        <p class="small" style="margin-top:6px">Solid teal Bézier arcs = UNHCR API v1 verified displacement corridors. Dashed amber = uncorroborated flow estimates. Click any state to inspect.</p>
+      </div>
+      <div class="chart">
+        <div class="row"><h3>4-Stat Human-Terrain Inspector</h3><span class="mono">${esc(hp.country_iso)}</span></div>
+        <label class="small">Inspect Country
+          <select id="socCountryPick">${(htFc?.features || []).slice().sort((x, y) => x.properties.name.localeCompare(y.properties.name)).map(f => `<option value="${f.properties.country_iso}" ${f.properties.country_iso === hp.country_iso ? 'selected' : ''}>${esc(f.properties.name)}</option>`).join('')}</select>
+        </label>
+        <div class="kpi-grid">
+          <div class="kpi-box"><span class="k-lbl">Internal IDPs (UNHCR)</span><span class="k-val">${Number(hp.idps || 0).toLocaleString('en-US')}</span><span class="k-delta k-neg">SHELTER-72H</span></div>
+          <div class="kpi-box"><span class="k-lbl">Refugees Originating</span><span class="k-val">${Number(hp.refugees_out || 0).toLocaleString('en-US')}</span><span class="k-delta k-warn">Cross-border</span></div>
+          <div class="kpi-box"><span class="k-lbl">WB Poverty / UNDP HDI</span><span class="k-val">${hp.wb_poverty_pct}% / ${hp.undp_hdi}</span><span class="k-delta k-warn">$3.00 PPP · HDI</span></div>
+          <div class="kpi-box"><span class="k-lbl">IPC Phase 3+ Acute Food</span><span class="k-val">${hp.ipc_phase3_pct}%</span><span class="k-delta k-neg">Population share</span></div>
+        </div>
+        <p class="small" style="margin-top:8px"><strong>ETH Zurich GeoEPR Ethno-Linguistic Baseline:</strong> ${esc(hp.geoepr_groups)}<br><strong>Religious Profile:</strong> ${esc(hp.religious_profile)}</p>
+      </div>
+      <h3>Major Hosting Clusters (${camps.length})</h3>
+      <div class="list">${camps.map(c => row(`fly:${c.geometry.coordinates[0]},${c.geometry.coordinates[1]},7.2`, c.properties.name, `${c.properties.country_iso} · ${c.properties.population?'~'+Number(c.properties.population).toLocaleString('en-US'):'SHELTER-72H'}`)).join('')}</div>
+    `;
+  }
+
+  function renderLayerDock(S, esc) {
+    if (!state.manifest) return '<p>Loading dynamic layer manifest…</p>';
+    state.counts['priority-subunits']=2411;
+    const dimLayers = state.manifest.layers.filter(l => l.dim === S.dim);
+    const groups = new Map();
+    for (const l of dimLayers) {
+      if (!groups.has(l.group)) groups.set(l.group, []);
+      groups.get(l.group).push(l);
+    }
+    let html = `
+      <div class="chart">
+        <div class="row"><h3>4-Dimension Layer Dock</h3><button type="button" id="resetLayersBtn" class="solo-btn">Reset</button></div>
+        <div class="filter-pills" role="group" aria-label="Switch dimension">
+          ${['economic', 'military', 'political', 'sociological'].map(d => `<button type="button" data-dim="${d}" aria-pressed="${S.dim === d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}
+        </div>
+        <div id="imports"></div>
+        ${RSILive.dock()}
+        ${['military','economic'].includes(S.dim)?'<small>Open Waters AIS · Not for navigation</small>'+RSILive.coverageNote():''}
+        <p class="small">Global collision control active (<code>text-allow-overlap: false</code>). Click <strong>SOLO</strong> to isolate any single layer.</p>
+      </div>
+    `;
+    for (const [gName, items] of groups.entries()) {
+      html += `<details open class="layer-acc"><summary><span>${esc(gName)}</span><span class="l-cnt">${items.length}</span></summary>`;
+      for (const l of items) {
+        const checked = isLayerVisible(S.dim,l.id,S.dim);
+        const cnt = RSILive.count(l.id,S.dim) ?? state.counts[l.id] ?? '—';
+        const isSolo = state.soloLayer === l.id;
+        html += `<div class="layer-row">
+          <label><input type="checkbox" data-lkey="${esc(l.id)}" ${checked ? 'checked' : ''}><span class="l-sw" style="--c:${l.color}"></span><span>${esc(l.label)}${l.id==='flights'&&S.dim==='sociological'&&RSILive.civilFallback()?' · Regional civil flights, relief unconfirmed':''} <small class="mono">z${l.minzoom}+</small></span></label>
+          <span class="l-cnt">${cnt}</span>
+          <button type="button" class="solo-btn" data-solo="${esc(l.id)}" aria-pressed="${isSolo}" title="Solo this layer">${isSolo ? 'ALL' : 'SOLO'}</button>
+        </div>`;
+      }
+      html += `</details>`;
+    }
+    return html;
+  }
+
+  function bindInspectorEvents({ S, pane, render, paint, setHinterland }) {
+    pane.querySelectorAll('[data-unit]').forEach(b => { b.onclick = () => { state.unit = b.dataset.unit; render(); }; });
+    const dz = pane.querySelector('#toggleDarkZones');
+    if (dz) dz.onclick = () => { state.darkZonesOn = !state.darkZonesOn; render(); paint(); };
+    const exX = pane.querySelector('#exportCardX');
+    if (exX) exX.onclick = () => exportMaritimeCard(1200, 675);
+    const exT = pane.querySelector('#exportCardTT');
+    if (exT) exT.onclick = () => exportMaritimeCard(1080, 1350);
+    pane.querySelectorAll('[data-hinter]').forEach(b => {
+      b.onclick = () => {
+        const iso = b.dataset.hinter;
+        window.RSI_DECK_HOOK?.getState && (pane.dataset.hinter = iso);
+        if (typeof setHinterland === 'function') setHinterland(iso);
+      };
+    });
+
+    const tc = pane.querySelector('#toggleCaution');
+    if (tc) tc.onclick = () => { state.showCaution = !state.showCaution; render(); paint(); };
+    pane.querySelectorAll('[data-milf]').forEach(b => { b.onclick = () => { state.milFilter = b.dataset.milf; render(); paint(); }; });
+
+    pane.querySelectorAll('[data-ctrl]').forEach(b => { b.onclick = () => { state.controlMode = b.dataset.ctrl; render(); paint(); }; });
+    pane.querySelectorAll('[data-bloc]').forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.bloc;
+        if (state.activeBlocs.has(id)) state.activeBlocs.delete(id);
+        else state.activeBlocs.add(id);
+        render(); paint();
+      };
+    });
+    const cbBtn = pane.querySelector('#clearBlocsBtn');
+    if (cbBtn) cbBtn.onclick = () => { state.activeBlocs.clear(); render(); paint(); };
+    const cA = pane.querySelector('#cmpA'), cB = pane.querySelector('#cmpB');
+    if (cA) cA.onchange = e => { state.compareA = e.target.value; render(); };
+    if (cB) cB.onchange = e => { state.compareB = e.target.value; render(); };
+
+    pane.querySelectorAll('[data-socm]').forEach(b => { b.onclick = () => { state.socMetric = b.dataset.socm; render(); paint(); }; });
+    const tg = pane.querySelector('#toggleGhostArcs');
+    if (tg) tg.onclick = () => { state.showGhostArcs = !state.showGhostArcs; render(); paint(); };
+    const sp = pane.querySelector('#socCountryPick');
+    if (sp) sp.onchange = e => { state.selectedCountryIso = e.target.value; render(); };
+
+    // Dynamic Layer Dock bindings
+    pane.querySelectorAll('[data-lkey]').forEach(chk => {
+      chk.onchange = () => {
+        state.soloLayer = '';
+        const set = getActiveSet(S.dim);
+        if(chk.checked&&chk.dataset.lkey==='dark-zones')state.darkZonesOn=true;
+        if(chk.checked&&chk.dataset.lkey==='control-defacto')state.controlMode='split';
+        if (chk.checked) set.add(chk.dataset.lkey);
+        else set.delete(chk.dataset.lkey);
+        render(); paint();
+      };
+    });
+    function restoreDefaults(){
+      state.activeLayers.delete(S.dim);
+      if(S.dim==='economic')state.darkZonesOn=true;
+      if(S.dim==='political')state.controlMode='split';
+      state.soloLayer='';
+      render();
+    }
+    pane.querySelectorAll('[data-solo]').forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.solo;
+        if(state.soloLayer===id)return restoreDefaults();
+        state.soloLayer=id;
+        render();
+      };
+    });
+    const rst=pane.querySelector('#resetLayersBtn');
+    if(rst)rst.onclick=restoreDefaults;
+  }
+
+  function updateLegend(node, S, ok) {
+    if (!node) return;
+    const legends = {
+      economic: '<i style="--c:#38BDF8"></i>Ports &amp; Lanes　<i style="--c:#06B6D4"></i>Cables　<i style="--c:#F59E0B"></i>Pipelines &amp; AIS Dark Zones　<i style="--c:#A78BFA"></i>Hinterland',
+      military: '<i style="--c:#0EA5A4"></i>Verified Control (ERI=100% EDF)　<i style="--c:#EF4444"></i>Verified Kinetic　<i style="--c:#F59E0B"></i>Ghost Claim / GNSS',
+      political: '<i style="--c:#2DD4BF"></i>Verified Admin-1 &amp; Zobas　<i style="--c:#F59E0B"></i>De Facto Split　<i style="--c:#38BDF8"></i>Treaty Arcs　<i style="--c:#F38F77"></i>Flags (z6.5+)',
+      sociological: '<i style="--c:#2DD4BF"></i>Flows　<i style="--c:#F59E0B"></i>Claims　<i style="--c:#0F766E"></i>Camps · SHELTER-72H　<i style="--c:#38BDF8"></i>Eastern / Central Med / Atlantic / Southern',
+    };
+    node.innerHTML = legends[S.dim] || (ok ? 'Live WebGL Atlas' : 'Reference Atlas');
+  }
+
+  window.RSI_V2 = {
+    LAYER_BINDINGS, state, acceptLedger, getActiveSet, isLayerVisible,
+    installDeckLayers,
+    syncWebGLLayers,
+    pickFeature,
+    handleMapClick,
+    provideMissingImage,
+    renderSvgFallback,
+    renderDimensionOverview,
+    renderLayerDock,
+    bindInspectorEvents,
+    updateLegend,
+    getLatestObservedUtc,
+    getLayerSummary,
+    serializeActiveLayers,
+    syncUrlLayers,
+    getAllEvents,
+    findEvent,
+  };
+})();
