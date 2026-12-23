@@ -1,0 +1,34 @@
+name = "rsi-edge-api"
+main = "./edge.mjs"
+compatibility_date = "2026-12-13"
+workers_dev = true
+preview_urls = false
+routes = [{ pattern = "redseaintelligence.org/api/v1/verify-scan", zone_name = "redseaintelligence.org" }]
+
+[assets]
+directory = "../.rsi-build/release/pages"
+run_worker_first = ["/api/v1/health", "/api/v1/tips", "/mcp", "/internal/ingest/lane-a", "/api/v1/verify-scan"]
+html_handling = "auto-trailing-slash"
+
+[vars]
+ENVIRONMENT = "staging"
+WAF_VERIFIED = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rsi-staging-db"
+database_id = "783d8003-48f1-492b-9ecf-346b19da48c7"
+
+[[r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "rsi-staging-evidence-cdn"
+
+[[ratelimits]]
+name = "MCP_LIMIT"
+namespace_id = "13101"
+simple = { period = 60, limit = 30 }
+
+[[ratelimits]]
+name = "TIP_LIMIT"
+namespace_id = "13102"
+simple = { period = 60, limit = 5 }

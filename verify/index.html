@@ -19,7 +19,7 @@
 <header>
 <div class="bar"><strong class="eyebrow">Open-source investigations &nbsp; / &nbsp; Verify</strong><a href="#protocol" class="mono">Berkeley Protocol · 6 phases ↓</a></div>
 <h1>Visual Verification &amp; Geolocation Workbench</h1>
-<p class="privacy"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg> <b>100% Client-Side Forensic Processing</b> — Uploaded images and API keys never touch Red Sea Intelligence servers.</p>
+<p class="privacy"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg> <b>Local forensic processing</b> — Photos stay in your browser until you choose to share them. Your own API key goes only to your provider.</p>
 </header>
 <noscript><p>Enable JavaScript for local inspection, or use the <a href="#protocol">six-phase verification guide</a> below.</p></noscript>
 <div class="split">
@@ -79,14 +79,20 @@
 <section class="panel" id="ai">
 <strong class="eyebrow">02 &nbsp; / &nbsp; Educated guess — unverified</strong>
 <h2>AI visual clues &amp; geolocation</h2>
-<p>Optional. Analysis sends resized photos, measurements and context directly to your chosen provider using your key. Check consent and risk before sharing.</p>
+<p>Free scans send resized photos, measurements and context through Red Sea Intelligence to Gemini. Provider retention policies apply. Avoid sensitive images.</p>
+<label>Analyst context · optional<textarea id="context" rows="2" maxlength="2400" placeholder="Claimed to be northern Ethiopia, Dec 2026"></textarea></label>
+<label>Analysis scope<select id="scope"><option value="one">Analyze active photo</option><option value="all">Cross-analyze all loaded photos (up to 4)</option></select></label>
+<div id="scan-actions" class="row">
+<button id="run" class="primary" disabled>Analyze visual clues →</button>
+<button id="copy-prompt" type="button">Copy prompt</button>
+</div>
+<small id="scan-note" title="Red Sea Intelligence does not retain photos. Provider policies apply.">Free public scan · up to 5/day · images never stored.</small>
+<p role="status" id="response"></p>
+<details id="byok"><summary>Use your own API key (optional)</summary>
 <label>Provider<select id="provider"><option>Gemini</option><option>OpenAI</option><option>Claude</option></select></label>
 <label for="key">API key · saved only in this browser</label>
 <div class="row"><input type="password" id="key" aria-label="Provider API key" autocomplete="off" spellcheck="false" placeholder="Enter your own key"><button id="clear">Clear key</button></div>
-<label>Analyst context · optional<textarea id="context" rows="2" maxlength="2400" placeholder="Claimed to be northern Ethiopia, Dec 2026"></textarea></label>
-<label>Analysis scope<select id="scope"><option value="one">Analyze active photo</option><option value="all">Cross-analyze all loaded photos (up to 4)</option></select></label>
-<button id="run" class="primary" disabled>Analyze visual clues →</button>
-<p role="status" id="response"></p>
+</details>
 <div id="guesses"></div>
 </section>
 <div class="row" id="exports"><button id="export" disabled>Export forensic JSON</button><button id="print" disabled>Print / Save PDF brief</button></div>
