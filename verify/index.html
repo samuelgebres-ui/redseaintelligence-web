@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)'),def=location.pathname.startsWith('/map/')||location.pathname.startsWith('/embed')?'dark':'light';let pref=def;try{const v=localStorage.getItem('rsi-theme');if(v==='light'||v==='dark'||v==='system')pref=v}catch{}d.dataset.themePref=pref;d.dataset.theme=pref==='system'?(m.matches?'dark':'light'):pref})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FBF9F6">
+<title>Verify · Visual Verification &amp; Geolocation Workbench | Red Sea Intelligence</title>
+<meta name="description" content="An independent, non-partisan open-source visual verification and geolocation workbench for the 43-country theater. Inspect photographs locally and test location hypotheses.">
+<link rel="icon" href="/assets/brand/identity/header-mark.svg">
+<link rel="canonical" href="https://redseaintelligence.org/verify/">
+<link rel="stylesheet" href="/assets/brand/brand-tokens.css">
+<link rel="stylesheet" href="/web/styles/base.css">
+<link rel="stylesheet" href="/web/styles/verify.css">
+<script src="/web/js/rsi-verify-workbench.js" defer></script>
+</head>
+<body data-root="../">
+<header class="rsi-header"><div class="rsi-header-inner"><a class="rsi-brand-link" href="/"><img class="rsi-brand-logo" src="/assets/brand/identity/harbor-masthead.svg" alt="Red Sea Intelligence"></a><nav class="rsi-nav" aria-label="Primary"><a href="/">Home</a><a href="/map/">Map</a><a href="/maritime/">Maritime</a><a href="/actors/">Actors</a><a href="/reports/">Reports</a><a href="/verify/">Verify</a><a href="/charter/">Charter</a><a href="/methodology/">Methodology</a><a href="/press/">Press</a></nav><div class="rsi-header-tools"><button type="button" class="rsi-search-btn" id="rsi-search-btn" aria-label="Search site" aria-keyshortcuts="Control+k Meta+k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="rsi-search-label">Search</span><kbd>Ctrl K</kbd></button><button type="button" class="rsi-theme-btn" id="rsi-theme-btn" aria-label="Cycle theme (Light, Dark, System)" title="Toggle theme (Shift+T)"><span class="rsi-theme-label">Theme</span></button><button type="button" class="rsi-menu-btn" id="rsi-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="rsi-drawer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div></header><div class="rsi-drawer" id="rsi-drawer" hidden><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/map/">Map</a><a href="/maritime/">Maritime</a><a href="/actors/">Actors</a><a href="/reports/">Reports</a><a href="/verify/">Verify</a><a href="/charter/">Charter</a><a href="/methodology/">Methodology</a><a href="/press/">Press</a></nav></div>
+<main id="main" class="vf">
+<header>
+<div class="bar"><strong class="eyebrow">Open-source investigations &nbsp; / &nbsp; Verify</strong><a href="#protocol" class="mono">Berkeley Protocol · 6 phases ↓</a></div>
+<h1>Visual Verification &amp; Geolocation Workbench</h1>
+<p class="privacy"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/></svg> <b>100% Client-Side Forensic Processing</b> — Uploaded images and API keys never touch Red Sea Intelligence servers.</p>
+</header>
+<noscript><p>Enable JavaScript for local inspection, or use the <a href="#protocol">six-phase verification guide</a> below.</p></noscript>
+<div class="split">
+<section class="panel" id="lab" aria-label="Evidence stage">
+<div class="bar"><h2>Evidence stage</h2><output class="mono" id="count">0 / 4 PHOTOS</output></div>
+<input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" hidden>
+<div id="frames" aria-label="Photo selection">
+<button type="button" data-slot="0">01 ＋</button><button type="button" data-slot="1">02 ＋</button><button type="button" data-slot="2">03 ＋</button><button type="button" data-slot="3">04 ＋</button>
+</div>
+<div id="stage">
+<div id="empty">
+<svg width="72" height="64" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 17V3h14m38 0h14v14M3 47v14h14m38 0h14V47"/><rect x="14" y="13" width="44" height="38" rx="3"/><path d="m14 43 13-14 11 12 7-7 13 13"/><circle cx="44" cy="24" r="4"/></svg>
+<h2>Drop photos here</h2>
+<p>Paste from your clipboard or select up to four files.</p>
+<button class="primary" id="choose">Select photos</button>
+<div class="eyebrow">JPEG &nbsp; / &nbsp; PNG &nbsp; / &nbsp; WebP</div>
+</div>
+<canvas hidden id="view" aria-label="Active photograph and forensic inspection tools"></canvas>
+</div>
+<div class="bar" id="framebar" hidden><span class="mono" id="filename"></span><button id="remove">Remove photo</button></div>
+<p id="notice" role="status"></p>
+<fieldset id="tools" disabled>
+<legend class="eyebrow">Canvas lab</legend>
+<div class="row" id="modes">
+<button data-mode="original" aria-pressed="true">Original</button>
+<button title="Error level analysis" data-mode="ela" aria-pressed="false">ELA</button>
+<button title="High-pass noise" data-mode="noise" aria-pressed="false">Noise</button>
+<button data-mode="gradient" aria-pressed="false">Luminance gradient</button>
+<button data-mode="loupe" aria-pressed="false">Loupe 2.5×</button>
+<button data-mode="shadow" aria-pressed="false">Shadow / Azimuth protractor</button>
+</div>
+<p id="hint"></p>
+<label id="quality" hidden>JPEG quality <input type="range" id="jpeg" min="75" max="95" value="88"><output>88%</output></label>
+<div id="vectors" hidden><p>Drag from base to object tip, then from base to shadow tip. Drag again to start over. Bearing is clockwise from image up. Perspective and slope can distort all estimates.</p><output id="angles" class="mono"></output></div>
+<div class="adjust">
+<label>Brightness <input type="range" id="bright" min="-100" max="100" value="0"><output>0</output></label>
+<label>Contrast <input type="range" id="contrast" min="0" max="200" value="100"><output>100</output></label>
+<label>Gamma <input type="range" id="gamma" min="0.2" max="3" value="1" step=".05"><output>1</output></label>
+<div class="bar"><label><input type="checkbox" id="invert"> Invert</label><button id="reset">Reset view</button></div>
+</div>
+</fieldset>
+<fieldset id="reverse" disabled>
+<legend class="eyebrow">Reverse image search ↗</legend>
+<p>Copy the active photo, then paste it on the search site only if safe to share.</p>
+<div class="row"><button>Google Lens</button><button>Yandex Images</button><button>TinEye</button><button>Bing Visual Search</button></div>
+</fieldset>
+</section>
+<div>
+<section class="panel" id="facts">
+<strong class="eyebrow">01 &nbsp; / &nbsp; File evidence</strong>
+<h2>Hard forensic record</h2>
+<div id="record" aria-live="polite">
+<p>Select a photo to inspect the original file. Adjustments on the canvas leave its bytes intact.</p>
+<dl><dt>SHA-256</dt><dd>—</dd><dt>Dimensions</dt><dd>—</dd><dt>EXIF / IPTC / XMP</dt><dd>—</dd></dl>
+</div>
+</section>
+<section class="panel" id="ai">
+<strong class="eyebrow">02 &nbsp; / &nbsp; Educated guess — unverified</strong>
+<h2>AI visual clues &amp; geolocation</h2>
+<p>Optional. Analysis sends resized photos, measurements and context directly to your chosen provider using your key. Check consent and risk before sharing.</p>
+<label>Provider<select id="provider"><option>Gemini</option><option>OpenAI</option><option>Claude</option></select></label>
+<label for="key">API key · saved only in this browser</label>
+<div class="row"><input type="password" id="key" aria-label="Provider API key" autocomplete="off" spellcheck="false" placeholder="Enter your own key"><button id="clear">Clear key</button></div>
+<label>Analyst context · optional<textarea id="context" rows="2" maxlength="2400" placeholder="Claimed to be northern Ethiopia, Dec 2026"></textarea></label>
+<label>Analysis scope<select id="scope"><option value="one">Analyze active photo</option><option value="all">Cross-analyze all loaded photos (up to 4)</option></select></label>
+<button id="run" class="primary" disabled>Analyze visual clues →</button>
+<p role="status" id="response"></p>
+<div id="guesses"></div>
+</section>
+<div class="row" id="exports"><button id="export" disabled>Export forensic JSON</button><button id="print" disabled>Print / Save PDF brief</button></div>
+</div>
+</div>
+<section id="brief" hidden></section>
+<section id="protocol">
+<strong class="eyebrow">Field guide &nbsp; / &nbsp; 43-country theater</strong>
+<h2>Six phases of visual verification</h2>
+<p>Red Sea Intelligence is independent and non-partisan. Use this guide with any source. Revisit earlier steps when new evidence changes the picture.</p>
+<ol>
+<li><b>Online inquiries</b><p>Write down the claim and a competing explanation. Search for earlier copies in relevant languages without revealing sensitive locations or identities.</p></li>
+<li><b>Preliminary assessment</b><p>Check who posted the image, their access to the scene and the risk of harm. A repost may say little about who held the camera.</p></li>
+<li><b>Collection</b><p>Record the source URL, publication time, UTC collection time and surrounding thread. Obtain the original file where safe and lawful.</p></li>
+<li><b>Preservation</b><p>Keep a restricted, unedited original and a custody log. Save its SHA-256 separately. A matching hash establishes byte continuity only.</p></li>
+<li><b>Verification</b><p>Compare terrain, road geometry and signs against independent imagery. Test shadow direction against orientation, date and weather. Compression artifacts alone cannot establish manipulation.</p></li>
+<li><b>Investigative analysis</b><p>Separate observations from inferences. Document contradictions, uncertainty and alternative locations. Withhold identifying details that could expose people to harm.</p></li>
+</ol>
+<a href="https://digitallibrary.un.org/record/3973652/files/OHCHR_BerkeleyProtocol.pdf?ln=en#page=68" target="_blank" rel="noopener noreferrer">Berkeley Protocol on Digital Open Source Investigations ↗</a>
+</section>
+</main>
+<footer class="rsi-footer"><div class="rsi-footer-inner"><span><strong>Red Sea Intelligence</strong> · Washington, D.C., United States</span><nav class="rsi-footer-links" aria-label="Archive and standards"><a href="../events/index.html">Events</a><a href="../exhibits/index.html">Exhibits</a><a href="../districts/index.html">Districts</a><a href="../charter/index.html">Charter</a><a href="../publications/index.html">Publications</a><a href="../methodology/index.html#corrections">Corrections</a></nav><span class="accounts"><a href="https://x.com/redseaintel" aria-label="X @redseaintel" title="X @redseaintel"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h6.3l5.1 6.9L19.4 2h2.2l-7.2 8.3L22.5 22h-6.3l-5.6-7.8L3.8 22H1.5l8.1-9.2zM5.2 3.7l11.8 16.6h2.3L7.4 3.7z"/></svg></a><a href="https://www.tiktok.com/@redseaintel" aria-label="TikTok @redseaintel" title="TikTok @redseaintel"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M13 2h4q0 5 5 5v4q-3 0-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg></a><b>@redseaintel</b></span></div></footer><dialog id="rsi-search-dialog" aria-label="Global search"><div class="rsi-s-head"><input type="search" id="rsi-search-input" placeholder="Search routes, ports, actors, dossiers..." aria-label="Search query"><button type="button" id="rsi-search-close" aria-label="Close search">×</button></div><div id="rsi-search-results"></div></dialog>
+<script defer src="/web/js/rsi-shell.js"></script></body>
+</html>

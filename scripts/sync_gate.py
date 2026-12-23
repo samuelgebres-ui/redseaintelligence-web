@@ -1,6 +1,7 @@
 """Validate immutable production inputs and allow-list outputs for Git and R2."""
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -41,15 +42,16 @@ def inputs(scope):
     require(m['one_somalia_iso']=='SOM' and sorted(m['red_sea_theater_7'])==
             sorted('EGY SDN ERI DJI SOM YEM SAU'.split()), 'Theater membership')
 
-def live(path):
+def live(path, *, health=False):
     doc=load(path)
-    require(doc.get('mode','live')=='live','baseline or unavailable')
-    key='features' if path.suffix=='.geojson' else 'marine' if path.name.startswith('weather') else 'items'
-    require(doc.get(key) and isinstance(doc[key],(list,dict)), 'missing '+key)
     stamp=datetime.fromisoformat(doc['generated_at'].replace('Z','+00:00'))
     age=(datetime.now(timezone.utc)-stamp).total_seconds()
-    require(0<=age<14400, f'age {age/3600:.2f} hours')
-    print(path,stamp.isoformat())
+    detail=f"generated_at={stamp.astimezone(timezone.utc).isoformat()} · age={age/3600:.2f} h"
+    require(0<=age<14400, f"{detail} · expected 0 <= age < 4 h")
+    require(doc.get('mode','live')=='live',f'baseline or unavailable · {detail}')
+    key='features' if path.suffix=='.geojson' else 'marine' if path.name.startswith('weather') else 'items'
+    require(doc.get(key) and isinstance(doc[key],(list,dict)), f'missing {key} · {detail}')
+    print(path,detail if health else stamp.isoformat())
 
 def run(mode):
     if mode in ('geo','live','hold'):
@@ -66,7 +68,7 @@ def run(mode):
             if mode=='stage' and not subprocess.check_output(['git','status','--porcelain','--',path]):
                 continue
             try:
-                live(path)
+                live(path,health=mode=='health')
             except Exception as e:
                 errors.append(f'{path}: {e}')
                 print('::error::' if mode=='health' else '::warning::',errors[-1])
@@ -76,6 +78,11 @@ def run(mode):
             if mode=='stage':
                 subprocess.run(['git','add','--',path],check=True)
         if mode=='health' and errors:
+            if os.environ.get('GITHUB_STEP_SUMMARY'):
+                with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as summary:
+                    print('### Live feed freshness failures',file=summary)
+                    for error in errors:
+                        print(f'- `{error}`',file=summary)
             sys.exit('Freshness failed: '+' | '.join(errors))
     else:
         sys.exit('Unknown check')

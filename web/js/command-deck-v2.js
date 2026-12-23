@@ -349,6 +349,37 @@
     };
   }
 
+  // The shell normalizes the address before this module loads. Read the initial navigation.
+  const verify = new URL(performance.getEntriesByType('navigation')[0]?.name || location.href).searchParams;
+  const [lat,lon,radius] = ['lat','lon','verify_r'].map(k=>Number(verify.get(k)?.trim() || NaN));
+  let hypothesis = location.pathname==='/map/' && Math.abs(lat)<=80 && Math.abs(lon)<=180 && radius>0 && radius<=20000;
+  if (hypothesis && window.RSI_DECK_HOOK.getState().bm!=='esri_satellite') {
+    const base=document.getElementById('bm');
+    base.value='esri_satellite'; base.onchange();
+  }
+  function plotHypothesis(m) {
+    const id='verify-ring', rad=Math.PI/180, phi=lat*rad, d=radius/6371.0088;
+    const coordinates=Array.from({length:97},(_,i)=>{
+      const bearing=i*Math.PI/48;
+      const y=Math.asin(Math.sin(phi)*Math.cos(d)+Math.cos(phi)*Math.sin(d)*Math.cos(bearing));
+      return [lon+Math.atan2(Math.sin(bearing)*Math.sin(d)*Math.cos(phi),Math.cos(d)-Math.sin(phi)*Math.sin(y))/rad,y/rad];
+    });
+    m.addSource(id,{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates}}});
+    m.addLayer({id,type:'line',source:id,paint:{'line-color':'#F59E0B','line-width':3,'line-dasharray':[3,2]}});
+    const box=document.createElement('div'), clear=document.createElement('button');
+    box.style.cssText='color:#794500;background:#FBF9F6;padding:8px;font:bold 12px/1.5 monospace;overflow-wrap:anywhere';
+    box.textContent='UNVERIFIED GEOLOCATION HYPOTHESIS (RADIUS: '+radius+' km) '+(verify.get('verify_label')||'').slice(0,80);
+    clear.id='verify-clear'; clear.textContent='Clear Hypothesis Pin'; clear.style.display='block'; box.append(clear);
+    const popup=new maplibregl.Popup({closeButton:false,closeOnClick:false}).setLngLat([lon,lat]).setDOMContent(box).addTo(m);
+    clear.onclick=()=>{
+      hypothesis=false; popup.remove(); m.removeLayer(id); m.removeSource(id);
+      const url=new URL(location.href);
+      for(const k of ['verify_r','verify_label','z'])url.searchParams.delete(k);
+      history.replaceState(history.state,'',url);
+    };
+    window.RSI_DECK_HOOK.flyTo(lon,lat,11,55);
+  }
+
   async function installDeckLayers(m, S, ctx) {
     ensureCanvasPatterns(m);
     const light = document.documentElement.dataset.theme === 'light' && S.bm !== 'obsidian_dark' && S.bm !== 'esri_satellite';
@@ -730,6 +761,7 @@
       paint: { 'text-color': textInk, 'text-halo-color': haloInk, 'text-halo-width': 1.7 },
     });
 
+    if (hypothesis && !m.getSource('verify-ring')) plotHypothesis(m);
     state.installedMap = m;
     syncWebGLLayers(m, S, ctx.highlightedHinterlandIso || '');
   }

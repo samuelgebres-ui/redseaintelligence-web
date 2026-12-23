@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-VkZRYNgWbRzjG2SBPXF166nEtOq29mQWn9ywO2bYXeM=' 'sha256-TpR129mi6Osn9g6UdflN6JL2WtfQ/0TjBzE9d4JDBzo='; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob: https://tiles.openfreemap.org https://server.arcgisonline.com https://s3.amazonaws.com https://tilecache.rainviewer.com; connect-src 'self' https://raw.githubusercontent.com https://tiles.openfreemap.org https://server.arcgisonline.com https://s3.amazonaws.com https://data.redseaintelligence.org https://www.arcgis.com https://*.arcgis.com https://api.rainviewer.com https://tilecache.rainviewer.com https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com; frame-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-VkZRYNgWbRzjG2SBPXF166nEtOq29mQWn9ywO2bYXeM=' 'sha256-TpR129mi6Osn9g6UdflN6JL2WtfQ/0TjBzE9d4JDBzo='; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob: https://tiles.openfreemap.org https://server.arcgisonline.com https://s3.amazonaws.com https://tilecache.rainviewer.com; connect-src 'self' blob: data: https://raw.githubusercontent.com https://tiles.openfreemap.org https://server.arcgisonline.com https://s3.amazonaws.com https://data.redseaintelligence.org https://www.arcgis.com https://*.arcgis.com https://api.rainviewer.com https://tilecache.rainviewer.com https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com; frame-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'
 
 /data/v1/live/*
   Cache-Control: public, max-age=60, stale-while-revalidate=1200
@@ -19,4 +19,6 @@
 /tools/actor-filter
   Cache-Control: public, no-transform, max-age=0, must-revalidate
 /tools/actor-filter.html
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+/verify/
   Cache-Control: public, no-transform, max-age=0, must-revalidate
