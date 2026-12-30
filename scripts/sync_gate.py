@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -30,8 +31,7 @@ def inputs(scope):
         path=Path(name)
         path.parent.mkdir(parents=True,exist_ok=True)
         if not path.exists():
-            subprocess.run(['curl','-fsS','--max-time','25','--retry','1',
-                            'https://redseaintelligence.org/'+name,'-o',name],check=True)
+            fetch_public(name)
         require(hashlib.sha256(path.read_bytes()).hexdigest()==digest, 'Unexpected edition '+name)
     rows=load(Path('config/source-registry-v1.3.json'))['sources']
     for kind in ('x_tracker','telegram_osint'):
@@ -42,20 +42,52 @@ def inputs(scope):
     require(m['one_somalia_iso']=='SOM' and sorted(m['red_sea_theater_7'])==
             sorted('EGY SDN ERI DJI SOM YEM SAU'.split()), 'Theater membership')
 
+STAMP=re.compile(r'"generated_at"\s*:\s*"([^"]+)"')
+
+class TransientFetch(RuntimeError):
+    """HTTP 429 or timeout while downloading a public input."""
+
+def fetch_public(name):
+    proc=subprocess.run(
+        ['curl','-sS','-L','--max-time','25','--retry','1','--retry-delay','1',
+         '-w','%{http_code}','-o',name,'https://redseaintelligence.org/'+name],
+        capture_output=True,text=True)
+    code=(proc.stdout or '').strip()[-3:]
+    err=(proc.stderr or '').strip()
+    if proc.returncode==28 or 'timed out' in err.lower() or 'timeout' in err.lower():
+        raise TransientFetch(f'download timeout {name}: {err or proc.returncode}')
+    if code=='429':
+        raise TransientFetch(f'download HTTP 429 {name}')
+    if proc.returncode or (code and code!='200'):
+        raise RuntimeError(f'download failed {name}: HTTP {code or "?"} {err}'.strip())
+    require(Path(name).exists() and Path(name).stat().st_size, f'download empty {name}')
+
+def stamp_of(path):
+    with path.open('rb') as fh:
+        head=fh.read(768).decode('utf-8','replace')
+    match=STAMP.search(head)
+    require(match, f'{path}: missing generated_at')
+    return datetime.fromisoformat(match.group(1).replace('Z','+00:00'))
+
 def live(path, *, health=False):
-    doc=load(path)
-    stamp=datetime.fromisoformat(doc['generated_at'].replace('Z','+00:00'))
+    # Freshness always uses the snapshot's generated_at, never filesystem mtime.
+    stamp=stamp_of(path) if health else datetime.fromisoformat(load(path)['generated_at'].replace('Z','+00:00'))
     age=(datetime.now(timezone.utc)-stamp).total_seconds()
     detail=f"generated_at={stamp.astimezone(timezone.utc).isoformat()} · age={age/3600:.2f} h"
     require(0<=age<14400, f"{detail} · expected 0 <= age < 4 h")
+    doc=load(path)
     require(doc.get('mode','live')=='live',f'baseline or unavailable · {detail}')
     key='features' if path.suffix=='.geojson' else 'marine' if path.name.startswith('weather') else 'items'
     require(doc.get(key) and isinstance(doc[key],(list,dict)), f'missing {key} · {detail}')
-    print(path,detail if health else stamp.isoformat())
+    print(path, detail if health else stamp.isoformat())
 
 def run(mode):
     if mode in ('geo','live','hold'):
-        inputs(mode)
+        try:
+            inputs(mode)
+        except TransientFetch as e:
+            print('::warning::'+str(e))
+            sys.exit(75)
     elif mode=='monthly':
         for path,key in zip(MONTH,('features','countries')):
             require(path.stat().st_size<2500000 and load(path).get(key),str(path))
