@@ -3,7 +3,7 @@
 Regional Conflict, Strikes, FIRMS Thermal, USGS Seismic & Breaking Wire Firehose.
 Zero-key open feeds (GDELT 2.0 15-min Events CSV + GDELT DOC 2.0 + enabled RSS wires + ReliefWeb + USGS M4.5+ + NASA FIRMS VIIRS 24h).
 Strictly enforces:
-  - 43-country arc bounding & FIPS/ISO filtering
+  - 45-country arc bounding & FIPS/ISO filtering
   - Berkeley Protocol honesty: breaking signals tagged `single_source_unverified` / `independent_wire` (NEVER fabricated `verified_multi_source`)
   - Firewall screening via qa_firewall_audit.matches()
   - Fail-closed source registry: ONLY enabled=True, compliance_hold=0 feeds are polled (ZERO X/Telegram)
@@ -21,20 +21,20 @@ import zipfile
 
 UA = "RedSeaIntelligence/1.4 (https://redseaintelligence.org)"
 
-# 43-country FIPS 10-4 codes used by GDELT 2.0 Events
-FIPS_43 = {
+# 45-country FIPS 10-4 codes used by GDELT 2.0 Events
+FIPS_45 = {
     "EG": "EGY", "SU": "SDN", "ER": "ERI", "DJ": "DJI", "SO": "SOM", "YM": "YEM", "SA": "SAU",
     "ET": "ETH", "OD": "SSD", "KE": "KEN", "UG": "UGA", "CG": "COD", "RW": "RWA", "BY": "BDI",
     "TZ": "TZA", "CD": "TCD", "CT": "CAF", "LY": "LBY", "AG": "DZA", "TS": "TUN", "MO": "MAR",
     "MR": "MRT", "ML": "MLI", "NG": "NER", "UV": "BFA", "NI": "NGA", "LE": "LBN", "SY": "SYR",
     "JO": "JOR", "IS": "ISR", "WE": "PSE", "GZ": "PSE", "AE": "ARE", "MU": "OMN", "QA": "QAT",
     "BA": "BHR", "KU": "KWT", "TU": "TUR", "IR": "IRN", "IZ": "IRQ", "PK": "PAK", "AF": "AFG",
-    "AJ": "AZE", "AM": "ARM",
+    "TO": "TGO", "BN": "BEN", "AJ": "AZE", "AM": "ARM",
 }
-ISO_43 = set(FIPS_43.values())
+ISO_45 = set(FIPS_45.values())
 
-KEYWORDS_43 = re.compile(
-    r"\b(red sea|suez|bab el-mandeb|aden|houthi|yemen|eritrea|massawa|assab|ethiopia|tigray|amhara|oromia|sudan|khartoum|darfur|port sudan|rsf|somalia|mogadishu|berbera|al-shabaab|djibouti|kenya|uganda|south sudan|congo|drc|kivu|m23|rwanda|chad|sahel|mali|niger|burkina|libya|algeria|morocco|mauritania|nigeria|borno|iswap|boko haram|gaza|israel|lebanon|hezbollah|syria|iraq|iran|jordan|saudi|egypt|turkey|pakistan|afghanistan|taliban|iskp|azerbaijan|armenia|karabakh|hormuz|shipping|maritime|airstrike|drone|missile|refugee|unhcr|ceasefire)\b",
+KEYWORDS_45 = re.compile(
+    r"\b(red sea|suez|bab el-mandeb|aden|houthi|yemen|eritrea|massawa|assab|ethiopia|tigray|amhara|oromia|sudan|khartoum|darfur|port sudan|rsf|somalia|mogadishu|berbera|al-shabaab|djibouti|kenya|uganda|south sudan|congo|drc|kivu|m23|rwanda|chad|sahel|mali|niger|burkina|libya|algeria|morocco|mauritania|nigeria|togo|benin|borno|iswap|boko haram|gaza|israel|lebanon|hezbollah|syria|iraq|iran|jordan|saudi|egypt|turkey|pakistan|afghanistan|taliban|iskp|azerbaijan|armenia|karabakh|hormuz|shipping|maritime|airstrike|drone|missile|refugee|unhcr|ceasefire)\b",
     re.I,
 )
 
@@ -52,7 +52,7 @@ if os.getenv("RSI_OFFLINE"):
 # Bounding index prevents a full polygon scan for each satellite detection.
 index = defaultdict(list)
 admin=json.loads((ROOT/'data/v1/geo/admin1-substate-horn.geojson').read_text())['features']
-assert ISO_43 == {f['properties']['country_iso'] for f in admin}
+assert ISO_45 == {f['properties']['country_iso'] for f in admin}
 for af in admin:
     geom=af['geometry']
     for poly in ([geom['coordinates']] if geom['type']=='Polygon' else geom['coordinates']):
@@ -61,7 +61,7 @@ for af in admin:
             for y in range(math.floor(min(lats)),math.floor(max(lats))+1):
                 index[x,y].append((af['properties']['country_iso'],dict(type='Polygon',coordinates=poly)))
 
-def _in_43_countries(lon,lat):
+def _in_45_countries(lon,lat):
     for iso,geom in index.get((math.floor(lon),math.floor(lat)),[]):
         if pip(lon,lat,geom):return iso
     return ''
@@ -120,7 +120,7 @@ seen_urls = set()
 active_sources = set()
 
 # Public wire labels use topic tags, not copied headlines, account names or bylines.
-TOPIC=re.compile(r'\b(red sea|bab el-mandeb|suez|aden|yemen|eritrea|ethiopia|tigray|amhara|oromia|south sudan|sudan|khartoum|darfur|port sudan|somalia|mogadishu|djibouti|kenya|uganda|congo|kivu|rwanda|burundi|tanzania|chad|sahel|mali|niger|burkina faso|libya|algeria|morocco|mauritania|nigeria|tunisia|gaza|palestine|israel|lebanon|syria|iraq|iran|jordan|saudi arabia|egypt|turkey|pakistan|afghanistan|azerbaijan|armenia|hormuz|shipping|maritime|oil|gas|airstrikes?|drones?|missiles?|refugees?|displacement|famine|ceasefire|conflict|humanitarian|relief|food|aid|cholera|arms|pipeline|freight|piracy|trade|military|defence|disaster|clashes|floods?)\b',re.I)
+TOPIC=re.compile(r'\b(red sea|bab el-mandeb|suez|aden|yemen|eritrea|ethiopia|tigray|amhara|oromia|south sudan|sudan|khartoum|darfur|port sudan|somalia|mogadishu|djibouti|kenya|uganda|congo|kivu|rwanda|burundi|tanzania|chad|sahel|mali|niger|burkina faso|libya|algeria|morocco|mauritania|nigeria|togo|benin|tunisia|gaza|palestine|israel|lebanon|syria|iraq|iran|jordan|saudi arabia|egypt|turkey|pakistan|afghanistan|azerbaijan|armenia|hormuz|shipping|maritime|oil|gas|airstrikes?|drones?|missiles?|refugees?|displacement|famine|ceasefire|conflict|humanitarian|relief|food|aid|cholera|arms|pipeline|freight|piracy|trade|military|defence|disaster|clashes|floods?)\b',re.I)
 def add_wire(title,url,source,published,dim="political",iso="",kind="independent_wire",tagged=False):
     title=clean_text(title)
     published=stamp(published)
@@ -158,7 +158,7 @@ for back in range(8 if stamp_match else 0):
             raw=zf.read(zf.namelist()[0]).decode('utf-8','ignore')
     except (zipfile.BadZipFile,IndexError):continue
     for row in csv.reader(io.StringIO(raw),delimiter='\t'):
-        if len(row)<61 or row[28] not in ('13','14','15','18','19','20') or row[53] not in FIPS_43:continue
+        if len(row)<61 or row[28] not in ('13','14','15','18','19','20') or row[53] not in FIPS_45:continue
         try:
             obs=datetime.strptime(row[59],'%Y%m%d%H%M%S').replace(tzinfo=timezone.utc)
             event=datetime.strptime(row[1],'%Y%m%d').date()
@@ -168,8 +168,8 @@ for back in range(8 if stamp_match else 0):
         if not (0<=(obs.date()-event).days<=7) or not stamp(utc(obs.timestamp())):continue
         url=row[60].strip()
         if not re.match('^https?://',url) or fw_matches(url):continue
-        iso=_in_43_countries(lon,lat)
-        if not iso or (iso!=FIPS_43[row[53]] and {iso,FIPS_43[row[53]]}!={'ISR','PSE'}):continue
+        iso=_in_45_countries(lon,lat)
+        if not iso or (iso!=FIPS_45[row[53]] and {iso,FIPS_45[row[53]]}!={'ISR','PSE'}):continue
         code=row[26]
         dim='military' if row[28] in ('18','19','20') or code=='153' else 'political'
         cat=category(code) if dim=='military' else 'diplomatic_alert'
@@ -177,14 +177,16 @@ for back in range(8 if stamp_match else 0):
         if key in seen_gdelt:continue
         seen_gdelt.add(key)
         name=f'{iso} · {cat.replace("_"," ").title()} · CAMEO {code}'
+        if code=='190':
+            name='Reported violence near '+(row[52].strip() or iso)
         published=utc(obs.timestamp())
         add_wire(name,url,'GDELT 2.0',published,dim,iso,'technical_telemetry',True)
         # Country and region centroids do not establish an incident location.
         if row[51] in ('0','1','2','5') or (cat=='border_deployment' and (obs.date()-event).days<2):continue
         pt=point(lon,lat,record_id='GDELT-'+row[0],name=name,headline=name,country_iso=iso,dim=dim,
-                 category=cat,kinetic_type=cat,signal_kind='gdelt_event',corroboration_status='single_source_unverified',
+                 counts_in_totals=False,location_name=row[52],actor_tags=[v for v in (row[6],row[16]) if v],category=cat,kinetic_type=cat,signal_kind='gdelt_event',corroboration_status='single_source_unverified',
                  date=event.isoformat(),observed=published,source='GDELT 2.0',source_url=url,
-                 detail=f'Rapid Signal · Treat With Caution. Machine-coded CAMEO {code} report. Location approximate. No independently established weapon or intent.')
+                 detail=f'Rapid Signal · Treat With Caution. Automated news report. Location approximate. No independently established weapon or intent.')
         if pt:gdelt.append(pt)
     time.sleep(.25)
 def recent_reports(fresh,prior):
@@ -195,7 +197,7 @@ def recent_reports(fresh,prior):
     for f in fresh+prior:
         p=f.get('properties',{})
         if (p.get('signal_kind')!='gdelt_event' or p.get('corroboration_status')!='single_source_unverified'
-                or not p.get('category') or p.get('country_iso') not in ISO_43):
+                or not p.get('category') or p.get('country_iso') not in ISO_45):
             continue
         when=stamp(p.get('observed'))
         if not when or when<utc(time.time()-86400):continue
@@ -210,7 +212,7 @@ archive=OUT/'live-signals.geojson'
 previous=json.loads(archive.read_text()).get('features',[]) if archive.exists() else []
 signals.extend(recent_reports(gdelt,previous))
 gdelt_cnt=len(signals)
-# 1b. GDELT DOC 2.0 API (breaking regional dispatches across the 43-country arc)
+# 1b. GDELT DOC 2.0 API (breaking regional dispatches across the 45-country arc)
 doc_q = urllib.parse.quote('("Red Sea" OR Suez OR Yemen OR Sudan OR Ethiopia OR Somalia OR Syria OR Palestine OR Gaza OR Iran OR Iraq OR Lebanon OR Israel OR Turkey OR Mali OR Chad OR Uganda OR Niger OR Nigeria OR DRC OR Libya OR Rwanda OR Burundi OR "Burkina Faso") sourcelang:eng')
 doc_raw = http_get_bytes(f"https://api.gdeltproject.org/api/v2/doc/doc?query={doc_q}&mode=ArtList&maxrecords=150&format=json&timespan=24h", timeout=12)
 if doc_raw:
@@ -263,7 +265,7 @@ def poll_rss(pair):
                 if lk is not None:
                     link = lk.attrib.get("href", "")
             pub = it.findtext("pubDate") or it.findtext("{http://www.w3.org/2005/Atom}updated") or it.findtext("{http://purl.org/dc/elements/1.1/}date")
-            if KEYWORDS_43.search(t) or TOPIC.search(t):
+            if KEYWORDS_45.search(t) or TOPIC.search(t):
                 out.append((clean_text(t), link.strip(), name, clean_text(pub)))
     except Exception:
         pass
@@ -292,7 +294,7 @@ if rw_raw:
         for row in rw.get("data", []):
             fld = row.get("fields") or {}
             iso3 = (fld.get("primary_country") or {}).get("iso3", "").upper()
-            if iso3 in ISO_43:
+            if iso3 in ISO_45:
                 add_wire(fld.get("title", ""), fld.get("url", ""), "ReliefWeb / UN OCHA", (fld.get("date") or {}).get("created"), dim="sociological", iso=iso3, kind="primary_official")
     except Exception:
         pass
@@ -311,7 +313,7 @@ if usgs_raw:
                 continue
             lon, lat = coords[0], coords[1]
             if not (-18 <= lon <= 78 and -12 <= lat <= 43): continue
-            iso_hit = _in_43_countries(lon, lat)
+            iso_hit = _in_45_countries(lon, lat)
             if not iso_hit:
                 continue
             p = f.get("properties") or {}
@@ -343,7 +345,7 @@ if usgs_raw:
     except Exception:
         pass
 
-# Full 43-state polygon coverage. One record per coarse cell per UTC day.
+# Full 45-state polygon coverage. One record per coarse cell per UTC day.
 # Reserve capacity for less active countries before filling unused slots.
 cells={}
 for product in ('noaa-20-viirs-c2/csv/J1_VIIRS_C2','suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2','modis-c6.1/csv/MODIS_C6_1'):
@@ -365,7 +367,7 @@ for product in ('noaa-20-viirs-c2/csv/J1_VIIRS_C2','suomi-npp-viirs-c2/csv/SUOMI
             conf=r.get('confidence','').lower()
             if sensor=='VIIRS' and conf not in ('n','h','nominal','high'):continue
             if sensor=='MODIS' and float(conf)<50:continue
-            iso=_in_43_countries(lon,lat)
+            iso=_in_45_countries(lon,lat)
             if not iso:continue
             t=r['acq_time'].zfill(4)
             obs=stamp(f"{r['acq_date']}T{t[:2]}:{t[2:]}:00Z")
@@ -382,7 +384,7 @@ for product in ('noaa-20-viirs-c2/csv/J1_VIIRS_C2','suomi-npp-viirs-c2/csv/SUOMI
 thermal=balanced(sorted(cells.values(),key=lambda f:-f['properties']['frp_mw']),lambda f:f['properties']['country_iso'],430)
 def countries(features):
     c=Counter(f['properties']['country_iso'] for f in features)
-    return {iso:c[iso] for iso in sorted(ISO_43)}
+    return {iso:c[iso] for iso in sorted(ISO_45)}
 def publish(path,obj):
     tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(obj,separators=(',',':'),ensure_ascii=False,allow_nan=False))

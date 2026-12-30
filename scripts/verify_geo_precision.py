@@ -148,6 +148,10 @@ ANCHORS = [
     ("Islamabad","PAK",33.69,73.04,("Islamabad Capital Territory",)),
 
     # --- PASS 5.5 EXPANSION: NIGERIA, AFGHANISTAN, AZERBAIJAN, ARMENIA (43 COUNTRIES TOTAL) ---
+    ("Lomé","TGO",6.14,1.22,("Maritime",)),
+    ("Kara","TGO",9.55,1.19,("Kara",)),
+    ("Cotonou","BEN",6.36,2.43,("Littoral",)),
+    ("Porto-Novo","BEN",6.49,2.63,("Ouémé",)),
     ("Abuja","NGA",9.0765,7.3986,("Federal Capital Territory",)),
     ("Maiduguri","NGA",11.8333,13.1500,("Borno","Borno State")),
     ("Lagos","NGA",6.5244,3.3792,("Lagos",)),
@@ -312,8 +316,8 @@ def main():
 
     countries_covered = sorted(set(f["properties"].get("country_iso") for f in admin1))
     expected = {a[1] for a in ANCHORS}
-    if len(expected)!=43 or set(countries_covered)!=expected:
-        failures.append(f"Country set differs from 43 anchored countries (got {len(countries_covered)})")
+    if len(expected)!=45 or set(countries_covered)!=expected:
+        failures.append(f"Country set differs from 45 anchored countries (got {len(countries_covered)})")
     def coverage(fc):
         return sorted((f["properties"]["country_iso"],f["properties"]["code"],json.dumps(f["geometry"],sort_keys=True)) for f in fc)
     roads=json.loads((ROOT/'data/v1/geo/arteries.geojson').read_text())['features']
@@ -321,7 +325,7 @@ def main():
     if expected-road_iso:
         failures.append('No road references for '+str(expected-road_iso))
     else:
-        print('PASS  ROAD COVERAGE  43 countries represented')
+        print('PASS  ROAD COVERAGE  45 countries represented')
     if coverage(admin1)!=coverage(mil):
         failures.append("Missing or mismatched control geometry")
     for path in (ADMIN1_PATH,MIL_CTRL_PATH,DEFACTO_PATH):
@@ -335,7 +339,7 @@ def main():
             print("  -", err)
         sys.exit(1)
 
-    print(f'{len(ANCHORS)+len(checks)+len(ADMIN2_ANCHORS)} total anchor checks | {len(countries_covered)}/43 countries')
+    print(f'{len(ANCHORS)+len(checks)+len(ADMIN2_ANCHORS)} total anchor checks | {len(countries_covered)}/45 countries')
     print("\n100% GEO-PRECISION AUDIT PASSED. 100% PASS")
 
 if __name__ == "__main__":

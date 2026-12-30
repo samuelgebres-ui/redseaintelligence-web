@@ -94,11 +94,11 @@ window.RSI59=(()=>{
       H.paint();updateList();
     });
   }
-  const visible=p=>(!vt||p.vt===vt)&&RSIHistory.overlaps(p.d)&&Terminal.scoped({iso:p.iso});
+  const visible=p=>(!vt||p.vt===vt)&&RSIHistory.overlaps(p.d)&&(!p.c||V.state.showCaution)&&Terminal.scoped({iso:p.iso,status:'external_dataset'});
   function sync(m){
     const st=V.state;
     const on=dim()==='military'&&active&&V.isLayerVisible('military','events-kinetic',dim())&&
-      !RSIHistory.focused()&&st.milFilter==='all'&&st.showCaution;
+      !RSIHistory.focused()&&st.milFilter==='all';
     if(on&&!fc)loadEvents();
     if(!fc||!m.getLayer('ucdp-backbone')||(!on&&!views.has(m)))return;
     if(!m.getSource(layer)){
@@ -120,7 +120,7 @@ window.RSI59=(()=>{
       m.getSource(layer).setData(fc);
     }
     const density=since||m.getZoom()>=6?0:m.getZoom()>=4?14:1;
-    const key=[use,vt,since,until,density,...st.activeBlocs].join('/');
+    const key=[use,st.showCaution,vt,since,until,density,...st.activeBlocs].join('/');
     if(view.key===key)return;
     view.key=key;
     m.setLayoutProperty(layer,'visibility',use?'visible':'none');
@@ -135,6 +135,7 @@ window.RSI59=(()=>{
     }
     if(!use)return;
     const filter=['all'];
+    if(!st.showCaution)filter.push(['!=',['get','c'],1]);
     if(vt)filter.push(['==',['get','vt'],vt]);
     if(until)filter.push(['>=',['get','d'],since],['<=',['get','d'],until]);
     if(density)filter.push(['<=',['get','rank'],density]);
@@ -220,5 +221,5 @@ window.RSI59=(()=>{
   });
   new MutationObserver(timeline).observe($('workspace'),{childList:true,subtree:true});
   mount(document.querySelector('.tabs [aria-pressed="true"]')?.dataset.tab);
-  return {mount,sync,inspect,badge};
+  return {mount,sync,inspect,badge,records:async()=>(await read('events'))?.features||[]};
 })();

@@ -6,10 +6,10 @@
   const state = {
     unit: 'both',           // 'both' | 'ships' | 'tons'
     darkZonesOn: true,
-    controlMode: 'split',   // 'sovereign' | 'split' | 'defacto'
+    controlMode: 'sovereign',   // 'sovereign' | 'split' | 'defacto'
     activeBlocs: new Set(), // combinable 15 geopolitical blocs
     milFilter: 'all',       // 'all' | 'airstrike_uav' | 'ground_clash' | 'artillery_missile' | 'territorial_shift' | 'maritime_kinetic'
-    showCaution: true,      // Treat With Caution quarantine switch
+    showCaution: false,      // Treat With Caution quarantine switch
     showGhostArcs: true,
     socMetric: 'idps',      // 'idps' | 'poverty' | 'hdi' | 'ipc'
     selectedCountryIso: 'SDN',
@@ -99,7 +99,7 @@
     const ledger={...collection,features};
     state.cache['events.geojson']=ledger;
     const rings=buildPrecisionRingsGeoJSON(ledger);
-    state.counts['events-kinetic']=features.length;
+    state.counts['events-kinetic']=features.filter(f=>f.properties.corroboration_status==='verified_multi_source'&&f.properties.counts_in_totals!==false).length;
     state.counts['precision-rings']=rings.features.length;
     const m=window.RSI_DECK_HOOK?.getMap();
     m?.getSource('src-events')?.setData({...ledger,features:features.filter(f=>window.RSIHistory?.include(f.properties)??true).map(f=>({...f,properties:RSILive.ranked(f.properties)}))});
@@ -215,7 +215,7 @@
   function getAllEvents(archive=false) {
     const evFc = state.cache['events.geojson'];
     if (!evFc?.features) return (window.RSI?.events || []).filter(e=>window.RSIHistory?.include(e)??true);
-    return evFc.features.filter(f=>archive||(window.RSIHistory?.include(f.properties)??true)).map(f => ({
+    return evFc.features.filter(f=>(state.showCaution||f.properties.corroboration_status==='verified_multi_source')&&(archive||(window.RSIHistory?.include(f.properties)??true))).map(f => ({
       ...f.properties,
       lon: f.geometry.coordinates[0],
       lat: f.geometry.coordinates[1],
@@ -398,11 +398,12 @@
       'geo/political-pins.geojson', 'geo/human-terrain.geojson', 'geo/sociological-refugees.geojson',
       'geo/cities.geojson','geo/military-corridors.geojson','geo/sociological-corridors.geojson',
     ];
-    await Promise.all(paths.map(fetchJson));
+    await Promise.all([...paths.map(fetchJson),window.Factions?.ready]);
     if (m !== window.RSI_DECK_HOOK?.getMap?.()) return;
 
     const addGeo = (srcId, fc) => {
       const safe = fc && fc.type === 'FeatureCollection' ? fc : { type: 'FeatureCollection', features: [] };
+      if(window.Factions&&['src-military-control','src-events'].includes(srcId))safe.features=safe.features.map(Factions.feature);
       if (!m.getSource(srcId)) m.addSource(srcId, { type: 'geojson', data: safe, tolerance: 0.35 });
       return safe.features.length;
     };
@@ -433,7 +434,7 @@
     state.counts['nile'] = addGeo('src-nile', state.cache['geo/nile.geojson']);
 
     state.counts['military-control'] = addGeo('src-military-control', state.cache['geo/military-control.geojson']);
-    state.counts['events-kinetic'] = addGeo('src-events',state.cache['events.geojson']);
+    addGeo('src-events',state.cache['events.geojson']);
     const ringsFc = buildPrecisionRingsGeoJSON(state.cache['events.geojson']);
     state.counts['precision-rings'] = addGeo('src-precision-rings', ringsFc);
     state.counts['orbat-bases'] = addGeo('src-orbat-bases', state.cache['geo/orbat-bases.geojson']);
@@ -479,49 +480,15 @@
       },
     }, beforeEdge);
 
-    // Military Irregular Admin-1 Control (Solid verified + Hatched contested; 100% ERI = EDF solid)
-    addL({
-      id: 'lyr-military-control-solid',
-      type: 'fill',
-      source: 'src-military-control',
-      paint: {
-        'fill-color': ['get', 'color'],
-        'fill-opacity': ['case', ['==', ['get', 'fill_style'], 'solid'], 0.22, (light ? 0.14 : 0.18)],
-      },
-    }, beforeEdge);
-    addL({
-      id: 'lyr-military-control-hatch',
-      type: 'fill',
-      source: 'src-military-control',
-      filter: ['==', ['get', 'fill_style'], 'hatched'],
-      paint: { 'fill-pattern': 'hatch-crimson', 'fill-opacity': 0.05 },
-    }, beforeEdge);
-    addL({
-      id: 'lyr-military-control-line',
-      type: 'line',
-      source: 'src-military-control',
-      paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate',['linear'],['zoom'],3,0.45,6,1.5], 'line-opacity': 0.65 },
-    }, beforeEdge);
-
-    // Political De Facto Control Split-View Hatched Polygons
-    addL({
-      id: 'lyr-control-defacto-fill',
-      type: 'fill',
-      source: 'src-control-defacto',
-      paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.22 },
-    }, beforeEdge);
-    addL({
-      id: 'lyr-control-defacto-hatch',
-      type: 'fill',
-      source: 'src-control-defacto',
-      paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.05 },
-    }, beforeEdge);
-    addL({
-      id: 'lyr-control-defacto-line',
-      type: 'line',
-      source: 'src-control-defacto',
-      paint: { 'line-color': ['get', 'color'], 'line-width': 1.6, 'line-dasharray': [4, 2] },
-    });
+    // Admin-1 reference geometry cannot establish operational control.
+    for(const [id,source] of [['lyr-military-control-solid','src-military-control'],['lyr-control-defacto-fill','src-control-defacto']]){
+      addL({id,source,type:'fill',filter:['all',
+        ['==',['get','corroboration_status'],'verified_multi_source'],
+        ['any',['==',['get','country_iso'],'ERI'],['all',
+          ['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]],
+          ['==',['get','fill_style'],'solid']],['==',['get','feature_kind'],'pocket']]],
+        paint:{'fill-color':source==='src-military-control'&&window.Factions?Factions.ink:['get','color'],'fill-opacity':.22}},'relief');
+    }
 
     // Geopolitical Bloc Highlight Ring (works across Political, Military & Economic when any bloc chip is active)
     addL({
@@ -549,7 +516,7 @@
       type: 'symbol',
       source: 'src-admin1-labels',
       minzoom: 5.5,
-      filter: ['<=', ['get', 'priority'], 2],
+      filter: ['<=', ['get', 'priority'], 3],
       layout: {
         'text-field': ['get', 'name'],
         'text-font': FONT,
@@ -626,7 +593,12 @@
     // --- MILITARY TACTICAL OVERLAYS ---
     addL({ id: 'lyr-gnss-fill', type: 'fill', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
     addL({ id: 'lyr-gnss-line', type: 'line', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'line-color': '#F59E0B', 'line-width': 1.6, 'line-dasharray': [5, 3] } });
-    addL({ id: 'lyr-adsb-arcs', type: 'line', source: 'src-adsb-arcs', minzoom: 5.5, paint: { 'line-color': '#E879F9', 'line-width': 2.1, 'line-dasharray': [4, 3], 'line-opacity': 0.88 } });
+    for(const verified of [false,true]){
+      addL({id:verified?'airlift-confirmed':'lyr-adsb-arcs',type:'line',source:'src-adsb-arcs',minzoom:2,
+        filter:[verified?'==':'!=',['get','corroboration_status'],'verified_multi_source'],
+        paint:{'line-color':verified?'#2DD4BF':'#F59E0B','line-width':2,'line-opacity':verified?.9:.45,
+          ...(verified?{}:{'line-dasharray':[4,3]})}});
+    }
     addL({
       id: 'lyr-orbat-bases', type: 'symbol', source: 'src-orbat-bases', minzoom: 4.5, maxzoom: 7.5,
       layout: {
@@ -789,15 +761,15 @@
     ['economic', 'econ-nodes', ['lyr-econ-nodes', 'lyr-econ-nodes-label']],
     ['economic', 'nile', ['lyr-nile']],
 
-    ['military', 'military-control', ['lyr-military-control-solid', 'lyr-military-control-hatch', 'lyr-military-control-line']],
+    ['military', 'military-control', ['lyr-military-control-solid', 'lyr-admin1-line','lyr-admin1-labels']],
     ['military', 'events-kinetic', ['lyr-events-verified','lyr-events-ghost','live-signals','ucdp-backbone','ged-history','strike-claim','strike-verified']],
     ['military', 'precision-rings', ['lyr-precision-rings']],
     ['military', 'orbat-bases', ['lyr-orbat-bases','units','uncertainty']],
-    ['military', 'adsb-arcs', ['lyr-adsb-arcs']],
+    ['military', 'adsb-arcs', ['lyr-adsb-arcs','airlift-confirmed']],
     ['military', 'gnss-jamming', ['lyr-gnss-fill', 'lyr-gnss-line']],
     ['military', 'firms', ['lyr-firms']],
 
-    ['political', 'control-defacto', ['lyr-control-defacto-fill', 'lyr-control-defacto-hatch', 'lyr-control-defacto-line']],
+    ['political', 'control-defacto', ['lyr-control-defacto-fill']],
     ['political', 'treaty-arcs', ['lyr-treaty-arcs']],
     ['political', 'political-pins', ['lyr-political-capitals-dot', 'lyr-political-flags', 'lyr-political-gov']],
 
@@ -815,6 +787,7 @@
     for(const [dim,key,ids] of LAYER_BINDINGS){
       if(!isLayerVisible(dim,key,S.dim))continue;
       for(const id of ids){
+        if(state.controlMode==='sovereign'&&id.includes('control-'))continue;
         if(!state.showCaution&&['lyr-events-ghost','strike-claim'].includes(id))continue;
         if(!state.showGhostArcs&&id.includes('flow')&&id.endsWith('-ghost'))continue;
         visible.add(id);
@@ -1118,6 +1091,14 @@
     <div class="row mono"><span><i style="display:inline-block;width:8px;height:8px;background:var(--ox);border-radius:50%;margin-right:4px"></i>Suez</span><span><i style="display:inline-block;width:8px;height:8px;background:var(--t);border-radius:50%;margin-right:4px"></i>Cape Mirror</span><span>${suezArr[suezArr.length - 1].date} UTC</span></div>`;
   }
 
+  function controlSwitch(){
+    return `<div class="seg-toggle" role="group" aria-label="Control boundaries">
+      <button data-ctrl="sovereign" aria-pressed="${state.controlMode==='sovereign'}">De Jure (Sovereign)</button>
+      <button data-ctrl="defacto" aria-pressed="${state.controlMode==='defacto'}">De Facto (Operational Pockets)</button>
+      </div><button id="toggleCaution" aria-pressed="${state.showCaution}">Show Unverified / Attributed OSINT (Ghost)</button>
+      ${state.showCaution?'<p class="small">Attributed OSINT — Treat With Caution · Excluded from verified totals</p>':''}`;
+  }
+
   function renderDimensionOverview({ S, ports, root, esc, row, highlightedHinterlandIso, maxObsDate }) {
     // --- A. ECONOMIC & TRADE DIMENSION ---
     if (S.dim === 'economic') {
@@ -1198,17 +1179,14 @@
         ['artillery_missile', 'Artillery / Missile'], ['territorial_shift', 'Territorial / Border'], ['maritime_kinetic', 'Maritime Kinetic'], ['aviation_airlift','Airlift'],
       ];
       const quickZones = [
-        ['Eritrea (6 Zobas · 100% EDF)', '39.6,15.2,6.2'], ['Sudan (SAF vs RSF)', '30.5,15.6,5.0'],
+        ['Eritrea (6 Zobas · 100% EDF)', '39.6,15.2,6.2'], ['Amhara · Tigray · Gedaref', '37.4,13.1,7'], ['Sudan (SAF vs RSF)', '30.5,15.6,5.0'],
         ['Southern Red Sea & Yemen', '44.2,14.4,5.7'], ['Somalia (ISO: SOM)', '45.5,5.4,5.1'],
         ['Eastern DRC (North Kivu)', '29.1,-1.6,6.8'], ['Sahel & Libya-Chad', '14.5,17.5,4.2'],
       ];
       return `
         <div class="chart">
-          <div class="row"><h3>Berkeley Protocol Kinetic Ledger</h3><span class="mono">43 States · Irregular Geo</span></div>
-          <p class="small">Solid fill/icons = <code>verified_multi_source</code> (100% of Eritrea = EDF). Hatched / translucent ghost wireframe = contested or uncorroborated claims.</p>
-          <div class="actions" style="margin:8px 0">
-            <button type="button" id="toggleCaution" aria-pressed="${state.showCaution}">Treat With Caution (Ghost): ${state.showCaution ? 'VISIBLE' : 'QUARANTINED'}</button>
-          </div>
+          <div class="row"><h3>Berkeley Protocol Kinetic Ledger</h3><span class="mono">45 States · Irregular Geo</span></div>
+          ${controlSwitch()}
           <span class="k-lbl">Kinetic Event-Type Quick-Filter</span>
           <div class="filter-pills">
             ${filters.map(([id, lbl]) => `<button type="button" data-milf="${id}" aria-pressed="${state.milFilter === id}">${RSILive.types[id]?`<img width="22" height="22" alt="" src="${RSILive.legend['rsi-'+RSILive.types[id]]||''}"> `:''}${lbl}</button>`).join('')}
@@ -1219,7 +1197,7 @@
           <h3>Regional Theater Focus</h3>
           <div class="actions">${quickZones.map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
         </div>
-        <h3>Filtered Operational Records (${evs.length})</h3>
+        <h3>Verified events · ${evs.filter(e=>e.corroboration_status==='verified_multi_source'&&e.counts_in_totals!==false).length}</h3>
         <div class="list" id="recentEvents">${evs.map(e => row(e.fly||'e:' + e.record_id, e.summary, `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
       `;
     }
@@ -1231,12 +1209,7 @@
       const b = COUNTRY_PROFILES[state.compareB] || COUNTRY_PROFILES.ETH;
       return `
         <div class="chart">
-          <div class="row"><h3>Sovereign vs. De Facto Split-View</h3><span class="mono">ISO: SOM Enforced</span></div>
-          <div class="seg-toggle" role="group" aria-label="Control polarity">
-            <button type="button" data-ctrl="sovereign" aria-pressed="${state.controlMode === 'sovereign'}">Sovereign</button>
-            <button type="button" data-ctrl="split" aria-pressed="${state.controlMode === 'split'}">Split-View</button>
-            <button type="button" data-ctrl="defacto" aria-pressed="${state.controlMode === 'defacto'}">De Facto</button>
-          </div>
+          ${controlSwitch()}
           <p class="small">Zoom to <code>z4.5+</code> for verified Admin-1 names (including all 6 Eritrea zobas) and <code>z6.5+</code> for sovereign capital &amp; contested-zone flags.</p>
           <div class="actions" style="margin-top:6px">
             <button type="button" data-go="fly:39.5,15.35,6.4">Inspect Eritrea 6 Zobas</button>
@@ -1390,7 +1363,7 @@
         state.soloLayer = '';
         const set = getActiveSet(S.dim);
         if(chk.checked&&chk.dataset.lkey==='dark-zones')state.darkZonesOn=true;
-        if(chk.checked&&chk.dataset.lkey==='control-defacto')state.controlMode='split';
+        if(chk.checked&&chk.dataset.lkey==='control-defacto')state.controlMode='defacto';
         if (chk.checked) set.add(chk.dataset.lkey);
         else set.delete(chk.dataset.lkey);
         render(); paint();
@@ -1399,7 +1372,7 @@
     function restoreDefaults(){
       state.activeLayers.delete(S.dim);
       if(S.dim==='economic')state.darkZonesOn=true;
-      if(S.dim==='political')state.controlMode='split';
+      if(S.dim==='political')state.controlMode='defacto';
       state.soloLayer='';
       render();
     }
@@ -1419,8 +1392,8 @@
     if (!node) return;
     const legends = {
       economic: '<i style="--c:#38BDF8"></i>Ports &amp; Lanes　<i style="--c:#06B6D4"></i>Cables　<i style="--c:#F59E0B"></i>Pipelines &amp; AIS Dark Zones　<i style="--c:#A78BFA"></i>Hinterland',
-      military: '<i style="--c:#0EA5A4"></i>Verified Control (ERI=100% EDF)　<i style="--c:#EF4444"></i>Verified Kinetic　<i style="--c:#F59E0B"></i>Ghost Claim / GNSS',
-      political: '<i style="--c:#2DD4BF"></i>Verified Admin-1 &amp; Zobas　<i style="--c:#F59E0B"></i>De Facto Split　<i style="--c:#38BDF8"></i>Treaty Arcs　<i style="--c:#F38F77"></i>Flags (z6.5+)',
+      military: '<i style="--c:#0EA5A4"></i>Verified boundaries (ERI=100% EDF)　<i style="--c:#EF4444"></i>Verified Kinetic　<i style="--c:#F59E0B"></i>Ghost Claim / GNSS',
+      political: '<i style="--c:#2DD4BF"></i>Verified Admin-1 &amp; Zobas　<i style="--c:#F59E0B"></i>Operational pockets　<i style="--c:#38BDF8"></i>Treaty Arcs　<i style="--c:#F38F77"></i>Flags (z6.5+)',
       sociological: '<i style="--c:#2DD4BF"></i>Flows　<i style="--c:#F59E0B"></i>Claims　<i style="--c:#0F766E"></i>Camps · SHELTER-72H　<i style="--c:#38BDF8"></i>Eastern / Central Med / Atlantic / Southern',
     };
     node.innerHTML = legends[S.dim] || (ok ? 'Live WebGL Atlas' : 'Reference Atlas');
@@ -1429,7 +1402,7 @@
   window.RSI_V2 = {
     LAYER_BINDINGS, state, acceptLedger, getActiveSet, isLayerVisible,
     installDeckLayers,
-    syncWebGLLayers,
+    buildPrecisionRingsGeoJSON, geodesicRingCoords, syncWebGLLayers,
     pickFeature,
     handleMapClick,
     provideMissingImage,
