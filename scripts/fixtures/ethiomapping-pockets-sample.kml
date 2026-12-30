@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Fixture Conflict Map</name>
+    <Folder>
+      <name>TPLF CONTROLLED</name>
+      <Placemark>
+        <name>OCT-10/26: TPLF-TDF Presence/ De facto control</name>
+        <description>Irregular pocket around Mekelle hinterland.</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                39.40,13.42,0 39.55,13.42,0 39.55,13.55,0 39.40,13.55,0 39.40,13.42,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>OCT-09/26: Named town placemark</name>
+        <description>Town-scale event near Mekelle.</description>
+        <Point>
+          <coordinates>39.47,13.50,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Eritrea</name>
+      <Placemark>
+        <name>Eritrea</name>
+        <description>Source polygon covering Asmara and surrounding zobas.</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                38.70,15.10,0 39.20,15.10,0 39.20,15.50,0 38.70,15.50,0 38.70,15.10,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>EVENTS SINCE THE ALLIANCE</name>
+      <Placemark>
+        <name>DEC-30/26: ENDF battalion camps near Adigrat</name>
+        <description>Troop location reported today.</description>
+        <Point>
+          <coordinates>39.46,14.28,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>DEC-29/26: IDP shelter opened near Shire</name>
+        <description>Shelter site reported yesterday.</description>
+        <Point>
+          <coordinates>38.28,14.10,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>OCT-01/26: Independent Somaliland control zone</name>
+        <description>Claim that would split ISO SOL from Somalia.</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                43.90,9.40,0 44.20,9.40,0 44.20,9.70,0 43.90,9.70,0 43.90,9.40,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>OCT-02/26: Contested zone near Hargeisa</name>
+        <description>Operational pocket inside Somalia.</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                43.95,9.48,0 44.15,9.48,0 44.15,9.65,0 43.95,9.65,0 43.95,9.48,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
