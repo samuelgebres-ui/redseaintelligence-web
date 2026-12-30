@@ -31,13 +31,21 @@ window.Orbital=(()=>{
     return res.json();
   };
   const ghost='single_source_unverified',badge='Attributed OSINT — Treat With Caution';
-  let pockets=[],leads=[],routes=[],revision=0,last='',map,popup;
+  let pockets=[],leads=[],geoLeads=[],liveLeads=[],routes=[],revision=0,last='',map,popup;
+  const normalizeLead=f=>{
+    const p=f.properties||{};
+    const headline=p.headline||p.name||p.summary||'Attributed OSINT lead';
+    return {...f,properties:{...p,headline,name:p.name||headline,as_of_utc:p.as_of_utc||p.observed_at||p.date,date:p.date||String(p.observed_at||p.as_of_utc||'').slice(0,10),counts_in_totals:p.counts_in_totals===true}};
+  };
+  const publishLeads=()=>{leads=geoLeads.concat(liveLeads).map(normalizeLead);revision++;H.paint()};
   for(const [file,assign] of [
-    ['geo/attributed-pockets',f=>pockets=f],['geo/osint-leads',f=>leads=f],
+    ['geo/attributed-pockets',f=>pockets=f],
     ['corridors/documented-airlift',f=>routes=f]
   ])read('data/v1/'+file+'.geojson').then(d=>{
     assign(d.features);revision++;H.paint();
   }).catch(()=>{$('status').append(file+' unavailable ')});
+  read('data/v1/geo/osint-leads.geojson').then(d=>{geoLeads=d.features||[];publishLeads()}).catch(()=>{$('status').append('geo/osint-leads unavailable ')});
+  read('data/v1/live/osint-leads.geojson').then(d=>{liveLeads=d.features||[];publishLeads()}).catch(()=>{liveLeads=[];publishLeads()});
   window.addEventListener('rsi:telemetry',()=>{revision++;H.paint()});
   const dash={'line-color':'#F59E0B','line-width':2,'line-opacity':.45,'line-dasharray':[4,3]};
   function install(m){

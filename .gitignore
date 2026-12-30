@@ -185,6 +185,9 @@ pipeline/raw_cache/
 pipeline/*.tmp
 *.log
 
+# Local morning media pipeline (untracked; never commit)
+local-media-pipeline/
+
 # Local handoff PDF (transcribed cleanly to docs/MASTER_SPEC.md)
 Red Sea Intelligence Mark-Down.pdf
 
