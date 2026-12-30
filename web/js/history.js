@@ -8,14 +8,14 @@ window.RSIHistory=(()=>{
   let focus=military()&&params.get('focus')==='strikes',weapon='',latest='',ged=null,areas={},previous='',serial=0,installed;
   const title='Strikes Analytics',focused=()=>military()&&focus;
   const windows={'24h':'24H','7d':'7D','30d':'30D','90d':'90D',all:'All-Time'};
-  let win=Object.keys(windows).includes(params.get('win'))?params.get('win'):'30d';
+  let win=Object.keys(windows).includes(params.get('win'))?params.get('win'):end?'24h':'30d';
   function bounds(){
     const until=end||iso(Date.now()),days=win==='24h'?1:parseInt(win,10);
-    return {until,since:start||(win==='all'?'':iso(Date.parse(until)-days*day))};
+    return {until,since:start||(win==='all'?'':iso(Date.parse(until)-(days-1)*day))};
   }
   const key=()=>[win,end||iso(Date.now()),start,focus,weapon,serial].join('/');
   let range=bounds();
-  const overlaps=a=>typeof a==='string'&&a.slice(0,10)<=range.until&&a.slice(0,10)>=range.since;
+  const overlaps=(a,b)=>typeof a==='string'&&a.slice(0,10)<=range.until&&String(b||a).slice(0,10)>=range.since;
   const weapons=['UCAV / Drone','Airstrike','Artillery / Missile','Loitering Munition','Air / UAV unspecified'];
   function classify(e){
     const k=e.kinetic_type;
@@ -59,7 +59,7 @@ window.RSIHistory=(()=>{
     if(focused()){T.panel(title);return}
     focus=true;V.state.milFilter='all';apply();T.panel(title,true);
   };
-  $('latestDay').onclick=()=>{start=end='';apply()};
+  $('latestDay').onclick=()=>{start=end='';win='30d';apply()};
   $('fromDay').onchange=e=>{
     start=valid(e.target.value)?e.target.value:'';
     if(start&&!end)end=last;
@@ -74,13 +74,13 @@ window.RSIHistory=(()=>{
     cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>setDate(date));
   };
   function selectedGED(){
-    return (ged||[]).filter(r=>overlaps(r.start,r.end)&&T.scoped({xy:r.xy,iso:r.iso,status:'external_dataset'}));
+    return (ged||[]).filter(r=>(!r.candidate||V.state.showCaution)&&overlaps(r.start,r.end)&&T.scoped({xy:r.xy,iso:r.iso,status:'external_dataset'}));
   }
   const totals=rows=>rows.filter(r=>!r.candidate).length.toLocaleString('en-US')+' GED · '+rows.filter(r=>r.candidate).length.toLocaleString('en-US')+' provisional';
   const source='<a href="https://ucdp.uu.se/downloads/">Uppsala Conflict Data Program (UCDP)</a> · GED 26.1, 2019–2025 · Candidate releases through October 2026.';
   T.panels['UCDP history']=node=>{
     node.innerHTML=`<p>${source}</p><p>${ged?totals(selectedGED()):'History unavailable'} in this theater and date window.</p>
-    <p>Choose a date or range in All Military to see historical points. Diamond markers show historical violence. Select a marker to check whether the entry is provisional. Dates use UTC event starts. Verified only hides external records.</p>
+    <p>Choose a date or range in All Military to see historical points. Diamond markers show historical violence. Select a marker to check whether the entry is provisional. Dates use UTC. Enable Ghost to include provisional records.</p>
     <p>Location precision varies. A point inside a current district does not establish historical control or the weapon used.</p>
     <a href="/data/v1/events/ucdp-horn-backbone.json" download>Download regional JSON ↗</a>`;
   };
@@ -125,8 +125,8 @@ window.RSIHistory=(()=>{
     $('modes').hidden=!military();
     $('normal').setAttribute('aria-pressed',!focused());
     $('strikeMode').setAttribute('aria-pressed',focused());
-    $('latestDay').textContent=end?'Live':'Live · latest';
-    $('latestDay').setAttribute('aria-pressed',!end);
+    $('latestDay').textContent='Live';
+    $('latestDay').setAttribute('aria-pressed',!end&&win==='30d');
     $('fromDay').value=start;$('toDay').value=end||last;
     $('snapshot').value=(Date.parse(end||last)-Date.parse(first))/day;
     $('snapshot').setAttribute('aria-valuetext',end||'Live · today UTC');
@@ -134,7 +134,8 @@ window.RSIHistory=(()=>{
     if(installed&&installed===H.getMap()){
       const ledger=V.state.cache['events.geojson'];
       if(ledger)installed.getSource('src-events')?.setData(fc(ledger.features.filter(f=>include(f.properties)).map(f=>({...f,properties:RSILive.ranked(f.properties)}))));
-      const rows=end&&military()&&!focus?selectedGED():[];
+      if(ledger)installed.getSource('src-precision-rings')?.setData(V.buildPrecisionRingsGeoJSON(fc(ledger.features.filter(f=>include(f.properties)))));
+      const rows=(end||win==='all'||win==='90d')&&military()&&!focus?selectedGED():[];
       installed.getSource('ged-points')?.setData(fc(rows.map(r=>point(r.xy,r))));
       installed.getSource('strike-points')?.setData(fc(focused()?strikes().map(e=>point([e.lon,e.lat],{...e,sub_type:RSILive.subtype(e)})):[]));
     }
@@ -217,5 +218,5 @@ window.RSIHistory=(()=>{
     if(focus){H.toggle(false);T.panel(title,true)}
     sync();H.render();
   });
-  write();return {bounds,dated:()=>!!end,install,inspect,overlaps,sync,include,focused,key,refresh};
+  write();return {selectedGED,bounds,dated:()=>!!end||win==='all'||win==='90d',install,inspect,overlaps,sync,include,focused,key,refresh};
 })();

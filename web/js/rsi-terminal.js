@@ -6,7 +6,7 @@ window.Terminal=(()=>{
   const main=document.querySelector('main'), stage=$('stage');
   const buttons=(key,items)=>items.map((t,i)=>`<button data-${key}="${i}">${t}</button>`).join('');
   main.insertAdjacentHTML('beforebegin',`<div class="rail" id="ops"><b id="utc"></b><span id="metrics"></span></div>
-    <div class="rail" id="workbar"><div>${buttons('view',['Globe / Map','Graph','Timeline','Table'])}</div>
+    <div class="rail" id="workbar"><div>${buttons('view',['Atlas','Graph','Timeline','Table'])}</div>
     <div>${buttons('projection',['3D Globe','2D Flat'])}</div><div>${buttons('base',['Map','Sat','Topo'])}</div>
     <div><button id="draw">Measure</button><button id="assistant" aria-keyshortcuts="Shift+A">Assistant</button><button id="alerts">Alerts</button></div></div>`);
   $('ops').append($('pulse'));
@@ -38,7 +38,7 @@ window.Terminal=(()=>{
   function project(m){
     if(!m||m!==map()||!m.getSource('terrarium-dem')) return;
     const orbital=globe&&m.getZoom()<5.5;
-    const terrain=!orbital&&(m.getPitch()>0||m.getZoom()>=5.5);
+    const terrain=globe&&!orbital&&(m.getPitch()>0||m.getZoom()>=5.5);
     if(!terrain&&m.getTerrain())m.setTerrain(null);
     const type=orbital?'globe':'mercator';
     if(m.getProjection()?.type!==type)m.setProjection({type});
@@ -68,7 +68,7 @@ window.Terminal=(()=>{
       show(0);globe=d.projection==='0';
       const m=map();
       if(!globe)m?.easeTo({pitch:0,bearing:0});
-      else if(m?.getZoom()>=5.5)m.easeTo({zoom:2.6,pitch:0});
+      else if(m?.getZoom()>=5.5)m.easeTo({zoom:1.7,pitch:0});
       project(m);
     }
     if(d.base!=null){
@@ -90,7 +90,7 @@ window.Terminal=(()=>{
   }
   function accept(f){
     const p=f.properties;
-    return inside(...f.geometry.coordinates)&&(!filters.activeBlocs.size||members().has(p.country_iso))&&(filters.showCaution||p.status===verified||p.corroboration_status===verified);
+    return inside(...f.geometry.coordinates)&&(!filters.activeBlocs.size||members().has(p.country_iso))&&(filters.showCaution||p.status===verified||p.corroboration_status===verified||p.corroboration_status==='historical_ged');
   }
   function graphScope(){
     const countries=new Set();
@@ -134,7 +134,7 @@ window.Terminal=(()=>{
     return chronological(list);
   }
   function scoped(r){
-    return (!r.xy||inside(...r.xy))&&(!filters.activeBlocs.size||members().has(r.iso))&&(filters.showCaution||r.status===verified);
+    return (!r.xy||inside(...r.xy))&&(!filters.activeBlocs.size||members().has(r.iso))&&(filters.showCaution||r.status===verified||r.status==='external_dataset');
   }
   function dimension(r,all=false){
     if(!all&&window.RSIHistory?.focused())return r.id.startsWith('RSI-')&&r.kind!=='Wire';

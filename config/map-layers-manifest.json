@@ -1,0 +1,660 @@
+{
+  "version": "5.8",
+  "updated_utc": "2026-12-18T22:00:00Z",
+  "red_sea_theater_7": [
+    "EGY",
+    "SDN",
+    "ERI",
+    "DJI",
+    "SOM",
+    "YEM",
+    "SAU"
+  ],
+  "one_somalia_iso": "SOM",
+  "zoom_tiers": {
+    "macro": [
+      2.0,
+      4.5
+    ],
+    "operational": [
+      4.5,
+      6.5
+    ],
+    "tactical": [
+      6.5,
+      8.5
+    ],
+    "site_precision": [
+      8.5,
+      13.0
+    ]
+  },
+  "blocs": [
+    {
+      "id": "imec",
+      "label": "IMEC Corridor",
+      "color": "#38BDF8",
+      "members": [
+        "IND",
+        "ARE",
+        "SAU",
+        "JOR",
+        "ISR",
+        "GRC",
+        "ITA",
+        "FRA",
+        "DEU"
+      ]
+    },
+    {
+      "id": "abraham",
+      "label": "Abraham Accords",
+      "color": "#60A5FA",
+      "members": [
+        "ISR",
+        "ARE",
+        "BHR",
+        "MAR",
+        "SDN"
+      ]
+    },
+    {
+      "id": "hexagon",
+      "label": "Hexagon Alignment",
+      "color": "#A78BFA",
+      "members": [
+        "EGY",
+        "SAU",
+        "ARE",
+        "JOR",
+        "GRC",
+        "CYP"
+      ]
+    },
+    {
+      "id": "mecca_rsc",
+      "label": "Mecca / Red Sea Council",
+      "color": "#F59E0B",
+      "members": [
+        "SAU",
+        "EGY",
+        "SDN",
+        "DJI",
+        "SOM",
+        "YEM",
+        "ERI",
+        "JOR"
+      ]
+    },
+    {
+      "id": "axis_res",
+      "label": "Axis of Resistance",
+      "color": "#EF4444",
+      "members": [
+        "IRN",
+        "SYR",
+        "LBN",
+        "YEM",
+        "IRQ"
+      ]
+    },
+    {
+      "id": "igad",
+      "label": "IGAD",
+      "color": "#14B8A6",
+      "members": [
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "SOM",
+        "SSD",
+        "SDN",
+        "UGA"
+      ]
+    },
+    {
+      "id": "eac",
+      "label": "EAC",
+      "color": "#3B82F6",
+      "members": [
+        "KEN",
+        "UGA",
+        "TZA",
+        "RWA",
+        "BDI",
+        "SSD",
+        "COD",
+        "SOM"
+      ]
+    },
+    {
+      "id": "arab_league",
+      "label": "Arab League",
+      "color": "#10B981",
+      "members": [
+        "EGY",
+        "SDN",
+        "DJI",
+        "SOM",
+        "YEM",
+        "SAU",
+        "LBY",
+        "DZA",
+        "TUN",
+        "MAR",
+        "MRT",
+        "LBN",
+        "SYR",
+        "PSE",
+        "JOR",
+        "ARE",
+        "QAT",
+        "OMN",
+        "IRQ",
+        "KWT",
+        "BHR"
+      ]
+    },
+    {
+      "id": "gcc",
+      "label": "GCC",
+      "color": "#FFBD62",
+      "members": [
+        "SAU",
+        "ARE",
+        "QAT",
+        "OMN",
+        "KWT",
+        "BHR"
+      ]
+    },
+    {
+      "id": "aes",
+      "label": "AES (Sahel)",
+      "color": "#D97706",
+      "members": [
+        "MLI",
+        "BFA",
+        "NER"
+      ]
+    },
+    {
+      "id": "au_susp",
+      "label": "AU Suspended",
+      "color": "#8C3242",
+      "members": [
+        "SDN",
+        "MLI",
+        "BFA",
+        "NER"
+      ]
+    },
+    {
+      "id": "nile_basin",
+      "label": "Nile Basin",
+      "color": "#0EA5E9",
+      "members": [
+        "EGY",
+        "SDN",
+        "SSD",
+        "ETH",
+        "UGA",
+        "KEN",
+        "TZA",
+        "RWA",
+        "BDI",
+        "COD",
+        "ERI"
+      ]
+    },
+    {
+      "id": "comesa",
+      "label": "COMESA",
+      "color": "#22C55E",
+      "members": [
+        "EGY",
+        "SDN",
+        "ERI",
+        "DJI",
+        "ETH",
+        "SOM",
+        "KEN",
+        "UGA",
+        "RWA",
+        "BDI",
+        "COD",
+        "LBY",
+        "TUN"
+      ]
+    },
+    {
+      "id": "censad",
+      "label": "CEN-SAD",
+      "color": "#EAB308",
+      "members": [
+        "EGY",
+        "SDN",
+        "ERI",
+        "DJI",
+        "SOM",
+        "LBY",
+        "TUN",
+        "MAR",
+        "MRT",
+        "MLI",
+        "NER",
+        "BFA",
+        "TCD",
+        "CAF",
+        "KEN"
+      ]
+    },
+    {
+      "id": "oic",
+      "label": "OIC",
+      "color": "#2DD4BF",
+      "members": [
+        "EGY",
+        "SDN",
+        "DJI",
+        "SOM",
+        "YEM",
+        "SAU",
+        "LBY",
+        "DZA",
+        "TUN",
+        "MAR",
+        "MRT",
+        "MLI",
+        "NER",
+        "BFA",
+        "TCD",
+        "UGA",
+        "LBN",
+        "SYR",
+        "PSE",
+        "JOR",
+        "ARE",
+        "QAT",
+        "OMN",
+        "KWT",
+        "BHR",
+        "IRQ",
+        "IRN"
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "vessels",
+      "dim": "military",
+      "group": "Telemetry",
+      "label": "Ship Tracker",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "live/ships-live.geojson",
+      "default_on": true
+    },
+    {
+      "id": "vessels",
+      "dim": "economic",
+      "group": "Telemetry",
+      "label": "Ship Tracker",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "live/ships-live.geojson",
+      "default_on": true
+    },
+    {
+      "id": "flights",
+      "dim": "sociological",
+      "group": "Telemetry",
+      "label": "Live Flights",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "live/flights-live.geojson",
+      "default_on": true
+    },
+    {
+      "id": "flights",
+      "dim": "military",
+      "group": "Telemetry",
+      "label": "Live Flights",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "live/flights-live.geojson",
+      "default_on": true
+    },
+    {
+      "id": "flights",
+      "dim": "economic",
+      "group": "Telemetry",
+      "label": "Live Flights",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "live/flights-live.geojson",
+      "default_on": true
+    },
+    {
+      "id": "lanes",
+      "dim": "economic",
+      "group": "Maritime & Chokepoints",
+      "label": "Shipping Lanes & TSS",
+      "color": "#38BDF8",
+      "minzoom": 2.0,
+      "path": "corridors/lanes.geojson",
+      "default_on": true
+    },
+    {
+      "id": "straits",
+      "dim": "economic",
+      "group": "Maritime & Chokepoints",
+      "label": "Chokepoints (Suez & Bab el-Mandeb)",
+      "color": "#46DCFF",
+      "minzoom": 2.0,
+      "path": "geo/straits.geojson",
+      "default_on": true
+    },
+    {
+      "id": "dark-zones",
+      "dim": "economic",
+      "group": "Maritime & Chokepoints",
+      "label": "AIS Signal-Loss Corridors",
+      "color": "#F59E0B",
+      "minzoom": 2.5,
+      "path": "geo/maritime-dark-zones.geojson",
+      "default_on": true
+    },
+    {
+      "id": "ports-9",
+      "dim": "economic",
+      "group": "Maritime & Chokepoints",
+      "label": "9 Monitored Littoral Ports",
+      "color": "#38BDF8",
+      "minzoom": 3.2,
+      "path": "inline:ports",
+      "default_on": true
+    },
+    {
+      "id": "subsea-cables",
+      "dim": "economic",
+      "group": "Energy & Subsea Fiber",
+      "label": "TeleGeography Subsea Cables",
+      "color": "#06B6D4",
+      "minzoom": 2.0,
+      "path": "geo/subsea-cables.geojson",
+      "default_on": true
+    },
+    {
+      "id": "cable-landings",
+      "dim": "economic",
+      "group": "Energy & Subsea Fiber",
+      "label": "Cable Landing Stations",
+      "color": "#67E8F9",
+      "minzoom": 2.0,
+      "path": "geo/cable-landings.geojson",
+      "default_on": true
+    },
+    {
+      "id": "oil",
+      "dim": "economic",
+      "group": "Energy & Subsea Fiber",
+      "label": "Crude Oil Pipelines",
+      "color": "#F59E0B",
+      "minzoom": 2.5,
+      "path": "geo/oil.geojson",
+      "default_on": true
+    },
+    {
+      "id": "gas",
+      "dim": "economic",
+      "group": "Energy & Subsea Fiber",
+      "label": "Natural Gas Pipelines",
+      "color": "#A78BFA",
+      "minzoom": 2.5,
+      "path": "geo/gas.geojson",
+      "default_on": true
+    },
+    {
+      "id": "regional-rail",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Primary SGR & Freight Railways",
+      "color": "#F4EDE2",
+      "minzoom": 3.0,
+      "path": "geo/regional-rail.geojson",
+      "default_on": true
+    },
+    {
+      "id": "arteries",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Trunk Freight Highways",
+      "color": "#93B9E4",
+      "minzoom": 3.5,
+      "path": "geo/arteries.geojson",
+      "default_on": true
+    },
+    {
+      "id": "connectors",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Secondary & Saharan Roads",
+      "color": "#6386AA",
+      "minzoom": 5.8,
+      "path": "geo/connectors.geojson",
+      "default_on": true
+    },
+    {
+      "id": "hinterland-links",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Hinterland Port Dependencies",
+      "color": "#A78BFA",
+      "minzoom": 3.2,
+      "path": "geo/hinterland-links.geojson",
+      "default_on": true
+    },
+    {
+      "id": "econ-nodes",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Dry Ports, Crossings, Refineries, Desal & Secondary Ports",
+      "color": "#F38F77",
+      "minzoom": 2.5,
+      "path": "geo/econ-nodes.geojson",
+      "default_on": true
+    },
+    {
+      "id": "nile",
+      "dim": "economic",
+      "group": "Overland Corridors & Nodes",
+      "label": "Nile Basin & River Freight",
+      "color": "#379BCC",
+      "minzoom": 3.0,
+      "path": "geo/nile.geojson",
+      "default_on": true
+    },
+    {
+      "id": "military-control",
+      "dim": "military",
+      "group": "Territorial & Faction Control",
+      "label": "Admin-1 & operational control (45 states)",
+      "color": "#0EA5A4",
+      "minzoom": 2.0,
+      "path": "geo/military-control.geojson",
+      "default_on": true
+    },
+    {
+      "id": "events-kinetic",
+      "dim": "military",
+      "group": "Kinetic Ledger & Precision",
+      "label": "Verified & Ghost Kinetic Events",
+      "color": "#EF4444",
+      "minzoom": 2.0,
+      "path": "events.geojson",
+      "default_on": true
+    },
+    {
+      "id": "precision-rings",
+      "dim": "military",
+      "group": "Kinetic Ledger & Precision",
+      "label": "Geodesic Uncertainty Rings",
+      "color": "#F59E0B",
+      "minzoom": 5.0,
+      "path": "inline:rings",
+      "default_on": true
+    },
+    {
+      "id": "orbat-bases",
+      "dim": "military",
+      "group": "Air, Naval & EW Telemetry",
+      "label": "ORBAT Air & Naval Bases",
+      "color": "#38BDF8",
+      "minzoom": 4.5,
+      "path": "geo/orbat-bases.geojson",
+      "default_on": true
+    },
+    {
+      "id": "adsb-arcs",
+      "dim": "military",
+      "group": "Air, Naval & EW Telemetry",
+      "label": "Documented / Attributed Airlift Arcs",
+      "color": "#2DD4BF",
+      "minzoom": 2,
+      "path": "corridors/arcs.geojson",
+      "default_on": true
+    },
+    {
+      "id": "gnss-jamming",
+      "dim": "military",
+      "group": "Air, Naval & EW Telemetry",
+      "label": "JMIC GNSS / AIS Jamming Envelopes",
+      "color": "#F59E0B",
+      "minzoom": 3.5,
+      "path": "geo/gnss-jamming.geojson",
+      "default_on": true
+    },
+    {
+      "id": "firms",
+      "dim": "military",
+      "group": "Air, Naval & EW Telemetry",
+      "label": "NASA FIRMS Thermal Watch",
+      "color": "#FB923C",
+      "minzoom": 2.0,
+      "path": "geo/firms.geojson",
+      "default_on": false
+    },
+    {
+      "id": "admin1",
+      "dim": "political",
+      "group": "Boundaries & Control Polarity",
+      "label": "Verified Admin-1 Boundaries & Zobas",
+      "color": "#93BCD4",
+      "minzoom": 3.2,
+      "path": "geo/admin1-substate-horn.geojson",
+      "default_on": true
+    },
+    {
+      "id": "control-defacto",
+      "dim": "political",
+      "group": "Boundaries & Control Polarity",
+      "label": "Operational pockets",
+      "color": "#F59E0B",
+      "minzoom": 2.5,
+      "path": "geo/control-defacto.geojson",
+      "default_on": true
+    },
+    {
+      "id": "treaty-arcs",
+      "dim": "political",
+      "group": "Diplomacy, Pacts & Governance",
+      "label": "Bilateral Treaties, Pacts & Port Leases",
+      "color": "#38BDF8",
+      "minzoom": 5.5,
+      "path": "geo/treaty-arcs.geojson",
+      "default_on": true
+    },
+    {
+      "id": "political-pins",
+      "dim": "political",
+      "group": "Diplomacy, Pacts & Governance",
+      "label": "Capitals, Sovereign Flags & Contested Zones",
+      "color": "#F38F77",
+      "minzoom": 3.5,
+      "path": "geo/political-pins.geojson",
+      "default_on": true
+    },
+    {
+      "id": "human-terrain",
+      "dim": "sociological",
+      "group": "Human-Terrain Choropleth",
+      "label": "UNHCR / World Bank / HDI / IPC / GeoEPR",
+      "color": "#2DD4BF",
+      "minzoom": 2.0,
+      "path": "geo/human-terrain.geojson",
+      "default_on": true
+    },
+    {
+      "id": "sociological-refugees",
+      "dim": "sociological",
+      "group": "Displacement & Camps",
+      "label": "UNHCR Refugee Flow Arcs & Camp Clusters",
+      "color": "#14B8A6",
+      "minzoom": 2.0,
+      "path": "geo/sociological-refugees.geojson",
+      "default_on": true
+    },
+    {
+      "id": "cities",
+      "dim": "sociological",
+      "group": "Urban & Admin Context",
+      "label": "Urban Population Centers",
+      "color": "#E6C7A7",
+      "minzoom": 4.8,
+      "path": "geo/cities.geojson",
+      "default_on": true
+    },
+    {
+      "id": "admin1-soc",
+      "dim": "sociological",
+      "group": "Urban & Admin Context",
+      "label": "Sub-National Admin-1 Outlines",
+      "color": "#64748B",
+      "minzoom": 4.5,
+      "path": "geo/admin1-substate-horn.geojson",
+      "default_on": true
+    },
+    {
+      "id": "military-corridors",
+      "dim": "military",
+      "group": "Terrain",
+      "label": "Strategic Military & Terrain-Constrained Corridors",
+      "color": "#F59E0B",
+      "minzoom": 2,
+      "path": "geo/military-corridors.geojson",
+      "default_on": true
+    },
+    {
+      "id": "priority-subunits",
+      "dim": "political",
+      "group": "Boundaries",
+      "label": "Admin-2/3 Sub-Districts (8 Priority States)",
+      "color": "#2DD4BF",
+      "minzoom": 6,
+      "path": "geo/priority-subunits.geojson",
+      "default_on": true
+    },
+    {
+      "id": "sociological-corridors",
+      "dim": "sociological",
+      "group": "Mobility",
+      "label": "Maritime & Overland Displacement Corridors",
+      "color": "#38BDF8",
+      "minzoom": 2,
+      "path": "geo/sociological-corridors.geojson",
+      "default_on": true
+    }
+  ]
+}

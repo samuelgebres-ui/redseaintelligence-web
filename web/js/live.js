@@ -35,6 +35,13 @@ window.RSILive = (() => {
         const res = await fetch(url+file+'?t='+Date.now(),{cache:'no-store',credentials:'omit',signal:abort.signal});
         if (!res.ok) continue;
         const obj = await res.json();
+        for(const p of obj.items||obj.features?.map(f=>f.properties)||[]){
+          if(!/CAMEO 190/i.test([p.title,p.name,p.headline,p.detail].join(' ')))continue;
+          const title='Reported violence near '+(p.location_name||p.country_iso||'an approximate location');
+          p.title=p.name=p.headline=title;
+          p.detail='Automated news signal. Location approximate. Actor and weapon unconfirmed.';
+          p.counts_in_totals=false;
+        }
         const valid=file===files[5]?Array.isArray(obj.marine)&&Array.isArray(obj.airfields):
           [files[3],files[6]].includes(file)?Array.isArray(obj.items):obj.type==='FeatureCollection'&&Array.isArray(obj.features);
         if(valid){
@@ -110,10 +117,10 @@ window.RSILive = (() => {
   }
   function tint() {
     const a=opacity/100, b=Math.min(.18,a*.72);
-    for(const id of ['woreda-fill','priority-fill'])if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',Math.min(.2,a));
+    for(const id of ['woreda-fill','priority-fill'])if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',0);
     for (const id of fills) {
       const value=id.includes('hatch')?b*.35:id.includes('defacto')?b*.65:/gnss|dark-zone/.test(id)?b:a;
-      map.setPaintProperty(id,'fill-opacity',value);
+      map.setPaintProperty(id,'fill-opacity',/control/.test(id)?.22:value);
     }
   }
   function dock() {
@@ -159,7 +166,7 @@ window.RSILive = (() => {
   const order=['coalesce',['get','recency_rank'],0];
   const weight=(a,b,c,d)=>['step',['coalesce',['get','age_days'],0],a,4,b,15,c,31,d];
   const size=n=>['*',n,weight(1.15,.95,.80,.65)];
-  const solid=weight(1,.85,.60,.40),ghost=weight(.70,.55,.45,.40);
+  const solid=weight(1,.85,.60,.40),ghost=.45;
   const tacticalPaint={'icon-opacity':['case',['==',['get','corroboration_status'],verified],solid,ghost]};
   const tacticalLayout={'icon-image':icon,'symbol-sort-key':order,'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],2,size(.76),6,size(1)]};
   function regionalHistory(features,active){
@@ -209,7 +216,7 @@ window.RSILive = (() => {
       'icon-image':['get','sprite'],'icon-size':['interpolate',['linear'],['zoom'],2.5,.55,8,.95],
       'icon-rotate':['coalesce',['get',i===1?'track':'heading'],['get',i===1?'heading':'course'],0],
       'icon-rotation-alignment':'map','icon-pitch-alignment':'viewport','icon-allow-overlap':true
-    },paint:i===2?{'icon-opacity':['case',['in',['get','status'],['literal',['authenticated_claim_uncorroborated','single_source_unverified']]],.55,1]}:{}}));
+    },paint:i===2?{'icon-opacity':['case',['in',['get','status'],['literal',['authenticated_claim_uncorroborated','single_source_unverified']]],.45,1]}:{}}));
     for(const id of ['live-signals','lyr-events-verified','lyr-events-ghost','lyr-refugee-camps'])m.moveLayer(id);
     key='';
   }

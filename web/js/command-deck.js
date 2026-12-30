@@ -3,7 +3,7 @@
   const phone = matchMedia('(max-width:600px)');
   const choices = [...document.querySelectorAll('#theater option,#bm option')];
   const names = choices.map(i => i.textContent);
-  const brief = ['Red Sea', 'Nile Valley', 'Horn of Africa', 'Arabian Peninsula', 'Eastern Med', 'North Africa', '43 Macro', 'Obsidian', 'Satellite', 'Terrain', 'Harbor paper'];
+  const brief = ['Red Sea', 'Nile Valley', 'Horn of Africa', 'Arabian Peninsula', 'Eastern Med', 'North Africa', '45 Macro', 'Obsidian', 'Satellite', 'Terrain', 'Harbor paper'];
   function optionLabels() {
     choices.forEach((item, i) => {
       item.setAttribute('aria-label', names[i]);
@@ -19,7 +19,7 @@
   const el = x => document.getElementById(x);
   const D = window.RSI;
   const { actors, ports, land, theaters: ts, corridors: cs } = D;
-  ts.push({id:'macro39',label:'43-Country Macro',bbox:[-18,-12,78,43],default_dim:'military'});
+  ts.push({id:'macro39',label:'45-Country Macro',bbox:[-18,-12,78,43],default_dim:'military'});
   const { web, root } = document.body.dataset;
   const pane = el('pane'), sheet = el('inspector'), stage = el('stage'), bg = el('fallback'), marks = el('marks'), box = el('dialog'), modal = el('modal');
 
@@ -176,6 +176,8 @@
     if (touched) {
       [lon, lat, zoom] = a;
       if (Number.isFinite(a[3])) pitch = clip(a[3], 0, 55);
+    } else if (!q.has('r') && !document.body.classList.contains('embed')) {
+      lon=39;lat=16;zoom=Math.log2(Math.min(innerHeight*.72,innerWidth*.90)*Math.PI/512);pitch=0;touched=true;
     } else {
       fit();
     }
@@ -222,7 +224,7 @@
   function move(ease = false) {
     lon = clip(lon, -180, 180);
     lat = clip(lat, -80, 80);
-    zoom = clip(zoom, 1.8, 13);
+    zoom = clip(zoom, 0.4, 13);
     if (map) {
       if (ease) map.easeTo({ center: [lon, lat], zoom, pitch, duration: 420 });
       else map.jumpTo({ center: [lon, lat], zoom, pitch });
@@ -290,6 +292,7 @@
       if (window.RSI_V2?.syncWebGLLayers) {
         window.RSI_V2.syncWebGLLayers(map, S, highlightedHinterlandIso);
         window.RSI59?.sync(map);
+        window.Orbital?.sync(map);
       }
     }
 
@@ -461,7 +464,7 @@
         center: [lon, lat],
         zoom,
         pitch,
-        minZoom: 1.8,
+        minZoom: 0.4,
         maxZoom: 13,
         maxPitch: 55,
         attributionControl: false,
@@ -492,6 +495,8 @@
 
       m.on('style.load', async () => {
         if (m !== map) return;
+        m.setProjection({type:'globe'});
+        m.setSky({'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]});
         registerDeckIcons(m);
         if(tab==='overview'&&S.dim==='military')render();
         await mergeHarborSprites(m);
@@ -547,6 +552,7 @@
       m.on('click', e => {
         if (!mapReady || !window.RSI_V2?.handleMapClick) return;
         if(window.RSIDraw?.click(e.lngLat)) return;
+        if(window.Orbital?.inspect(m,e))return;
         if(window.RSI59?.inspect(m,e.point)) return;
         if(RSILive.inspect(m,e,esc)||window.RSIHistory?.inspect(m,e)) return;
         const handled = window.RSI_V2.handleMapClick(m, e, S, {
@@ -593,9 +599,9 @@
   function actorView() {
     const a = findA(S.actor);
     if (!a) {
-      return `<input type="search" id="actorFilterInput" placeholder="Filter 64 actors by name or ISO…" aria-label="Filter actors"><div class="list" id="actorDirList">${actors.map(x => row('a:' + x.slug, x.name, `${x.iso} · ${x.aka || x.slug}`)).join('')}</div>`;
+      return `<input type="search" id="actorFilterInput" placeholder="Filter actors by name or ISO…" aria-label="Filter actors"><div class="list" id="actorDirList">${actors.map(x => row('a:' + x.slug, x.name, `${x.iso} · ${x.aka || x.slug}`)).join('')}</div>`;
     }
-    return `<button type="button" data-tab="actors">← All 64 actors</button><div class="eyebrow">${esc(a.iso)} / ${esc(a.slug)}</div><h2>${esc(a.name)}</h2><p>${esc(a.note)}</p><div class="chart"><div class="row"><span>Allies: <strong>${a.allies.length}</strong></span><span>Rivals: <strong>${a.rivals.length}</strong></span></div><p class="small">Verify dated operational command separately from political statements.</p></div><p><a href="${root}actors/${esc(a.slug)}/index.html">Open full zero-JS dossier ↗</a></p>`;
+    return `<button type="button" data-tab="actors">← All actors</button><div class="eyebrow">${esc(a.iso)} / ${esc(a.slug)}</div><h2>${esc(a.name)}</h2><p>${esc(a.note)}</p><div class="chart"><div class="row"><span>Allies: <strong>${a.allies.length}</strong></span><span>Rivals: <strong>${a.rivals.length}</strong></span></div><p class="small">Verify dated operational command separately from political statements.</p></div><p><a href="${root}actors/${esc(a.slug)}/index.html">Open full zero-JS dossier ↗</a></p>`;
   }
 
   function corridorsView() {
@@ -767,7 +773,7 @@
       ...evs.map(o => ['e:' + o.record_id, o.summary, `${o.event_date_utc} · ${o.country_iso} · ${o.corroboration_status}`]),
     ];
     el('dt').textContent = 'Search Command Deck';
-    modal.innerHTML = '<input aria-label="Search" type="search" id="q" placeholder="Search ports, 64 actors, 25 corridors, or event IDs…"><p role="status" id="hits" class="mono"></p><div id="results" class="list"></div>';
+    modal.innerHTML = '<input aria-label="Search" type="search" id="q" placeholder="Search ports, actors, 25 corridors, or event IDs…"><p role="status" id="hits" class="mono"></p><div id="results" class="list"></div>';
     box.showModal();
     const q = el('q');
     q.oninput = () => {
@@ -784,7 +790,7 @@
   function showLatestEventsModal() {
     const evs = (window.RSI_V2?.getAllEvents?.() || []).slice().sort((a, b) => b.event_date_utc.localeCompare(a.event_date_utc));
     el('dt').textContent = 'Verified & Quarantined Event Feed';
-    modal.innerHTML = `<p class="small">Solid markers = <code>verified_multi_source</code> (&ge;2 independent origins). Ghost 55% dashed amber = uncorroborated claims.</p><div class="list">${evs.map(e => row('e:' + e.record_id, e.summary, `${e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status}`)).join('')}</div>`;
+    modal.innerHTML = `<p class="small">Solid markers = <code>verified_multi_source</code> (&ge;2 independent origins). Ghost 45% dashed amber = uncorroborated claims.</p><div class="list">${evs.map(e => row('e:' + e.record_id, e.summary, `${e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status}`)).join('')}</div>`;
     for(const item of RSILive.wire()) {
       const label=esc(item.title||item.summary);
       modal.insertAdjacentHTML('beforeend',item.url?.startsWith('https://')?
@@ -894,7 +900,7 @@
   function init() {
     parse();
     if (!location.hash.includes('bm=')) syncSurface();
-    sheet.hidden = !S.actor && !S.id && (document.body.classList.contains('embed') || matchMedia('(max-width:1023px)').matches);
+    sheet.hidden = !S.actor && !S.id;
     el('open').hidden = !sheet.hidden;
     render();
     basemap();
