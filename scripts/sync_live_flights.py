@@ -5,7 +5,97 @@ Classifies tracks cleanly into Military, Economic (Cargo/Commercial), and Sociol
 Deduplicates by ICAO24 hex; preserves recent flight trails.
 """
 from live_common import *
+import http.client
 import re
+import socket
+import ssl
+import sys
+from urllib.parse import urlparse
+
+SCRIPT_BUDGET_S = 60
+SCRIPT_STARTED = time.monotonic()
+ADSB_BLOCK = None  # 'timeout' or '429'
+
+def remaining_budget():
+    return SCRIPT_BUDGET_S - (time.monotonic() - SCRIPT_STARTED)
+
+def fetch(url, key=None):
+    """Outbound GET with a 5s connect / 10s read cap, bounded by the 60s script budget."""
+    global ADSB_BLOCK
+    if os.getenv('RSI_OFFLINE') or (key and not os.getenv(key)):
+        return {}
+    left = remaining_budget()
+    host = url.split('/')[2]
+    if left <= 0.5:
+        if 'adsb.' in host:
+            ADSB_BLOCK = ADSB_BLOCK or 'timeout'
+        print('warning: flight script budget exhausted before', host)
+        return {}
+    headers = {'User-Agent': 'RedSeaIntelligence/2.5', 'Accept': 'application/json'}
+    if key:
+        headers['Authorization'] = 'Bearer ' + os.environ[key]
+    parsed = urlparse(url)
+    conn = None
+    try:
+        conn = http.client.HTTPSConnection(
+            parsed.hostname,
+            timeout=min(5.0, left),
+            context=ssl.create_default_context(),
+        )
+        conn.connect()
+        if conn.sock is not None:
+            conn.sock.settimeout(min(10.0, max(0.5, remaining_budget())))
+        path = parsed.path or '/'
+        if parsed.query:
+            path += '?' + parsed.query
+        conn.request('GET', path, headers=headers)
+        resp = conn.getresponse()
+        status = resp.status
+        body = resp.read()
+    except (TimeoutError, socket.timeout) as exc:
+        if 'adsb.' in host:
+            ADSB_BLOCK = 'timeout'
+        print('warning:', host, 'timed out', type(exc).__name__)
+        return {}
+    except OSError as exc:
+        timed_out = 'timed out' in str(exc).lower()
+        if timed_out and 'adsb.' in host:
+            ADSB_BLOCK = 'timeout'
+            print('warning:', host, 'timed out', type(exc).__name__)
+        else:
+            print(host, type(exc).__name__, getattr(exc, 'errno', ''))
+        return {}
+    finally:
+        if conn is not None:
+            conn.close()
+    if status == 429:
+        if 'adsb.' in host:
+            ADSB_BLOCK = '429'
+        print('warning:', host, 'returned 429')
+        return {}
+    if status >= 400:
+        print(host, 'HTTP', status)
+        return {}
+    try:
+        return json.loads(body)
+    except ValueError:
+        print(host, 'invalid JSON')
+        return {}
+
+def preserve_last_flights(reason):
+    print('warning:', reason, 'preserving last valid flight features')
+    if previous.exists():
+        try:
+            doc = json.loads(previous.read_text())
+        except Exception:
+            doc = None
+        if isinstance(doc, dict) and isinstance(doc.get('features'), list):
+            doc['checked_at'] = utc()
+            tmp = previous.with_name(previous.name + '.tmp')
+            tmp.write_text(json.dumps(doc, allow_nan=False, separators=(',', ':')))
+            tmp.replace(previous)
+            print('flights-live preserved', len(doc['features']), 'checked_at', doc['checked_at'])
+    sys.exit(0)
 
 tracks = {}
 previous = OUT / "flights-live.geojson"
@@ -117,17 +207,27 @@ def adsb(path,source,mil=False):
 
 if not os.getenv('RSI_OFFLINE'):
     adsb('mil','adsb.lol',True)
+    if ADSB_BLOCK:
+        preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
     # Cool down an unavailable endpoint rather than repeating denied requests.
     failures={'adsb.lol':0,'adsb.one':0}
-    deadline=time.monotonic()+305
+    deadline=SCRIPT_STARTED+SCRIPT_BUDGET_S
     for region,name,lat,lon in hubs:
+        if ADSB_BLOCK:
+            preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
         if time.monotonic()>=deadline:
             print('Flight sweep budget reached. Publishing retained observations.')
             break
         for provider in failures:
             if failures[provider]>=3:continue
-            time.sleep(6.2 if provider=='adsb.lol' else 1.2)
+            pause=6.2 if provider=='adsb.lol' else 1.2
+            if remaining_budget()<=pause+1:
+                print('Flight sweep budget reached. Publishing retained observations.')
+                break
+            time.sleep(pause)
             ok=adsb(f'point/{lat}/{lon}/250',provider)
+            if ADSB_BLOCK:
+                preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
             failures[provider]=0 if ok else failures[provider]+1
         print(name,len(tracks),flush=True)
     from collections import Counter
@@ -154,6 +254,8 @@ for region,(cap,_) in REGIONS.items():
     coverage[region]=dict(available=len(pool),civil_quota=cap,civil_retained=len(chosen),
                           retained=sum(f['properties']['region']==region for f in features))
 counts={c:sum(f['properties']['category']==c for f in features) for c in ('military','economic','sociological')}
+if ADSB_BLOCK:
+    preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
 if features or not previous.exists():
     write('flights-live',features,mode='live' if features else 'unavailable',coverage=coverage,counts=counts)
     print(counts,coverage)
