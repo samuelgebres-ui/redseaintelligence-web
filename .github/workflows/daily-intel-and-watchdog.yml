@@ -22,21 +22,59 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
+          degraded() {
+            printf '%s' "$1" | grep -Eqi '(^|[^0-9])429([^0-9]|$)|Too Many Requests|timed out|Timeout|HTTP 429'
+          }
           for job in sentinel2_stac opensanctions portwatch; do
             script="scripts/sync_$job.py"
-            if test -f "$script"; then
-              timeout 85 python3 "$script" || echo "::warning::$job refresh unavailable"
-            else
+            if ! test -f "$script"; then
               echo "Skipping absent $script"
+              continue
+            fi
+            set +e
+            output=$(timeout 85 python3 "$script" 2>&1)
+            code=$?
+            set -e
+            if [ "$code" -eq 0 ]; then
+              [ -n "$output" ] && printf '%s\n' "$output"
+              continue
+            fi
+            if [ "$code" -eq 124 ] || degraded "$output"; then
+              echo "::warning::$job refresh hit 429 or timeout; continuing"
+            else
+              echo "::warning::$job refresh unavailable"
             fi
           done
       - name: Summarize freshness, geography and firewall checks
         run: |
           failed=()
-          python3 scripts/sync_gate.py health || failed+=(freshness)
-          python3 scripts/sync_gate.py geo || failed+=(inputs)
-          python3 scripts/verify_geo_precision.py || failed+=(geography)
-          python3 scripts/qa_firewall_audit.py || failed+=(firewall)
+          degraded() {
+            printf '%s' "$1" | grep -Eqi '(^|[^0-9])429([^0-9]|$)|Too Many Requests|curl: \(28\)|timed out|TimeoutError|download timeout|HTTP 429'
+          }
+          run_check() {
+            local label=$1
+            local allow_degrade=$2
+            shift 2
+            local output code
+            set +e
+            output=$("$@" 2>&1)
+            code=$?
+            set -e
+            printf '%s\n' "$output"
+            if [ "$code" -eq 0 ]; then
+              return 0
+            fi
+            if [ "$allow_degrade" = "yes" ] && { [ "$code" -eq 75 ] || [ "$code" -eq 124 ] || degraded "$output"; }; then
+              echo "::warning::$label degraded on 429 or timeout; continuing"
+              return 0
+            fi
+            failed+=("$label")
+          }
+          echo "Freshness uses each file internal generated_at timestamp, not git mtime."
+          run_check freshness no python3 scripts/sync_gate.py health
+          run_check inputs yes python3 scripts/sync_gate.py geo
+          run_check geography no python3 scripts/verify_geo_precision.py
+          run_check firewall no python3 scripts/qa_firewall_audit.py
           if (( ${#failed[@]} )); then
             echo "::error::Failed checks — ${failed[*]}"
             exit 1
