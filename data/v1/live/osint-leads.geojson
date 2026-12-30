@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "generated_at": "2026-12-30T15:12:13Z",
+  "mode": "empty_baseline",
+  "display_badge": "Attributed OSINT \u2014 Treat With Caution",
+  "features": [],
+  "layer_tier": "unverified_osint",
+  "corroboration_status": "single_source_unverified",
+  "treat_with_caution": true,
+  "counts_in_totals": false,
+  "plotted_on_primary_map": false,
+  "note": "No live attributed OSINT leads are published in this edition. Fixture output stays local."
+}

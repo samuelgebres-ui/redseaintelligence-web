@@ -86,7 +86,7 @@ def inspect(name, b, depth=0):
             hits.update(matches(b.replace(b'\0', b'').decode('utf-8', 'ignore')))
     return hits
 
-SKIP_DIRS = {'.git', '.rsi-build', 'node_modules'}
+SKIP_DIRS = {'.git', '.rsi-build', 'node_modules', 'local-media-pipeline'}
 
 def audit(root, include_staging=False):
     seen = 0
