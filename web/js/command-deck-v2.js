@@ -398,11 +398,12 @@
       'geo/political-pins.geojson', 'geo/human-terrain.geojson', 'geo/sociological-refugees.geojson',
       'geo/cities.geojson','geo/military-corridors.geojson','geo/sociological-corridors.geojson',
     ];
-    await Promise.all(paths.map(fetchJson));
+    await Promise.all([...paths.map(fetchJson),window.Factions?.ready]);
     if (m !== window.RSI_DECK_HOOK?.getMap?.()) return;
 
     const addGeo = (srcId, fc) => {
       const safe = fc && fc.type === 'FeatureCollection' ? fc : { type: 'FeatureCollection', features: [] };
+      if(window.Factions&&['src-military-control','src-events'].includes(srcId))safe.features=safe.features.map(Factions.feature);
       if (!m.getSource(srcId)) m.addSource(srcId, { type: 'geojson', data: safe, tolerance: 0.35 });
       return safe.features.length;
     };
@@ -486,7 +487,7 @@
         ['any',['==',['get','country_iso'],'ERI'],['all',
           ['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]],
           ['==',['get','fill_style'],'solid']],['==',['get','feature_kind'],'pocket']]],
-        paint:{'fill-color':['get','color'],'fill-opacity':.22}},'relief');
+        paint:{'fill-color':source==='src-military-control'&&window.Factions?Factions.ink:['get','color'],'fill-opacity':.22}},'relief');
     }
 
     // Geopolitical Bloc Highlight Ring (works across Political, Military & Economic when any bloc chip is active)
@@ -1391,7 +1392,7 @@
     if (!node) return;
     const legends = {
       economic: '<i style="--c:#38BDF8"></i>Ports &amp; Lanes　<i style="--c:#06B6D4"></i>Cables　<i style="--c:#F59E0B"></i>Pipelines &amp; AIS Dark Zones　<i style="--c:#A78BFA"></i>Hinterland',
-      military: '<i style="--c:#0EA5A4"></i>Verified Control (ERI=100% EDF)　<i style="--c:#EF4444"></i>Verified Kinetic　<i style="--c:#F59E0B"></i>Ghost Claim / GNSS',
+      military: '<i style="--c:#0EA5A4"></i>Verified boundaries (ERI=100% EDF)　<i style="--c:#EF4444"></i>Verified Kinetic　<i style="--c:#F59E0B"></i>Ghost Claim / GNSS',
       political: '<i style="--c:#2DD4BF"></i>Verified Admin-1 &amp; Zobas　<i style="--c:#F59E0B"></i>Operational pockets　<i style="--c:#38BDF8"></i>Treaty Arcs　<i style="--c:#F38F77"></i>Flags (z6.5+)',
       sociological: '<i style="--c:#2DD4BF"></i>Flows　<i style="--c:#F59E0B"></i>Claims　<i style="--c:#0F766E"></i>Camps · SHELTER-72H　<i style="--c:#38BDF8"></i>Eastern / Central Med / Atlantic / Southern',
     };

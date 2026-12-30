@@ -44,11 +44,12 @@ window.Orbital=(()=>{
     map=m;last='';
     for(const id of ['pockets','leads','lead-rings'])m.addSource(id,{type:'geojson',data:fc([])});
     m.addLayer({id:'pocket-fill',type:'fill',source:'pockets',filter:['==',['geometry-type'],'Polygon'],
-      paint:{'fill-color':'#F59E0B','fill-opacity':.20}},'relief');
-    m.addLayer({id:'pocket-edge',type:'line',source:'pockets',paint:dash},'lyr-events-verified');
+      paint:{'fill-color':Factions.ink,'fill-opacity':.25}},'relief');
+    m.addLayer({id:'pocket-edge',type:'line',source:'pockets',paint:{...dash,'line-color':Factions.ink,'line-width':3}},'lyr-events-verified');
     m.addLayer({id:'lead-rings',type:'line',source:'lead-rings',minzoom:5,paint:dash});
     m.addLayer({id:'lead-pins',type:'circle',source:'leads',minzoom:4,
-      paint:{'circle-color':'#F59E0B','circle-opacity':.45,'circle-radius':4,'circle-stroke-width':1,'circle-stroke-color':'#F59E0B','circle-stroke-opacity':.45}});
+      paint:{'circle-color':Factions.ink,'circle-opacity':.45,'circle-radius':6,'circle-stroke-width':1,'circle-stroke-color':'#F59E0B','circle-stroke-opacity':.45}});
+    Factions.install(m);
   }
   function sync(m){
     if(!m.getLayer('lyr-adsb-arcs')||!m.getSource('woredas'))return;
@@ -57,15 +58,16 @@ window.Orbital=(()=>{
     const territorial=S.controlMode==='defacto'&&V.isLayerVisible(dim,mil?'military-control':'control-defacto',dim);
     const show=S.showCaution&&(mil||dim==='political')&&!D.focused();
     const pins=mil?V.isLayerVisible(dim,'events-kinetic',dim):territorial;
-    const key=[revision,T.scopeKey(),territorial,pins,show].join('|');
+    const key=[revision,T.scopeKey(),territorial,pins,show,V.serializeActiveLayers(dim)].join('|');
     if(last===key)return;
     last=key;
+    Factions.sync(m,mil);
     popup?.remove();
     const dated=({properties:p})=>D.overlaps(p.date||p.as_of_utc);
     const allowed=f=>dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
       (!S.activeBlocs.size||S.manifest.blocs.some(b=>S.activeBlocs.has(b.id)&&b.members.includes(f.properties.country_iso)));
-    const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed):[];
-    m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed):[]));
+    const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed).map(Factions.feature):[];
+    m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed).map(Factions.feature):[]));
     m.getSource('leads').setData(fc(points));
     m.getSource('lead-rings').setData(V.buildPrecisionRingsGeoJSON(fc(points)));
     // Only published, delayed routes with explicit endpoints qualify. A nearby hub is not a departure.
@@ -93,9 +95,9 @@ window.Orbital=(()=>{
     T.panels[name]=async node=>{
       node.textContent='Loading Actor Constellation…';
       try{
-        catalog=catalog||await read('snapshots/actors/constellation-entities-v3.json');
+        catalog=catalog||await Factions.ready||await read('snapshots/actors/constellation-entities-v3.json');
         const {entities}=catalog;
-        const actor=entities.find(a=>matches(a,tags(p)));
+        const actor=Factions.actors.get(p.faction)||(!p.folder&&entities.find(a=>matches(a,tags(p))));
         node.innerHTML='<p>'+esc(title(p))+'</p><select aria-label="Actor Constellation"><option value="">Select an entity · '+entities.length+'</option>'+
           entities.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('')+'</select><section></section>';
         const select=node.querySelector('select'),body=node.querySelector('section');
@@ -104,7 +106,8 @@ window.Orbital=(()=>{
           const a=entities.find(e=>e.id===select.value);
           if(!a){body.textContent='No actor identified. Browse the catalog without assigning responsibility.';return}
           const query=encodeURIComponent(a.name);
-          body.innerHTML='<h3>'+esc(a.name)+'</h3><p>'+esc(a.summary)+'</p><small>'+esc(a.country_iso)+' · '+esc(catalog.as_of_utc.slice(0,10))+'</small><p>'+esc(a.sanctions_status)+' '+esc(a.sanctions_scope)+'</p>'+
+          const force=Factions.actors.get(a.id);
+          body.innerHTML=(force?Factions.label(force):'')+'<h3>'+esc(a.name)+'</h3><p>'+esc(a.summary)+'</p><small>'+esc(a.country_iso)+' · '+esc(catalog.as_of_utc.slice(0,10))+'</small><p>'+esc(a.sanctions_status)+' '+esc(a.sanctions_scope)+'</p>'+
             '<a target="_blank" rel="noopener" href="https://www.opensanctions.org/search/?q='+query+'">OpenSanctions ↗</a> · <a target="_blank" rel="noopener" href="https://sanctionssearch.ofac.treas.gov/">OFAC lookup ↗</a>'+
             (a.has_dossier?'<p><a href="/actors/'+encodeURIComponent(a.slug)+'/">Full profile ↗</a></p>':'');
           const ged=await RSI59.records();
@@ -126,7 +129,10 @@ window.Orbital=(()=>{
     if(!hit||hit.properties.cluster)return false;
     const p=hit.properties,verified=p.corroboration_status===T.verified;
     const content=document.createElement('div');
-    content.innerHTML='<small style="color:'+(verified?'#2DD4BF':'#F59E0B')+'">'+(verified?'Verified · Multiple sources':badge)+'</small><h3>'+esc(title(p))+'</h3><p>'+esc(p.source_credit||p.source_type||p.mode||p.source||'Public record')+' · '+esc((p.date||p.as_of_utc||p.event_date_utc||'').slice(0,10))+'</p><p>Actor · '+esc(p.actor_tags||p.actor_label||(!/^EVENTS|Geolocation/i.test(p.actor)?p.actor:'')||p.actors||'Unknown')+'<br>Weapon · '+esc(p.weapon||p.platform||'Unconfirmed')+'</p><p>'+esc(p.detail||p.description||p.verified_facts||'')+'</p>';
+    content.innerHTML='<small style="color:'+(verified?'#2DD4BF':'#F59E0B')+'">'+(verified?'Verified · Multiple sources':badge)+'</small><h3>'+esc(title(p))+'</h3><p>'+esc(p.source_credit||p.source_type||p.mode||p.source||'Public record')+' · '+esc((p.date||p.as_of_utc||p.event_date_utc||'').slice(0,10))+'</p><p>Actor · '+esc(p.tag||p.actor_tags||p.actor_label||(!/^EVENTS|Geolocation/i.test(p.actor)?p.actor:'')||p.actors||'Unknown')+'<br>Weapon · '+esc(p.weapon||p.platform||'Unconfirmed')+'</p><p>'+esc(p.detail||p.description||p.verified_facts||'')+'</p>';
+    const force=Factions.actors.get(p.faction);
+    if(p.faction==='tplf+tdf')content.insertAdjacentHTML('afterbegin','<div>'+Factions.label(Factions.actors.get('tplf'))+'<br>'+Factions.label(Factions.actors.get('tdf'))+'</div>');
+    if(force)content.insertAdjacentHTML('afterbegin','<div>'+Factions.label(force)+'</div>');
     for(const url of [p.source_url,p.secondary_url,p.source]){
       if(!/^(https:\/\/|\/[^/])/.test(url))continue;
       const link=document.createElement('a');

@@ -238,7 +238,7 @@ window.RSILive = (() => {
         const sprite=i===0?(/tanker/i.test(p.hull)?'rsi-ship-tanker':/cargo|bulk|container|pctc/i.test(p.hull)?'rsi-ship-cargo':'rsi-ship-other'):
           i===1?(reliefFlight(p)?'rsi-plane-hum':p.category==='military'?'rsi-plane-mil':'rsi-plane-econ'):
           'rsi-troop-move'+(claim?'-claim':'');
-        const props={...p,sprite};
+        const props={...(i===2&&window.Factions?Factions.mark(p):p),sprite};
         if(i===1)props.track=p.track??p.heading??p.heading_deg??0;
         else props.heading=p.heading??p.course??p.heading_deg??0;
         fc.features.push({...f,properties:props});
@@ -314,7 +314,7 @@ window.RSILive = (() => {
   const ranked=p=>{
     const when=Date.parse(p.timestamp_utc||p.observed||p.event_date_utc||p.date||p.start||p.d)||0;
     const day=window.RSIHistory?.bounds().until||new Date().toISOString().slice(0,10);
-    return {...p,age_days:Math.max(0,Math.floor(Date.parse(day)/86400000)-Math.floor(when/86400000)),recency_rank:when};
+    return {...(window.Factions&&(p.actor||p.actor_id||p.actor_tags||p.actors||p.actor_code)?Factions.mark(p):p),age_days:Math.max(0,Math.floor(Date.parse(day)/86400000)-Math.floor(when/86400000)),recency_rank:when};
   };
   return {size,solid,ghost,order,weight,ranked,newest,health,data,coverageNote,loadArchive,trackVisible,legend,types,subtype,tactical,tacticalLayout,tacticalPaint,civilFallback,flightFilter,ged:()=>ucdpFc.features,tint,count,relief,install,dock,sync,inspect,wire:()=>data[files[3]]?.items||[]};
 })();
