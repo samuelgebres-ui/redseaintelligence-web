@@ -8,8 +8,16 @@ window.Factions=(()=>{
   };
   const neutral='#94A3B8',actors=new Map(),aliases=new Map();
   const distance=(a,b)=>180-Math.abs(180-Math.abs(a-b));
-  // Map editorial anchors. TDF and Fano share a family without adding a graph edge.
-  const anchors={tdf:190,tplf:210,'fano-militias':157,afnm:139,endf:15,edf:268,saf:48,rsf:327,ola:248,eaf:78};
+  // Map editorial anchors. Explicit neighbor contrast across all 44 countries (CAF 172 vs TCD 36 = 136° separation).
+  const anchors={
+    tdf:190,tplf:210,'fano-militias':157,afnm:139,endf:15,edf:268,saf:48,rsf:327,ola:248,eaf:78,
+    'faca-car':172,'ant-chad':36,'fardc':220,'naf-nigeria':128,'fan-niger':292,'lby-gnu':62,
+    'anp-algeria':148,'far-morocco':10,'pak-forces':135,'afg-iea-taliban':28,'irn-artesh':275,
+    'tur-tsk':350,'syr-trans-army':95,'isf-iraq':205,'arm-forces':255,'aze-forces':185,
+    'ref-ben-fab':195,'ref-tgo-fat':310,'fabf-burkina':54,'fama-mali':240,'mrt-forces':112,
+    'taf-tunisia':335,'rdf-rwanda':142,'fdnb-burundi':304,'tpdf-tanzania':88,'updf':24,'kdf':162,
+    'sspdf':298,'jaf-jordan':42,'laf-lebanon':198,'ext-israel':228,'ref-pse-pasf':146
+  };
   function build(data){
     for(const a of data.entities){
       if(!Object.hasOwnProperty.call(kinds,a.entity_class))continue;
@@ -154,6 +162,9 @@ window.Factions=(()=>{
   }
   function install(m){
     const paint={'text-color':ink,'text-halo-color':'#0B0F14','text-halo-width':2};
+    if(m.getSource('src-countries')&&!m.getLayer('incumbent-border')){
+      m.addLayer({id:'incumbent-border',type:'line',source:'src-countries',paint:{'line-color':'#0B0F14','line-width':1.8,'line-opacity':.85}},'relief');
+    }
     m.addLayer({id:'actor-labels',source:'pockets',type:'symbol',minzoom:5,
       filter:['all',['has','tag'],['==',['geometry-type'],'Polygon']],
       layout:{'text-field':['get','tag'],'text-font':['Noto Sans Regular'],'text-size':13,'text-padding':16},paint});
