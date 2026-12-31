@@ -105,6 +105,7 @@
       return p?.record_id && (p.public_display===1||p.public_display===true) && !p.is_training_example &&
         f.geometry?.type==='Point' && Array.isArray(xy) && xy.length>=2 && xy.every(Number.isFinite);
     }).map(f=>({...f,properties:{...f.properties,sub_type:RSILive.subtype(f.properties),sprite:RSILive.tactical(f.properties)}}));
+    RSILive.separate(features);
     const ledger={...collection,features};
     state.cache['events.geojson']=ledger;
     const rings=buildPrecisionRingsGeoJSON(ledger);
@@ -1229,6 +1230,13 @@
         ['all', 'All Events'], ['airstrike_uav', 'Airstrike / UAV'], ['ground_clash', 'Ground Clash'],
         ['artillery_missile', 'Artillery / Missile'], ['territorial_shift', 'Territorial / Border'], ['maritime_kinetic', 'Maritime Kinetic'], ['aviation_airlift','Airlift'],
       ];
+      const pageSize=5;
+      const scopeKey=[Scope.id(),state.milFilter,window.RSIHistory?.key()].join('|');
+      if(state.ledgerScope!==scopeKey){state.ledgerScope=scopeKey;state.ledgerPage=0}
+      const pages=Math.max(1,Math.ceil(evs.length/pageSize));
+      const page=state.ledgerPage=Math.min(pages-1,Math.max(0,state.ledgerPage));
+      const start=page*pageSize;
+      const total=state.counts['events-kinetic']??'Loading…';
       const quickZones = [
         ['Eritrea (6 Zobas · 100% EDF)', '39.6,15.2,6.2'], ['Amhara · Tigray · Gedaref', '37.4,13.1,7'], ['Sudan (SAF vs RSF)', '30.5,15.6,5.0'],
         ['Southern Red Sea & Yemen', '44.2,14.4,5.7'], ['Somalia (ISO: SOM)', '45.5,5.4,5.1'],
@@ -1246,10 +1254,17 @@
         </div>
         <div class="chart">
           <h3>Regional Theater Focus</h3>
-          <div class="actions">${quickZones.filter((_,i)=>['ERI','ETH','SDN','YEM','SOM','COD','TCD'].map(Scope.has)[i]).map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
+          <div class="actions"><button type="button" id="focusEthiopia">Ethiopia</button>${quickZones.filter((_,i)=>['ERI','ETH','SDN','YEM','SOM','COD','TCD'].map(Scope.has)[i]).map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
         </div>
-        <h3>Verified events · ${evs.filter(e=>e.corroboration_status==='verified_multi_source'&&e.counts_in_totals!==false).length}</h3>
-        <div class="list" id="recentEvents">${evs.slice(0,5).map(e => row(e.fly||'e:' + e.record_id, Scope.clean(e.summary), `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
+        <h3>Verified events · ${evs.length} in view</h3>
+        <small>Full verified ledger · ${total} records across all dates and theaters</small>
+        <div class="actions">
+          <button type="button" data-page-step="-1" ${page?'':'disabled'}>Previous</button>
+          <span>Page ${page+1} of ${pages}</span>
+          <button type="button" data-page-step="1" ${page+1<pages?'':'disabled'}>Next</button>
+        </div>
+        <div class="list" id="recentEvents">${evs.slice(start,start+pageSize).map(e => row(e.fly||'e:' + e.record_id, Scope.clean(e.summary), `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
+        ${RSILive.coverageNote()}
       `;
     }
 
@@ -1370,6 +1385,19 @@
   }
 
   function bindInspectorEvents({ S, pane, render, paint, setHinterland }) {
+    pane.querySelector('#focusEthiopia')?.addEventListener('click',()=>{
+      if(!Scope.has('ETH')){
+        const theater=document.getElementById('theater');
+        theater.value='horn_substate_conflict';
+        theater.onchange();
+      }
+      window.RSI_DECK_HOOK.flyTo(39,9,5.4,0);
+    });
+    pane.querySelectorAll('[data-page-step]').forEach(b=>b.onclick=()=>{
+      state.ledgerPage+=Number(b.dataset.pageStep);
+      render();
+      pane.querySelector('[data-page-step]')?.scrollIntoView({block:'nearest'});
+    });
     pane.querySelectorAll('[data-unit]').forEach(b => { b.onclick = () => { state.unit = b.dataset.unit; render(); }; });
     const dz = pane.querySelector('#toggleDarkZones');
     if (dz) dz.onclick = () => { state.darkZonesOn = !state.darkZonesOn; render(); paint(); };

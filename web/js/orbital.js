@@ -47,12 +47,33 @@ window.Orbital=(()=>{
   read('data/v1/geo/osint-leads.geojson').then(d=>{geoLeads=d.features||[];publishLeads()}).catch(()=>{$('status').append('geo/osint-leads unavailable ')});
   read('data/v1/live/osint-leads.geojson').then(d=>{liveLeads=d.features||[];publishLeads()}).catch(()=>{liveLeads=[];publishLeads()});
   window.addEventListener('rsi:telemetry',()=>{revision++;H.paint()});
+  // Match only named forces. Folder attribution alone cannot resolve a dispute.
+  function pocket(f){
+    const marked=Factions.feature(f),p=marked.properties;
+    const text=[p.name,p.actor_id,p.actor_label,p.actor_code,p.actor_tags].join(' ');
+    const names=new Set();
+    if(p.country_iso==='ETH'){
+      const ids={FANO:'fano-militias',ANRUF:'anurf-arduf',ANURF:'anurf-arduf'};
+      for(const token of text.toUpperCase().match(/\b(?:ENDF|TDF|TPLF|AFNM|FANO|ANRUF|ANURF|OLA|ONLF|(?:AMHARA|OROMIA|AFAR|SOMALI)[ -]REGIONAL[ -]FORCES)\b/g)||[])
+        names.add(ids[token]||token.toLowerCase().replace(/ /g,'-'));
+    }
+    const contested=/\b(contested|disputed|battleground|against|clashes between)\b/i.test(text)||
+      (names.size>1&&![['tdf','tplf'],['afnm','fano-militias']].some(pair=>[...names].every(n=>pair.includes(n))));
+    const forces=[...names].map(id=>Factions.actors.get(id));
+    const tags=forces.map((a,i)=>a?.short||[...names][i].toUpperCase()).join(' / ');
+    const props={...p,counts_in_totals:false,corroboration_status:'single_source_unverified',contested};
+    if(contested)Object.assign(props,{tag:'Contested · '+(tags||p.name),ink:'#F59E0B',faction:''});
+    else if(forces.length)Object.assign(props,{tag:tags,ink:forces[0]?.color||'#94A3B8',faction:[...names].join('+')});
+    return {...marked,properties:props};
+  }
   const dash={'line-color':'#F59E0B','line-width':2,'line-opacity':.45,'line-dasharray':[4,3]};
   function install(m){
     map=m;last='';
     for(const id of ['pockets','leads','lead-rings'])m.addSource(id,{type:'geojson',data:fc([])});
     m.addLayer({id:'pocket-fill',type:'fill',source:'pockets',filter:['==',['geometry-type'],'Polygon'],
-      paint:{'fill-color':Factions.ink,'fill-opacity':.22}},'relief');
+      paint:{'fill-color':Factions.ink,'fill-opacity':.15}},'relief');
+    m.addLayer({id:'pocket-contested',type:'line',source:'pockets',filter:['==',['get','contested'],true],
+      paint:{...dash,'line-color':'#94A3B8','line-offset':-4,'line-dasharray':[2,2]}},'lyr-events-verified');
     m.addLayer({id:'pocket-edge',type:'line',source:'pockets',paint:{...dash,'line-width':2.5}},'lyr-events-verified');
     m.addLayer({id:'lead-rings',type:'line',source:'lead-rings',minzoom:5,paint:dash});
     m.addLayer({id:'lead-pins',type:'circle',source:'leads',minzoom:4,
@@ -92,7 +113,7 @@ window.Orbital=(()=>{
     const allowed=f=>Scope.has(f.properties.country_iso)&&dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
       (!S.activeBlocs.size||S.manifest.blocs.some(b=>S.activeBlocs.has(b.id)&&b.members.includes(f.properties.country_iso)));
     const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed).map(Factions.feature):[];
-    m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed).map(Factions.feature):[]));
+    m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed).map(pocket):[]));
     m.getSource('leads').setData(fc(points));
     m.getSource('lead-rings').setData(V.buildPrecisionRingsGeoJSON(fc(points)));
     // Only published, delayed routes with explicit endpoints qualify. A nearby hub is not a departure.
@@ -179,6 +200,12 @@ window.Orbital=(()=>{
     const p=hit.properties,verified=p.corroboration_status===T.verified;
     const content=document.createElement('div');
     content.innerHTML='<small style="color:'+(verified?'#2DD4BF':'#F59E0B')+'">'+(verified?'Verified · Multiple sources':badge)+'</small><h3>'+esc(title(p))+'</h3><p>'+esc(p.source_credit||p.source_type||p.mode||p.source||'Public record')+' · '+esc((p.date||p.as_of_utc||p.event_date_utc||'').slice(0,10))+'</p><p>Actor · '+esc(p.tag||p.actor_tags||p.actor_label||(!/^EVENTS|Geolocation/i.test(p.actor)?p.actor:'')||p.actors||'Unknown')+'<br>Weapon · '+esc(p.weapon||p.platform||'Unconfirmed')+'</p><p>'+esc(p.detail||p.description||p.verified_facts||'')+'</p>';
+    if(hit.layer.id.startsWith('pocket')){
+      const reports=new Set(hits.filter(h=>h.layer.id.startsWith('pocket')).map(({properties:q})=>
+        [q.tag||q.actor_label,q.name,q.as_of_utc?.slice(0,10)].filter(Boolean).join(' · ')));
+      if(reports.size>1)content.insertAdjacentHTML('beforeend','<h4>Overlapping reports · Treat With Caution</h4>'+
+        [...reports].map(report=>'<p>'+esc(report)+'</p>').join(''));
+    }
     const force=Factions.actors.get(p.faction);
     if(p.faction==='tplf+tdf')content.insertAdjacentHTML('afterbegin','<div>'+Factions.label(Factions.actors.get('tplf'))+'<br>'+Factions.label(Factions.actors.get('tdf'))+'</div>');
     if(force)content.insertAdjacentHTML('afterbegin','<div>'+Factions.label(force)+'</div>');

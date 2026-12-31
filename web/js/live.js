@@ -172,7 +172,27 @@ window.RSILive = (() => {
   const size=n=>['*',n,weight(1.15,.95,.80,.65)];
   const solid=weight(1,.85,.60,.40),ghost=.45;
   const tacticalPaint={'icon-opacity':['case',['==',['get','corroboration_status'],verified],solid,ghost]};
-  const tacticalLayout={'icon-image':icon,'symbol-sort-key':order,'icon-allow-overlap':true,'icon-size':['interpolate',['linear'],['zoom'],2,size(.76),6,size(1)]};
+  // Fan out distinct classes only at identical coordinates. The source point
+  // and precision ring stay at the reported position.
+  function separate(features){
+    const groups=new Map();
+    for(const {geometry:g,properties:p} of features){
+      const key=g.coordinates.slice(0,2).join(',');
+      if(!groups.has(key))groups.set(key,new Set());
+      groups.get(key).add(p.sub_type);
+    }
+    for(const {geometry:g,properties:p} of features){
+      const group=groups.get(g.coordinates.slice(0,2).join(','));
+      if(group.size<2||!types[p.sub_type])continue;
+      const angle=Object.keys(types).indexOf(p.sub_type)*Math.PI/3;
+      p.spread=[Math.round(34*Math.cos(angle)),Math.round(34*Math.sin(angle))];
+    }
+    return features;
+  }
+  const tacticalLayout={'icon-image':icon,'symbol-sort-key':['-',0,order],
+    'icon-allow-overlap':false,'icon-padding':['step',['zoom'],4,6,2,9,0],
+    'icon-offset':['coalesce',['get','spread'],['literal',[0,0]]],
+    'icon-size':['interpolate',['linear'],['zoom'],2,size(.72),6,size(.94),10,size(1.15)]};
   function regionalHistory(features,active){
     const buckets=new Map(),out=[];
     for(let i=features.length-1;i>=0;i--){
@@ -204,10 +224,10 @@ window.RSILive = (() => {
     tilt();
     for(const id of [...ids,'uncertainty','trails','live-signals','ucdp-backbone']){
       const cluster=['live-signals','ucdp-backbone'].includes(id);
-      m.addSource(id,{type:'geojson',data:empty(),cluster,clusterProperties:cluster?{recency_rank:["max",["get","recency_rank"]],age_days:["min",["get","age_days"]]}:undefined,clusterMaxZoom:3,clusterRadius:36});
+      m.addSource(id,{type:'geojson',data:empty(),cluster,clusterProperties:cluster?{recency_rank:["max",["get","recency_rank"]],age_days:["min",["get","age_days"]]}:undefined,clusterMaxZoom:5,clusterRadius:32});
       if(cluster)m.addLayer({id,type:'symbol',source:id,minzoom:2,layout:{
         ...tacticalLayout,'icon-image':id==='ucdp-backbone'?'rsi-ged':['case',['has','point_count'],'rsi-attack-explosion-claim',icon],
-        'icon-size':id==='ucdp-backbone'?['interpolate',['linear'],['zoom'],3,size(.5),6,size(.58),9,size(.8)]:size(.85),
+        'icon-size':id==='ucdp-backbone'?['interpolate',['linear'],['zoom'],3,size(.5),6,size(.58),9,size(.8)]:tacticalLayout['icon-size'],
         'text-field':['to-string',['coalesce',['get','point_count'],'']],'text-offset':[0,1.2],
         'text-font':['Noto Sans Regular'],'text-size':11
       },paint:{...tacticalPaint,'icon-opacity':id==='ucdp-backbone'?solid:tacticalPaint['icon-opacity'],
@@ -272,7 +292,7 @@ window.RSILive = (() => {
     const active=f=>!window.Terminal||Terminal.accept(f)&&(!window.RSIHistory||RSIHistory.overlaps(f.properties.observed||f.properties.date,f.properties.end));
     const kinetic=window.RSIHistory?.focused()?[]:signals.filter(f=>f.properties.dim==='military'&&f.properties.signal_kind!=='firms_thermal'&&active(f)&&
       (RSI_V2.state.milFilter==='all'||subtype(f.properties)===RSI_V2.state.milFilter));
-    m.getSource('live-signals').setData({type:'FeatureCollection',features:kinetic.map(f=>({...f,properties:{...ranked(f.properties),sub_type:subtype(f.properties),sprite:tactical(f.properties)}}))});
+    m.getSource('live-signals').setData({type:'FeatureCollection',features:separate(kinetic.map(f=>({...f,properties:{...ranked(f.properties),sub_type:subtype(f.properties),sprite:tactical(f.properties)}})))});
     const history=window.RSIHistory;
     // The dated workspace owns the full archive. Keep the latest 600 in live view.
     const recent=S.dim==='military'?regionalHistory(ucdpFc.features,active):[];
@@ -285,7 +305,12 @@ window.RSILive = (() => {
     if(!f) return false;
     const p=f.properties,i=ids.indexOf(f.layer.id);
     if(i===-1){
-      if(p.cluster){m.easeTo({center:f.geometry.coordinates,zoom:4.5});return true}
+      if(p.cluster){
+        const zoom=m.getZoom();
+        m.getSource(f.layer.id).getClusterExpansionZoom(p.cluster_id)
+          .catch(()=>zoom+1).then(z=>m.easeTo({center:f.geometry.coordinates,zoom:Math.max(z,zoom+1)}));
+        return true;
+      }
       const ged=f.layer.id==='ucdp-backbone';
       byId('dt').textContent=ged?'UCDP · historical record':'Rapid Signal · Treat With Caution';
       byId('modal').innerHTML=`<h3>${esc(p.headline||p.name)}</h3><p>${esc(p.country_iso)} · ${esc(p.date)} · ${esc(p.source)}</p><p>${esc(ged?'Historical record only. Weapon and present control cannot be inferred.':p.detail)}</p>`;
@@ -331,5 +356,5 @@ window.RSILive = (() => {
     const day=window.RSIHistory?.bounds().until||new Date().toISOString().slice(0,10);
     return {...(window.Factions&&(p.actor||p.actor_id||p.actor_tags||p.actors||p.actor_code)?Factions.mark(p):p),age_days:Math.max(0,Math.floor(Date.parse(day)/86400000)-Math.floor(when/86400000)),recency_rank:when};
   };
-  return {underlays,syncTracks,size,solid,ghost,order,weight,ranked,newest,health,data,coverageNote,loadArchive,trackVisible,legend,types,subtype,tactical,tacticalLayout,tacticalPaint,civilFallback,flightFilter,ged:()=>ucdpFc.features,tint,count,relief,install,dock,sync,inspect,wire:()=>data[files[3]]?.items||[]};
+  return {separate,underlays,syncTracks,size,solid,ghost,order,weight,ranked,newest,health,data,coverageNote,loadArchive,trackVisible,legend,types,subtype,tactical,tacticalLayout,tacticalPaint,civilFallback,flightFilter,ged:()=>ucdpFc.features,tint,count,relief,install,dock,sync,inspect,wire:()=>data[files[3]]?.items||[]};
 })();

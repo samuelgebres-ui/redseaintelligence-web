@@ -52,9 +52,16 @@ window.Matrix=(()=>{
     const ghana=RSI.land.filter(f=>f.properties.iso==='GHA');
     m.addSource('coverage-context',{type:'geojson',data:{type:'FeatureCollection',features:ghana}});
     m.addLayer({id:'ghana-context',type:'fill',source:'coverage-context',paint:{'fill-color':slate,'fill-opacity':.22}},'relief');
-    for(const [id,source] of [['control-gaps','src-human-terrain'],['control-local-gaps','src-military-control']]){
-      m.addLayer({id,type:'fill',source,layout:{visibility:'none'},paint:{'fill-color':slate,'fill-opacity':.22,'fill-antialias':false}},'lyr-military-control-solid');
-    }
+    // Keep the entire footprint underneath sparse observations, including
+    // countries where only a single pocket has usable evidence.
+    const colors=Scope.views.macro39[0].slice().sort().flatMap((iso,i)=>
+      [iso,'hsl('+Math.round(i*137.508%360)+',65%,60%)']);
+    m.addLayer({id:'control-gaps',type:'fill',source:'src-human-terrain',
+      layout:{visibility:'none'},paint:{'fill-color':slate,'fill-opacity':.22,
+        'fill-antialias':false}},'lyr-military-control-solid');
+    m.addLayer({id:'sovereign-base',type:'fill',source:'src-human-terrain',
+      layout:{visibility:'none'},paint:{'fill-color':['match',['get','country_iso'],...colors,slate],
+        'fill-opacity':.22}},'lyr-military-control-solid');
   }
   function sync(m){
     if(map!==m||!m.getLayer('control-gaps'))install(m);
@@ -73,13 +80,14 @@ window.Matrix=(()=>{
     show('ghana-context',fill||dim==='sociological');
     m.setFilter('lyr-political-flags',['==',['get','kind'],operational?'capital':'none']);
     show('control-gaps',fill);
-    show('control-local-gaps',fill);
+    show('sovereign-base',overlay);
+    const labels='lyr-admin1-labels';
+    m.setLayoutProperty(labels,'text-field',['get','name']);
     if(!fill)return;
 
-    // The two neutral masks are disjoint. Never tint a corroborated area twice.
     // A region-wide attribution in Ethiopia or Sudan is not an operational pocket.
     const rows=S.cache['geo/military-control.geojson']?.features||[];
-    const covered=new Set(),latest=new Map();
+    const regions=new Set(),latest=new Map();
     for(const {properties:p} of rows){
       if(!p.ink||p.corroboration_status!=='verified_multi_source')continue;
       if(['ETH','SDN'].includes(p.country_iso)&&p.feature_kind!=='pocket')continue;
@@ -87,17 +95,18 @@ window.Matrix=(()=>{
       const day=(p.as_of_utc||p.date||'').slice(0,10);
       const id=p.code||p.record_id;
       if(id&&day&&day>(latest.get(id)||''))latest.set(id,day);
-      covered.add(p.country_iso);
+      if(p.code&&p.feature_kind!=='pocket')regions.add(p.code);
     }
     const date=['slice',['coalesce',['get','as_of_utc'],['get','date'],''],0,10];
-    const verified=['all',['has','ink'],['==',['get','corroboration_status'],'verified_multi_source'],
+    const verified=['all',['!=',['coalesce',['get','ink'],''],''],['==',['get','corroboration_status'],'verified_multi_source'],
       ['any',['==',['get','feature_kind'],'pocket'],['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]]],
       ['any',['==',['get','country_iso'],'ERI'],['all',['!=',date,''],['<=',date,until],
         ['>=',['coalesce',['get','valid_until'],date],since]]]];
     if(latest.size)verified.push(['>=',date,['coalesce',['get',['coalesce',['get','code'],['get','record_id'],''],['literal',Object.fromEntries(latest)]],'']]);
-    const hasCoverage=['in',['get','country_iso'],['literal',[...covered]]];
-    m.setFilter('control-gaps',['!',hasCoverage]);
-    m.setFilter('control-local-gaps',['all',hasCoverage,['!',verified]]);
+    const name=['coalesce',['get','name'],['get','country_iso'],''];
+    m.setLayoutProperty(labels,'text-field',['case',
+      ['in',['get','code'],['literal',[...regions]]],name,
+      ['concat',name,'\n',missing]]);
     for(const id of ['lyr-military-control-solid','lyr-control-defacto-fill']){
       m.setFilter(id,verified);
       m.setPaintProperty(id,'fill-color',Factions.ink);
