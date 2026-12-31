@@ -1,0 +1,209 @@
+{
+  "actor_id": "RSI-ACT-TCD-003",
+  "slug": "boko-haram-iswap",
+  "schema_version": "1.3",
+  "canonical_name": "Lake Chad Insurgents (ISWAP & Boko Haram / JAS)",
+  "local_names": {
+    "ar": "تنظيم الدولة الإسلامية في غرب أفريقيا وبوكو حرام",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "ISWAP / Boko Haram (Bassin du lac Tchad)"
+  },
+  "acronyms": [
+    "ISWAP",
+    "Boko Haram",
+    "JAS"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "TCD",
+  "administration_note": "Two rival jihadist factions operating across the Lake Chad Basin — never merge ISWAP and JAS operational attribution",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Lake Chad Islands & Lac Province (Chad)",
+      "Northern Borno / Marte (Nigeria)",
+      "Far North (Cameroon)",
+      "Diffa (Niger)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/boko-haram-iswap.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Rival ISWAP Shura & JAS / Bakura faction commanders",
+        "role": "Competing Insurgent Commands",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Islamic State West Africa Province (ISWAP) vs. Jama'atu Ahlis Sunna Lidda'awati wal-Jihad (JAS)",
+    "parent_administration": "Two rival jihadist factions operating across the Lake Chad Basin — never merge ISWAP and JAS operational attribution",
+    "alliances": [],
+    "rivals": [
+      "ant-chad"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Amphibious motorized-boat raiding squadrons",
+      "Night-raid & commercial-drone bombing cells",
+      "Shadow taxation networks"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured MRAPs & technicals"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "RPGs",
+        "IEDs"
+      ],
+      "uav_air_assets": [
+        "Weaponized commercial quadcopter drones"
+      ],
+      "air_defense": [
+        "Heavy machine guns"
+      ],
+      "maritime_naval_usv": [
+        "Motorized Lake Chad assault boats"
+      ]
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency",
+      "mobile_technical_raiding"
+    ],
+    "doctrine_summary": "- Verified Facts: Amphibious/skiff-mobile guerrilla raids across Lake Chad islands, complex base overruns, IEDs/VBIEDs, mortars, captured armored vehicles/technicals, and documented tactical commercial-drone usage in the Lake Chad theater. - Force Strength: Combined and per-faction active fighter counts across ISWAP and JAS are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-TRANSSAHARA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Lake Chad islands (Lac Province, Chad)",
+      "Chad–Niger–Nigeria tri-border littoral",
+      "Bol and Baga Sola approaches"
+    ],
+    "revenue_streams": [
+      "Fish/agricultural/movement taxation across Lake Chad islands",
+      "Ransom kidnappings",
+      "Smuggling routes"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "UNSC:QDe.138",
+      "UNSC:QDe.162"
+    ],
+    "icc_or_unsc_filings": [
+      "Both Boko Haram (JAS) and ISWAP are designated under UNSC ISIL (Da'esh) & Al-Qaida sanctions and U.S./EU FTO lists.",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): UNSC Consolidated List permanent refs QDe.138 (Boko Haram / JAS) & QDe.162 (ISWAP, 1267 Committee)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Boko Haram, ISWAP Target Civilians in Lake Chad Basin",
+        "publisher": "Africa Defense Forum (US AFRICOM)",
+        "source_type": "primary_official",
+        "url": "https://adf-magazine.com/2026/11/boko-haram-iswap-target-civilians-in-lake-chad-basin/",
+        "published_date": "2026-11-17",
+        "horizon": "historical_background",
+        "supports": "Documents late-2026 ISWAP and Boko Haram attacks on civilians, firewood collectors, and taxation of movement in Marte and the Lake Chad Basin."
+      },
+      {
+        "title": "How ISWAP and Boko Haram are reshaping the Lake Chad Basin",
+        "publisher": "Al Jazeera",
+        "source_type": "independent_wire",
+        "url": "https://www.aljazeera.com/news/2026/5/18/how-iswap-and-boko-haram-are-reshaping-the-lake-chad-basin",
+        "published_date": "2026-05-18",
+        "horizon": "historical_background",
+        "supports": "Analyzes ISWAP and Boko Haram resurgence over Lake Chad islands, taxation/smuggling economies, and UN calls for probes into Chadian/Nigerian airstrikes."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (TCD · 19 anomalies, peak 372.4 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 372.4 MW near 9.984N, 19.557E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/boko-haram-iswap.json",
+  "ssr_route": "/actors/boko-haram-iswap/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "13.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Lake Chad Insurgents — strictly indexing two **mutually hostile** Salafi-jihadist organizations active in Chad's Lac Province: **Islamic State West Africa Province (`ISWAP`)** and **Jama'atu Ahlis Sunna Lidda'awati wal-Jihad (`Boko Haram` / `JAS`, including the Bakura faction)**.",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `TCD`; Band: `adjacent_conflict_belt`; `Administration Note`: Two rival jihadist factions operating across the Lake Chad Basin — never merge `ISWAP` and `JAS` operational attribution).",
+    "command_and_control_theater": "- *Verified Facts:* Both factions operate across the marshy islands and shoreline of Lake Chad spanning Chad (`Lac` Province), northeastern Nigeria (Borno), Niger (Diffa), and northern Cameroon. Despite fierce inter-factional clashes between `ISWAP` and `JAS`, both intensified asymmetric attacks against military outposts and civilians across 2025–2026, culminating in the December 2026 Boko Haram ambush in Chad's Lac Province killing 56 Chadian soldiers and wounding 145.\n  - *Attribution Rule:* Resolve attack claims strictly to `ISWAP` (*Amaq* / *Al-Naba*) vs. `JAS` (`Boko Haram`) independently; do not conflate the two commands.",
+    "documented_capabilities": "- *Verified Facts:* Amphibious/skiff-mobile guerrilla raids across Lake Chad islands, complex base overruns, IEDs/VBIEDs, mortars, captured armored vehicles/technicals, and documented tactical commercial-drone usage in the Lake Chad theater.\n  - *Force Strength:* Combined and per-faction active fighter counts across `ISWAP` and `JAS` are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-TRANSSAHARA` (western Sahelian trade/smuggling interface — no direct Red Sea maritime linkage).\n  - *Key Chokepoints & Nodes:* Lake Chad islands (`Lac` Province, Chad), Chad–Niger–Nigeria tri-border littoral, Bol and Baga Sola approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for `ISWAP`/`JAS` operational split, sustained civilian/military targeting (US AFRICOM ADF Magazine, Al Jazeera, international wires), and December 2026 Lac Province ambush; `single_source_unverified` for exact senior commander identities and fighter counts.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active manpower split between `ISWAP` and `JAS` inside Chadian territory; (2) confirmed status of `JAS` Bakura faction leadership; (3) exact weapon-smuggling provenance across Niger/Libya routes.\n  - *Sanctions & Legal:* Both `Boko Haram` (`JAS`) and `ISWAP` are designated under UNSC ISIL (Da'esh) & Al-Qaida sanctions and U.S./EU FTO lists."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Both factions operate across the marshy islands and shoreline of Lake Chad spanning Chad (Lac Province), northeastern Nigeria (Borno), Niger (Diffa), and northern Cameroon. Despite fierce inter-factional clashes between ISWAP and JAS, both intensified asymmetric attacks against military outposts and civilians across 2025–2026, culminating in the December 2026 Boko Haram ambush in Chad's Lac Province killing 56 Chadian soldiers and wounding 145.",
+      "Verified Facts: Amphibious/skiff-mobile guerrilla raids across Lake Chad islands, complex base overruns, IEDs/VBIEDs, mortars, captured armored vehicles/technicals, and documented tactical commercial-drone usage in the Lake Chad theater.",
+      "Evidentiary Status: verified_multi_source for ISWAP/JAS operational split, sustained civilian/military targeting (US AFRICOM ADF Magazine, Al Jazeera, international wires), and December 2026 Lac Province ambush; single_source_unverified for exact senior commander identities and fighter counts."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact senior commander identities and fighter counts."
+    ],
+    "unverified_flags": [
+      "Force Strength: Combined and per-faction active fighter counts across ISWAP and JAS are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active manpower split between ISWAP and JAS inside Chadian territory; (2) confirmed status of JAS Bakura faction leadership; (3) exact weapon-smuggling provenance across Niger/Libya routes."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-TRANSSAHARA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "d30a429d14a878076cd8633901e5998e9bc437d6d2648b78f2e7e5b1ba36ebd7"
+}

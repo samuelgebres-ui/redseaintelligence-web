@@ -1,0 +1,311 @@
+{
+  "actor_id": "RSI-ACT-SDN-001",
+  "slug": "saf",
+  "schema_version": "1.3",
+  "canonical_name": "Sudanese Armed Forces",
+  "local_names": {
+    "ar": "القوات المسلحة السودانية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "SAF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "SDN",
+  "administration_note": "Sovereign Transitional Council (Port Sudan)",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Red Sea State (Port Sudan)",
+      "Nile River State",
+      "Khartoum",
+      "Gezira",
+      "Sennar",
+      "Blue Nile (Ed Damazin/Roseires)",
+      "North & West Kordofan"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/saf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Gen. Abdel Fattah al-Burhan",
+        "role": "Commander-in-Chief & Sovereign Council Chair",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Transitional Sovereignty Council (Port Sudan)",
+    "parent_administration": "Sovereign Transitional Council (Port Sudan)",
+    "alliances": [
+      {
+        "target_actor_slug": "darfur-joint-force",
+        "coalition_name": "Pro-SAF National Coalition",
+        "relation_basis": "Joint defense of North Darfur & Kordofan offensives",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "splm-n-agar",
+        "coalition_name": "Sovereign Council Alignment",
+        "relation_basis": "Malik Agar serves as Deputy Chair of Sovereign Council",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "rsf",
+      "splm-n-al-hilu"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Egypt (diplomatic/security coordination)",
+        "support_type": "Strategic border & defense alignment",
+        "evidence_basis": "Dec 10, 2026 Egypt–Sudan–US consultations on eastern border buildup (Sudan Tribune)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Infantry & Armored Divisions",
+      "Sudanese Air Force (MiG-29, Su-25, armed UCAVs)",
+      "Sudanese Navy (Port Sudan)",
+      "Allied Popular Resistance"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-72",
+        "T-55",
+        "BTR-80",
+        "Al-Bashir MBT"
+      ],
+      "artillery_rockets": [
+        "122mm/155mm artillery",
+        "WS-1/BM-21 MLRS"
+      ],
+      "uav_air_assets": [
+        "MiG-29",
+        "Su-25",
+        "Mohajer-6/Ababil/Bayraktar (attributed)"
+      ],
+      "air_defense": [
+        "Pantsir/HQ-6/EW counter-UAV around Port Sudan"
+      ],
+      "maritime_naval_usv": [
+        "Port Sudan coastal patrol craft"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Regular infantry and mechanized formations, artillery, fixed-wing combat and transport aviation (operating from Wadi Seidna, Port Sudan, and northern/eastern airfields), armed UAVs documented in open-source conflict reporting, and limited coastal naval patrol assets based at Port Sudan. - Force Strength & Operational Inventory: Pre-war personnel figures are obsolete due to wartime attrition, defections, and mobilization of Popular Resistance volunteers; current active combat strength, serviceable aircraft numbers, and exact ammunition stocks are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-PZU-KRT",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port Sudan (commercial/naval port & Bashayer Oil Terminal)",
+      "Suakin",
+      "Atbara rail/road junction",
+      "Wadi Seidna airbase",
+      "Roseires Dam (Blue Nile hydroelectric/water node — reported at severe risk from nearby fighting and drone activity in late 2026)",
+      "Kassala–Eritrea border corridor"
+    ],
+    "revenue_streams": [
+      "Port Sudan customs & state revenues",
+      "Gold exports",
+      "Bilateral defense credit"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "no_verified_match"
+    ],
+    "icc_or_unsc_filings": [
+      "Subject to UNSC Resolution 1591 Darfur arms embargo monitoring (UN Panel of Experts); exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z) returned no_verified_match for SAF as an institutional entity on UNSC Consolidated and U.S. OFAC SDN lists (bilateral E.O. 14098 designations target specific commanders and affiliated defense-industry companies such as Defense Industries System).",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): no_verified_match as an institutional entity on UNSC Consolidated or OFAC SDN lists (U.S. E.O. 14098 targets specific commanders and affiliated defense-industry firms such as Defense Industries System)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Fears mount over Sudan's Roseires Dam as Blue Nile fighting threatens water and power",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322235",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents Dec 2026 SAF–RSF fighting in Blue Nile threatening the Roseires Dam, power grid, and Ed Damazin water supply."
+      },
+      {
+        "title": "Blue Nile fighting puts Sudan's vital Roseires Dam at risk",
+        "publisher": "The Sudan Times",
+        "source_type": "independent_wire",
+        "url": "https://thesudantimes.com/sudan/blue-nile-fighting-puts-sudans-vital-roseires-dam-at-risk/",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Details civilian infrastructure and IHL Additional Protocol II Article 15 risks around Roseires Dam and hospital closures in Blue Nile."
+      },
+      {
+        "title": "Sudan accuses UAE of recruiting mercenaries for RSF via camps in Ethiopia",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322231",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Records Dec 10, 2026 Sudanese diplomatic claim citing HRW reporting on UAE recruitment/training of Colombian mercenaries and RSF personnel near the Ethiopian border."
+      },
+      {
+        "title": "Egypt, Sudan and US discuss military buildup on Sudan's eastern border",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322222",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Reports RSF capture of Kurmuk, Geissan, and parts of Baw locality in Blue Nile via Ethiopian border and SAF mobilization defending Ed Damazin/Roseires."
+      },
+      {
+        "title": "Sudan's Joint Force says it repelled RSF attack in North Darfur",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/321415",
+        "published_date": "2026-11-19",
+        "horizon": "historical_background",
+        "supports": "Documents Darfur Joint Force defense against RSF in western North Darfur and resulting civilian flight into Chad."
+      },
+      {
+        "title": "Territorial Control Map – Sudan Conflict (as of November 17, 2026)",
+        "publisher": "Sudans Post",
+        "source_type": "independent_wire",
+        "url": "https://www.sudanspost.com/territorial-control-map-sudan-conflict-as-of-november-17-2026/",
+        "published_date": "2026-11-17",
+        "horizon": "historical_background",
+        "supports": "Geolocates SAF and allied advances into Al-Khuwai (West Kordofan) toward Al-Nahud/Al-Sadarat Highway while RSF and allies consolidate Blue Nile gains."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Port Sudan AOI (S2B_37QBB_20261229_0_L2A, 90.6% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37QBB_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Port Sudan [37.15,19.55,37.30,19.68]: 90.6% cloud cover — optical verification occluded / cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SDN · 18 anomalies, peak 109.1 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 109.1 MW near 11.278N, 30.864E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Joint Statement: Urgent Action Needed to Avert Worsening Food and Nutrition Catastrophe in Sudan",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/sudan/joint-statement-urgent-action-needed-avert-worsening-food-and-nutrition-catastrophe-sudan",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN humanitarian monitoring update across active Sudan conflict theaters."
+      },
+      {
+        "title": "SAF Drone Strikes Kill 16 Civilians in West Kordofan",
+        "publisher": "Radio Dabanga — Sudan",
+        "source_type": "independent_wire",
+        "url": "https://www.dabangasudan.org/en/all-news/article/saf-drone-strikes-kill-16-civilians-in-west-kordofan",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B capture documenting West Kordofan aerial-strike reporting."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/saf.json",
+  "ssr_route": "/actors/saf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "2.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Sudanese Armed Forces (`SAF`); branches: Land Forces, Sudanese Air Force, Sudanese Navy (Port Sudan / Flamingo Bay), Military Intelligence, and SAF-coordinated Popular Resistance / auxiliary formations (tracked distinctly from regular units).",
+    "category": "`state_military` (Sovereign ISO-3: `SDN`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Commander-in-Chief is Gen. Abdel Fattah al-Burhan, who concurrently serves as Chairman of the Transitional Sovereignty Council (institutional note: separate the political Sovereignty Council office from the SAF General Command). Since the outbreak of full-scale war in April 2023, Port Sudan (Red Sea State) has functioned as the de facto administrative seat and primary logistics hub for SAF-aligned authorities. Active reporting regions span Red Sea State, River Nile State, Northern State, Kassala, Gedaref, Sennar, Blue Nile (Ed Damazin / Roseires environs), Khartoum/Omdurman, Gezira, and contested Kordofan frontlines.\n  - *Alignments (Claim vs. Fact):* Verified Facts: SAF operates in tactical coordination with the Darfur Joint Force (`RSI-ACT-SDN-003`), Sudan Shield Forces (`sdn-shield`), and the Malik Agar faction of SPLM-N (`RSI-ACT-SDN-004`). Attributed Claims / Unverified: Bilateral external military assistance, drone procurement, and airlift flows attributed by press or belligerent statements to third-party states (e.g., Egypt, Iran, Turkey, or Russia) require independent serial-number, satellite, or official confirmation and are marked **UNVERIFIED / NEEDS PRIMARY SOURCE** unless independently corroborated per event.",
+    "documented_capabilities": "- *Verified Facts:* Regular infantry and mechanized formations, artillery, fixed-wing combat and transport aviation (operating from Wadi Seidna, Port Sudan, and northern/eastern airfields), armed UAVs documented in open-source conflict reporting, and limited coastal naval patrol assets based at Port Sudan.\n  - *Force Strength & Operational Inventory:* Pre-war personnel figures are obsolete due to wartime attrition, defections, and mobilization of Popular Resistance volunteers; current active combat strength, serviceable aircraft numbers, and exact ammunition stocks are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-PZU-KRT` (Port Sudan – Atbara – Shendi – Khartoum Lifeline), `RSI-COR-MIL-NILE-BLUE` (Khartoum – Gezira – Sennar – Blue Nile – Roseires Corridor), `RSI-COR-ECON-SSD-PIPE` (South Sudan – Port Sudan Crude Oil Export Pipelines), `RSI-COR-MAR-SUEZ` (Red Sea maritime access), `RSI-COR-ECON-SUBSEA` (Port Sudan subsea cable landings).\n  - *Key Chokepoints & Nodes:* Port Sudan (commercial/naval port & Bashayer Oil Terminal), Suakin, Atbara rail/road junction, Wadi Seidna airbase, Roseires Dam (Blue Nile hydroelectric/water node — reported at severe risk from nearby fighting and drone activity in late 2026), Kassala–Eritrea border corridor.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for SAF command under Gen. al-Burhan, Port Sudan de facto hub status, and SAF–RSF multi-front war; `authenticated_claim_uncorroborated` for belligerent territorial capture claims and reciprocal casualty boasts (`military_losses_note: unverified_excluded`).\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active troop strength and command integration of Popular Resistance and Islamist-linked brigades (e.g., Al-Baraa bin Malik Brigade) within formal SAF hierarchy; (2) exact operational serviceability of Sudanese Air Force airframes and UAV supply provenance; (3) real-time frontline control lines in Kordofan and Blue Nile (reporting areas do not establish present control).\n  - *Sanctions & Legal:* Subject to UNSC Resolution 1591 Darfur arms embargo monitoring (UN Panel of Experts); exact-identifier snapshot (`list_snapshot_utc: 2026-12-31T00:00:00Z`) returned `no_verified_match` for SAF as an institutional entity on UNSC Consolidated and U.S. OFAC SDN lists (bilateral E.O. 14098 designations target specific commanders and affiliated defense-industry companies such as Defense Industries System)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Commander-in-Chief is Gen. Abdel Fattah al-Burhan, who concurrently serves as Chairman of the Transitional Sovereignty Council (institutional note: separate the political Sovereignty Council office from the SAF General Command). Since the outbreak of full-scale war in April 2023, Port Sudan (Red Sea State) has functioned as the de facto administrative seat and primary logistics hub for SAF-aligned authorities. Active reporting regions span Red Sea State, River Nile State, Northern State, Kassala, Gedaref, Sennar, Blue Nile (Ed Damazin / Roseires environs), Khartoum/Omdurman, Gezira, and contested Kordofan frontlines.",
+      "Verified Facts: Regular infantry and mechanized formations, artillery, fixed-wing combat and transport aviation (operating from Wadi Seidna, Port Sudan, and northern/eastern airfields), armed UAVs documented in open-source conflict reporting, and limited coastal naval patrol assets based at Port Sudan.",
+      "Evidentiary Status: verified_multi_source for SAF command under Gen. al-Burhan, Port Sudan de facto hub status, and SAF–RSF multi-front war; authenticated_claim_uncorroborated for belligerent territorial capture claims and reciprocal casualty boasts (military_losses_note: unverified_excluded)."
+    ],
+    "claim_text": [
+      "Alignments (Claim vs. Fact): Verified Facts: SAF operates in tactical coordination with the Darfur Joint Force (RSI-ACT-SDN-003), Sudan Shield Forces (sdn-shield), and the Malik Agar faction of SPLM-N (RSI-ACT-SDN-004). Attributed Claims / Unverified: Bilateral external military assistance, drone procurement, and airlift flows attributed by press or belligerent statements to third-party states (e.g., Egypt, Iran, Turkey, or Russia) require independent serial-number, satellite, or official confirmation and are marked UNVERIFIED / NEEDS PRIMARY SOURCE unless independently corroborated per event.",
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for belligerent territorial capture claims and reciprocal casualty boasts (military_losses_note: unverified_excluded)."
+    ],
+    "unverified_flags": [
+      "Alignments (Claim vs. Fact): Verified Facts: SAF operates in tactical coordination with the Darfur Joint Force (RSI-ACT-SDN-003), Sudan Shield Forces (sdn-shield), and the Malik Agar faction of SPLM-N (RSI-ACT-SDN-004). Attributed Claims / Unverified: Bilateral external military assistance, drone procurement, and airlift flows attributed by press or belligerent statements to third-party states (e.g., Egypt, Iran, Turkey, or Russia) require independent serial-number, satellite, or official confirmation and are marked UNVERIFIED / NEEDS PRIMARY SOURCE unless independently corroborated per event.",
+      "Force Strength & Operational Inventory: Pre-war personnel figures are obsolete due to wartime attrition, defections, and mobilization of Popular Resistance volunteers; current active combat strength, serviceable aircraft numbers, and exact ammunition stocks are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active troop strength and command integration of Popular Resistance and Islamist-linked brigades (e.g., Al-Baraa bin Malik Brigade) within formal SAF hierarchy; (2) exact operational serviceability of Sudanese Air Force airframes and UAV supply provenance; (3) real-time frontline control lines in Kordofan and Blue Nile (reporting areas do not establish present control)."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 6,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-PZU-KRT",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "5c56f5a2f9dd07e25e08c8319a40c442c3635482404518007dc28962fbb414cb"
+}

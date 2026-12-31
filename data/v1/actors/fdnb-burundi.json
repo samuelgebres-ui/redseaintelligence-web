@@ -1,0 +1,232 @@
+{
+  "actor_id": "RSI-ACT-BDI-001",
+  "slug": "fdnb-burundi",
+  "schema_version": "1.3",
+  "canonical_name": "Burundi National Defence Force (FDNB)",
+  "local_names": {
+    "ar": "قوة الدفاع الوطني البوروندية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Force de défense nationale du Burundi"
+  },
+  "acronyms": [
+    "FDNB"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "BDI",
+  "administration_note": "Republic of Burundi, Gitega / Bujumbura",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Burundi National Territory & Rusizi/Lake Tanganyika frontier",
+      "South Kivu, DRC (Uvira, Ruzizi Plain, Hauts Plateaux — heavy late-2026 attrition)",
+      "AUSSOM Somalia contingent"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/fdnb-burundi.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "President Évariste Ndayishimiye",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "CNDD-FDD (paired with Imbonerakure youth wing auxiliaries)",
+    "parent_administration": "Republic of Burundi, Gitega / Bujumbura",
+    "alliances": [
+      {
+        "target_actor_slug": "fardc",
+        "coalition_name": "Kinshasa–Gitega Bilateral Defense Pact (2021–2026)",
+        "relation_basis": "Joint operations in South Kivu against M23/FRN & RED-Tabara",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "m23-afc-frn",
+      "rdf-rwanda",
+      "red-tabara"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Infantry Brigades",
+      "South Kivu Expeditionary Contingents (with Imbonerakure auxiliaries)",
+      "AUSSOM Peacekeeping Battalions"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "BTR/AML/RG-31 APCs"
+      ],
+      "artillery_rockets": [
+        "122mm howitzers",
+        "BM-21 Grad",
+        "Mortars"
+      ],
+      "uav_air_assets": [
+        "Mi-24/Gazelle (limited)"
+      ],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Lake Tanganyika patrol boats"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Light infantry brigades, armored patrol vehicles, mortars/light artillery, and substantial regional peacekeeping/expeditionary experience (former AMISOM/ATMIS contributor in Somalia and current South Kivu bilateral deployment). - Force Strength: Exact current active personnel headcount and exact deployed troop total in South Kivu are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bujumbura",
+      "Gatumba–Kavimvira border crossing (Uvira / DRC)",
+      "Ruzizi Plain (South Kivu)",
+      "Lake Tanganyika maritime transport corridor",
+      "Burundi–Rwanda closed/tense northern frontier"
+    ],
+    "revenue_streams": [
+      "Burundian defense budget",
+      "DRC bilateral support & AUSSOM reimbursements"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "More than 200 Burundian soldiers reportedly killed in South Kivu in three months",
+        "publisher": "Umunota",
+        "source_type": "local_social_osint",
+        "url": "https://umunota.com/en/more-than-200-burundian-soldiers-reportedly-killed-in-south-kivu-in-three-months/",
+        "published_date": "2026-12-04",
+        "horizon": "historical_background",
+        "supports": "Reports attributed casualty claims of >200 FDNB soldiers killed in South Kivu between Sep and Dec 2026 (kept as attributed claim per RSI fatality SOP)."
+      },
+      {
+        "title": "Congo War Security Review, December 2, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/december-2-2026",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents FRN (M23/AFC) gains on Ruzizi Plain & Lake Edward (Taliha, Kanjanja), Joseph Kabila's Nov 24 Goma parallel-admin decrees, FRN shootdown of Ugandan-linked aircraft, Wazalendo recapture of Nindja, and FDLR/Nyatura clashes in Rutshuru."
+      },
+      {
+        "title": "The Burundian Factor: Africa File Special Edition",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/analysis/the-burundian-factor-africa-file-special-edition",
+        "published_date": "2026-09-01",
+        "horizon": "historical_background",
+        "supports": "Analyzes FDNB & Imbonerakure deployments to South Kivu against M23-RDF, RED-Tabara (incl. 2015 coup defectors), and FNL."
+      },
+      {
+        "title": "UN Experts' Report: RED-Tabara and FNL redeployment toward Burundi's border revives security concerns",
+        "publisher": "Le Mandat (citing UN Group of Experts)",
+        "source_type": "independent_wire",
+        "url": "https://lemandat.org/en/2026/07/un-experts-report-red-tabara-and-fnl-redeployment-toward-burundis-border-revives-security-concerns/",
+        "published_date": "2026-07-02",
+        "horizon": "historical_background",
+        "supports": "Cites UN Group of Experts report on RED-Tabara & Twirwaneho deployments in South Kivu Hauts Plateaux (Uvira/Sange/Makobola) and alleged training in Rwanda (Gako/Gashora/Gabiro)."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Le PNUD et le Burundi font le bilan de leur partenariat",
+        "publisher": "IWACU Burundi",
+        "source_type": "independent_wire",
+        "url": "https://www.iwacu-burundi.org/le-pnud-et-le-burundi-font-le-bilan-de-leur-partenariat/",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible regional wire Archive B baseline monitoring for Burundi theater."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/fdnb-burundi.json",
+  "ssr_route": "/actors/fdnb-burundi/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "16.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Burundi National Defence Force (*Force de Défense Nationale du Burundi* / `FDNB`).",
+    "category": "`state_military` (Sovereign ISO-3: `BDI`; Band: `adjacent_conflict_belt`; `Administration Note`: Republic of Burundi, Gitega / Bujumbura).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Évariste Ndayishimiye. Under a bilateral defense agreement with Kinshasa (distinct from earlier EACRF mandates), `FDNB` deployed regular troops into **South Kivu, DRC** (Uvira, Ruzizi Plain, Hauts Plateaux) to support `FARDC` against the `M23`/`AFC` advance and counter Burundian rebel group `RED-Tabara` (`RSI-ACT-BDI-002`). Maintains national border defense along the Rusizi River and Lake Tanganyika frontier adjoining Rwanda and eastern DRC.\n  - *Casualty Claims (Claim vs. Fact):* Late-2026 local/diaspora media reports claiming `>200` Burundian soldiers killed in South Kivu over Sep–Dec 2026 are **ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE** (`military_losses_note: unverified_excluded`; Gitega does not publish audited wartime casualty ledgers).",
+    "documented_capabilities": "- *Verified Facts:* Light infantry brigades, armored patrol vehicles, mortars/light artillery, and substantial regional peacekeeping/expeditionary experience (former AMISOM/ATMIS contributor in Somalia and current South Kivu bilateral deployment).\n  - *Force Strength:* Exact current active personnel headcount and exact deployed troop total in South Kivu are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`, `RSI-COR-ECON-NORTHERN` (Bujumbura – Kigali/Kampala – Mombasa trade interface).\n  - *Key Chokepoints & Nodes:* Bujumbura, Gatumba–Kavimvira border crossing (Uvira / DRC), Ruzizi Plain (South Kivu), Lake Tanganyika maritime transport corridor, Burundi–Rwanda closed/tense northern frontier.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for President Ndayishimiye supreme command and `FDNB` bilateral deployment in South Kivu alongside `FARDC` (Africa Center, Critical Threats, UN); `single_source_unverified` for exact late-2026 combat casualties and battalion rotation totals.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active troop strength deployed in South Kivu as of Dec 31, 2026; (2) independently verified casualty counts; (3) exact operational impact of `M23`/`AFC` expansion toward Uvira on `FDNB` supply lines."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Évariste Ndayishimiye. Under a bilateral defense agreement with Kinshasa (distinct from earlier EACRF mandates), FDNB deployed regular troops into South Kivu, DRC (Uvira, Ruzizi Plain, Hauts Plateaux) to support FARDC against the M23/AFC advance and counter Burundian rebel group RED-Tabara (RSI-ACT-BDI-002). Maintains national border defense along the Rusizi River and Lake Tanganyika frontier adjoining Rwanda and eastern DRC.",
+      "Verified Facts: Light infantry brigades, armored patrol vehicles, mortars/light artillery, and substantial regional peacekeeping/expeditionary experience (former AMISOM/ATMIS contributor in Somalia and current South Kivu bilateral deployment).",
+      "Evidentiary Status: verified_multi_source for President Ndayishimiye supreme command and FDNB bilateral deployment in South Kivu alongside FARDC (Africa Center, Critical Threats, UN); single_source_unverified for exact late-2026 combat casualties and battalion rotation totals."
+    ],
+    "claim_text": [
+      "Casualty Claims (Claim vs. Fact): Late-2026 local/diaspora media reports claiming >200 Burundian soldiers killed in South Kivu over Sep–Dec 2026 are ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE (military_losses_note: unverified_excluded; Gitega does not publish audited wartime casualty ledgers).",
+      "Evidentiary Claim Boundary: single_source_unverified for exact late-2026 combat casualties and battalion rotation totals."
+    ],
+    "unverified_flags": [
+      "Casualty Claims (Claim vs. Fact): Late-2026 local/diaspora media reports claiming >200 Burundian soldiers killed in South Kivu over Sep–Dec 2026 are ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE (military_losses_note: unverified_excluded; Gitega does not publish audited wartime casualty ledgers).",
+      "Force Strength: Exact current active personnel headcount and exact deployed troop total in South Kivu are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active troop strength deployed in South Kivu as of Dec 31, 2026; (2) independently verified casualty counts; (3) exact operational impact of M23/AFC expansion toward Uvira on FDNB supply lines."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "9fec6c5fe3ae5ed471cc7d97e54862fa2caff71eae20f5f3564b9a3e649972dd"
+}

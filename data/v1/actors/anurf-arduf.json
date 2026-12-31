@@ -1,0 +1,230 @@
+{
+  "actor_id": "RSI-ACT-ETH-009",
+  "slug": "anurf-arduf",
+  "schema_version": "1.3",
+  "canonical_name": "Afar National Unity Revolutionary Front (ARDUF / Ugugumo)",
+  "local_names": {
+    "ar": null,
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "ANURF",
+    "ANRUF",
+    "ARDUF",
+    "Ugugumo"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "ETH",
+  "administration_note": null,
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Afar Region (Kilbati Rasu / Zone 2, Abala–Erebti borderlands)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/anurf-arduf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Ibrahim Osman Aliyu",
+        "role": "Chairman",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "ANURF / ARDUF Political Leadership",
+    "parent_administration": null,
+    "alliances": [
+      {
+        "target_actor_slug": "epfas",
+        "coalition_name": "Ethiopian Peoples' Forces Alliance for Survival (EPFAS)",
+        "relation_basis": "Named signatory of Sep 20, 2026 7-group coalition",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf",
+      "afar-regional-forces"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Desert-mobile insurgent detachments"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "4x4 technicals"
+      ],
+      "artillery_rockets": [
+        "Small arms",
+        "RPGs"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency",
+      "mobile_technical_raiding"
+    ],
+    "doctrine_summary": "- Verified Facts: Small desert-adapted light-infantry guerrilla units relying on arid-terrain mobility and small arms. - Force Strength: Active combatant headcount is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-ECON-DJI"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Abala",
+      "Erebti",
+      "Dallol / Kilbati Rasu (Zone 2) Afar–Tigray escarpment approaches"
+    ],
+    "revenue_streams": [
+      "Local cross-border networks"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      },
+      {
+        "title": "Seven Ethiopian armed groups announce anti-government alliance (Reuters syndication)",
+        "publisher": "Reuters (via Genocide Watch)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/seven-ethiopian-armed-groups-announce-anti-government-alliance",
+        "published_date": "2026-09-29",
+        "horizon": "historical_background",
+        "supports": "Documents Sep 20, 2026 launch of the 7-group Ethiopian Peoples' Forces Alliance for Survival (EPFAS) read by Fano leader Zemene Kassie on Tigrai TV."
+      },
+      {
+        "title": "News Alert: Tigray says armed forces ordered into 'defensive combat'",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/tigray-says-armed-forces-ordered-into-defensive-combat-reports-of-fighting-emerge/",
+        "published_date": "2026-09-23",
+        "horizon": "historical_background",
+        "supports": "Records Sep 23, 2026 Tigray defensive combat declaration and composition of the 6-region Alliance for Survival."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/anurf-arduf.json",
+  "ssr_route": "/actors/anurf-arduf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.9",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Afar National Unity Revolutionary Front (`ANURF` / `ANRUF`) / Afar Revolutionary Democratic Unity Front (`ARDUF`; historically associated with `Ugugumo`). *(Editorial rule: preserve exact acronym, language, and signatory of each original declaration without merging distinct splinter factions.)*",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Historic Afar ethno-nationalist insurgent/opposition movement operating in arid northeastern Afar borderlands (Kilbati Rasu / Zone 2, Abala–Erebti–Dallol areas). Documented by Africa Center for Strategic Studies and regional wires as a signatory/participant in the September 2026 multi-regional opposition coalition (`EPFAS` / Coalition for Survival).\n  - *Leadership Verification:* Open-source reference compilations cite Ibrahim Osman Aliyu as chairman; exact factional unity between `ARDUF` and `ANURF` signatures in 2026 requires primary declaration verification (**NEEDS PRIMARY SOURCE VERIFICATION**).",
+    "documented_capabilities": "- *Verified Facts:* Small desert-adapted light-infantry guerrilla units relying on arid-terrain mobility and small arms.\n  - *Force Strength:* Active combatant headcount is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-ASSAB-BURE` (Danakil proximity), `RSI-COR-ECON-DJI` (broader Afar strategic corridor — no verified operational control over the Addis–Djibouti trunk).\n  - *Key Chokepoints & Nodes:* Abala, Erebti, Dallol / Kilbati Rasu (Zone 2) Afar–Tigray escarpment approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for historical existence and 2026 opposition coalition participation (Africa Center / regional wires); `single_source_unverified` for active combat strength, exact operational activity level, and relationship with external regional states.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active manpower and weaponry; (2) primary-text verification of `ANURF` vs. `ARDUF` organizational continuity; (3) confirmed battlefield engagements in 2026."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Historic Afar ethno-nationalist insurgent/opposition movement operating in arid northeastern Afar borderlands (Kilbati Rasu / Zone 2, Abala–Erebti–Dallol areas). Documented by Africa Center for Strategic Studies and regional wires as a signatory/participant in the September 2026 multi-regional opposition coalition (EPFAS / Coalition for Survival).",
+      "Verified Facts: Small desert-adapted light-infantry guerrilla units relying on arid-terrain mobility and small arms.",
+      "Evidentiary Status: verified_multi_source for historical existence and 2026 opposition coalition participation (Africa Center / regional wires); single_source_unverified for active combat strength, exact operational activity level, and relationship with external regional states."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for active combat strength, exact operational activity level, and relationship with external regional states."
+    ],
+    "unverified_flags": [
+      "Leadership Verification: Open-source reference compilations cite Ibrahim Osman Aliyu as chairman; exact factional unity between ARDUF and ANURF signatures in 2026 requires primary declaration verification (NEEDS PRIMARY SOURCE VERIFICATION).",
+      "Force Strength: Active combatant headcount is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active manpower and weaponry; (2) primary-text verification of ANURF vs. ARDUF organizational continuity; (3) confirmed battlefield engagements in 2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-ECON-DJI"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-TIGRAY-ESC"
+    ]
+  },
+  "content_sha256": "aa4a38777b68208dd42eaf2e9f8ac5ab132e72518ed262ff95f94ac11f32eef1"
+}

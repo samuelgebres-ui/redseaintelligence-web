@@ -1,0 +1,220 @@
+{
+  "actor_id": "RSI-ACT-CAF-003",
+  "slug": "africa-corps-car",
+  "schema_version": "1.3",
+  "canonical_name": "Russian Africa Corps & Residual Wagner Group in CAR",
+  "local_names": {
+    "ar": "فيلق أفريقيا الروسي وفاغنر في أفريقيا الوسطى",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Africa Corps / Groupe Wagner en RCA"
+  },
+  "acronyms": [
+    "Africa Corps",
+    "Wagner CAR"
+  ],
+  "acled_inter_code": 8,
+  "actor_type": "external_coalition",
+  "primary_country_iso": "CAF",
+  "administration_note": "Dual/transitioning Russian state-MOD and legacy private-military security footprint operating in CAR under bilateral arrangements with Bangui",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Bangui (Presidential security & Camp de Roux)",
+      "Ndassima Gold Mine & mining concessions",
+      "Western & Central CAR counter-rebel corridors"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/africa-corps-car.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Russian MOD Africa Corps Command / Pavel Prigozhin (attributed residual ~500 Wagner Bangui contingent)",
+        "role": "Dual/Transitioning Russian Command",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Russian Ministry of Defense (consolidated Mar 2026 Touadéra–Putin visit)",
+    "parent_administration": "Dual/transitioning Russian state-MOD and legacy private-military security footprint operating in CAR under bilateral arrangements with Bangui",
+    "alliances": [
+      {
+        "target_actor_slug": "faca-car",
+        "coalition_name": "Bangui–Moscow Security Pact",
+        "relation_basis": "Integrated into CAR presidential protection, army & police operations",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "cpc-car"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Russian Federation (MOD logistics & airlift)",
+        "support_type": "Personnel, helicopters, armor & diplomatic cover",
+        "evidence_basis": "Confirmed by CFR (Nov 2026) and War Watch (Jul 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Africa Corps MOD detachments",
+      "Residual Wagner presidential-guard & mining-security units"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Ural/KamAZ armored trucks",
+        "BRDM-2",
+        "Technicals"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Heavy machine guns"
+      ],
+      "uav_air_assets": [
+        "Mi-8/Mi-24 transport & gunship helicopters"
+      ],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "hybrid_proxy_operations",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Presidential close protection, counterinsurgency mentoring and combat support for FACA, armored patrol vehicles, rotary/fixed-wing airlift logistics, and perimeter security for industrial gold/mineral extraction sites (notably Ndassima gold mine). - Personnel Headcount & Revenue: Total active Russian personnel split between Africa Corps and residual Wagner and exact annual gold-extraction revenue are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bangui (Presidential security & Camp de Roux / M'Poko Airport)",
+      "Ndassima Gold Mine",
+      "Bambari",
+      "eastern CAR border approaches to Darfur"
+    ],
+    "revenue_streams": [
+      "Gold & diamond mining concessions (Ndassima)",
+      "Timber & reported Tramadol smuggling networks (WSJ 2026)"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "OFAC:SDN:EO14024:WAGNER-GROUP",
+      "EU:GHRSR:WAGNER-AFRICA-CORPS"
+    ],
+    "icc_or_unsc_filings": [
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): U.S. OFAC SDN blocking designations (E.O. 14024 / TCO) on Wagner Group & CAR logistics fronts; EU Global Human Rights Sanctions Regime & UK OFSI entity designations tracking Wagner / Africa Corps."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Conflict in the Central African Republic — Global Conflict Tracker",
+        "publisher": "Council on Foreign Relations",
+        "source_type": "independent_wire",
+        "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-central-african-republic",
+        "published_date": "2026-11-12",
+        "horizon": "historical_background",
+        "supports": "Logs Nov 12, 2026 UNSC MINUSCA extension, March 2026 Touadéra–Putin Africa Corps consolidation, Pavel Prigozhin's ~500 Bangui mercenaries, ~1,000 Rwandan special forces in CAR, FACA, CPC, and 31,000+ Sudan refugees."
+      },
+      {
+        "title": "Central African Republic Conflict Classification (2026)",
+        "publisher": "War Watch (Geneva Academy / RULAC)",
+        "source_type": "independent_wire",
+        "url": "https://warwatch.ch/classification/central-african-republic-2026-07-07/",
+        "published_date": "2026-07-07",
+        "horizon": "historical_background",
+        "supports": "Documents 4 active NIACs in CAR (FACA + Wagner/Africa Corps vs. 3R, CPC/CPC-F splintering), 1,500–2,000 Wagner/Africa Corps transition tensions, and UNSG S/2026/71."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (CAF · 19 anomalies, peak 334.9 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 334.9 MW near 7.547N, 20.818E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/africa-corps-car.json",
+  "ssr_route": "/actors/africa-corps-car/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "14.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Russian Africa Corps & Residual Wagner Group in CAR (`Africa Corps` — Russian Ministry of Defense; residual `Wagner Group` networks).",
+    "category": "`external_coalition` (Sovereign ISO-3: `CAF`; Band: `adjacent_conflict_belt`; `Administration Note`: Dual/transitioning Russian state-MOD and legacy private-military security footprint operating in CAR under bilateral arrangements with Bangui).",
+    "command_and_control_theater": "- *Verified Facts:* Throughout 2025–2026, Moscow pushed aggressively to absorb and replace legacy **Wagner Group** security/resource networks in CAR with the Russian Ministry of Defense's state-run **Africa Corps**. Unlike Sahel states where rapid replacement occurred, CAR proved the primary holdout: President Touadéra resisted total Wagner displacement over operational trust and Moscow's demands for direct cash payments rather than resource concessions (gold/diamond/timber). By late 2026, reporting (AP, international security centers) documented a makeshift hybrid division of labor: residual Wagner-linked networks retained select local security/economic contracts (including mining security), while a formal Russian MOD `Africa Corps` contingent established a visible footprint in Bangui.\n  - *Claim vs. Fact:* Exact internal command split between Russian MOD Africa Corps officers and residual Wagner leadership (attributed in press reports to Pavel Prigozhin-linked structures) and exact troop figures (~500 cited in secondary press) are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Presidential close protection, counterinsurgency mentoring and combat support for `FACA`, armored patrol vehicles, rotary/fixed-wing airlift logistics, and perimeter security for industrial gold/mineral extraction sites (notably Ndassima gold mine).\n  - *Personnel Headcount & Revenue:* Total active Russian personnel split between `Africa Corps` and residual `Wagner` and exact annual gold-extraction revenue are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES` (CAR–Sudan–Great Lakes logistics belt).\n  - *Key Chokepoints & Nodes:* Bangui (Presidential security & Camp de Roux / M'Poko Airport), Ndassima Gold Mine, Bambari, eastern CAR border approaches to Darfur.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Moscow's 2025–2026 Africa Corps transition push, Bangui's payment/concession resistance, and hybrid Africa Corps/Wagner coexistence (AP, CFR, ADF); `single_source_unverified` for exact headcounts and operational command boundaries.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified separate personnel counts for MOD `Africa Corps` vs. residual `Wagner` in CAR as of Dec 31, 2026; (2) primary verification of any direct logistical transfers from CAR bases into Sudan; (3) exact active U.S./EU/UK sanctions list-entry snapshots for Wagner-affiliated CAR mining fronts."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Throughout 2025–2026, Moscow pushed aggressively to absorb and replace legacy Wagner Group security/resource networks in CAR with the Russian Ministry of Defense's state-run Africa Corps. Unlike Sahel states where rapid replacement occurred, CAR proved the primary holdout: President Touadéra resisted total Wagner displacement over operational trust and Moscow's demands for direct cash payments rather than resource concessions (gold/diamond/timber). By late 2026, reporting (AP, international security centers) documented a makeshift hybrid division of labor: residual Wagner-linked networks retained select local security/economic contracts (including mining security), while a formal Russian MOD Africa Corps contingent established a visible footprint in Bangui.",
+      "Verified Facts: Presidential close protection, counterinsurgency mentoring and combat support for FACA, armored patrol vehicles, rotary/fixed-wing airlift logistics, and perimeter security for industrial gold/mineral extraction sites (notably Ndassima gold mine).",
+      "Evidentiary Status: verified_multi_source for Moscow's 2025–2026 Africa Corps transition push, Bangui's payment/concession resistance, and hybrid Africa Corps/Wagner coexistence (AP, CFR, ADF); single_source_unverified for exact headcounts and operational command boundaries."
+    ],
+    "claim_text": [
+      "Claim vs. Fact: Exact internal command split between Russian MOD Africa Corps officers and residual Wagner leadership (attributed in press reports to Pavel Prigozhin-linked structures) and exact troop figures (~500 cited in secondary press) are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: single_source_unverified for exact headcounts and operational command boundaries."
+    ],
+    "unverified_flags": [
+      "Claim vs. Fact: Exact internal command split between Russian MOD Africa Corps officers and residual Wagner leadership (attributed in press reports to Pavel Prigozhin-linked structures) and exact troop figures (~500 cited in secondary press) are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Personnel Headcount & Revenue: Total active Russian personnel split between Africa Corps and residual Wagner and exact annual gold-extraction revenue are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified separate personnel counts for MOD Africa Corps vs. residual Wagner in CAR as of Dec 31, 2026; (2) primary verification of any direct logistical transfers from CAR bases into Sudan; (3) exact active U.S./EU/UK sanctions list-entry snapshots for Wagner-affiliated CAR mining fronts."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-CAR-SUDAN"
+    ]
+  },
+  "content_sha256": "8f5e0a703a28eb9150235d029abe45052680178a464e76d9b2c22a900af5999b"
+}

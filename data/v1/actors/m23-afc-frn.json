@@ -1,0 +1,269 @@
+{
+  "actor_id": "RSI-ACT-COD-002",
+  "slug": "m23-afc-frn",
+  "schema_version": "1.3",
+  "canonical_name": "M23 / Alliance Fleuve Congo (AFC) / Front for the Reformation of the Nation (FRN)",
+  "local_names": {
+    "ar": "حركة 23 مارس / تحالف نهر الكونغو",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "M23 / Alliance Fleuve Congo / Front pour la réformation de la nation (FRN)"
+  },
+  "acronyms": [
+    "M23",
+    "AFC",
+    "FRN"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "COD",
+  "administration_note": "Politico-military insurgent coalition exercising de facto parallel administration over Goma, Bukavu, and broad swaths of North and South Kivu since Jan–Feb 2025",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "North Kivu (Goma, Rutshuru, Masisi, western Lake Edward / Taliha & Kanjanja)",
+      "South Kivu (Bukavu environs, Ruzizi Plain/west of RN5, Kalehe)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/m23-afc-frn.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Joseph Kabila",
+        "role": "President of FRN (issued 3 Goma ordinances Nov 24, 2026)",
+        "status": "confirmed"
+      },
+      {
+        "name": "Lawrence Kanyuka",
+        "role": "FRN Political Spokesperson",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "FRN ('College of Founders' & 'Council of the Revolution' established Nov 24, 2026 in Goma)",
+    "parent_administration": "Politico-military insurgent coalition exercising de facto parallel administration over Goma, Bukavu, and broad swaths of North and South Kivu since Jan–Feb 2025",
+    "alliances": [
+      {
+        "target_actor_slug": "rdf-rwanda",
+        "coalition_name": "Rwanda–M23/FRN Axis (UN/US/UK sanctioned)",
+        "relation_basis": "UN & UK extended sanctions regime to FRN (Nov 2026); Critical Threats tracks joint RDF/M23 posture",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "fardc",
+      "wazalendo",
+      "fdnb-burundi",
+      "fdlr"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Rwanda (RDF — UN Group of Experts & Critical Threats corroborated; denied by Kigali)",
+        "support_type": "Troops, heavy artillery, air defense & command support",
+        "evidence_basis": "UN Commission of Inquiry (Dec 7, 2026) & Critical Threats (Nov 18 & Dec 2, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "M23 Military Brigades",
+      "FRN Parallel Civil/Tax Administration (Goma)",
+      "Twirwaneho South Kivu highland allies"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured FARDC APCs & armored trucks"
+      ],
+      "artillery_rockets": [
+        "120mm guided mortars",
+        "122mm artillery",
+        "ATGMs"
+      ],
+      "uav_air_assets": [
+        "ISR drones"
+      ],
+      "air_defense": [
+        "Mobile SAM/MANPADS (shot down Ugandan-linked aircraft over South Kivu highlands late Nov 2026)"
+      ],
+      "maritime_naval_usv": [
+        "Lake Edward & Lake Kivu control boats"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "hybrid_proxy_operations"
+    ],
+    "doctrine_summary": "- Verified Facts: Highly organized conventional-style light/mechanized insurgent brigades, heavy mortars, 122mm artillery/rockets, anti-tank guided missiles, MANPADS/mobile air defense, tactical ISR/strike drones, and parallel urban governance/taxation administration in Goma and Bukavu. - Force Strength: Exact active combatant count (separating Congolese M23 cadres from attributed external support) is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Goma & Goma Airport",
+      "Bukavu",
+      "Bunagana border crossing (Uganda)",
+      "Rubaya coltan mining hub (Masisi)",
+      "RN2 and RN5 trunk highways",
+      "Ruzizi Plain / Uvira approaches"
+    ],
+    "revenue_streams": [
+      "Rubaya coltan & eastern DRC mineral taxation",
+      "Goma/border customs & parallel taxation"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "UNSC:CDe.006"
+    ],
+    "icc_or_unsc_filings": [
+      "M23 and senior M23/AFC leaders (including Corneille Nangaa and military commanders) are designated under UNSC DRC sanctions (Resolution 1533 committee) and U.S./EU sanctions lists (verify exact dated list snapshot).",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): UNSC Consolidated List permanent ref CDe.006 (M23, DRC 1533 Committee)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "DR Congo: UN Commission calls for urgent action to protect civilians amid renewed violence",
+        "publisher": "UN News",
+        "source_type": "primary_official",
+        "url": "https://news.un.org/en/story/2026/12/1168945",
+        "published_date": "2026-12-07",
+        "horizon": "historical_background",
+        "supports": "UN Independent Commission of Inquiry warning on Dec 2026 escalation between FARDC and M23 (associated with FRN) in South Kivu and Rutshuru, North Kivu."
+      },
+      {
+        "title": "Congo War Security Review, December 2, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/december-2-2026",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents FRN (M23/AFC) gains on Ruzizi Plain & Lake Edward (Taliha, Kanjanja), Joseph Kabila's Nov 24 Goma parallel-admin decrees, FRN shootdown of Ugandan-linked aircraft, Wazalendo recapture of Nindja, and FDLR/Nyatura clashes in Rutshuru."
+      },
+      {
+        "title": "Congo War Security Review, November 18, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/november-18-2026",
+        "published_date": "2026-11-18",
+        "horizon": "historical_background",
+        "supports": "Logs FARDC/Wazalendo clashes with FRN on Masisi–Walikale (RP1030/RP529) & Bukavu–Kabare axes, UN/UK sanctions extension to FRN, and DRC–Rwanda OIF deadlock."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Goma / North Kivu AOI (S2A_35MQU_20261229_0_L2A, 65.1% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35MQU_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Goma / North Kivu [29.18,-1.72,29.30,-1.60]: 65.1% cloud cover — optical verification cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (COD · 19 anomalies, peak 752.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-20",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-20, peak 752.7 MW near -1.403N, 29.212E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "République démocratique du Congo : Présence opérationnelle des acteurs humanitaires",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/democratic-republic-congo/republique-democratique-du-congo-presence-operationnelle-des-acteurs-de-la-reponse-humanitaire-dans-les-zones-affectees-par-la-mve-au-31-aout-2026",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN OCHA Archive B operational presence baseline in eastern DRC."
+      },
+      {
+        "title": "IMF Approves $755 Million in Funding for DR Congo",
+        "publisher": "The Citizen (Tanzania)",
+        "source_type": "independent_wire",
+        "url": "https://www.thecitizen.co.tz/tanzania/news/africa/imf-approves-755-million-in-funding-for-dr-congo-amid-ebola-outbreak-11255372",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of DRC macro-security context."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/m23-afc-frn.json",
+  "ssr_route": "/actors/m23-afc-frn/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "17.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "March 23 Movement (`M23`) / *Alliance Fleuve Congo* (`AFC`) / *Front pour la Refondation de la Nation* (`FRN`).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `COD`; Band: `adjacent_conflict_belt`; `Administration Note`: Politico-military insurgent coalition exercising de facto parallel administration over Goma, Bukavu, and broad swaths of North and South Kivu since Jan–Feb 2025).",
+    "command_and_control_theater": "- *Verified Facts:* `M23` forms the core military arm of the broader politico-military platform launched initially as `AFC` (headed by Corneille Nangaa) and evolving in late 2026 into broader national-opposition structures including `FRN` (*Front pour la Refondation de la Nation*; late-2026 reporting links former DRC President Joseph Kabila and spokesperson Lawrence Kanyuka to `FRN` parallel decrees in Goma — exact internal authority boundaries between `M23` military commanders, `AFC`, and `FRN` political organs require ongoing primary verification). Captured **Goma** (Jan 2025) and **Bukavu** (Feb 2025) and expanded through 2025–2026 into South Kivu (Ruzizi Plain, Uvira/Minembwe/Fizi approaches) and western Lake Edward.\n  - *External Backing (Claim vs. Fact):* Verified Facts (UN Group of Experts / Western govts): Extensive `RDF` troop, artillery, air-defense, and drone support documented in UN reporting. Official Denial: Both `M23`/`AFC` and Kigali formally deny direct `RDF` command integration.",
+    "documented_capabilities": "- *Verified Facts:* Highly organized conventional-style light/mechanized insurgent brigades, heavy mortars, 122mm artillery/rockets, anti-tank guided missiles, MANPADS/mobile air defense, tactical ISR/strike drones, and parallel urban governance/taxation administration in Goma and Bukavu.\n  - *Force Strength:* Exact active combatant count (separating Congolese `M23` cadres from attributed external support) is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`, `RSI-COR-ECON-NORTHERN` (North Kivu–Uganda/Rwanda mineral and trade junctions).\n  - *Key Chokepoints & Nodes:* Goma & Goma Airport, Bukavu, Bunagana border crossing (Uganda), Rubaya coltan mining hub (Masisi), RN2 and RN5 trunk highways, Ruzizi Plain / Uvira approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Jan–Feb 2025 capture of Goma and Bukavu, `AFC`→`FRN` late-2026 political evolution, and sustained 2026 South Kivu drone/ground clashes (UN, Security Council Report, ISS Africa, Critical Threats); `contested_or_disproven` / `single_source_unverified` for specific troop numbers and aircraft shootdown claims lacking independent wreckage geolocation.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active combatant strength; (2) primary verification of formal command integration between `M23` military leadership, Corneille Nangaa (`AFC`), and Joseph Kabila (`FRN`); (3) exact mineral-revenue flows through Rubaya and Goma.\n  - *Sanctions & Legal:* `M23` and senior `M23`/`AFC` leaders (including Corneille Nangaa and military commanders) are designated under UNSC DRC sanctions (Resolution 1533 committee) and U.S./EU sanctions lists (verify exact dated list snapshot)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: M23 forms the core military arm of the broader politico-military platform launched initially as AFC (headed by Corneille Nangaa) and evolving in late 2026 into broader national-opposition structures including FRN (Front pour la Refondation de la Nation; late-2026 reporting links former DRC President Joseph Kabila and spokesperson Lawrence Kanyuka to FRN parallel decrees in Goma — exact internal authority boundaries between M23 military commanders, AFC, and FRN political organs require ongoing primary verification). Captured Goma (Jan 2025) and Bukavu (Feb 2025) and expanded through 2025–2026 into South Kivu (Ruzizi Plain, Uvira/Minembwe/Fizi approaches) and western Lake Edward.",
+      "Verified Facts: Highly organized conventional-style light/mechanized insurgent brigades, heavy mortars, 122mm artillery/rockets, anti-tank guided missiles, MANPADS/mobile air defense, tactical ISR/strike drones, and parallel urban governance/taxation administration in Goma and Bukavu.",
+      "Evidentiary Status: verified_multi_source for Jan–Feb 2025 capture of Goma and Bukavu, AFC→FRN late-2026 political evolution, and sustained 2026 South Kivu drone/ground clashes (UN, Security Council Report, ISS Africa, Critical Threats); contested_or_disproven / single_source_unverified for specific troop numbers and aircraft shootdown claims lacking independent wreckage geolocation."
+    ],
+    "claim_text": [
+      "External Backing (Claim vs. Fact): Verified Facts (UN Group of Experts / Western govts): Extensive RDF troop, artillery, air-defense, and drone support documented in UN reporting. Official Denial: Both M23/AFC and Kigali formally deny direct RDF command integration.",
+      "Evidentiary Claim Boundary: contested_or_disproven / single_source_unverified for specific troop numbers and aircraft shootdown claims lacking independent wreckage geolocation."
+    ],
+    "unverified_flags": [
+      "Force Strength: Exact active combatant count (separating Congolese M23 cadres from attributed external support) is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active combatant strength; (2) primary verification of formal command integration between M23 military leadership, Corneille Nangaa (AFC), and Joseph Kabila (FRN); (3) exact mineral-revenue flows through Rubaya and Goma."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "d9030a0cbb0c5a14d35825032124409e4502ca7440d7b7add34d85d02832d982"
+}

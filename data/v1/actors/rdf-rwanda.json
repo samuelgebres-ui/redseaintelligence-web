@@ -1,0 +1,275 @@
+{
+  "actor_id": "RSI-ACT-RWA-001",
+  "slug": "rdf-rwanda",
+  "schema_version": "1.3",
+  "canonical_name": "Rwanda Defence Force",
+  "local_names": {
+    "ar": "قوات الدفاع الرواندية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces rwandaises de défense"
+  },
+  "acronyms": [
+    "RDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "RWA",
+  "administration_note": "Republic of Rwanda, Kigali",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Rwanda National Territory & DRC Border (Gisenyi/Goma, Cyangugu/Bukavu)",
+      "Cabo Delgado, Mozambique (~4,000+ troops securing Palma LNG)",
+      "Central African Republic (~1,000 special forces)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/rdf-rwanda.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "President Paul Kagame",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Rwandan Patriotic Front (RPF) / Government of Rwanda",
+    "parent_administration": "Republic of Rwanda, Kigali",
+    "alliances": [
+      {
+        "target_actor_slug": "m23-afc-frn",
+        "coalition_name": "Eastern DRC Operational Support (UN/US/Critical Threats documented; denied by Kigali)",
+        "relation_basis": "UN Group of Experts & Critical Threats document RDF backing for M23/FRN operations in North & South Kivu",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "faca-car",
+        "coalition_name": "CAR Bilateral Security",
+        "relation_basis": "~1,000 RDF special forces in CAR (CFR 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "fardc",
+      "fdlr",
+      "fdnb-burundi",
+      "wazalendo"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "4 Infantry Divisions + Republican Guard",
+      "Special Operations Force (CAR & Mozambique)",
+      "Rwanda Air Force (Mi-24/Mi-17/Bayraktar TB2)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-55",
+        "Ratel/Cobra/RG-31/BTR APCs"
+      ],
+      "artillery_rockets": [
+        "ATMOS 2000 155mm",
+        "RM-70/LAR-160 MLRS"
+      ],
+      "uav_air_assets": [
+        "Mi-24 Hind",
+        "Bayraktar TB2 (attributed)",
+        "ISR drones"
+      ],
+      "air_defense": [
+        "Mobile SHORAD/MANPADS (attributed in North Kivu)"
+      ],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization",
+      "hybrid_proxy_operations"
+    ],
+    "doctrine_summary": "- Verified Facts: Highly disciplined, expeditionary light/mechanized infantry and special-operations force, armored personnel carriers/wheeled fire-support vehicles, modern artillery/MLRS, tactical air-defense systems, attack/utility helicopters, and documented tactical ISR/strike UAV capabilities. Proven long-range expeditionary sustainment in Mozambique and CAR. - Force Strength & Deployed Totals: Exact active national force strength and exact current deployed troop counts in DRC, Mozambique (Cabo Delgado), and CAR are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Kigali",
+      "Gisenyi–Goma and Rusizi/Cyangugu–Bukavu border crossings (DRC)",
+      "Gatuna/Katuna crossing (Uganda)",
+      "Palma/Afungi LNG corridor (Mozambique — bilateral deployment)"
+    ],
+    "revenue_streams": [
+      "Rwandan defense budget",
+      "EU Peace Facility (Mozambique mission)",
+      "Mineral/agricultural bilateral agreements"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "DR Congo: UN Commission calls for urgent action to protect civilians amid renewed violence",
+        "publisher": "UN News",
+        "source_type": "primary_official",
+        "url": "https://news.un.org/en/story/2026/12/1168945",
+        "published_date": "2026-12-07",
+        "horizon": "historical_background",
+        "supports": "UN Independent Commission of Inquiry warning on Dec 2026 escalation between FARDC and M23 (associated with FRN) in South Kivu and Rutshuru, North Kivu."
+      },
+      {
+        "title": "Congo War Security Review, December 2, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/december-2-2026",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents FRN (M23/AFC) gains on Ruzizi Plain & Lake Edward (Taliha, Kanjanja), Joseph Kabila's Nov 24 Goma parallel-admin decrees, FRN shootdown of Ugandan-linked aircraft, Wazalendo recapture of Nindja, and FDLR/Nyatura clashes in Rutshuru."
+      },
+      {
+        "title": "Congo War Security Review, November 18, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/november-18-2026",
+        "published_date": "2026-11-18",
+        "horizon": "historical_background",
+        "supports": "Logs FARDC/Wazalendo clashes with FRN on Masisi–Walikale (RP1030/RP529) & Bukavu–Kabare axes, UN/UK sanctions extension to FRN, and DRC–Rwanda OIF deadlock."
+      },
+      {
+        "title": "Conflict in the Central African Republic — Global Conflict Tracker",
+        "publisher": "Council on Foreign Relations",
+        "source_type": "independent_wire",
+        "url": "https://www.cfr.org/global-conflict-tracker/conflict/violence-central-african-republic",
+        "published_date": "2026-11-12",
+        "horizon": "historical_background",
+        "supports": "Logs Nov 12, 2026 UNSC MINUSCA extension, March 2026 Touadéra–Putin Africa Corps consolidation, Pavel Prigozhin's ~500 Bangui mercenaries, ~1,000 Rwandan special forces in CAR, FACA, CPC, and 31,000+ Sudan refugees."
+      },
+      {
+        "title": "Lessons from Rwanda's threat to withdraw from Cabo Delgado",
+        "publisher": "Institute for Security Studies (ISS Africa)",
+        "source_type": "independent_wire",
+        "url": "https://issafrica.org/iss-today/lessons-from-rwanda-s-threat-to-withdraw-from-cabo-delgado",
+        "published_date": "2026-04-01",
+        "horizon": "historical_background",
+        "supports": "Documents RDF's 4,000+ troop footprint in Cabo Delgado securing Palma LNG under the 2025 Rwanda–Mozambique SOFA."
+      },
+      {
+        "title": "Cabo Delgado 2026: Operational Dynamics of Rwanda's Reinforced Deployment and ISM's Adaptive Hybrid Warfare",
+        "publisher": "African Security Analysis",
+        "source_type": "independent_wire",
+        "url": "https://www.africansecurityanalysis.com/reports/cabo-delgado-2026-operational-dynamics-of-rwanda-s-reinforced-deployment-and-ism-s-adaptive-hybrid-warfare",
+        "published_date": "2026-03-01",
+        "horizon": "historical_background",
+        "supports": "Documents ~300 TPDF troops stationed in Nangade (Rovuma River frontier) preventing ISM infiltration and RDF reinforced operations along N380 in Cabo Delgado."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Goma / North Kivu AOI (S2A_35MQU_20261229_0_L2A, 65.1% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35MQU_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Goma / North Kivu [29.18,-1.72,29.30,-1.60]: 65.1% cloud cover — optical verification cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (RWA · 1 anomalies, peak 0.5 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 0.5 MW near -2.608N, 29.016E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Kagame Questions UN's $40 Billion Peacekeeping Record in DR Congo",
+        "publisher": "KT Press",
+        "source_type": "independent_wire",
+        "url": "https://www.ktpress.rw/2026/12/kagame-questions-uns-40-billion-peacekeeping-record-in-dr-congo/",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible regional wire Archive B report on Rwanda's Great Lakes security posture."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/rdf-rwanda.json",
+  "ssr_route": "/actors/rdf-rwanda/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "15.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Rwanda Defence Force (`RDF`; branches: Rwanda Land Force, Rwanda Air Force, Reserve Force, and Special Operations Force).",
+    "category": "`state_military` (Sovereign ISO-3: `RWA`; Band: `adjacent_conflict_belt`; `Administration Note`: Republic of Rwanda, Kigali).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Paul Kagame. `RDF` maintains three primary strategic security footprints: (1) sovereign national defense and DRC border posture (Gisenyi/Goma and Cyangugu/Bukavu frontiers); (2) bilateral counterinsurgency deployment in **Cabo Delgado, Mozambique** (securing Palma / Afungi LNG corridor against ISIS-Mozambique, extended into 2026 per US AFRICOM ADF / ISS Africa); and (3) bilateral security deployment in the **Central African Republic** supporting Bangui (`FACA`).\n  - *Eastern DRC Involvement (Claim vs. Fact — CRITICAL SEPARATION):* **Verified Facts:** Multiple UN Group of Experts on the DRC reports, Western governments, and Kinshasa have documented extensive `RDF` troop deployments, artillery/air-defense support, and UAV/electronic-warfare backing for `M23`/`AFC` in North and South Kivu (including the Jan–Feb 2025 capture of Goma and Bukavu). **Official Counter-Claim:** Kigali officially denies direct military integration with `M23`, framing Rwanda's posture as defensive border security measures against the `FDLR` (`RSI-ACT-COD-004`). RSI separates UN Group of Experts findings from Kigali's official denials and never invents unverified troop headcounts inside DRC.",
+    "documented_capabilities": "- *Verified Facts:* Highly disciplined, expeditionary light/mechanized infantry and special-operations force, armored personnel carriers/wheeled fire-support vehicles, modern artillery/MLRS, tactical air-defense systems, attack/utility helicopters, and documented tactical ISR/strike UAV capabilities. Proven long-range expeditionary sustainment in Mozambique and CAR.\n  - *Force Strength & Deployed Totals:* Exact active national force strength and exact current deployed troop counts in DRC, Mozambique (Cabo Delgado), and CAR are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES` (Rwanda – Eastern DRC – Burundi – Uganda – CAR military belt), `RSI-COR-ECON-NORTHERN` (Northern Corridor: Mombasa – Nairobi – Kampala – Kigali trade artery).\n  - *Key Chokepoints & Nodes:* Kigali, Gisenyi–Goma and Rusizi/Cyangugu–Bukavu border crossings (DRC), Gatuna/Katuna crossing (Uganda), Palma/Afungi LNG corridor (Mozambique — bilateral deployment).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for President Kagame supreme command, bilateral deployments in Mozambique and CAR, and UN Group of Experts documentation of eastern DRC military operations; `contested_or_disproven` regarding Kigali's official denial of `M23` command integration.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited active `RDF` headcount; (2) verified current deployed strength in eastern DRC, Cabo Delgado, and CAR as of Dec 31, 2026; (3) status of Luanda/Doha/Washington diplomatic disengagement benchmarks."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Paul Kagame. RDF maintains three primary strategic security footprints: (1) sovereign national defense and DRC border posture (Gisenyi/Goma and Cyangugu/Bukavu frontiers); (2) bilateral counterinsurgency deployment in Cabo Delgado, Mozambique (securing Palma / Afungi LNG corridor against ISIS-Mozambique, extended into 2026 per US AFRICOM ADF / ISS Africa); and (3) bilateral security deployment in the Central African Republic supporting Bangui (FACA).",
+      "Verified Facts: Highly disciplined, expeditionary light/mechanized infantry and special-operations force, armored personnel carriers/wheeled fire-support vehicles, modern artillery/MLRS, tactical air-defense systems, attack/utility helicopters, and documented tactical ISR/strike UAV capabilities. Proven long-range expeditionary sustainment in Mozambique and CAR.",
+      "Evidentiary Status: verified_multi_source for President Kagame supreme command, bilateral deployments in Mozambique and CAR, and UN Group of Experts documentation of eastern DRC military operations; contested_or_disproven regarding Kigali's official denial of M23 command integration."
+    ],
+    "claim_text": [
+      "Eastern DRC Involvement (Claim vs. Fact — CRITICAL SEPARATION): Verified Facts: Multiple UN Group of Experts on the DRC reports, Western governments, and Kinshasa have documented extensive RDF troop deployments, artillery/air-defense support, and UAV/electronic-warfare backing for M23/AFC in North and South Kivu (including the Jan–Feb 2025 capture of Goma and Bukavu). Official Counter-Claim: Kigali officially denies direct military integration with M23, framing Rwanda's posture as defensive border security measures against the FDLR (RSI-ACT-COD-004). RSI separates UN Group of Experts findings from Kigali's official denials and never invents unverified troop headcounts inside DRC.",
+      "Evidentiary Claim Boundary: contested_or_disproven regarding Kigali's official denial of M23 command integration."
+    ],
+    "unverified_flags": [
+      "Force Strength & Deployed Totals: Exact active national force strength and exact current deployed troop counts in DRC, Mozambique (Cabo Delgado), and CAR are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited active RDF headcount; (2) verified current deployed strength in eastern DRC, Cabo Delgado, and CAR as of Dec 31, 2026; (3) status of Luanda/Doha/Washington diplomatic disengagement benchmarks."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 6,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "5be059692441390df120fdd8ba41f6426b1758863c098e4daca99ee28a09b2ff"
+}

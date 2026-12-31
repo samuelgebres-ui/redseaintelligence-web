@@ -1,0 +1,266 @@
+{
+  "actor_id": "RSI-ACT-KEN-001",
+  "slug": "kdf",
+  "schema_version": "1.3",
+  "canonical_name": "Kenya Defence Forces",
+  "local_names": {
+    "ar": "قوات الدفاع الكينية",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Difaaca Kenya",
+    "fr": null
+  },
+  "acronyms": [
+    "KDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "KEN",
+  "administration_note": "Republic of Kenya (Nairobi)",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "AUSSOM Sector 2 (Lower Juba / Kismayo, Somalia)",
+      "Lamu County / Boni Forest (Operation Amani Boni)",
+      "Mandera–Wajir–Garissa border belt",
+      "Mombasa & Lamu naval littoral"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/kdf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "William Ruto",
+        "role": "President & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Charles Kahariri",
+        "role": "Chief of the Defence Forces (CDF)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Government of Kenya (Ministry of Defence)",
+    "parent_administration": "Republic of Kenya (Nairobi)",
+    "alliances": [
+      {
+        "target_actor_slug": "aussom",
+        "coalition_name": "AUSSOM Sector 2",
+        "relation_basis": "Lead troop contributor in Lower Juba; warned of security gaps during AU drawdown (Nov 30, 2026)",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "jubaland-forces",
+        "coalition_name": "Juba Buffer Coordination",
+        "relation_basis": "Kismayo operational coordination with Jubaland (Nov 30, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "US (Major Non-NATO Ally — Manda Bay / CT training) & UK (BATUK)",
+        "support_type": "Counter-terrorism training, ISR & equipment",
+        "evidence_basis": "Official Kenya MOD & defense-cooperation disclosures",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Kenya Army (incl. Boni Forest Brigade & AUSSOM Sector 2)",
+      "Kenya Air Force (F-5, MD-530F, C-27J)",
+      "Kenya Navy (Mtongwe/Mombasa & Manda Bay)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Vickers Mk3",
+        "Puma M26/Bastion/CS/VP14 MRAPs",
+        "Panhard AML"
+      ],
+      "artillery_rockets": [
+        "Nora B-52 155mm SP howitzers",
+        "105mm/120mm mortars"
+      ],
+      "uav_air_assets": [
+        "F-5E/F Tiger II",
+        "MD-530F Cayuse Warrior",
+        "C-27J Spartan"
+      ],
+      "air_defense": [
+        "Mistral / Skyguard"
+      ],
+      "maritime_naval_usv": [
+        "KNS Jasiri OPV",
+        "Coastal patrol vessels (Mombasa/Lamu)"
+      ]
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "conventional_maneuver"
+    ],
+    "doctrine_summary": "- Verified Facts: Professional combined-arms military operating armored/mechanized infantry (Vickers Mk3/armored reconnaissance, APCs/MRAPs, counter-IED route-clearance units), KAF fixed-wing/rotary tactical aviation (F-5E/F, C-27J Spartan, MD 530F/Huey/Mi-17 helicopters), and KN offshore/coastal patrol vessels (e.g., KNS Jasiri, patrol craft). - Force Strength: Exact current active personnel headcount across Kenya Army, Air Force, Navy, and Sector 2 Somalia deployment is UNVERIFIED / NEEDS PRIMARY SOURCE (Kenya MoD does not publish exact deployed operational headcounts)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-LAPSSET",
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port of Mombasa & Mtongwe Naval Base",
+      "Port of Lamu & Kenya Navy Base Manda Bay",
+      "Boni Forest enclave",
+      "Moyale border crossing (Ethiopia)",
+      "Mandera–Beled Xaawo & Liboi–Dhobley crossings (Somalia)",
+      "Nairobi JKIA / Laikipia & Moi Air Bases"
+    ],
+    "revenue_streams": [
+      "Kenya national defense budget",
+      "AUSSOM/UNSOS reimbursements",
+      "US/UK security assistance"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "KDF Raises Alarm Over Security Gaps as African Union Troops Prepare to Leave Somalia",
+        "publisher": "VantageKE",
+        "source_type": "independent_wire",
+        "url": "https://www.vantageke.com/news/kdf-raises-alarm-over-security-gaps-as-african-union-troops-prepare-to-leave-somalia-kygba",
+        "published_date": "2026-11-30",
+        "horizon": "historical_background",
+        "supports": "Reports Kismayo meeting between AUSSOM Sector 2 Commander Brig. Joel Maiyo (KDF) and Jubaland President Ahmed Madobe warning of vulnerabilities during AU drawdown."
+      },
+      {
+        "title": "KDF recruitment 2026: Kenya's 3 military branches explained",
+        "publisher": "People Daily (Kenya)",
+        "source_type": "independent_wire",
+        "url": "https://peopledaily.digital/news/kdf-recruitment-2026-kenyas-3-military-branches-explained",
+        "published_date": "2026-11-12",
+        "horizon": "historical_background",
+        "supports": "Documents KDF command architecture across Kenya Army (including Boni Forest, Lamu County brigade), Kenya Air Force, and Kenya Navy (Mombasa)."
+      },
+      {
+        "title": "KDF Day 2026: Honouring Heroes, Uplifting Communities",
+        "publisher": "Ministry of Defence Kenya",
+        "source_type": "primary_official",
+        "url": "https://www.mod.go.ke/news/kdf-day-2026-honouring-heroes-uplifting-communities-strengthening-national-unity/",
+        "published_date": "2026-10-15",
+        "horizon": "historical_background",
+        "supports": "Official Kenya MOD overview of KDF operational deployments in Somalia and domestic security operations."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "UN Security Council Resolution 2847 (2026) — Extension of AUSSOM Mandate through 31 December 2027 (10310th Meeting)",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://docs.un.org/en/S/RES/2847(2026)",
+        "published_date": "2026-12-23",
+        "horizon": "last_14_days",
+        "supports": "Unanimously extends AUSSOM mandate to Dec 31, 2027 with 11,826 uniformed ceiling, UNSOS support, and Phase 2 ISTP handover/closure of 21 bases (plan due Mar 1, 2027; Somalia post-AUSSOM plan Jul 31, 2027; joint transition arrangements Aug 31, 2027)."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Kenya–Jubaland border security coordination."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (KEN · 14 anomalies, peak 35.9 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 35.9 MW near 4.755N, 34.971E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/kdf.json",
+  "ssr_route": "/actors/kdf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "11.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Kenya Defence Forces (`KDF`); three constitutional service branches: Kenya Army, Kenya Air Force (`KAF`), and Kenya Navy (`KN`).",
+    "category": "`state_military` (Sovereign ISO-3: `KEN`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President William Ruto; Chief of the Defence Forces (`CDF`) is **Gen. Charles Kahariri** (former Kenya Navy commander; verified via `mod.go.ke` and regional media through 2025–2026). Operational theaters include:\n    1. **Somalia (`AUSSOM` Sector 2 — Lower Juba / Kismayo):** KDF contingent operating around Kismayo and southern Jubaland alongside Jubaland forces (`RSI-ACT-SOM-006`). *(Deduplication rule: never double-count KDF's AUSSOM contingent under both `KDF` and `AUSSOM`; a national offer of assistance requires separate evidence of mission deployment.)*\n    2. **Domestic Counterinsurgency (*Operation Amani Boni*):** Multi-agency KDF-led operation securing the Boni Forest / Lamu County enclave and Kenya–Somalia border counties (Mandera, Wajir, Garissa, Lamu) against cross-border Al-Shabaab raids and IED emplacements.\n    3. **Maritime / Coastal Defense:** Kenya Navy based at Mtongwe (Mombasa) and **Kenya Navy Base Manda Bay** (Lamu County), hosting joint multinational counterterrorism training with U.S. AFRICOM and UK partners.",
+    "documented_capabilities": "- *Verified Facts:* Professional combined-arms military operating armored/mechanized infantry (Vickers Mk3/armored reconnaissance, APCs/MRAPs, counter-IED route-clearance units), `KAF` fixed-wing/rotary tactical aviation (F-5E/F, C-27J Spartan, MD 530F/Huey/Mi-17 helicopters), and `KN` offshore/coastal patrol vessels (e.g., *KNS Jasiri*, patrol craft).\n  - *Force Strength:* Exact current active personnel headcount across Kenya Army, Air Force, Navy, and Sector 2 Somalia deployment is **UNVERIFIED / NEEDS PRIMARY SOURCE** (Kenya MoD does not publish exact deployed operational headcounts).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-LAPSSET` (Lamu Port – Isiolo – Moyale – Ethiopia / South Sudan Corridor), `RSI-COR-ECON-NORTHERN` (Port of Mombasa – Nairobi – Kampala – Great Lakes / Juba Corridor), `RSI-COR-MIL-OGADEN` (Kenya–Somalia–Ethiopia tri-border security belt), `RSI-COR-ECON-SUBSEA` (Mombasa subsea fiber-optic cable landings connecting into the Red Sea trunk).\n  - *Key Chokepoints & Nodes:* Port of Mombasa & Mtongwe Naval Base, Port of Lamu & Kenya Navy Base Manda Bay, Boni Forest enclave, Moyale border crossing (Ethiopia), Mandera–Beled Xaawo & Liboi–Dhobley crossings (Somalia), Nairobi JKIA / Laikipia & Moi Air Bases.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for command under President Ruto and CDF Gen. Charles Kahariri (`mod.go.ke`), active *Operation Amani Boni*, Manda Bay multinational hub, and `AUSSOM` Sector 2 (Kismayo) leadership; `single_source_unverified` for exact deployed troop numbers in Somalia and post-2026 drawdown timetable.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official verified active troop count in `AUSSOM` Sector 2 following UNSCR 2847 (Dec 23, 2026) and KDF's public warnings over transition security gaps; (2) verified active total KDF force strength across all three branches; (3) exact operational impact of late-2026 Ethiopia Moyale border clashes and refugee inflows on KDF northern frontier deployments."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President William Ruto; Chief of the Defence Forces (CDF) is Gen. Charles Kahariri (former Kenya Navy commander; verified via mod.go.ke and regional media through 2025–2026). Operational theaters include:",
+      "Verified Facts: Professional combined-arms military operating armored/mechanized infantry (Vickers Mk3/armored reconnaissance, APCs/MRAPs, counter-IED route-clearance units), KAF fixed-wing/rotary tactical aviation (F-5E/F, C-27J Spartan, MD 530F/Huey/Mi-17 helicopters), and KN offshore/coastal patrol vessels (e.g., KNS Jasiri, patrol craft).",
+      "Evidentiary Status: verified_multi_source for command under President Ruto and CDF Gen. Charles Kahariri (mod.go.ke), active Operation Amani Boni, Manda Bay multinational hub, and AUSSOM Sector 2 (Kismayo) leadership; single_source_unverified for exact deployed troop numbers in Somalia and post-2026 drawdown timetable."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact deployed troop numbers in Somalia and post-2026 drawdown timetable."
+    ],
+    "unverified_flags": [
+      "Force Strength: Exact current active personnel headcount across Kenya Army, Air Force, Navy, and Sector 2 Somalia deployment is UNVERIFIED / NEEDS PRIMARY SOURCE (Kenya MoD does not publish exact deployed operational headcounts).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official verified active troop count in AUSSOM Sector 2 following UNSCR 2847 (Dec 23, 2026) and KDF's public warnings over transition security gaps; (2) verified active total KDF force strength across all three branches; (3) exact operational impact of late-2026 Ethiopia Moyale border clashes and refugee inflows on KDF northern frontier deployments."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-LAPSSET",
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "bc102e612821a1be90e98245c8403a451ef0e7006025a954382a01b78dd6080c"
+}

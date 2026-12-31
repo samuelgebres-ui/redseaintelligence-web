@@ -1,0 +1,279 @@
+{
+  "actor_id": "RSI-ACT-YEM-002",
+  "slug": "yemen-plc-army",
+  "schema_version": "1.3",
+  "canonical_name": "Yemen Presidential Leadership Council — Yemeni National Army",
+  "local_names": {
+    "ar": "الجيش الوطني اليمني (مجلس القيادة الرئاسي)",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "PLC",
+    "IRG Forces",
+    "YNA"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "YEM",
+  "administration_note": "Internationally Recognized Government of the Republic of Yemen, interim capital Aden / operational hubs in Marib and Hadhramaut",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Marib Governorate",
+      "Al-Jawf (captured Al-Yatma & Labanat camp in 2026 Operation Dawn of Yemen)",
+      "Taiz City (under renewed Houthi siege)",
+      "Hadhramaut (1st Military Region)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/yemen-plc-army.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Rashad al-Alimi",
+        "role": "Chairman, Presidential Leadership Council",
+        "status": "confirmed"
+      },
+      {
+        "name": "Taher al-Aqili",
+        "role": "Minister of Defense (succeeded retired Lt. Gen. Mohsen al-Daeri in Jan 2026)",
+        "status": "confirmed"
+      },
+      {
+        "name": "Lt. Gen. Sagheer bin Aziz",
+        "role": "Chief of the General Staff & Commander of Joint Operations",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Presidential Leadership Council (8-member umbrella incl. Islah-aligned, Southern, & Tihama factions)",
+    "parent_administration": "Internationally Recognized Government of the Republic of Yemen, interim capital Aden / operational hubs in Marib and Hadhramaut",
+    "alliances": [
+      {
+        "target_actor_slug": "saudi-armed-forces",
+        "coalition_name": "Coalition to Support Legitimacy in Yemen",
+        "relation_basis": "Saudi air, financial & logistical backing for Operation Dawn of Yemen",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "national-shield-forces",
+        "coalition_name": "PLC Military Structure",
+        "relation_basis": "Joint federal-coalition defense",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Saudi Arabia (Coalition air/financial backing)",
+        "support_type": "Airstrikes, salaries & military logistics",
+        "evidence_basis": "Confirmed by Wikipedia 2026 Yemen offensives,, and Sana'a Center",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "3rd Military Region (Marib)",
+      "4th Military Region (Taiz/Aden)",
+      "6th Military Region (Al-Jawf)",
+      "7th & 8th Military Regions",
+      "Emergency Forces"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-55/T-62",
+        "Oshkosh/Nimr MRAPs",
+        "Technicals"
+      ],
+      "artillery_rockets": [
+        "122mm/130mm artillery",
+        "BM-21 Grad"
+      ],
+      "uav_air_assets": [
+        "Tactical reconnaissance/strike drones (Marib/Mokha)"
+      ],
+      "air_defense": [
+        "170th Air Defense Brigade (legacy systems)"
+      ],
+      "maritime_naval_usv": [
+        "Limited Aden Coast Guard"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Conventional and light infantry brigades, legacy armored vehicles and MRAPs, towed/rocket artillery, border security forces, and coalition air-support integration with Saudi forces. - Force Strength: Nominal payrolls historically include significant \"ghost soldier\" inflation; actual combat-effective manpower across military regions is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port and International Airport of Aden",
+      "Marib energy/oil facilities (Safer)",
+      "Al-Mukalla & Ash Shihr oil terminal (Hadhramaut)",
+      "Taiz City approaches",
+      "Al-Wadiah border crossing (Saudi Arabia)"
+    ],
+    "revenue_streams": [
+      "Saudi financial transfers",
+      "Limited Marib/Hadhramaut oil & customs"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "UKMTO: Armed Attack Targets Oil Tanker in the Gulf of Aden",
+        "publisher": "Yemen Monitor",
+        "source_type": "independent_wire",
+        "url": "https://www.yemenmonitor.com/en/Details/ArtMID/908/ArticleID/190616",
+        "published_date": "2026-12-12",
+        "horizon": "historical_background",
+        "supports": "Reports Dec 11–12 UKMTO Gulf of Aden small-boat gunfire attack on an oil tanker (crew safe) and Dec 12 Taiz Axis shelling/battles."
+      },
+      {
+        "title": "Yemen's National Resistance Forces in limbo after losing bases",
+        "publisher": "The New Arab",
+        "source_type": "independent_wire",
+        "url": "https://www.newarab.com/news/yemens-national-resistance-forces-limbo-after-losing-bases",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Documents attrition and fragmentation of Tariq Saleh's National Resistance Forces (from 24 brigades) after losing Mokha/Al-Barh coastal bases and prospective Saudi-supervised integration."
+      },
+      {
+        "title": "A Defining Moment for Yemen — The Yemen Review Quarterly: July–September 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/jul-sept-2026/28493",
+        "published_date": "2026-10-11",
+        "horizon": "historical_background",
+        "supports": "Examines 2026 Yemen escalation, Moscow–Riyadh intelligence dynamics, and PLC military restructuring challenges."
+      },
+      {
+        "title": "Closing the New War Front in Yemen",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/stm/middle-east-north-africa/yemen-saudi-arabia-iran/closing-new-war-front-yemen",
+        "published_date": "2026-09-18",
+        "horizon": "historical_background",
+        "supports": "Analyzes Houthi rapid advance on Yemen's western coast as a new Red Sea front following the 2026 US–Israel–Iran war."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Mokha / Bab el-Mandeb AOI (S2B_38PLV_20261230_0_L2A, 21.9% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38PLV_20261230_0_L2A",
+        "published_date": "2026-12-30",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Mokha / Bab el-Mandeb [43.20,13.25,43.35,13.40]: 21.9% cloud cover (partial cloud limit; 10m optical pass logged without uncorroborated kinetic attribution)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (YEM · 5 anomalies, peak 28.8 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 28.8 MW near 16.171N, 52.174E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: UN Succession, Yemen War Developments & Regional Escalation",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B digest tracking Yemen theater status and Mozambique/Rovuma corridor."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/yemen-plc-army.json",
+  "ssr_route": "/actors/yemen-plc-army/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "6.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Yemen Presidential Leadership Council — Yemeni National Army (`PLC`, Internationally Recognized Government Forces / `IRG`, `YNA`).",
+    "category": "`state_military` (Sovereign ISO-3: `YEM`; Band: `red_sea_theater_7`; `Administration Note`: Internationally Recognized Government of the Republic of Yemen, interim capital Aden / operational hubs in Marib and Hadhramaut).",
+    "command_and_control_theater": "- *Verified Facts:* Executive head is PLC Chairman **Rashad al-Alimi**. Minister of Defense is **Taher al-Aqili** (succeeded Lt. Gen. Mohsen al-Daeri, who was relieved and referred to retirement by Chairman al-Alimi in January 2026); Chief of General Staff and Commander of Joint Operations is **Lt. Gen. Sagheer bin Aziz** (in office since Feb 2020). Following the January 2026 collapse and dissolution of the Southern Transitional Council (`STC`), PLC-aligned authorities reasserted state control over Aden, Hadhramaut, and Al-Mahrah alongside Saudi-backed National Shield Forces (`RSI-ACT-YEM-005`) and aligned Giants Brigades (`RSI-ACT-YEM-004`), while defending Marib, Taiz City, and Al-Jawf fronts against late-2026 Houthi escalations.\n  - *Command Cohesion Caveat:* While formally unified under the PLC umbrella, individual military regions (e.g., 1st Military Region in Hadhramaut, 3rd in Marib, 4th in Aden/Taiz) and affiliated southern/west-coast formations retain distinct patronage networks.",
+    "documented_capabilities": "- *Verified Facts:* Conventional and light infantry brigades, legacy armored vehicles and MRAPs, towed/rocket artillery, border security forces, and coalition air-support integration with Saudi forces.\n  - *Force Strength:* Nominal payrolls historically include significant \"ghost soldier\" inflation; actual combat-effective manpower across military regions is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-TIHAMA` (southern/Taiz defensive flank), `RSI-COR-MAR-SUEZ` (Gulf of Aden maritime approaches), `RSI-COR-ECON-SUBSEA` (Aden and Al-Mukalla cable landings).\n  - *Key Chokepoints & Nodes:* Port and International Airport of Aden, Marib energy/oil facilities (Safer), Al-Mukalla & Ash Shihr oil terminal (Hadhramaut), Taiz City approaches, Al-Wadiah border crossing (Saudi Arabia).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for PLC Chairman Rashad al-Alimi, Jan 2026 replacement of Defense Minister al-Daeri by Taher al-Aqili, Lt. Gen. Sagheer bin Aziz as Chief of Staff, and Jan 2026 reclamation of Aden/Hadhramaut/Al-Mahrah; `authenticated_claim_uncorroborated` for specific battlefield advance claims in Al-Jawf (*Operation Dawn of Yemen*) and enemy casualty figures.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited active combat strength excluding ghost payrolls; (2) exact command integration of former STC security units and remnants of the National Resistance Forces; (3) independent verification of late-2026 frontline lines in Al-Jawf and Taiz."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Executive head is PLC Chairman Rashad al-Alimi. Minister of Defense is Taher al-Aqili (succeeded Lt. Gen. Mohsen al-Daeri, who was relieved and referred to retirement by Chairman al-Alimi in January 2026); Chief of General Staff and Commander of Joint Operations is Lt. Gen. Sagheer bin Aziz (in office since Feb 2020). Following the January 2026 collapse and dissolution of the Southern Transitional Council (STC), PLC-aligned authorities reasserted state control over Aden, Hadhramaut, and Al-Mahrah alongside Saudi-backed National Shield Forces (RSI-ACT-YEM-005) and aligned Giants Brigades (RSI-ACT-YEM-004), while defending Marib, Taiz City, and Al-Jawf fronts against late-2026 Houthi escalations.",
+      "Verified Facts: Conventional and light infantry brigades, legacy armored vehicles and MRAPs, towed/rocket artillery, border security forces, and coalition air-support integration with Saudi forces.",
+      "Evidentiary Status: verified_multi_source for PLC Chairman Rashad al-Alimi, Jan 2026 replacement of Defense Minister al-Daeri by Taher al-Aqili, Lt. Gen. Sagheer bin Aziz as Chief of Staff, and Jan 2026 reclamation of Aden/Hadhramaut/Al-Mahrah; authenticated_claim_uncorroborated for specific battlefield advance claims in Al-Jawf (Operation Dawn of Yemen) and enemy casualty figures."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for specific battlefield advance claims in Al-Jawf (Operation Dawn of Yemen) and enemy casualty figures."
+    ],
+    "unverified_flags": [
+      "Force Strength: Nominal payrolls historically include significant \"ghost soldier\" inflation; actual combat-effective manpower across military regions is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited active combat strength excluding ghost payrolls; (2) exact command integration of former STC security units and remnants of the National Resistance Forces; (3) independent verification of late-2026 frontline lines in Al-Jawf and Taiz."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-MARIB"
+    ]
+  },
+  "content_sha256": "531fcc5dd1ad09132ce13a7aa7eae6eb4cf181e4f909eaafe339b106f0b045c8"
+}

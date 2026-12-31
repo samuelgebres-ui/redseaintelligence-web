@@ -1,0 +1,253 @@
+{
+  "actor_id": "RSI-ACT-ETH-007",
+  "slug": "fano-militias",
+  "schema_version": "1.3",
+  "canonical_name": "Decentralized Amhara Fano Militias",
+  "local_names": {
+    "ar": null,
+    "am": "ፋኖ",
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "Fano"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "communal_militia",
+  "primary_country_iso": "ETH",
+  "administration_note": null,
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "North Wollo",
+      "North Shewa",
+      "East/West Gojjam",
+      "Central/South/West Gondar"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/fano-militias.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Zonal & Woreda Fano Commanders",
+        "role": "Decentralized Field Leadership",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Partially federated under AFNM (Jan 2026); localized cells remain autonomous",
+    "parent_administration": null,
+    "alliances": [
+      {
+        "target_actor_slug": "afnm",
+        "coalition_name": "Amhara Fano Movement",
+        "relation_basis": "Local militia base feeding AFNM operations",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf",
+      "amhara-regional-forces",
+      "ola"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Localized woreda self-defense & mobile guerrilla cells"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "Small arms",
+        "Mortars",
+        "Captured light crew-served weapons"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Localized guerrilla ambushes, rural checkpoint control, small arms, and community-sustained logistics. - Force Strength: Aggregate headcount across decentralized cells is UNVERIFIED / NEEDS PRIMARY SOURCE (must never be summed with AFNM figures to avoid double-counting)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-AMHARA-HIGHLANDS"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Secondary rural road networks across North Wollo",
+      "North Shewa",
+      "East/West Gojjam",
+      "and Gondar zones"
+    ],
+    "revenue_streams": [
+      "Community support",
+      "Captured federal weapons"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "War updates from Amhara Region, Ethiopia – November 23rd to 29th, 2026",
+        "publisher": "Amhara Association of America",
+        "source_type": "local_social_osint",
+        "url": "https://www.amharaamerica.org/post/war-updates-from-amhara-region-ethiopia-november-23rd-to-29th-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Logs battle events across 20+ woredas in 7 Amhara/Oromia zones and drone activity in Bahir Dar Zuriya."
+      },
+      {
+        "title": "Amhara Conflict Weekly: Key Developments (Nov 23–29, 2026)",
+        "publisher": "Abren",
+        "source_type": "local_social_osint",
+        "url": "https://abren.org/war-updates-from-amhara-region-ethiopia-november-23rd-to-29th-2026/",
+        "published_date": "2026-12-07",
+        "horizon": "historical_background",
+        "supports": "Summarizes multi-front Fano–ENDF clashes across North Wollo, North Shewa, West Gojjam, and Gondar zones."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 1, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-1-2026",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Tracks ENDF push against TPLF/TDF mountain strongholds near Zalambessa and AFNM claim of drone strike on Bahir Dar airport."
+      },
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      },
+      {
+        "title": "CrisisWatch Database — Ethiopia (Jan 2025)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sq/crisiswatch/database?page=168",
+        "published_date": "2025-01-31",
+        "horizon": "historical_background",
+        "supports": "Documents early 2025 Fano unification mergers in Gondar/Wollo, OLA splinter peace deal (Jaal Sagni Negasa), and TPLF Debretsion vs. Getachew Reda split."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Bahir Dar Air Base AOI (S2C_37PCN_20261231_0_L2A, 2.9% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37PCN_20261231_0_L2A",
+        "published_date": "2026-12-31",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Bahir Dar [37.30,11.55,37.45,11.66]: 2.9% cloud cover (clear-sky 10m pass; insufficient resolution to verify individual Su-27 / drone-strike claims without sub-meter commercial imagery)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/fano-militias.json",
+  "ssr_route": "/actors/fano-militias/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.7",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Decentralized Amhara Fano Militias (`Fano` — non-centralized woreda/zonal community and volunteer insurgent cells operating outside or autonomously alongside `AFNM`).",
+    "category": "`communal_militia` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Localized volunteer, youth, and ex-regional-security militia groups across Amhara woredas (Gojjam, Gondar, Wollo, North Shewa). Editorial rule: local groups can share the \"Fano\" label without reporting to a permanent central hierarchy; never attribute autonomous woreda-level actions to `AFNM` central command without direct attribution.",
+    "documented_capabilities": "- *Verified Facts:* Localized guerrilla ambushes, rural checkpoint control, small arms, and community-sustained logistics.\n  - *Force Strength:* Aggregate headcount across decentralized cells is **UNVERIFIED / NEEDS PRIMARY SOURCE** (must never be summed with `AFNM` figures to avoid double-counting).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-AMHARA-HIGHLANDS`.\n  - *Key Chokepoints & Nodes:* Secondary rural road networks across North Wollo, North Shewa, East/West Gojjam, and Gondar zones.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for decentralized nature of grassroots Fano mobilization; `single_source_unverified` for specific woreda-level command rosters and clash casualty reports.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Exact proportion of local Fano units formally subordinated to `AFNM` vs. remaining autonomous; (2) verified combatant count."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Localized volunteer, youth, and ex-regional-security militia groups across Amhara woredas (Gojjam, Gondar, Wollo, North Shewa). Editorial rule: local groups can share the \"Fano\" label without reporting to a permanent central hierarchy; never attribute autonomous woreda-level actions to AFNM central command without direct attribution.",
+      "Verified Facts: Localized guerrilla ambushes, rural checkpoint control, small arms, and community-sustained logistics.",
+      "Evidentiary Status: verified_multi_source for decentralized nature of grassroots Fano mobilization; single_source_unverified for specific woreda-level command rosters and clash casualty reports."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for specific woreda-level command rosters and clash casualty reports."
+    ],
+    "unverified_flags": [
+      "Force Strength: Aggregate headcount across decentralized cells is UNVERIFIED / NEEDS PRIMARY SOURCE (must never be summed with AFNM figures to avoid double-counting).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Exact proportion of local Fano units formally subordinated to AFNM vs. remaining autonomous; (2) verified combatant count."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 5,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-AMHARA-HIGHLANDS"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "578093eba7af9b14776b6f95a8b744497e6b2f6b7f4200fdda577548ed765f3f"
+}

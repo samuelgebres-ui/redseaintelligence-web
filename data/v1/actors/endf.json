@@ -1,0 +1,334 @@
+{
+  "actor_id": "RSI-ACT-ETH-001",
+  "slug": "endf",
+  "schema_version": "1.3",
+  "canonical_name": "Ethiopian National Defense Force",
+  "local_names": {
+    "ar": "قوة الدفاع الوطني الإثيوبية",
+    "am": "የኢትዮጵያ መከላከያ ሠራዊት",
+    "ti": "ሓይሊ ምክልኻል ኢትዮጵያ",
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "ENDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "ETH",
+  "administration_note": "Federal Democratic Republic of Ethiopia",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Tigray",
+      "Amhara",
+      "Oromia",
+      "Afar",
+      "Somali",
+      "Benishangul-Gumuz",
+      "Addis Ababa"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/endf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abiy Ahmed",
+        "role": "Prime Minister & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Aisha Mohammed",
+        "role": "Minister of Defense",
+        "status": "confirmed"
+      },
+      {
+        "name": "Field Marshal Birhanu Jula",
+        "role": "Chief of the General Staff",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Prosperity Party (Federal Government of Ethiopia)",
+    "parent_administration": "Federal Democratic Republic of Ethiopia",
+    "alliances": [
+      {
+        "target_actor_slug": "tpf",
+        "coalition_name": "Federal Tigray Operations",
+        "relation_basis": "Joint federal-TPF operations near Badme/Southern Tigray (Nov–Dec 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "tdf",
+      "tplf",
+      "afnm",
+      "fano-militias",
+      "ola",
+      "anurf-arduf",
+      "bplm",
+      "epfas"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "UAE (attributed defense/airlift links)",
+        "support_type": "UCAVs & airlift logistics",
+        "evidence_basis": "Open-source ADS-B Il-76TD flights to Nekemte & press reporting (Chatham House / excluded benchmark / Critical Threats)",
+        "corroboration_status": "authenticated_claim_uncorroborated"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Northern, Eastern, Western, Central, Southern Commands",
+      "Ethiopian Air Force (Su-27, Bayraktar TB2, Akinci, Wing Loong UCAVs)",
+      "Republican Guard"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-72",
+        "T-55",
+        "BMP-1",
+        "MRAPs"
+      ],
+      "artillery_rockets": [
+        "122mm/155mm artillery",
+        "BM-21 Grad"
+      ],
+      "uav_air_assets": [
+        "Su-27",
+        "Bayraktar TB2",
+        "Mohajer-6/Wing Loong (attributed)"
+      ],
+      "air_defense": [
+        "Pantsir-S1",
+        "S-125"
+      ],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Large combined-arms conventional land force (armored/mechanized brigades with T-72/T-55 MBTs, BMP-1 IFVs, MRAPs, 122mm/155mm towed/self-propelled artillery, BM-21/MLRS rockets), fixed-wing combat aviation (ETAF Su-27, Su-25/MiG-23 legacy fleets), documented armed UCAV ISR/strike capabilities (including Turkish Bayraktar TB2 and attributed Chinese/Iranian UCAV types documented in prior conflict imagery), and legacy/medium-range air defense (S-125, Pantsir-S1). - Force Strength: Wartime mobilization, attrition, and reserve integration make exact active-duty personnel totals opaque; current active headcount is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MIL-AMHARA-HIGHLANDS",
+      "RSI-COR-MIL-OROMIA",
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bishoftu (Harar Meda Air Base)",
+      "Addis Ababa Bole Intl",
+      "Bahir Dar Air Base",
+      "Mekelle Airport",
+      "Modjo Dry Port",
+      "Weldiya highway junction",
+      "Mille–Galafi (Djibouti trade lifeline)",
+      "Moyale (Kenya border)",
+      "Grand Ethiopian Renaissance Dam (GERD, Benishangul-Gumuz)"
+    ],
+    "revenue_streams": [
+      "Federal defense budget",
+      "External bilateral defense financing"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia: Unlawful Shelling Kills Civilians in Southern Tigray",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/11/ethiopia-unlawful-shelling-kills-civilians-in-southern-tigray",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents civilian casualties from ENDF/TPLF shelling in southern Tigray and confirms federal alliance with Tigray Peace Forces (TPF) formed in 2025."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 8, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-8-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Documents TPLF/TDF attacks near Rama, re-entry into North Western Tigray, interior ambushes, and reported RSF buildup in northern Amhara."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 1, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-1-2026",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Tracks ENDF push against TPLF/TDF mountain strongholds near Zalambessa and AFNM claim of drone strike on Bahir Dar airport."
+      },
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      },
+      {
+        "title": "Renewed fighting in Ethiopia forces families to flee again in Tigray, displaces thousands in Amhara",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/renewed-fighting-in-ethiopia-forces-families-to-flee-again-in-tigray-displaces-thousands-in-amhara/",
+        "published_date": "2026-11-04",
+        "horizon": "historical_background",
+        "supports": "Documents displacement in Tigray and Amhara plus Dec 11 headlines on Guji drone strike and AUSSOM Baidoa posture."
+      },
+      {
+        "title": "Ethiopia Crisis Analysis & Briefings Portal (2025–2026)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/africa/horn-africa/ethiopia",
+        "published_date": "2026-10-15",
+        "horizon": "historical_background",
+        "supports": "Tracks Oct 2026 renewed northern Ethiopia war, Ethiopia–Eritrea escalation risks, and May 2026 Tigray internal power struggle."
+      },
+      {
+        "title": "War has returned to Tigray. This time it may not stay in Ethiopia",
+        "publisher": "Chatham House",
+        "source_type": "independent_wire",
+        "url": "https://www.chathamhouse.org/2026/10/war-has-returned-tigray-time-it-may-not-stay-ethiopia",
+        "published_date": "2026-10-01",
+        "horizon": "historical_background",
+        "supports": "Analyzes Sep 2026 renewed Tigray/Afar/Amhara war, Mekelle/Shire/Axum airport seizures, drone strikes, and cross-border spillover risks with Eritrea and Sudan."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Bahir Dar Air Base AOI (S2C_37PCN_20261231_0_L2A, 2.9% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_37PCN_20261231_0_L2A",
+        "published_date": "2026-12-31",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Bahir Dar [37.30,11.55,37.45,11.66]: 2.9% cloud cover (clear-sky 10m pass; insufficient resolution to verify individual Su-27 / drone-strike claims without sub-meter commercial imagery)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/endf.json",
+  "ssr_route": "/actors/endf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Ethiopian National Defense Force (`ENDF`); primary branches: Ethiopian Ground Forces (regional commands), Ethiopian Air Force (`ETAF`), Republican Guard, and developing/nascent Ethiopian Navy cadre (headquartered inland without sovereign coastline).",
+    "category": "`state_military` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is Prime Minister Abiy Ahmed; civilian Minister of Defense is **Aisha Mohammed** (re-appointed May 2024); Chief of the General Staff is **Field Marshal Birhanu Jula** (in office since November 2020). Institutional rule: separate the civilian executive/Prosperity Party, General Staff, and regional state security auxiliaries. Active multi-front reporting theaters in 2025–2026 span Tigray (renewed major fighting following collapse of the 2022 Pretoria Agreement framework), Amhara (ongoing counterinsurgency against Fano/AFNM since mid-2023), Oromia (counterinsurgency against OLA), Afar, Benishangul-Gumuz, and Ethiopian contingent contributions to `AUSSOM` Sector 3 in Somalia (never double-count ENDF AUSSOM units under both `ENDF` and `AUSSOM`).\n  - *External Support & Alignments (Claim vs. Fact):* Verified Facts: ENDF operates in coordination with pro-federal Tigray Peace Forces (`RSI-ACT-ETH-004`) and regional state police/militia bodies. Attributed Claims / Unverified: Open-source ADS-B cargo-flight analyses and press allegations attributing specific 2025–2026 UCAV deliveries or airlift pipelines to the UAE, Turkey, Iran, or China are officially unconfirmed in detail by Addis Ababa; specific weapon-transfer quantities and ongoing foreign logistics contracts remain **ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE** unless corroborated by physical imagery or official export records.",
+    "documented_capabilities": "- *Verified Facts:* Large combined-arms conventional land force (armored/mechanized brigades with T-72/T-55 MBTs, BMP-1 IFVs, MRAPs, 122mm/155mm towed/self-propelled artillery, BM-21/MLRS rockets), fixed-wing combat aviation (`ETAF` Su-27, Su-25/MiG-23 legacy fleets), documented armed UCAV ISR/strike capabilities (including Turkish Bayraktar TB2 and attributed Chinese/Iranian UCAV types documented in prior conflict imagery), and legacy/medium-range air defense (S-125, Pantsir-S1).\n  - *Force Strength:* Wartime mobilization, attrition, and reserve integration make exact active-duty personnel totals opaque; current active headcount is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-A2` (A2 Highway: Addis Ababa – Dessie – Weldiya – Alamata – Mekelle & Tigray–Amhara–Afar Escarpments), `RSI-COR-MIL-BADME` (Mereb / Badme – Zalambessa – Irob Border Axis), `RSI-COR-MIL-ASSAB-BURE` (Bure – Assab Danakil Corridor), `RSI-COR-MIL-AMHARA-HIGHLANDS`, `RSI-COR-MIL-OROMIA`, `RSI-COR-MIL-OGADEN`, `RSI-COR-ECON-DJI` (Addis–Djibouti Railway/Highway), `RSI-COR-ECON-BERBERA`, `RSI-COR-ECON-LAPSSET`.\n  - *Key Chokepoints & Nodes:* Bishoftu (Harar Meda Air Base), Addis Ababa Bole Intl, Bahir Dar Air Base, Mekelle Airport, Modjo Dry Port, Weldiya highway junction, Mille–Galafi (Djibouti trade lifeline), Moyale (Kenya border), Grand Ethiopian Renaissance Dam (`GERD`, Benishangul-Gumuz).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for leadership (PM Abiy Ahmed, Defense Minister Aisha Mohammed, Field Marshal Birhanu Jula), multi-front operations across Tigray/Amhara/Oromia, and core conventional/UCAV capabilities; `authenticated_claim_uncorroborated` for federal battlefield casualty/clearance statements and rival claims of airbase aircraft destruction (e.g., Nov 2026 Fano claim of a drone strike on a Su-27 at Bahir Dar lacks independent satellite confirmation — **UNVERIFIED / NEEDS PRIMARY SOURCE**).\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited active-duty strength and reserve mobilization scale; (2) exact serviceable fleet counts of Su-27 and UCAV airframes; (3) real-time control lines in Tigray, Amhara, and Oromia; (4) verified status of Ethiopian Navy personnel/training agreements without sovereign port access."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is Prime Minister Abiy Ahmed; civilian Minister of Defense is Aisha Mohammed (re-appointed May 2024); Chief of the General Staff is Field Marshal Birhanu Jula (in office since November 2020). Institutional rule: separate the civilian executive/Prosperity Party, General Staff, and regional state security auxiliaries. Active multi-front reporting theaters in 2025–2026 span Tigray (renewed major fighting following collapse of the 2022 Pretoria Agreement framework), Amhara (ongoing counterinsurgency against Fano/AFNM since mid-2023), Oromia (counterinsurgency against OLA), Afar, Benishangul-Gumuz, and Ethiopian contingent contributions to AUSSOM Sector 3 in Somalia (never double-count ENDF AUSSOM units under both ENDF and AUSSOM).",
+      "Verified Facts: Large combined-arms conventional land force (armored/mechanized brigades with T-72/T-55 MBTs, BMP-1 IFVs, MRAPs, 122mm/155mm towed/self-propelled artillery, BM-21/MLRS rockets), fixed-wing combat aviation (ETAF Su-27, Su-25/MiG-23 legacy fleets), documented armed UCAV ISR/strike capabilities (including Turkish Bayraktar TB2 and attributed Chinese/Iranian UCAV types documented in prior conflict imagery), and legacy/medium-range air defense (S-125, Pantsir-S1).",
+      "Evidentiary Status: verified_multi_source for leadership (PM Abiy Ahmed, Defense Minister Aisha Mohammed, Field Marshal Birhanu Jula), multi-front operations across Tigray/Amhara/Oromia, and core conventional/UCAV capabilities; authenticated_claim_uncorroborated for federal battlefield casualty/clearance statements and rival claims of airbase aircraft destruction (e.g., Nov 2026 Fano claim of a drone strike on a Su-27 at Bahir Dar lacks independent satellite confirmation — UNVERIFIED / NEEDS PRIMARY SOURCE)."
+    ],
+    "claim_text": [
+      "External Support & Alignments (Claim vs. Fact): Verified Facts: ENDF operates in coordination with pro-federal Tigray Peace Forces (RSI-ACT-ETH-004) and regional state police/militia bodies. Attributed Claims / Unverified: Open-source ADS-B cargo-flight analyses and press allegations attributing specific 2025–2026 UCAV deliveries or airlift pipelines to the UAE, Turkey, Iran, or China are officially unconfirmed in detail by Addis Ababa; specific weapon-transfer quantities and ongoing foreign logistics contracts remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE unless corroborated by physical imagery or official export records.",
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for federal battlefield casualty/clearance statements and rival claims of airbase aircraft destruction (e.g., Nov 2026 Fano claim of a drone strike on a Su-27 at Bahir Dar lacks independent satellite confirmation — UNVERIFIED / NEEDS PRIMARY SOURCE)."
+    ],
+    "unverified_flags": [
+      "External Support & Alignments (Claim vs. Fact): Verified Facts: ENDF operates in coordination with pro-federal Tigray Peace Forces (RSI-ACT-ETH-004) and regional state police/militia bodies. Attributed Claims / Unverified: Open-source ADS-B cargo-flight analyses and press allegations attributing specific 2025–2026 UCAV deliveries or airlift pipelines to the UAE, Turkey, Iran, or China are officially unconfirmed in detail by Addis Ababa; specific weapon-transfer quantities and ongoing foreign logistics contracts remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE unless corroborated by physical imagery or official export records.",
+      "Force Strength: Wartime mobilization, attrition, and reserve integration make exact active-duty personnel totals opaque; current active headcount is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Evidentiary Status: verified_multi_source for leadership (PM Abiy Ahmed, Defense Minister Aisha Mohammed, Field Marshal Birhanu Jula), multi-front operations across Tigray/Amhara/Oromia, and core conventional/UCAV capabilities; authenticated_claim_uncorroborated for federal battlefield casualty/clearance statements and rival claims of airbase aircraft destruction (e.g., Nov 2026 Fano claim of a drone strike on a Su-27 at Bahir Dar lacks independent satellite confirmation — UNVERIFIED / NEEDS PRIMARY SOURCE).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited active-duty strength and reserve mobilization scale; (2) exact serviceable fleet counts of Su-27 and UCAV airframes; (3) real-time control lines in Tigray, Amhara, and Oromia; (4) verified status of Ethiopian Navy personnel/training agreements without sovereign port access."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 7,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MIL-AMHARA-HIGHLANDS",
+      "RSI-COR-MIL-OROMIA",
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "690109db44d22b9ebd2490099e66bf6b77b9c386117d6f964536613255a6e3a5"
+}

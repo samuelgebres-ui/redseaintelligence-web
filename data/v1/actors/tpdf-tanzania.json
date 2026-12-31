@@ -1,0 +1,230 @@
+{
+  "actor_id": "RSI-ACT-TZA-001",
+  "slug": "tpdf-tanzania",
+  "schema_version": "1.3",
+  "canonical_name": "Tanzania People's Defence Force (TPDF)",
+  "local_names": {
+    "ar": "قوات الدفاع الشعبي التنزانية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces de défense populaire de Tanzanie"
+  },
+  "acronyms": [
+    "TPDF",
+    "JWTZ"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "TZA",
+  "administration_note": "United Republic of Tanzania, Dodoma / Dar es Salaam",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Tanzania National Territory & Rovuma River Frontier (Mtwara/Lindi LNG corridor)",
+      "Nangade District, Cabo Delgado, Mozambique (~300 bilateral border-stabilization troops)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/tpdf-tanzania.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Samia Suluhu Hassan",
+        "role": "President & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Jacob John Mkunda",
+        "role": "Chief of Defence Forces (CDF, appointed June 2022)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Chama Cha Mapinduzi (CCM) / Government of Tanzania",
+    "parent_administration": "United Republic of Tanzania, Dodoma / Dar es Salaam",
+    "alliances": [],
+    "rivals": [
+      "adf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Land Forces Command",
+      "Air Force Command",
+      "Naval Command (Dar es Salaam/Zanzibar)",
+      "Nangade Bilateral Border Contingent (Mozambique)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Type 59G/Type 62",
+        "WZ-551/BTR APCs"
+      ],
+      "artillery_rockets": [
+        "BM-21/A-100 MLRS",
+        "122mm/130mm artillery"
+      ],
+      "uav_air_assets": [
+        "J-7/K-8",
+        "Y-8 transport"
+      ],
+      "air_defense": [
+        "S-125 / ZU-23"
+      ],
+      "maritime_naval_usv": [
+        "Type 037/patrol vessels (Indian Ocean littoral)"
+      ]
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "conventional_maneuver"
+    ],
+    "doctrine_summary": "- Verified Facts: Professional conventional combined-arms force operating Chinese/Soviet-origin armor and artillery (Type 59G/T-55 tanks, Type 63A amphibious vehicles, BM-21/A100 MLRS, towed artillery), air force transport/fighter/helicopter elements, coastal naval patrol vessels, and proven multinational peacekeeping/stabilization logistics (MONUSCO FIB legacy, SAMIM, SAMIDRC). - Force Strength & Deployed Totals: Exact current active national headcount and exact deployed troop counts in Nangade (Mozambique) and any residual SAMIDRC contingent are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-SOC-GEOEPR"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Rovuma River frontier (Mtwara / Lindi LNG corridor adjoining Cabo Delgado, Mozambique)",
+      "Nangade District (Mozambique bilateral buffer)",
+      "Port of Dar es Salaam (Central Corridor maritime gateway to Rwanda/Burundi/DRC)",
+      "Port of Tanga (EACOP pipeline terminus)",
+      "Lake Tanganyika (Kigoma)"
+    ],
+    "revenue_streams": [
+      "Tanzania national defense budget"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Lessons from Rwanda's threat to withdraw from Cabo Delgado",
+        "publisher": "Institute for Security Studies (ISS Africa)",
+        "source_type": "independent_wire",
+        "url": "https://issafrica.org/iss-today/lessons-from-rwanda-s-threat-to-withdraw-from-cabo-delgado",
+        "published_date": "2026-04-01",
+        "horizon": "historical_background",
+        "supports": "Documents RDF's 4,000+ troop footprint in Cabo Delgado securing Palma LNG under the 2025 Rwanda–Mozambique SOFA."
+      },
+      {
+        "title": "Cabo Delgado 2026: Operational Dynamics of Rwanda's Reinforced Deployment and ISM's Adaptive Hybrid Warfare",
+        "publisher": "African Security Analysis",
+        "source_type": "independent_wire",
+        "url": "https://www.africansecurityanalysis.com/reports/cabo-delgado-2026-operational-dynamics-of-rwanda-s-reinforced-deployment-and-ism-s-adaptive-hybrid-warfare",
+        "published_date": "2026-03-01",
+        "horizon": "historical_background",
+        "supports": "Documents ~300 TPDF troops stationed in Nangade (Rovuma River frontier) preventing ISM infiltration and RDF reinforced operations along N380 in Cabo Delgado."
+      },
+      {
+        "title": "Rwanda Extends Military Presence in Insurgent-Hit Cabo Delgado; Tanzanian forces still needed at northern border",
+        "publisher": "Africa Defense Forum (US AFRICOM)",
+        "source_type": "primary_official",
+        "url": "https://adf-magazine.com/2026/02/rwanda-extends-military-presence-in-insurgent-hit-cabo-delgado/",
+        "published_date": "2026-02-17",
+        "horizon": "historical_background",
+        "supports": "Confirms ongoing 2026 RDF extension and TPDF border stabilization role along northern Mozambique."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (TZA · 18 anomalies, peak 41.5 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 41.5 MW near -7.540N, 38.832E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: Regional Security & Northern Mozambique / Rovuma Update",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage referencing northern Mozambique / Rovuma border security."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/tpdf-tanzania.json",
+  "ssr_route": "/actors/tpdf-tanzania/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "18.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Tanzania People's Defence Force (`TPDF` / *Jeshi la Ulinzi la Wananchi wa Tanzania* — `JWTZ`; branches: Land Forces Command, Air Force Command, Naval Command, and National Service / `JKT`).",
+    "category": "`state_military` (Sovereign ISO-3: `TZA`; Band: `adjacent_conflict_belt`; `Administration Note`: United Republic of Tanzania, Dodoma / Dar es Salaam).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Samia Suluhu Hassan; Chief of Defence Forces (`CDF`) is **Gen. Jacob John Mkunda** (appointed June 2022; verified via regional/defense reporting through 2025–2026). Key external/border security postures:\n    1. **Northern Mozambique / Rovuma River Frontier (Cabo Delgado):** Following the drawdown of SADC's `SAMIM` mission, Tanzania maintained targeted bilateral border-stabilization deployments (including forces stationed in Nangade District, Cabo Delgado, alongside Rovuma frontier defense in Mtwara/Lindi) to prevent cross-border spillover and youth recruitment by ISIS-Mozambique (`ASWJ` / `ISM`) (verified via US AFRICOM ADF Magazine and Zitamar).\n    2. **Eastern DRC (`SAMIDRC`):** Deployed TPDF troops and heavy equipment starting December 2023 under the multilateral SADC Mission in the DRC (`SAMIDRC`) alongside South Africa and Malawi. *(Exact late-2026 `SAMIDRC` withdrawal/residual troop status in eastern DRC requires primary SADC/TPDF confirmation: **UNVERIFIED / NEEDS PRIMARY SOURCE**.)*\n    3. **Maritime / Indian Ocean:** Tanzania Naval Command secures Dar es Salaam, Tanga, Mtwara, and Zanzibar maritime approaches adjoining the southwestern Indian Ocean / East African trade corridor.",
+    "documented_capabilities": "- *Verified Facts:* Professional conventional combined-arms force operating Chinese/Soviet-origin armor and artillery (Type 59G/T-55 tanks, Type 63A amphibious vehicles, BM-21/A100 MLRS, towed artillery), air force transport/fighter/helicopter elements, coastal naval patrol vessels, and proven multinational peacekeeping/stabilization logistics (`MONUSCO` FIB legacy, `SAMIM`, `SAMIDRC`).\n  - *Force Strength & Deployed Totals:* Exact current active national headcount and exact deployed troop counts in Nangade (Mozambique) and any residual `SAMIDRC` contingent are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-NORTHERN` (East African Great Lakes trade interface linking into Uganda/Rwanda/Burundi/DRC), `RSI-COR-SOC-GEOEPR` (regional baseline). *(Dar es Salaam–Central Corridor and Mtwara–Rovuma frontier tracked as plain geographic nodes.)*\n  - *Key Chokepoints & Nodes:* Rovuma River frontier (Mtwara / Lindi LNG corridor adjoining Cabo Delgado, Mozambique), Nangade District (Mozambique bilateral buffer), Port of Dar es Salaam (Central Corridor maritime gateway to Rwanda/Burundi/DRC), Port of Tanga (EACOP pipeline terminus), Lake Tanganyika (Kigoma).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for President Samia Suluhu Hassan and CDF Gen. Jacob John Mkunda, Rovuma/Nangade bilateral border posture against ISIS-Mozambique, and `SAMIDRC` deployment history (US AFRICOM ADF, Zitamar, The Chanzo); `single_source_unverified` for exact late-2026 troop totals in Mozambique and exact post-2025 `SAMIDRC` exit/residual status.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited active `TPDF` personnel strength across Land, Air, and Naval commands; (2) exact verified current headcount in Nangade/Cabo Delgado as of Dec 31, 2026; (3) primary official SADC/Tanzania confirmation of final `SAMIDRC` drawdown completion status."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Samia Suluhu Hassan; Chief of Defence Forces (CDF) is Gen. Jacob John Mkunda (appointed June 2022; verified via regional/defense reporting through 2025–2026). Key external/border security postures:",
+      "Verified Facts: Professional conventional combined-arms force operating Chinese/Soviet-origin armor and artillery (Type 59G/T-55 tanks, Type 63A amphibious vehicles, BM-21/A100 MLRS, towed artillery), air force transport/fighter/helicopter elements, coastal naval patrol vessels, and proven multinational peacekeeping/stabilization logistics (MONUSCO FIB legacy, SAMIM, SAMIDRC).",
+      "Evidentiary Status: verified_multi_source for President Samia Suluhu Hassan and CDF Gen. Jacob John Mkunda, Rovuma/Nangade bilateral border posture against ISIS-Mozambique, and SAMIDRC deployment history (US AFRICOM ADF, Zitamar, The Chanzo); single_source_unverified for exact late-2026 troop totals in Mozambique and exact post-2025 SAMIDRC exit/residual status."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact late-2026 troop totals in Mozambique and exact post-2025 SAMIDRC exit/residual status."
+    ],
+    "unverified_flags": [
+      "2. Eastern DRC (SAMIDRC): Deployed TPDF troops and heavy equipment starting December 2023 under the multilateral SADC Mission in the DRC (SAMIDRC) alongside South Africa and Malawi. (Exact late-2026 SAMIDRC withdrawal/residual troop status in eastern DRC requires primary SADC/TPDF confirmation: UNVERIFIED / NEEDS PRIMARY SOURCE.)",
+      "Force Strength & Deployed Totals: Exact current active national headcount and exact deployed troop counts in Nangade (Mozambique) and any residual SAMIDRC contingent are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited active TPDF personnel strength across Land, Air, and Naval commands; (2) exact verified current headcount in Nangade/Cabo Delgado as of Dec 31, 2026; (3) primary official SADC/Tanzania confirmation of final SAMIDRC drawdown completion status."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-SOC-GEOEPR"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-ECON-CENTRAL-TZA"
+    ]
+  },
+  "content_sha256": "fa5278b9ca504d89abbe85f1f8f92b47cce6cfa96becadc754ffb2be221f8f0b"
+}

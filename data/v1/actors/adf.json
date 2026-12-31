@@ -1,0 +1,225 @@
+{
+  "actor_id": "RSI-ACT-COD-005",
+  "slug": "adf",
+  "schema_version": "1.3",
+  "canonical_name": "Allied Democratic Forces (ADF / ISIS-Central Africa Province)",
+  "local_names": {
+    "ar": "القوات الديمقراطية المتحالفة (داعش وسط أفريقيا)",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces démocratiques alliées (ADF / ÉI-AC)"
+  },
+  "acronyms": [
+    "ADF",
+    "ISCAP",
+    "MTM"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "COD",
+  "administration_note": "UN/U.S.-sanctioned ISIS-affiliated Islamist insurgent group operating in northeastern DRC — distinct from the Kivu M23 conflict",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "North Kivu (Beni, Lubero fringes)",
+      "Ituri Province (Irumu, Mambasa)",
+      "Uganda border infiltration"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/adf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Musa Baluku",
+        "role": "Emir (US/UN sanctioned)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Islamic State Central Africa Province (ISCAP)",
+    "parent_administration": "UN/U.S.-sanctioned ISIS-affiliated Islamist insurgent group operating in northeastern DRC — distinct from the Kivu M23 conflict",
+    "alliances": [],
+    "rivals": [
+      "fardc",
+      "updf"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "ISIS Al-Karrar Regional Office (Somalia — UN/US Treasury documented)",
+        "support_type": "Financial transfers & ideological/media integration",
+        "evidence_basis": "UNSC & US Treasury sanctions filings; HRW Dec 2, 2026 report",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Mobile jungle raiding cells & IED teams across Beni–Irumu–Mambasa"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "Small arms",
+        "Machetes",
+        "IEDs",
+        "RPGs"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Dispersed forest guerrilla cells conducting mass-casualty raids on villages and health facilities, IED fabrication (including cross-border plots historically targeting Uganda), small arms, and regional recruitment across East/Central Africa. - Force Strength: Active combatant count following sustained Operation Shujaa pressure and splintering is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Beni territory",
+      "Mambasa & Irumu (Ituri)",
+      "RN4 highway (Beni–Komanda–Bunia)",
+      "Kasindi–Mpondwe border crossing (DRC–Uganda)"
+    ],
+    "revenue_streams": [
+      "ISIS Al-Karrar financial transfers",
+      "Looted cocoa/timber & kidnapping ransom"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "UNSC:CDe.001"
+    ],
+    "icc_or_unsc_filings": [
+      "Designated under UNSC DRC sanctions (Resolution 1533), U.S. FTO/SDGT, and EU sanctions lists.",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): UNSC Consolidated List permanent ref CDe.001 (ADF, DRC 1533 Committee)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "DR Congo: Islamist Armed Group's Wave of Killings",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/02/dr-congo-islamist-armed-groups-wave-of-killings",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents ADF wave of mass killings (66 civilians incl. 3 health workers killed, 3 health facilities burned) obstructing Ebola response across Ituri, North Kivu, South Kivu & Haut-Uele."
+      },
+      {
+        "title": "Militia kill at least 69 in DR Congo (Ituri / Djugu)",
+        "publisher": "New Vision (citing AFP)",
+        "source_type": "independent_wire",
+        "url": "https://www.newvision.co.ug/category/world/militia-kill-at-least-69-in-dr-congo-NV_233370_112026",
+        "published_date": "2026-11-21",
+        "horizon": "historical_background",
+        "supports": "Documents Lendu/Hema communal & mining militia violence (CODECO) in Djugu territory, Ituri province killing at least 69 civilians."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (COD · 19 anomalies, peak 752.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-20",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-20, peak 752.7 MW near -1.403N, 29.212E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "République démocratique du Congo : Présence opérationnelle des acteurs humanitaires",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/democratic-republic-congo/republique-democratique-du-congo-presence-operationnelle-des-acteurs-de-la-reponse-humanitaire-dans-les-zones-affectees-par-la-mve-au-31-aout-2026",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN OCHA Archive B operational presence baseline in eastern DRC."
+      },
+      {
+        "title": "IMF Approves $755 Million in Funding for DR Congo",
+        "publisher": "The Citizen (Tanzania)",
+        "source_type": "independent_wire",
+        "url": "https://www.thecitizen.co.tz/tanzania/news/africa/imf-approves-755-million-in-funding-for-dr-congo-amid-ebola-outbreak-11255372",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of DRC macro-security context."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/adf.json",
+  "ssr_route": "/actors/adf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "17.5",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Allied Democratic Forces (`ADF`; operates as Islamic State Central Africa Province / `ISCAP` — locally known as *Madina at Tauheed Wau Mujahedeen* / `MTM`).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `COD`; Band: `adjacent_conflict_belt`; `Administration Note`: UN/U.S.-sanctioned ISIS-affiliated Islamist insurgent group operating in northeastern DRC — distinct from the Kivu `M23` conflict).",
+    "command_and_control_theater": "- *Verified Facts:* Led by Emir **Musa Baluku** (UN and U.S. sanctioned). Operates across forested zones of northern North Kivu (Beni, Lubero fringes) and southern Ituri Province (Irumu, Mambasa), targeted continuously by the joint `UPDF`–`FARDC` *Operation Shujaa* offensive. Human Rights Watch (Dec 2, 2026) documented a late-2026 wave of `ADF` civilian killings in northeastern DRC that also disrupted local health/Ebola response operations.",
+    "documented_capabilities": "- *Verified Facts:* Dispersed forest guerrilla cells conducting mass-casualty raids on villages and health facilities, IED fabrication (including cross-border plots historically targeting Uganda), small arms, and regional recruitment across East/Central Africa.\n  - *Force Strength:* Active combatant count following sustained *Operation Shujaa* pressure and splintering is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`, `RSI-COR-ECON-NORTHERN` (Beni–Kasindi–Uganda trade road vulnerability).\n  - *Key Chokepoints & Nodes:* Beni territory, Mambasa & Irumu (Ituri), RN4 highway (Beni–Komanda–Bunia), Kasindi–Mpondwe border crossing (DRC–Uganda).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Musa Baluku leadership, ISIS affiliation (`ISCAP`), active *Operation Shujaa* counter-campaigns, and late-2026 civilian massacres (HRW Dec 2, 2026; UN; UPDF official); `single_source_unverified` for exact remaining fighter numbers and external ISIS financial transfers.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active combatant headcount across Beni, Lubero, and Ituri; (2) exact operational impact of *Operation Shujaa* attrition on `ADF` command cells; (3) confirmed cross-border financial links to `ISIS-Somalia` (*Al-Karrar* network).\n  - *Sanctions & Legal:* Designated under UNSC DRC sanctions (Resolution 1533), U.S. FTO/SDGT, and EU sanctions lists."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Led by Emir Musa Baluku (UN and U.S. sanctioned). Operates across forested zones of northern North Kivu (Beni, Lubero fringes) and southern Ituri Province (Irumu, Mambasa), targeted continuously by the joint UPDF–FARDC Operation Shujaa offensive. Human Rights Watch (Dec 2, 2026) documented a late-2026 wave of ADF civilian killings in northeastern DRC that also disrupted local health/Ebola response operations.",
+      "Verified Facts: Dispersed forest guerrilla cells conducting mass-casualty raids on villages and health facilities, IED fabrication (including cross-border plots historically targeting Uganda), small arms, and regional recruitment across East/Central Africa.",
+      "Evidentiary Status: verified_multi_source for Musa Baluku leadership, ISIS affiliation (ISCAP), active Operation Shujaa counter-campaigns, and late-2026 civilian massacres (HRW Dec 2, 2026; UN; UPDF official); single_source_unverified for exact remaining fighter numbers and external ISIS financial transfers."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact remaining fighter numbers and external ISIS financial transfers."
+    ],
+    "unverified_flags": [
+      "Force Strength: Active combatant count following sustained Operation Shujaa pressure and splintering is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active combatant headcount across Beni, Lubero, and Ituri; (2) exact operational impact of Operation Shujaa attrition on ADF command cells; (3) confirmed cross-border financial links to ISIS-Somalia (Al-Karrar network)."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "ce983c5a6910dfbf26a58669fd7c26520f574a80ae7979ea17e7675995a05e56"
+}

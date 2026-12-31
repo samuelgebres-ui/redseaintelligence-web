@@ -1,0 +1,250 @@
+{
+  "actor_id": "RSI-ACT-ETH-011",
+  "slug": "ola",
+  "schema_version": "1.3",
+  "canonical_name": "Oromo Liberation Army (WBO)",
+  "local_names": {
+    "ar": "جيش تحرير أورومو",
+    "am": "የኦሮሞ ነጻነት ሠራዊት",
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "OLA",
+    "WBO",
+    "OLF-Shane"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "ETH",
+  "administration_note": null,
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "West/East Wollega",
+      "North/West/East Shewa",
+      "Arsi & West Arsi",
+      "Guji & West Guji (Oromia)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/ola.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Kumsa Diriba (Jaal Marroo)",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "OLA High Command (split from OLF; splinter faction under Jaal Sagni Negasa signed Dec 2024 regional deal)",
+    "parent_administration": null,
+    "alliances": [
+      {
+        "target_actor_slug": "epfas",
+        "coalition_name": "Ethiopian Peoples' Forces Alliance for Survival (EPFAS)",
+        "relation_basis": "Signatory to Sep 20, 2026 7-group anti-government alliance",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf",
+      "oromia-regional-forces",
+      "fano-militias"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Western, Central, Southern, and Eastern Zonal Commands"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured pickups"
+      ],
+      "artillery_rockets": [
+        "Small arms",
+        "RPGs",
+        "Heavy machine guns"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Mobile rural guerrilla formations operating in forested/highland terrain, small arms, RPGs, light mortars, highway ambushes, and localized administrative disruption/extortion in rural woredas. - Force Strength: Open-source estimates of fighter totals vary wildly across decentralized zonal commands and are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-OROMIA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Nekemte–Assosa western highway (Wollega)",
+      "North/West Shewa road approaches to Addis Ababa",
+      "Guji/Borana southern transit corridors toward Moyale"
+    ],
+    "revenue_streams": [
+      "Local taxation/levies",
+      "Artisanal gold-mining areas",
+      "Diaspora support"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "War updates from Amhara Region, Ethiopia – November 23rd to 29th, 2026",
+        "publisher": "Amhara Association of America",
+        "source_type": "local_social_osint",
+        "url": "https://www.amharaamerica.org/post/war-updates-from-amhara-region-ethiopia-november-23rd-to-29th-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Logs battle events across 20+ woredas in 7 Amhara/Oromia zones and drone activity in Bahir Dar Zuriya."
+      },
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      },
+      {
+        "title": "Seven Ethiopian armed groups announce anti-government alliance (Reuters syndication)",
+        "publisher": "Reuters (via Genocide Watch)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/seven-ethiopian-armed-groups-announce-anti-government-alliance",
+        "published_date": "2026-09-29",
+        "horizon": "historical_background",
+        "supports": "Documents Sep 20, 2026 launch of the 7-group Ethiopian Peoples' Forces Alliance for Survival (EPFAS) read by Fano leader Zemene Kassie on Tigrai TV."
+      },
+      {
+        "title": "CrisisWatch Africa — August 2025",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sites/default/files/crisiswatch/crisiswatch-august-2025-africa.pdf",
+        "published_date": "2025-08-31",
+        "horizon": "historical_background",
+        "supports": "Documents Lt. Gen. Tsadkan's Aug 2025 opposition coalition with Getachew Reda's Simret party, TPLF internal consolidation, and OLA Gida Ayana prison break."
+      },
+      {
+        "title": "CrisisWatch Database — Ethiopia (Jan 2025)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sq/crisiswatch/database?page=168",
+        "published_date": "2025-01-31",
+        "horizon": "historical_background",
+        "supports": "Documents early 2025 Fano unification mergers in Gondar/Wollo, OLA splinter peace deal (Jaal Sagni Negasa), and TPLF Debretsion vs. Getachew Reda split."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/ola.json",
+  "ssr_route": "/actors/ola/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.11",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Oromo Liberation Army (`OLA`; Oromo: *Waraana Bilisummaa Oromoo* / `WBO`; designated by the Ethiopian government as `OLF-Shane`, a state label distinct from the group's self-designation).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Armed insurgent movement that split from the political Oromo Liberation Front (`OLF`) in 2018; led by Commander-in-Chief Kumsa Diriba (\"Jaal Marroo\") with decentralized zonal commands across Western, Central, and Southern Oromia (West/East Wollega, North/West/East Shewa, Arsi, West Arsi, Guji, West Guji). Note that a splinter faction signed a December 2024 peace/integration deal with the Oromia regional government — distinguish negotiating splinter delegates from central/zonal `OLA` commands. Verified by CFR, Africa Center, and regional wires as continuing insurgent operations in 2025–2026 and joining the September 2026 multi-group opposition coalition (`EPFAS`).",
+    "documented_capabilities": "- *Verified Facts:* Mobile rural guerrilla formations operating in forested/highland terrain, small arms, RPGs, light mortars, highway ambushes, and localized administrative disruption/extortion in rural woredas.\n  - *Force Strength:* Open-source estimates of fighter totals vary wildly across decentralized zonal commands and are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-OROMIA` (Oromia Western & Southern Insurgency Corridors: Wollega – Shewa – Arsi – Guji), `RSI-COR-ECON-LAPSSET` (southern Oromia / Moyale–Kenya road approaches).\n  - *Key Chokepoints & Nodes:* Nekemte–Assosa western highway (Wollega), North/West Shewa road approaches to Addis Ababa, Guji/Borana southern transit corridors toward Moyale.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Kumsa Diriba leadership, 2018 OLF split, December 2024 splinter deal, ongoing insurgency in Oromia, and September 2026 opposition coalition participation; `authenticated_claim_uncorroborated` for OLA battlefield control claims and government attribution of all rural violence in Oromia to `OLF-Shane` without independent investigation.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active combatant count post-Dec 2024 splinter defections; (2) actual command control of central leadership over autonomous zonal cells; (3) independent verification of operational coordination with `AFNM` or `TDF` under `EPFAS`."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Armed insurgent movement that split from the political Oromo Liberation Front (OLF) in 2018; led by Commander-in-Chief Kumsa Diriba (\"Jaal Marroo\") with decentralized zonal commands across Western, Central, and Southern Oromia (West/East Wollega, North/West/East Shewa, Arsi, West Arsi, Guji, West Guji). Note that a splinter faction signed a December 2024 peace/integration deal with the Oromia regional government — distinguish negotiating splinter delegates from central/zonal OLA commands. Verified by CFR, Africa Center, and regional wires as continuing insurgent operations in 2025–2026 and joining the September 2026 multi-group opposition coalition (EPFAS).",
+      "Verified Facts: Mobile rural guerrilla formations operating in forested/highland terrain, small arms, RPGs, light mortars, highway ambushes, and localized administrative disruption/extortion in rural woredas.",
+      "Evidentiary Status: verified_multi_source for Kumsa Diriba leadership, 2018 OLF split, December 2024 splinter deal, ongoing insurgency in Oromia, and September 2026 opposition coalition participation; authenticated_claim_uncorroborated for OLA battlefield control claims and government attribution of all rural violence in Oromia to OLF-Shane without independent investigation."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for OLA battlefield control claims and government attribution of all rural violence in Oromia to OLF-Shane without independent investigation."
+    ],
+    "unverified_flags": [
+      "Force Strength: Open-source estimates of fighter totals vary wildly across decentralized zonal commands and are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active combatant count post-Dec 2024 splinter defections; (2) actual command control of central leadership over autonomous zonal cells; (3) independent verification of operational coordination with AFNM or TDF under EPFAS."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 5,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-OROMIA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "c29b2e032deac7489836fb53764388d2ee486ea28d173be59c26f0b65a4e0cec"
+}

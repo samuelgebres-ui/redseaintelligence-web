@@ -1,0 +1,396 @@
+{
+  "audit_utc": "2026-12-31T00:00:00Z",
+  "bridge_version": "1.4-step2",
+  "source_specs": [
+    "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md"
+  ],
+  "schema_path": ".rsi-build/v1.3.1/blueprint/config/actor-profile.schema.json",
+  "corridor_reference": "data/v1.3/geo/corridors-all-25.geojson",
+  "files_generated": {
+    "per_actor_json": 68,
+    "index_and_manifest_files": 4,
+    "total_bridge_output_files": 72
+  },
+  "wave_coverage": {
+    "wave4_reconciled_count": 11,
+    "wave4_somalia_iso_som_only": true,
+    "wave6_added_count": 16,
+    "wave6_by_iso": {
+      "BDI": 2,
+      "CAF": 3,
+      "COD": 6,
+      "RWA": 1,
+      "TCD": 3,
+      "TZA": 1
+    },
+    "unverified_flags_total_all_68": 155,
+    "unverified_flags_wave4_11": 26,
+    "unverified_flags_wave6_16": 38
+  },
+  "schema_validation": {
+    "validated_count": 68,
+    "failed_count": 0,
+    "errors": {}
+  },
+  "corridor_drift_check": {
+    "canonical_corridors_available": 25,
+    "unique_corridors_used_in_bridge": 23,
+    "unmapped_corridor_mismatches_in_bridge": [],
+    "legacy_v13_stale_ids_remediated_count": 30,
+    "legacy_v13_unique_stale_ids_remediated": [
+      "RSI-COR-ECON-CENTRAL-TZA",
+      "RSI-COR-MAR-ADEN",
+      "RSI-COR-MAR-BAM",
+      "RSI-COR-MIL-CAR-SUDAN",
+      "RSI-COR-MIL-JUBA-NIMULE",
+      "RSI-COR-MIL-MARIB",
+      "RSI-COR-MIL-SAADA-JIZAN",
+      "RSI-COR-MIL-SHABELLE",
+      "RSI-COR-MIL-TIGRAY-ESC"
+    ],
+    "legacy_v13_remediation_detail": {
+      "fad-djibouti": {
+        "actor_id": "RSI-ACT-DJI-001",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-DJI",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "djibouti-foreign-bases": {
+        "actor_id": "RSI-ACT-DJI-002",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-DJI",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "sna": {
+        "actor_id": "RSI-ACT-SOM-001",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-SHABELLE",
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-OGADEN",
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "al-shabaab": {
+        "actor_id": "RSI-ACT-SOM-002",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-SHABELLE"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-OGADEN",
+          "RSI-COR-ECON-LAPSSET"
+        ]
+      },
+      "isis-somalia": {
+        "actor_id": "RSI-ACT-SOM-003",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ"
+        ]
+      },
+      "somaliland-forces": {
+        "actor_id": "RSI-ACT-SOM-004",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-BERBERA",
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "puntland-forces": {
+        "actor_id": "RSI-ACT-SOM-005",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "southwest-state-forces": {
+        "actor_id": "RSI-ACT-SOM-007",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-SHABELLE"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-OGADEN"
+        ]
+      },
+      "aussom": {
+        "actor_id": "RSI-ACT-SOM-009",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-SHABELLE"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-OGADEN",
+          "RSI-COR-ECON-LAPSSET"
+        ]
+      },
+      "ansar-allah-houthis": {
+        "actor_id": "RSI-ACT-YEM-001",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM",
+          "RSI-COR-MIL-MARIB"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "yemen-plc-army": {
+        "actor_id": "RSI-ACT-YEM-002",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-MARIB"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "stc-yemen": {
+        "actor_id": "RSI-ACT-YEM-003",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ"
+        ]
+      },
+      "giants-brigades": {
+        "actor_id": "RSI-ACT-YEM-004",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-MARIB",
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-MAR-SUEZ"
+        ]
+      },
+      "national-shield-forces": {
+        "actor_id": "RSI-ACT-YEM-005",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-MAR-SUEZ"
+        ]
+      },
+      "national-resistance-yemen": {
+        "actor_id": "RSI-ACT-YEM-006",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-MAR-SUEZ"
+        ]
+      },
+      "saudi-armed-forces": {
+        "actor_id": "RSI-ACT-SAU-001",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-SAADA-JIZAN",
+          "RSI-COR-MAR-BAM"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-EASTWEST",
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-MIL-TIHAMA",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "tdf": {
+        "actor_id": "RSI-ACT-ETH-002",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-TIGRAY-ESC"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-A2",
+          "RSI-COR-MIL-BADME"
+        ]
+      },
+      "tplf": {
+        "actor_id": "RSI-ACT-ETH-003",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-TIGRAY-ESC"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-A2",
+          "RSI-COR-MIL-BADME"
+        ]
+      },
+      "anurf-arduf": {
+        "actor_id": "RSI-ACT-ETH-009",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-TIGRAY-ESC"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-ASSAB-BURE",
+          "RSI-COR-ECON-DJI"
+        ]
+      },
+      "afar-regional-forces": {
+        "actor_id": "RSI-ACT-ETH-010",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-TIGRAY-ESC"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-DJI",
+          "RSI-COR-MIL-ASSAB-BURE",
+          "RSI-COR-MIL-A2"
+        ]
+      },
+      "epfas": {
+        "actor_id": "RSI-ACT-ETH-016",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-TIGRAY-ESC"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-A2",
+          "RSI-COR-MIL-BADME",
+          "RSI-COR-MIL-AMHARA-HIGHLANDS",
+          "RSI-COR-MIL-OROMIA",
+          "RSI-COR-MIL-OGADEN",
+          "RSI-COR-MIL-NILE-BLUE"
+        ]
+      },
+      "sspdf": {
+        "actor_id": "RSI-ACT-SSD-001",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-JUBA-NIMULE"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-SSD-PIPE",
+          "RSI-COR-ECON-DJI",
+          "RSI-COR-ECON-LAPSSET",
+          "RSI-COR-ECON-NORTHERN",
+          "RSI-COR-MIL-NILE-BLUE",
+          "RSI-COR-MIL-GREAT-LAKES"
+        ]
+      },
+      "updf": {
+        "actor_id": "RSI-ACT-UGA-001",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-JUBA-NIMULE"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-NORTHERN",
+          "RSI-COR-MIL-GREAT-LAKES"
+        ]
+      },
+      "faca-car": {
+        "actor_id": "RSI-ACT-CAF-001",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-CAR-SUDAN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-GREAT-LAKES",
+          "RSI-COR-SOC-UNHCR"
+        ]
+      },
+      "cpc-car": {
+        "actor_id": "RSI-ACT-CAF-002",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-CAR-SUDAN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-GREAT-LAKES",
+          "RSI-COR-SOC-UNHCR"
+        ]
+      },
+      "africa-corps-car": {
+        "actor_id": "RSI-ACT-CAF-003",
+        "removed_stale_ids": [
+          "RSI-COR-MIL-CAR-SUDAN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MIL-GREAT-LAKES"
+        ]
+      },
+      "tpdf-tanzania": {
+        "actor_id": "RSI-ACT-TZA-001",
+        "removed_stale_ids": [
+          "RSI-COR-ECON-CENTRAL-TZA"
+        ],
+        "canonical_ids": [
+          "RSI-COR-ECON-NORTHERN",
+          "RSI-COR-SOC-GEOEPR"
+        ]
+      },
+      "eunavfor-aspides": {
+        "actor_id": "RSI-ACT-GRC-001",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM",
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "cmf-bahrain": {
+        "actor_id": "RSI-ACT-BHR-001",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM",
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      },
+      "centcom-us5thfleet": {
+        "actor_id": "RSI-ACT-USA-001",
+        "removed_stale_ids": [
+          "RSI-COR-MAR-BAM",
+          "RSI-COR-MAR-ADEN"
+        ],
+        "canonical_ids": [
+          "RSI-COR-MAR-SUEZ",
+          "RSI-COR-ECON-SUBSEA"
+        ]
+      }
+    }
+  },
+  "geographic_policy_check": {
+    "one_somalia_enforced": true,
+    "somalia_record_count": 10,
+    "jor_in_tier1_or_tier2": 0,
+    "isr_in_tier1_or_tier2": 0,
+    "policy_errors": []
+  },
+  "bibliography_and_zero_acled_check": {
+    "total_archive_a_sources": 241,
+    "total_archive_b_sources": 185,
+    "dropped_legacy_sources": {
+      "wikipedia_excluded": 17,
+      "acled_excluded": 12,
+      "duplicate_deduped": 9
+    },
+    "acled_value_leaks": []
+  },
+  "firewall_19_rule_check": {
+    "hits_count": 0,
+    "hits_detail": {}
+  }
+}

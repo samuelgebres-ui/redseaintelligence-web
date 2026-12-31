@@ -1,0 +1,213 @@
+{
+  "actor_id": "RSI-ACT-SDN-005",
+  "slug": "sdn-shield",
+  "schema_version": "1.3",
+  "canonical_name": "Sudan Shield Forces",
+  "local_names": {
+    "ar": "قوات درع السودان",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "SSF",
+    "Sudan Shield Forces"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "political_militia",
+  "primary_country_iso": "SDN",
+  "administration_note": "Aligned with SAF / Transitional Sovereignty Council (Port Sudan)",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Butana plain",
+      "Wad Madani / Gezira road networks",
+      "Gedaref–Sennar agricultural belt"
+    ],
+    "aoo_geojson_ref": null,
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abu Aqla Keikel",
+        "role": "Commander",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": null,
+    "parent_administration": "Aligned with SAF / Transitional Sovereignty Council (Port Sudan)",
+    "alliances": [
+      {
+        "target_actor_slug": "saf",
+        "coalition_name": "SAF Eastern & Central Front Alignment",
+        "relation_basis": "Operates alongside SAF on Butana/Gezira/Blue Nile peripheries following Oct 2024 defection from RSF",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "rsf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Sudan Shield Forces (SSF / Quwat Dera al-Sudan)."
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "mobile_technical_raiding",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Mobile light-infantry and technical-mounted militia units operating in rural/agricultural plains. - Force Strength & Heavy Equipment: Active headcount and heavy weaponry inventory are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-MIL-PZU-KRT"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Butana plain",
+      "Wad Madani / Gezira road networks",
+      "Gedaref–Sennar agricultural belt"
+    ],
+    "revenue_streams": [
+      "UNVERIFIED / NEEDS PRIMARY SOURCE"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Fears mount over Sudan's Roseires Dam as Blue Nile fighting threatens water and power",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322235",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents eastern/central and Blue Nile theater security context."
+      },
+      {
+        "title": "Security Council Committee established pursuant to resolution 1591 (2005) concerning the Sudan",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://main.un.org/securitycouncil/en/sanctions/1591",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "UNSC sanctions and arms-embargo governance context for armed formations in Sudan."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SDN · 18 anomalies, peak 109.1 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 109.1 MW near 11.278N, 30.864E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Joint Statement: Urgent Action Needed to Avert Worsening Food and Nutrition Catastrophe in Sudan",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/sudan/joint-statement-urgent-action-needed-avert-worsening-food-and-nutrition-catastrophe-sudan",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN humanitarian monitoring update across active Sudan conflict theaters."
+      },
+      {
+        "title": "SAF Drone Strikes Kill 16 Civilians in West Kordofan",
+        "publisher": "Radio Dabanga — Sudan",
+        "source_type": "independent_wire",
+        "url": "https://www.dabangasudan.org/en/all-news/article/saf-drone-strikes-kill-16-civilians-in-west-kordofan",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B capture documenting West Kordofan aerial-strike reporting."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/sdn-shield.json",
+  "ssr_route": "/actors/sdn-shield/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "2.5",
+    "id_assignment_status": "provisional_v1_4_supplementary",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": false,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Sudan Shield Forces (`SSF` / *Quwat Dera al-Sudan*).",
+    "category": "`political_militia` (Sovereign ISO-3: `SDN`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Eastern/central Sudan armed formation founded and led by Abu Aqla Keikel (former RSF commander in Gezira who defected to SAF in October 2024). Operates alongside SAF on central and eastern fronts (Butana plains, Gezira, Sennar, and Blue Nile peripheries).\n  - *Claim vs. Fact:* Statements issued by SSF regarding independent territorial seizures or SAF integration status represent actor claims unless corroborated by SAF directives and independent field reporting.",
+    "documented_capabilities": "- *Verified Facts:* Mobile light-infantry and technical-mounted militia units operating in rural/agricultural plains.\n  - *Force Strength & Heavy Equipment:* Active headcount and heavy weaponry inventory are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-NILE-BLUE`, `RSI-COR-MIL-PZU-KRT` (eastern flank approaches).\n  - *Key Chokepoints & Nodes:* Butana plain, Wad Madani / Gezira road networks, Gedaref–Sennar agricultural belt.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence, leadership by Abu Aqla Keikel, October 2024 realignment to SAF, and Gezira/Butana theater activity; `single_source_unverified` for current unit size and formal legal subordination to SAF.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified fighter strength; (2) formal status of accountability/sanctions screening following documented abuses during 2023–2024 Gezira fighting; (3) formal assignment of a canonical `RSI-ACT-SDN-005` ID if promoted to master v1.4 register."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Eastern/central Sudan armed formation founded and led by Abu Aqla Keikel (former RSF commander in Gezira who defected to SAF in October 2024). Operates alongside SAF on central and eastern fronts (Butana plains, Gezira, Sennar, and Blue Nile peripheries).",
+      "Verified Facts: Mobile light-infantry and technical-mounted militia units operating in rural/agricultural plains.",
+      "Evidentiary Status: verified_multi_source for existence, leadership by Abu Aqla Keikel, October 2024 realignment to SAF, and Gezira/Butana theater activity; single_source_unverified for current unit size and formal legal subordination to SAF."
+    ],
+    "claim_text": [
+      "Claim vs. Fact: Statements issued by SSF regarding independent territorial seizures or SAF integration status represent actor claims unless corroborated by SAF directives and independent field reporting.",
+      "Evidentiary Claim Boundary: single_source_unverified for current unit size and formal legal subordination to SAF."
+    ],
+    "unverified_flags": [
+      "Force Strength & Heavy Equipment: Active headcount and heavy weaponry inventory are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified fighter strength; (2) formal status of accountability/sanctions screening following documented abuses during 2023–2024 Gezira fighting; (3) formal assignment of a canonical RSI-ACT-SDN-005 ID if promoted to master v1.4 register."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-MIL-PZU-KRT"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "f24bc446f949d2d5b76a36d7831c4a2250c3d6d1af2f9b85ecd5bf61ec990f44"
+}

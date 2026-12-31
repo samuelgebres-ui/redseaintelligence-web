@@ -1,0 +1,275 @@
+{
+  "actor_id": "RSI-ACT-UGA-001",
+  "slug": "updf",
+  "schema_version": "1.3",
+  "canonical_name": "Uganda Peoples' Defence Forces",
+  "local_names": {
+    "ar": "قوات الدفاع الشعبية الأوغندية",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Uganda (UPDF)",
+    "fr": null
+  },
+  "acronyms": [
+    "UPDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "UGA",
+  "administration_note": "Republic of Uganda (Kampala)",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "AUSSOM Sector 1 (Banadir/Lower Shabelle — withdrew from Barawe Nov 2026)",
+      "Eastern DRC (Operation Shujaa vs. ADF)",
+      "South Sudan border / periodic Juba air support",
+      "Karamoja & northern Uganda"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/updf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "President Yoweri Museveni",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Muhoozi Kainerugaba",
+        "role": "Chief of Defence Forces",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "National Resistance Movement (NRM) / Government of Uganda",
+    "parent_administration": "Republic of Uganda (Kampala)",
+    "alliances": [
+      {
+        "target_actor_slug": "aussom",
+        "coalition_name": "AUSSOM Sector 1 Lead",
+        "relation_basis": "Core AUSSOM contingent (Battle Groups 47 & 48; 6th Air Force unit prepping Nov 2026) while withdrawing bilateral troops (Nov 2, 2026)",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "sspdf",
+        "coalition_name": "Kampala–Juba Security Cooperation",
+        "relation_basis": "Regional regime-security & air support in South Sudan",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab",
+      "adf"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "US/EU/UNSOS (AUSSOM peacekeeping logistics & training)",
+        "support_type": "Peacekeeping logistics, aviation maintenance & training",
+        "evidence_basis": "UPDF Official (Nov 30, 2026) & AUSSOM (Nov 25, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Land Forces (Infantry & Armored Divisions)",
+      "Special Forces Command (SFC)",
+      "Uganda Peoples' Defence Air Force (Su-30MK2, Mi-24/Mi-28)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-90S",
+        "T-72B1",
+        "BMP-2",
+        "Mamba/Nyoka/Casspir MRAPs"
+      ],
+      "artillery_rockets": [
+        "ATMOS 2000 155mm SP howitzers",
+        "BM-21 Grad"
+      ],
+      "uav_air_assets": [
+        "Su-30MK2",
+        "Mi-24/Mi-28 attack helicopters",
+        "Huey II"
+      ],
+      "air_defense": [
+        "S-125",
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Lake Victoria / Lake Albert marine units"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Battle-tested regional expeditionary infantry and mechanized brigades (T-90S/T-72/T-55 armor, MRAPs, towed/rocket artillery), UPDAF fixed-wing and rotary-wing tactical aviation (Su-30MK2 fighters, Mi-24/Mi-17/Bell helicopters based at Entebbe), Special Forces Command (SFC), and proven sustained cross-border expeditionary logistics across Somalia and eastern DRC. - Force Strength: Exact current active-duty strength across Land Forces, Air Force, SFC, and deployed contingents in Somalia and DRC is UNVERIFIED / NEEDS PRIMARY SOURCE (Kampala does not release audited active deployment rosters)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Entebbe Air Base (primary regional military airlift hub)",
+      "Malaba & Busia border crossings (Kenya Northern Corridor)",
+      "Nimule/Elegu crossing (South Sudan lifeline)",
+      "Beni/Ituri border crossings (DRC Operation Shujaa logistics)",
+      "Lake Albert / EACOP energy infrastructure"
+    ],
+    "revenue_streams": [
+      "Uganda national defense budget",
+      "AUSSOM/UNSOS peacekeeping reimbursements"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "UPDF Troops Urged To Sustain Security Gains In Somalia",
+        "publisher": "Uganda Peoples' Defence Forces (UPDF Official)",
+        "source_type": "primary_official",
+        "url": "https://www.updf.go.ug/missions/updf-troops-urged-to-sustain-security-gains-in-somalia/",
+        "published_date": "2026-11-30",
+        "horizon": "historical_background",
+        "supports": "Official UPDF announcement noting Battle Groups 47 & 48 (Col. Michael Opio Ocuka) withdrawal from Barawe Sub-Sector under AUSSOM."
+      },
+      {
+        "title": "As foreign troops withdraw from Somalia, could Al-Shabaab take over?",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/as-foreign-troops-withdraw-from-somalia-could-al-shabab-take-over",
+        "published_date": "2026-11-26",
+        "horizon": "historical_background",
+        "supports": "Details UNSOS $500M annual budget (25% US), Dec 5 airstrike killing senior Al-Shabaab bomb-maker, Dec 3 US arms-embargo warning, Nov 23 removal of Defense Minister Ahmed Moallim Fiqi, and UPDF 6th Air Force unit prep."
+      },
+      {
+        "title": "African Union honours Ugandan troops for contribution to peace in Somalia",
+        "publisher": "AUSSOM Official",
+        "source_type": "primary_official",
+        "url": "https://au-ssom.org/en/african-union-honours-ugandan-troops-for-contribution-to-peace-in-somalia/",
+        "published_date": "2026-11-25",
+        "horizon": "historical_background",
+        "supports": "Official AUSSOM recognition of outgoing UPDF Battle Group rotations in Sector 1."
+      },
+      {
+        "title": "Museveni, Discuss Somalia's Stability as Troops Withdraw",
+        "publisher": "Genocide Watch (Syndication)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/museveni-discuss-somalia-s-stability-as-troops-withdraw",
+        "published_date": "2026-11-23",
+        "horizon": "historical_background",
+        "supports": "Confirms Nov 2, 2026 UPDF announcement withdrawing bilateral-agreement Ugandan troops from Somalia."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "UN Security Council Resolution 2847 (2026) — Extension of AUSSOM Mandate through 31 December 2027 (10310th Meeting)",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://docs.un.org/en/S/RES/2847(2026)",
+        "published_date": "2026-12-23",
+        "horizon": "last_14_days",
+        "supports": "Unanimously extends AUSSOM mandate to Dec 31, 2027 with 11,826 uniformed ceiling, UNSOS support, and Phase 2 ISTP handover/closure of 21 bases (plan due Mar 1, 2027; Somalia post-AUSSOM plan Jul 31, 2027; joint transition arrangements Aug 31, 2027)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (UGA · 18 anomalies, peak 135.5 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 135.5 MW near 2.178N, 31.541E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Arrest of Uganda's Former Army Chief Exposes Succession Tensions",
+        "publisher": "RFI English",
+        "source_type": "independent_wire",
+        "url": "https://www.rfi.fr/en/africa/20261219-arrest-of-uganda-s-former-army-chief-exposes-succession-tensions",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of UPDF leadership/succession developments."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/updf.json",
+  "ssr_route": "/actors/updf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "10.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Uganda Peoples' Defence Forces (`UPDF`); branches: Land Forces, Uganda Peoples' Defence Air Force (`UPDAF`), Special Forces Command (`SFC`), Reserve Force, and Marine Unit.",
+    "category": "`state_military` (Sovereign ISO-3: `UGA`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Yoweri Kaguta Museveni; Chief of Defence Forces (`CDF`) is **Gen. Muhoozi Kainerugaba** (verified via official `updf.go.ug` and regional reporting through 2026). Active operational theaters include:\n    1. **Somalia (`AUSSOM` Sector 1 — Banadir & Lower Shabelle):** Historic largest AU troop contributor since 2007; amid funding friction and UNSOS support cuts in late 2026, Kampala formally announced and initiated a phased drawdown/handover of Ugandan positions (including Barawe handover in late 2026) to the `SNA`. *(Deduplication rule: never double-count UPDF's AUSSOM contingent under both `UPDF` and `AUSSOM`.)*\n    2. **Eastern DRC (*Operation Shujaa*):** Active joint UPDF–FARDC counterinsurgency campaign in North Kivu and Ituri targeting the ISIS-affiliated Allied Democratic Forces (`ADF`).\n    3. **Domestic / Northern Border:** Karamoja pacification and northern frontier security adjoining South Sudan.\n  - *Claim vs. Fact:* Statements regarding Gen. Muhoozi Kainerugaba's prospective military retirement/political transition or specific bilateral UPDF deployments in South Sudan require primary official presidential/UPDF gazette confirmation before recording as completed changes (**UNVERIFIED / NEEDS PRIMARY SOURCE** until formally gazetted).",
+    "documented_capabilities": "- *Verified Facts:* Battle-tested regional expeditionary infantry and mechanized brigades (T-90S/T-72/T-55 armor, MRAPs, towed/rocket artillery), `UPDAF` fixed-wing and rotary-wing tactical aviation (Su-30MK2 fighters, Mi-24/Mi-17/Bell helicopters based at Entebbe), Special Forces Command (`SFC`), and proven sustained cross-border expeditionary logistics across Somalia and eastern DRC.\n  - *Force Strength:* Exact current active-duty strength across Land Forces, Air Force, SFC, and deployed contingents in Somalia and DRC is **UNVERIFIED / NEEDS PRIMARY SOURCE** (Kampala does not release audited active deployment rosters).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-NORTHERN` (Northern Corridor: Mombasa – Nairobi – Malaba/Busia – Kampala – Kigali / Juba / Eastern DRC), `RSI-COR-MIL-GREAT-LAKES` (Uganda – Eastern DRC – South Sudan military belt).\n  - *Key Chokepoints & Nodes:* Entebbe Air Base (primary regional military airlift hub), Malaba & Busia border crossings (Kenya Northern Corridor), Nimule/Elegu crossing (South Sudan lifeline), Beni/Ituri border crossings (DRC Operation Shujaa logistics), Lake Albert / EACOP energy infrastructure.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for command under President Museveni and CDF Gen. Muhoozi Kainerugaba, active *Operation Shujaa* in eastern DRC, and late-2026 announcement/initiation of phased UPDF drawdown from Somalia (`updf.go.ug`, AUSSOM, regional wires); `single_source_unverified` for exact troop counts remaining in Somalia and exact scale of bilateral South Sudan security support.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official exact timeline and headcount for Ugandan troop withdrawals from `AUSSOM` Sector 1 vs. bilateral Ugandan training/protection units in Somalia following UNSCR 2847 (Dec 23, 2026); (2) verified active troop count deployed inside eastern DRC under *Operation Shujaa*; (3) official confirmation of any active UPDF combat units deployed inside South Sudan in 2026."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Yoweri Kaguta Museveni; Chief of Defence Forces (CDF) is Gen. Muhoozi Kainerugaba (verified via official updf.go.ug and regional reporting through 2026). Active operational theaters include:",
+      "Verified Facts: Battle-tested regional expeditionary infantry and mechanized brigades (T-90S/T-72/T-55 armor, MRAPs, towed/rocket artillery), UPDAF fixed-wing and rotary-wing tactical aviation (Su-30MK2 fighters, Mi-24/Mi-17/Bell helicopters based at Entebbe), Special Forces Command (SFC), and proven sustained cross-border expeditionary logistics across Somalia and eastern DRC.",
+      "Evidentiary Status: verified_multi_source for command under President Museveni and CDF Gen. Muhoozi Kainerugaba, active Operation Shujaa in eastern DRC, and late-2026 announcement/initiation of phased UPDF drawdown from Somalia (updf.go.ug, AUSSOM, regional wires); single_source_unverified for exact troop counts remaining in Somalia and exact scale of bilateral South Sudan security support."
+    ],
+    "claim_text": [
+      "Claim vs. Fact: Statements regarding Gen. Muhoozi Kainerugaba's prospective military retirement/political transition or specific bilateral UPDF deployments in South Sudan require primary official presidential/UPDF gazette confirmation before recording as completed changes (UNVERIFIED / NEEDS PRIMARY SOURCE until formally gazetted).",
+      "Evidentiary Claim Boundary: single_source_unverified for exact troop counts remaining in Somalia and exact scale of bilateral South Sudan security support."
+    ],
+    "unverified_flags": [
+      "Claim vs. Fact: Statements regarding Gen. Muhoozi Kainerugaba's prospective military retirement/political transition or specific bilateral UPDF deployments in South Sudan require primary official presidential/UPDF gazette confirmation before recording as completed changes (UNVERIFIED / NEEDS PRIMARY SOURCE until formally gazetted).",
+      "Force Strength: Exact current active-duty strength across Land Forces, Air Force, SFC, and deployed contingents in Somalia and DRC is UNVERIFIED / NEEDS PRIMARY SOURCE (Kampala does not release audited active deployment rosters).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official exact timeline and headcount for Ugandan troop withdrawals from AUSSOM Sector 1 vs. bilateral Ugandan training/protection units in Somalia following UNSCR 2847 (Dec 23, 2026); (2) verified active troop count deployed inside eastern DRC under Operation Shujaa; (3) official confirmation of any active UPDF combat units deployed inside South Sudan in 2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-JUBA-NIMULE"
+    ]
+  },
+  "content_sha256": "b79eaf414adfa6711c2d35ec87c0e8d43457ed838ed6a2f48241eb0a5d8fa884"
+}

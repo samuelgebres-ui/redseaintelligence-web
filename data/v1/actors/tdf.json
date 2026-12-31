@@ -1,0 +1,296 @@
+{
+  "actor_id": "RSI-ACT-ETH-002",
+  "slug": "tdf",
+  "schema_version": "1.3",
+  "canonical_name": "Tigray Defense Forces",
+  "local_names": {
+    "ar": "قوات دفاع تيغراي",
+    "am": "የትግራይ መከላከያ ኃይል",
+    "ti": "ሓይልታት ምክልኻል ትግራይ",
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "TDF"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "ETH",
+  "administration_note": "Armed wing aligned with the TPLF Debretsion-led faction; separate military operational command from political party offices",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Eastern Tigray (Irob, Zalambessa, Adigrat)",
+      "North Western Tigray",
+      "Central Tigray",
+      "Southern Tigray"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/tdf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "TPLF Military Command (Debretsion-aligned faction)",
+        "role": "Operational Command",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Tigray People's Liberation Front (TPLF)",
+    "parent_administration": "Armed wing aligned with the TPLF Debretsion-led faction; separate military operational command from political party offices",
+    "alliances": [
+      {
+        "target_actor_slug": "epfas",
+        "coalition_name": "Ethiopian Peoples' Forces Alliance for Survival (EPFAS)",
+        "relation_basis": "Founding military core of Sep 20, 2026 7-group alliance",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf",
+      "tpf",
+      "simret-party"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Eritrea (attributed by Addis Ababa & ICG)",
+        "support_type": "Border-zone alignment / coordination",
+        "evidence_basis": "Ethiopian federal allegations &/ICG Nov–Dec 2026 border reporting near Badme; denied by Asmara",
+        "corroboration_status": "authenticated_claim_uncorroborated"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Regional infantry armies & mountain guerrilla units",
+      "Artillery & captured mechanized elements"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured T-55/T-62/technical pickups"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Towed artillery",
+        "BM-21 rockets"
+      ],
+      "uav_air_assets": [
+        "Reported tactical strike drones (Aug 2026)"
+      ],
+      "air_defense": [
+        "MANPADS / ZU-23-2"
+      ],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Veteran highland light-infantry formations experienced in mountain maneuver, road-corridor interdiction, and positional defense, supplemented by captured/retained artillery, mortars, rocket launchers, technical vehicles, and anti-aircraft guns/MANPADS. - Force Strength & Advanced Assets: Exact 2026 re-mobilized fighter numbers, post-Pretoria heavy-armor retention, and reported 2026 tactical drone acquisition/employment are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Zalambessa",
+      "Irob / Alitena",
+      "Rama",
+      "Adigrat",
+      "Mekelle approaches",
+      "Shire / North Western Tigray road junctions",
+      "Alamata / Southern Tigray escarpment"
+    ],
+    "revenue_streams": [
+      "Regional mobilization & taxation",
+      "Diaspora networks"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia: Unlawful Shelling Kills Civilians in Southern Tigray",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/11/ethiopia-unlawful-shelling-kills-civilians-in-southern-tigray",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents civilian casualties from ENDF/TPLF shelling in southern Tigray and confirms federal alliance with Tigray Peace Forces (TPF) formed in 2025."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 8, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-8-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Documents TPLF/TDF attacks near Rama, re-entry into North Western Tigray, interior ambushes, and reported RSF buildup in northern Amhara."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 1, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-1-2026",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Tracks ENDF push against TPLF/TDF mountain strongholds near Zalambessa and AFNM claim of drone strike on Bahir Dar airport."
+      },
+      {
+        "title": "CrisisWatch Conflict Risk Alert — November 2026",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sv/crisiswatch",
+        "published_date": "2026-11-30",
+        "horizon": "historical_background",
+        "supports": "Flags Nov 2026 intensification of ENDF–TPLF fighting near Badme and the Ethiopia–Eritrea border."
+      },
+      {
+        "title": "Ethiopia Crisis Analysis & Briefings Portal (2025–2026)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/africa/horn-africa/ethiopia",
+        "published_date": "2026-10-15",
+        "horizon": "historical_background",
+        "supports": "Tracks Oct 2026 renewed northern Ethiopia war, Ethiopia–Eritrea escalation risks, and May 2026 Tigray internal power struggle."
+      },
+      {
+        "title": "War has returned to Tigray. This time it may not stay in Ethiopia",
+        "publisher": "Chatham House",
+        "source_type": "independent_wire",
+        "url": "https://www.chathamhouse.org/2026/10/war-has-returned-tigray-time-it-may-not-stay-ethiopia",
+        "published_date": "2026-10-01",
+        "horizon": "historical_background",
+        "supports": "Analyzes Sep 2026 renewed Tigray/Afar/Amhara war, Mekelle/Shire/Axum airport seizures, drone strikes, and cross-border spillover risks with Eritrea and Sudan."
+      },
+      {
+        "title": "Seven Ethiopian armed groups announce anti-government alliance (Reuters syndication)",
+        "publisher": "Reuters (via Genocide Watch)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/seven-ethiopian-armed-groups-announce-anti-government-alliance",
+        "published_date": "2026-09-29",
+        "horizon": "historical_background",
+        "supports": "Documents Sep 20, 2026 launch of the 7-group Ethiopian Peoples' Forces Alliance for Survival (EPFAS) read by Fano leader Zemene Kassie on Tigrai TV."
+      },
+      {
+        "title": "News Alert: Tigray says armed forces ordered into 'defensive combat'",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/tigray-says-armed-forces-ordered-into-defensive-combat-reports-of-fighting-emerge/",
+        "published_date": "2026-09-23",
+        "horizon": "historical_background",
+        "supports": "Records Sep 23, 2026 Tigray defensive combat declaration and composition of the 6-region Alliance for Survival."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/tdf.json",
+  "ssr_route": "/actors/tdf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Tigray Defense Forces (`TDF`).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`; `Administration Note`: Armed wing aligned with the TPLF Debretsion-led faction; separate military operational command from political party offices).",
+    "command_and_control_theater": "- *Verified Facts:* Regional military force formed during the 2020–2022 Tigray War; partially demobilized following the November 2022 Pretoria Agreement before re-mobilizing amid the breakdown of Pretoria implementation and renewed large-scale fighting in northern Ethiopia in late 2026 (including offensives across parts of Tigray, Afar, and Amhara borders). Founding military pillar of the September 2026 anti-government umbrella coalition (`EPFAS` / Coalition for Survival). Historical reporting areas include Eastern Tigray (Irob, Zalambessa, Adigrat), Central Tigray, North Western Tigray, and Southern Tigray.\n  - *External Backing / Alignment (Claim vs. Fact):* Attributed Claims / Contested: Ethiopian federal government accusations and analytical assessments alleging tactical border-zone alignment or coordination between TDF/TPLF and Eritrea (`EDF`) near Badme/northern borderlands are officially unconfirmed or denied by Asmara; absent independently corroborated primary proof, cross-border operational coordination remains **ATTRIBUTED CLAIM / UNVERIFIED — NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Veteran highland light-infantry formations experienced in mountain maneuver, road-corridor interdiction, and positional defense, supplemented by captured/retained artillery, mortars, rocket launchers, technical vehicles, and anti-aircraft guns/MANPADS.\n  - *Force Strength & Advanced Assets:* Exact 2026 re-mobilized fighter numbers, post-Pretoria heavy-armor retention, and reported 2026 tactical drone acquisition/employment are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-A2` (Tigray escarpment / Alamata–Mekelle axis), `RSI-COR-MIL-BADME` (Mereb – Badme – Zalambessa – Irob border axis).\n  - *Key Chokepoints & Nodes:* Zalambessa, Irob / Alitena, Rama, Adigrat, Mekelle approaches, Shire / North Western Tigray road junctions, Alamata / Southern Tigray escarpment.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence, breakdown of Pretoria demobilization, renewed 2026 fighting with ENDF, and participation in the September 2026 multi-group opposition coalition; `authenticated_claim_uncorroborated` for belligerent territorial claims and casualty numbers.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active mobilized manpower as of Dec 31, 2026; (2) named operational corps commanders and command cohesion following 2024–2026 internal TPLF/Tigray political splits; (3) independent confirmation of claimed tactical UAV capabilities and any external resupply."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Regional military force formed during the 2020–2022 Tigray War; partially demobilized following the November 2022 Pretoria Agreement before re-mobilizing amid the breakdown of Pretoria implementation and renewed large-scale fighting in northern Ethiopia in late 2026 (including offensives across parts of Tigray, Afar, and Amhara borders). Founding military pillar of the September 2026 anti-government umbrella coalition (EPFAS / Coalition for Survival). Historical reporting areas include Eastern Tigray (Irob, Zalambessa, Adigrat), Central Tigray, North Western Tigray, and Southern Tigray.",
+      "Verified Facts: Veteran highland light-infantry formations experienced in mountain maneuver, road-corridor interdiction, and positional defense, supplemented by captured/retained artillery, mortars, rocket launchers, technical vehicles, and anti-aircraft guns/MANPADS.",
+      "Evidentiary Status: verified_multi_source for existence, breakdown of Pretoria demobilization, renewed 2026 fighting with ENDF, and participation in the September 2026 multi-group opposition coalition; authenticated_claim_uncorroborated for belligerent territorial claims and casualty numbers."
+    ],
+    "claim_text": [
+      "External Backing / Alignment (Claim vs. Fact): Attributed Claims / Contested: Ethiopian federal government accusations and analytical assessments alleging tactical border-zone alignment or coordination between TDF/TPLF and Eritrea (EDF) near Badme/northern borderlands are officially unconfirmed or denied by Asmara; absent independently corroborated primary proof, cross-border operational coordination remains ATTRIBUTED CLAIM / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for belligerent territorial claims and casualty numbers.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active mobilized manpower as of Dec 31, 2026; (2) named operational corps commanders and command cohesion following 2024–2026 internal TPLF/Tigray political splits; (3) independent confirmation of claimed tactical UAV capabilities and any external resupply."
+    ],
+    "unverified_flags": [
+      "External Backing / Alignment (Claim vs. Fact): Attributed Claims / Contested: Ethiopian federal government accusations and analytical assessments alleging tactical border-zone alignment or coordination between TDF/TPLF and Eritrea (EDF) near Badme/northern borderlands are officially unconfirmed or denied by Asmara; absent independently corroborated primary proof, cross-border operational coordination remains ATTRIBUTED CLAIM / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Force Strength & Advanced Assets: Exact 2026 re-mobilized fighter numbers, post-Pretoria heavy-armor retention, and reported 2026 tactical drone acquisition/employment are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active mobilized manpower as of Dec 31, 2026; (2) named operational corps commanders and command cohesion following 2024–2026 internal TPLF/Tigray political splits; (3) independent confirmation of claimed tactical UAV capabilities and any external resupply."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 8,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-TIGRAY-ESC"
+    ]
+  },
+  "content_sha256": "b94b1d9d06ee062196cf0a8aebda6f891dbea1681b45bab0de10134319219aaf"
+}

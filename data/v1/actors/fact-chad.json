@@ -1,0 +1,198 @@
+{
+  "actor_id": "RSI-ACT-TCD-002",
+  "slug": "fact-chad",
+  "schema_version": "1.3",
+  "canonical_name": "Front for Change and Concord in Chad (FACT) & Northern Rebel Factions",
+  "local_names": {
+    "ar": "جبهة التغيير والوفاق في تشاد",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Front pour l'alternance et la concorde au Tchad"
+  },
+  "acronyms": [
+    "FACT",
+    "CCMSR"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "TCD",
+  "administration_note": "Non-state Chadian armed opposition operating primarily from southern Libya / northern Chad borderlands",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Southern Libya (Fezzan / Sebha / Jufra)",
+      "Northern Chad (Tibesti Mountains / goldfields)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/fact-chad.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Mahamat Mahdi Ali",
+        "role": "Leader (FACT)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "FACT Political Bureau (non-signatory / unintegrated post-2022 Doha Agreement)",
+    "parent_administration": "Non-state Chadian armed opposition operating primarily from southern Libya / northern Chad borderlands",
+    "alliances": [],
+    "rivals": [
+      "ant-chad"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Mobile desert technical columns",
+      "Tibesti gold-mining protection detachments"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Armed 4x4 technicals"
+      ],
+      "artillery_rockets": [
+        "107mm/122mm rockets",
+        "DShK/ZU-23"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "mobile_technical_raiding",
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Long-range desert-mobile motorized columns (armed pickup technicals, heavy machine guns, anti-aircraft guns, light artillery/rockets) capable of rapid cross-border raids across Saharan terrain. - Force Strength: Current active combatant numbers following post-2021 attrition, detentions, and splintering are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-CHAD-DARFUR",
+      "RSI-COR-ECON-TRANSSAHARA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Tibesti Mountains",
+      "Kouri Bougoudi goldfields",
+      "Fezzan / southern Libya desert tracks",
+      "Chad–Libya–Sudan tri-border desert approaches"
+    ],
+    "revenue_streams": [
+      "Artisanal gold mining (Tibesti/Fezzan)",
+      "Cross-border protection & transport levies"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Growing Militarization of the Sudan–Chad–Libya Borderlands Contributes to Expanding Security Threat in the Central Sahara",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/publication/militarization-chad-sudan-libya-sahara/",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Documents 458 UAE–eastern Libya cargo flights in 2025, Ma'aten al-Sarra transfers via Chad to Sudan, incomplete 2022 Doha DDR, and Tibesti goldfield rebel/mercenary financing."
+      },
+      {
+        "title": "Sudan War Becomes 'Direct Security Threat' to Chad",
+        "publisher": "Africa Defense Forum (US AFRICOM)",
+        "source_type": "primary_official",
+        "url": "https://adf-magazine.com/2026/03/sudan-war-becomes-direct-security-threat-to-chad/",
+        "published_date": "2026-03-31",
+        "horizon": "historical_background",
+        "supports": "Reports President Mahamat Déby ordering ANT retaliation against cross-border attacks from Sudan after a drone killed 17 in Al-Tina."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (TCD · 19 anomalies, peak 372.4 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 372.4 MW near 9.984N, 19.557E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/fact-chad.json",
+  "ssr_route": "/actors/fact-chad/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "13.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Front for Change and Concord in Chad (*Front pour l'Alternance et la Concorde au Tchad* / `FACT`) & affiliated northern Chadian rebel factions.",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `TCD`; Band: `adjacent_conflict_belt`; `Administration Note`: Non-state Chadian armed opposition operating primarily from southern Libya / northern Chad borderlands).",
+    "command_and_control_theater": "- *Verified Facts:* Founded in 2016 and led by Mahamat Mahdi Ali; conducted the April 2021 northern offensive during which former President Idriss Déby was killed. Maintains rear bases and logistics ties across southern Libya (Fezzan / Sebha / Jufra approaches) and the Tibesti Mountains / gold-mining borderlands straddling Chad, Libya, and Sudan.\n  - *External Backing & Mercenary Activity (Claim vs. Fact):* Attributed Claims / Contested: Open-source reporting links northern Chadian rebel factions to artisanal gold-mining taxation in Tibesti and episodic mercenary/security contracting in southern Libya; exact current operational alliances with eastern Libyan forces (`LNA`) or Sudanese belligerents remain **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Long-range desert-mobile motorized columns (armed pickup technicals, heavy machine guns, anti-aircraft guns, light artillery/rockets) capable of rapid cross-border raids across Saharan terrain.\n  - *Force Strength:* Current active combatant numbers following post-2021 attrition, detentions, and splintering are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-CHAD-DARFUR`, `RSI-COR-ECON-TRANSSAHARA`.\n  - *Key Chokepoints & Nodes:* Tibesti Mountains, Kouri Bougoudi goldfields, Fezzan / southern Libya desert tracks, Chad–Libya–Sudan tri-border desert approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Mahamat Mahdi Ali leadership, 2021 offensive history, and ongoing Saharan borderland insecurity (Africa Center Dec 2026); `single_source_unverified` for current combat readiness and exact fighter totals.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active combatant headcount and vehicle fleet as of Dec 31, 2026; (2) exact operational cohesion between `FACT` and rival northern Chadian factions (`CCMSR`, `UFR` remnants); (3) verified financial revenue from Tibesti gold mining."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Founded in 2016 and led by Mahamat Mahdi Ali; conducted the April 2021 northern offensive during which former President Idriss Déby was killed. Maintains rear bases and logistics ties across southern Libya (Fezzan / Sebha / Jufra approaches) and the Tibesti Mountains / gold-mining borderlands straddling Chad, Libya, and Sudan.",
+      "Verified Facts: Long-range desert-mobile motorized columns (armed pickup technicals, heavy machine guns, anti-aircraft guns, light artillery/rockets) capable of rapid cross-border raids across Saharan terrain.",
+      "Evidentiary Status: verified_multi_source for Mahamat Mahdi Ali leadership, 2021 offensive history, and ongoing Saharan borderland insecurity (Africa Center Dec 2026); single_source_unverified for current combat readiness and exact fighter totals."
+    ],
+    "claim_text": [
+      "External Backing & Mercenary Activity (Claim vs. Fact): Attributed Claims / Contested: Open-source reporting links northern Chadian rebel factions to artisanal gold-mining taxation in Tibesti and episodic mercenary/security contracting in southern Libya; exact current operational alliances with eastern Libyan forces (LNA) or Sudanese belligerents remain UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: single_source_unverified for current combat readiness and exact fighter totals."
+    ],
+    "unverified_flags": [
+      "External Backing & Mercenary Activity (Claim vs. Fact): Attributed Claims / Contested: Open-source reporting links northern Chadian rebel factions to artisanal gold-mining taxation in Tibesti and episodic mercenary/security contracting in southern Libya; exact current operational alliances with eastern Libyan forces (LNA) or Sudanese belligerents remain UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Force Strength: Current active combatant numbers following post-2021 attrition, detentions, and splintering are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active combatant headcount and vehicle fleet as of Dec 31, 2026; (2) exact operational cohesion between FACT and rival northern Chadian factions (CCMSR, UFR remnants); (3) verified financial revenue from Tibesti gold mining."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-CHAD-DARFUR",
+      "RSI-COR-ECON-TRANSSAHARA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "0a29de3cced3cb272da2d6f278a567b07e8a5cce8ff995f009e85befd740ea6a"
+}

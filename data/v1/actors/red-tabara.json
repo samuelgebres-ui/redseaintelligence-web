@@ -1,0 +1,212 @@
+{
+  "actor_id": "RSI-ACT-BDI-002",
+  "slug": "red-tabara",
+  "schema_version": "1.3",
+  "canonical_name": "RED-Tabara (Resistance for a Rule of Law in Burundi)",
+  "local_names": {
+    "ar": "ريد تابارا",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Résistance pour un État de droit au Burundi"
+  },
+  "acronyms": [
+    "RED-Tabara"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "BDI",
+  "administration_note": "Burundian armed opposition movement operating primarily from rear bases in South Kivu, DRC",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "South Kivu Hauts Plateaux (Uvira, Sange, Makobola, Fizi)",
+      "Western Burundi border raid zones (Bubanza/Cibitoke)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/red-tabara.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Alexis Sinduhije (political founder) & ex-2015 coup officer cadres",
+        "role": "Political/Military Leadership",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "MSD-linked exiled political wing",
+    "parent_administration": "Burundian armed opposition movement operating primarily from rear bases in South Kivu, DRC",
+    "alliances": [
+      {
+        "target_actor_slug": "m23-afc-frn",
+        "coalition_name": "South Kivu Anti-FDNB Operational Alignment",
+        "relation_basis": "UN Experts (Jul 2026) document RED-Tabara & Twirwaneho positioning in Hauts Plateaux/Uvira",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "fdnb-burundi",
+      "fardc"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Rwanda (alleged by UN Group of Experts; denied by Kigali)",
+        "support_type": "Alleged recruitment & training at Gako/Gashora/Gabiro camps",
+        "evidence_basis": "Cited in Le Mandat summary of UN Group of Experts report (Jul 2, 2026)",
+        "corroboration_status": "authenticated_claim_uncorroborated"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Highland guerrilla detachments (absorbing 2015 FDNB coup defectors)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "Small arms",
+        "RPGs",
+        "Mortars"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Small, mobile highland guerrilla infantry units using assault rifles, RPGs, light mortars, and cross-border hit-and-run raid tactics. - Force Strength: Current active combatant count is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "South Kivu Hauts Plateaux (Uvira–Fizi–Sange)",
+      "Rusizi River crossing points into Cibitoke and Bubanza provinces (Burundi)"
+    ],
+    "revenue_streams": [
+      "Exile/diaspora networks",
+      "Local South Kivu levies"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "More than 200 Burundian soldiers reportedly killed in South Kivu in three months",
+        "publisher": "Umunota",
+        "source_type": "local_social_osint",
+        "url": "https://umunota.com/en/more-than-200-burundian-soldiers-reportedly-killed-in-south-kivu-in-three-months/",
+        "published_date": "2026-12-04",
+        "horizon": "historical_background",
+        "supports": "Reports attributed casualty claims of >200 FDNB soldiers killed in South Kivu between Sep and Dec 2026 (kept as attributed claim per RSI fatality SOP)."
+      },
+      {
+        "title": "The Burundian Factor: Africa File Special Edition",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/analysis/the-burundian-factor-africa-file-special-edition",
+        "published_date": "2026-09-01",
+        "horizon": "historical_background",
+        "supports": "Analyzes FDNB & Imbonerakure deployments to South Kivu against M23-RDF, RED-Tabara (incl. 2015 coup defectors), and FNL."
+      },
+      {
+        "title": "UN Experts' Report: RED-Tabara and FNL redeployment toward Burundi's border revives security concerns",
+        "publisher": "Le Mandat (citing UN Group of Experts)",
+        "source_type": "independent_wire",
+        "url": "https://lemandat.org/en/2026/07/un-experts-report-red-tabara-and-fnl-redeployment-toward-burundis-border-revives-security-concerns/",
+        "published_date": "2026-07-02",
+        "horizon": "historical_background",
+        "supports": "Cites UN Group of Experts report on RED-Tabara & Twirwaneho deployments in South Kivu Hauts Plateaux (Uvira/Sange/Makobola) and alleged training in Rwanda (Gako/Gashora/Gabiro)."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Le PNUD et le Burundi font le bilan de leur partenariat",
+        "publisher": "IWACU Burundi",
+        "source_type": "independent_wire",
+        "url": "https://www.iwacu-burundi.org/le-pnud-et-le-burundi-font-le-bilan-de-leur-partenariat/",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible regional wire Archive B baseline monitoring for Burundi theater."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/red-tabara.json",
+  "ssr_route": "/actors/red-tabara/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "16.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "RED-Tabara (*Résistance pour un État de Droit au Burundi* / `RED-Tabara`).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `BDI`; Band: `adjacent_conflict_belt`; `Administration Note`: Burundian armed opposition movement operating primarily from rear bases in South Kivu, DRC).",
+    "command_and_control_theater": "- *Verified Facts:* Burundian armed opposition group formed following Burundi's 2015 political crisis (historically associated with political founder Alexis Sinduhije and ex-2015 mutinous officers). Operates primarily from the Hauts Plateaux of South Kivu, DRC (Uvira, Fizi, Sange/Makobola areas), conducting cross-border raids into western Burundi (Bubanza, Cibitoke, Bujumbura Rural). A 2026 UN Group of Experts report documented `RED-Tabara` redeployments toward Burundi's border, reviving cross-border escalation concerns.\n  - *External Backing (Claim vs. Fact):* Attributed Claims / Contested: Gitega and UN experts have scrutinized alleged Rwandan facilitation or deconfliction with `RED-Tabara` and `M23` in South Kivu; Kigali officially denies supporting `RED-Tabara`. Specific external material-support claims remain **CONTESTED / UNVERIFIED — NEEDS PRIMARY SOURCE** unless corroborated by primary physical interdictions.",
+    "documented_capabilities": "- *Verified Facts:* Small, mobile highland guerrilla infantry units using assault rifles, RPGs, light mortars, and cross-border hit-and-run raid tactics.\n  - *Force Strength:* Current active combatant count is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`.\n  - *Key Chokepoints & Nodes:* South Kivu Hauts Plateaux (Uvira–Fizi–Sange), Rusizi River crossing points into Cibitoke and Bubanza provinces (Burundi).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence, South Kivu basing, cross-border raid history, and 2026 UN Group of Experts redeployment warning; `contested_or_disproven` / `single_source_unverified` for external state sponsorship and fighter numbers.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active fighter strength; (2) exact operational relationship with `M23`/`AFC` and local South Kivu militias (`Twirwaneho` vs. `Wazalendo`)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Burundian armed opposition group formed following Burundi's 2015 political crisis (historically associated with political founder Alexis Sinduhije and ex-2015 mutinous officers). Operates primarily from the Hauts Plateaux of South Kivu, DRC (Uvira, Fizi, Sange/Makobola areas), conducting cross-border raids into western Burundi (Bubanza, Cibitoke, Bujumbura Rural). A 2026 UN Group of Experts report documented RED-Tabara redeployments toward Burundi's border, reviving cross-border escalation concerns.",
+      "Verified Facts: Small, mobile highland guerrilla infantry units using assault rifles, RPGs, light mortars, and cross-border hit-and-run raid tactics.",
+      "Evidentiary Status: verified_multi_source for existence, South Kivu basing, cross-border raid history, and 2026 UN Group of Experts redeployment warning; contested_or_disproven / single_source_unverified for external state sponsorship and fighter numbers."
+    ],
+    "claim_text": [
+      "External Backing (Claim vs. Fact): Attributed Claims / Contested: Gitega and UN experts have scrutinized alleged Rwandan facilitation or deconfliction with RED-Tabara and M23 in South Kivu; Kigali officially denies supporting RED-Tabara. Specific external material-support claims remain CONTESTED / UNVERIFIED — NEEDS PRIMARY SOURCE unless corroborated by primary physical interdictions.",
+      "Evidentiary Claim Boundary: contested_or_disproven / single_source_unverified for external state sponsorship and fighter numbers."
+    ],
+    "unverified_flags": [
+      "External Backing (Claim vs. Fact): Attributed Claims / Contested: Gitega and UN experts have scrutinized alleged Rwandan facilitation or deconfliction with RED-Tabara and M23 in South Kivu; Kigali officially denies supporting RED-Tabara. Specific external material-support claims remain CONTESTED / UNVERIFIED — NEEDS PRIMARY SOURCE unless corroborated by primary physical interdictions.",
+      "Force Strength: Current active combatant count is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active fighter strength; (2) exact operational relationship with M23/AFC and local South Kivu militias (Twirwaneho vs. Wazalendo)."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "c8d59f4287d3d95863eb09e50cd1ffb26c4c429c58918cc3c21d84110077282a"
+}

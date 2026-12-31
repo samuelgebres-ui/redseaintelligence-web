@@ -1,0 +1,2053 @@
+{
+  "bridge_version": "1.4-step2",
+  "schema_version": "1.3",
+  "publisher": "Red Sea Intelligence · Washington, D.C., United States",
+  "data_cutoff_utc": "2026-12-31T00:00:00Z",
+  "source_specs": [
+    "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md"
+  ],
+  "one_somalia_enforced": true,
+  "tier1_exclusions": [
+    "JOR",
+    "ISR"
+  ],
+  "counts": {
+    "total_records": 68,
+    "tier1_red_sea_theater_7": 27,
+    "tier2_eritrean_region_11_additions": 21,
+    "wave6_adjacent_conflict_belt": 16,
+    "tier3_jor_crosscheck": 1,
+    "tier3_maritime_pointers": 3,
+    "by_iso": {
+      "BDI": 2,
+      "BHR": 1,
+      "CAF": 3,
+      "COD": 6,
+      "DJI": 2,
+      "EGY": 1,
+      "ERI": 1,
+      "ETH": 16,
+      "GRC": 1,
+      "JOR": 1,
+      "KEN": 1,
+      "RWA": 1,
+      "SAU": 1,
+      "SDN": 5,
+      "SOM": 10,
+      "SSD": 3,
+      "TCD": 3,
+      "TZA": 1,
+      "UGA": 1,
+      "USA": 1,
+      "YEM": 7
+    },
+    "by_actor_type": {
+      "communal_militia": 3,
+      "external_coalition": 6,
+      "political_militia": 10,
+      "rebel_insurgent": 21,
+      "regional_state_force": 10,
+      "state_military": 18
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "RSI-ACT-EGY-001",
+      "slug": "eaf",
+      "canonical_name": "Egyptian Armed Forces",
+      "acronyms": [
+        "EAF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "EGY",
+      "administration_note": "Arab Republic of Egypt (Cairo)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/eaf.json",
+      "ssr_route": "/actors/eaf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUMED",
+        "RSI-COR-ECON-SUBSEA",
+        "RSI-COR-MIL-PZU-KRT"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "dca3832f2fa37cf74666f8cdfac3f7802ed2fe3a7482df778332fddaaf2c0dce"
+    },
+    {
+      "actor_id": "RSI-ACT-SDN-001",
+      "slug": "saf",
+      "canonical_name": "Sudanese Armed Forces",
+      "acronyms": [
+        "SAF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "SDN",
+      "administration_note": "Sovereign Transitional Council (Port Sudan)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/saf.json",
+      "ssr_route": "/actors/saf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-PZU-KRT",
+        "RSI-COR-MIL-NILE-BLUE",
+        "RSI-COR-ECON-SSD-PIPE",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 6,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "5c56f5a2f9dd07e25e08c8319a40c442c3635482404518007dc28962fbb414cb"
+    },
+    {
+      "actor_id": "RSI-ACT-SDN-002",
+      "slug": "rsf",
+      "canonical_name": "Rapid Support Forces",
+      "acronyms": [
+        "RSF"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "SDN",
+      "administration_note": "RSF-led parallel political/military authorities in Darfur & parts of Kordofan/Blue Nile",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/rsf.json",
+      "ssr_route": "/actors/rsf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-CHAD-DARFUR",
+        "RSI-COR-ECON-TRANSSAHARA",
+        "RSI-COR-MIL-NILE-BLUE",
+        "RSI-COR-ECON-SSD-PIPE"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 6,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "f31b74f9f4864c2c552f4270139eb6ce4f7ef04f5c7b0d4027ac949ab4b6bb0c"
+    },
+    {
+      "actor_id": "RSI-ACT-SDN-003",
+      "slug": "darfur-joint-force",
+      "canonical_name": "Darfur Joint Force of Armed Struggle Movements",
+      "acronyms": [
+        "DJF",
+        "Joint Force"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "SDN",
+      "administration_note": "Juba Peace Agreement signatory movements aligned with SAF",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/darfur-joint-force.json",
+      "ssr_route": "/actors/darfur-joint-force/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-CHAD-DARFUR",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "8546db20e8200c824bae610ca25dc6bd16041464131a46b2e46f299875cd2656"
+    },
+    {
+      "actor_id": "RSI-ACT-SDN-004",
+      "slug": "splm-n-al-hilu",
+      "canonical_name": "Sudan People's Liberation Movement–North (Al-Hilu & Agar Factions)",
+      "acronyms": [
+        "SPLM-N",
+        "SPLM-N (Al-Hilu)",
+        "SPLM-N (Agar)"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "SDN",
+      "administration_note": "Al-Hilu controls Nuba Mountains/Kauda (South Kordofan); Malik Agar faction aligned with Port Sudan Sovereign Council",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/splm-n-al-hilu.json",
+      "ssr_route": "/actors/splm-n-al-hilu/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-NILE-BLUE",
+        "RSI-COR-ECON-SSD-PIPE"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 1,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "65c8c560fb1a92ce9c4b9c64c51e9e174c60f9b3a5671ab365caf2d193cb7750"
+    },
+    {
+      "actor_id": "RSI-ACT-SDN-005",
+      "slug": "sdn-shield",
+      "canonical_name": "Sudan Shield Forces",
+      "acronyms": [
+        "SSF",
+        "Sudan Shield Forces"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "SDN",
+      "administration_note": "Aligned with SAF / Transitional Sovereignty Council (Port Sudan)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/sdn-shield.json",
+      "ssr_route": "/actors/sdn-shield/",
+      "id_assignment_status": "provisional_v1_4_supplementary",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-NILE-BLUE",
+        "RSI-COR-MIL-PZU-KRT"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "f24bc446f949d2d5b76a36d7831c4a2250c3d6d1af2f9b85ecd5bf61ec990f44"
+    },
+    {
+      "actor_id": "RSI-ACT-ERI-001",
+      "slug": "edf",
+      "canonical_name": "Eritrean Defense Forces",
+      "acronyms": [
+        "EDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "ERI",
+      "administration_note": "State of Eritrea (Asmara)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/edf.json",
+      "ssr_route": "/actors/edf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-BADME",
+        "RSI-COR-MIL-ASSAB-BURE",
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "6c76d2e6ab0272ef0d0e0fd87922867ff969229acf120cae9ff625002f7b85f2"
+    },
+    {
+      "actor_id": "RSI-ACT-DJI-001",
+      "slug": "fad-djibouti",
+      "canonical_name": "Djiboutian Armed Forces",
+      "acronyms": [
+        "FAD"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "DJI",
+      "administration_note": "Republic of Djibouti (Djibouti City)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/fad-djibouti.json",
+      "ssr_route": "/actors/fad-djibouti/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-DJI",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "4ca6309b7aade7053273d2040caab2720e7ae4f1cc11db1f093956fd591fa3ac"
+    },
+    {
+      "actor_id": "RSI-ACT-DJI-002",
+      "slug": "djibouti-foreign-bases",
+      "canonical_name": "Djibouti Foreign Military Base Cluster (US / China / France / Japan / Italy)",
+      "acronyms": [
+        "Camp Lemonnier",
+        "PLA Support Base",
+        "FFDj",
+        "JSDF",
+        "BMIS"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "DJI",
+      "administration_note": "Sovereign host-nation leased installations in Djibouti",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/djibouti-foreign-bases.json",
+      "ssr_route": "/actors/djibouti-foreign-bases/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-DJI",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "1a9c19e3469ab72f32806f062b9f79e22cfb8203939ea6c4df1a57cd14334607"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-001",
+      "slug": "sna",
+      "canonical_name": "Somali National Army",
+      "acronyms": [
+        "SNA",
+        "Danab",
+        "Gorgor"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "SOM",
+      "administration_note": "Federal Government of Somalia, Mogadishu",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/sna.json",
+      "ssr_route": "/actors/sna/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 7,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "0331b2ffbf985ac64ab0648dde5ec71d824755331e7f7f8c4f57a8d94841e448"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-002",
+      "slug": "al-shabaab",
+      "canonical_name": "Harakat al-Shabaab al-Mujahideen (Al-Shabaab)",
+      "acronyms": [
+        "AS",
+        "HSM"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "SOM",
+      "administration_note": "Al-Qaeda-affiliated insurgent organization exercising de facto shadow administration in parts of rural southern and central Somalia under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/al-shabaab.json",
+      "ssr_route": "/actors/al-shabaab/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "9bb2b964c7e9cd59d1f39194c32d3059bcad06fcb0d2c56d88db2802a21747d4"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-003",
+      "slug": "isis-somalia",
+      "canonical_name": "Islamic State in Somalia (ISIS-Somalia / Abnaa ul-Calipha)",
+      "acronyms": [
+        "ISIS-Somalia",
+        "ISS",
+        "ISSOM"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "SOM",
+      "administration_note": "Bari Region / Cal Miskaad mountain redoubts in Puntland, strictly indexed under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/isis-somalia.json",
+      "ssr_route": "/actors/isis-somalia/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "0d2f575a2ab3e77e746b4f956aaf295b4a4b35da24322f3b1c72f737cba15770"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-004",
+      "slug": "somaliland-forces",
+      "canonical_name": "Somaliland Regional Security Forces",
+      "acronyms": [
+        "Somaliland Armed Forces",
+        "Somaliland Coast Guard"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "SOM",
+      "administration_note": "De facto Hargeisa regional administration in northwest Somalia — indexed strictly under ISO: SOM per One-Somalia Rule; public offices in Hargeisa do not alter international sovereign borders or resolve territorial boundary disputes",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/somaliland-forces.json",
+      "ssr_route": "/actors/somaliland-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-BERBERA",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 1,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "e47dc4aa3a4cd460135a2125912fbe8b4262cf6080d3b5dff08b1500fe939ae9"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-005",
+      "slug": "puntland-forces",
+      "canonical_name": "Puntland Security Forces (PMPF, PSF & Dervish)",
+      "acronyms": [
+        "PMPF",
+        "PSF",
+        "Puntland Dervish"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "SOM",
+      "administration_note": "Puntland State of Somalia — Federal Member State operating with heightened political autonomy from Mogadishu amid 2024–2026 constitutional disputes; strictly indexed under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/puntland-forces.json",
+      "ssr_route": "/actors/puntland-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 3,
+      "unverified_flag_count": 3,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "502e2388ff54b651236bcdd2de299c68e334593f3da9e44e3864acc8c2a2d9f0"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-006",
+      "slug": "jubaland-forces",
+      "canonical_name": "Jubaland Security & Darwish Forces",
+      "acronyms": [
+        "Jubaland Darwish",
+        "JSF"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "SOM",
+      "administration_note": "Jubaland State of Somalia — indexed strictly under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/jubaland-forces.json",
+      "ssr_route": "/actors/jubaland-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "c0c3601e45d03297dd9c59719ba59989f020859255d62d03e55759fa4ec66079"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-007",
+      "slug": "southwest-state-forces",
+      "canonical_name": "Southwest State Security & Darawish Forces",
+      "acronyms": [
+        "SWS Darawish",
+        "Southwest Forces"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "SOM",
+      "administration_note": "Southwest State of Somalia — strictly indexed under ISO: SOM; preserve competing regional executive claims until any transfer of office is independently documented",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/southwest-state-forces.json",
+      "ssr_route": "/actors/southwest-state-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "8f4b638af80f2bcded711d6ed29c1a52adc39c0f05d0c437fb2767926c5c00bc"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-008",
+      "slug": "gedo-forces",
+      "canonical_name": "Gedo Region Contested Security Forces (Federal-vs-Jubaland & Local Clan Units)",
+      "acronyms": [
+        "Gedo Forces"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "SOM",
+      "administration_note": "Gedo Region, southern Somalia — geographic label only; identify local, federal, and Jubaland state affiliations separately under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/gedo-forces.json",
+      "ssr_route": "/actors/gedo-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "98685063a10a9bf0a70e4ed21891e92251ff57ea5d4a525eba9e83ff1b2e1bf1"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-009",
+      "slug": "aussom",
+      "canonical_name": "African Union Support and Stabilization Mission in Somalia",
+      "acronyms": [
+        "AUSSOM"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "SOM",
+      "administration_note": "UNSC-authorized African Union peace-support mission operating in Somalia under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/aussom.json",
+      "ssr_route": "/actors/aussom/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 7,
+      "archive_b_count": 5,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "69cbfb6af71eea090025552190b172bb811f90ebd9ee78b3114bd9cb5da45a6a"
+    },
+    {
+      "actor_id": "RSI-ACT-SOM-010",
+      "slug": "som-regional-darawish-supplementary",
+      "canonical_name": "North Eastern State (formerly SSC-Khaatumo), Galmudug & Hirshabelle Regional Darawish Forces",
+      "acronyms": [
+        "North Eastern State",
+        "SSC-Khaatumo",
+        "Galmudug Darawish",
+        "Hirshabelle Darawish"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "SOM",
+      "administration_note": "Separate Federal Member State administrations tracked distinctly under ISO: SOM",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/som-regional-darawish-supplementary.json",
+      "ssr_route": "/actors/som-regional-darawish-supplementary/",
+      "id_assignment_status": "provisional_v1_4_supplementary",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-BERBERA",
+        "RSI-COR-MIL-OGADEN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 1,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "7668301958953e743cf64ac90180c39c593fec135679a4ec06b2f5418342e9b0"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-001",
+      "slug": "ansar-allah-houthis",
+      "canonical_name": "Ansar Allah (Houthi Movement)",
+      "acronyms": [
+        "Houthis",
+        "Ansar Allah",
+        "SPC"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "YEM",
+      "administration_note": "De facto authority centered in Sana'a and northern/western Yemen",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/ansar-allah-houthis.json",
+      "ssr_route": "/actors/ansar-allah-houthis/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 6,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "88fb57d88364026684ff3ebab408d5db527c4c751ac794d891dfdc677619414a"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-002",
+      "slug": "yemen-plc-army",
+      "canonical_name": "Yemen Presidential Leadership Council — Yemeni National Army",
+      "acronyms": [
+        "PLC",
+        "IRG Forces",
+        "YNA"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "YEM",
+      "administration_note": "Internationally Recognized Government of the Republic of Yemen, interim capital Aden / operational hubs in Marib and Hadhramaut",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/yemen-plc-army.json",
+      "ssr_route": "/actors/yemen-plc-army/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "531fcc5dd1ad09132ce13a7aa7eae6eb4cf181e4f909eaafe339b106f0b045c8"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-003",
+      "slug": "stc-yemen",
+      "canonical_name": "Southern Transitional Council Forces — Dissolved / Legacy & Residual Elements",
+      "acronyms": [
+        "STC",
+        "Security Belt",
+        "Southern Resistance"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "YEM",
+      "administration_note": "Formerly de facto southern separatist authority in Aden/Lahj/Abyan/Socotra; formally announced dissolution on January 9, 2026",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/stc-yemen.json",
+      "ssr_route": "/actors/stc-yemen/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 4,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "a5a1c33f7d9b2055ed86c453d2c93c3e6cd164cac84087cedc4abb8106491fc3"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-004",
+      "slug": "giants-brigades",
+      "canonical_name": "Southern Giants Brigades (Al-Amaliqa)",
+      "acronyms": [
+        "Giants Brigades",
+        "Al-Amaliqa"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "YEM",
+      "administration_note": "PLC-aligned Salafi-rooted southern combat brigades",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/giants-brigades.json",
+      "ssr_route": "/actors/giants-brigades/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 1,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "0702776e6e998cbcf0ea7d6ce45b7e52947d421517b509f6708597c961b08e58"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-005",
+      "slug": "national-shield-forces",
+      "canonical_name": "National Shield Forces (Homeland Shield / Dera al-Watan)",
+      "acronyms": [
+        "NSF",
+        "Homeland Shield",
+        "Dera al-Watan"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "YEM",
+      "administration_note": "Presidential reserve force established by PLC Chairman Rashad al-Alimi in January 2023 with direct Saudi backing",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/national-shield-forces.json",
+      "ssr_route": "/actors/national-shield-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "f61a1e59d0ee8a705585761ab6fd52692ca7059a0a8b62f718ec94557686a47a"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-006",
+      "slug": "national-resistance-yemen",
+      "canonical_name": "Yemeni National Resistance Forces (Guardians of the Republic — Tariq Saleh)",
+      "acronyms": [
+        "NRF",
+        "Guardians of the Republic"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "YEM",
+      "administration_note": "Force led by PLC member Brig. Gen. Tariq Mohammed Abdullah Saleh; displaced from Mokha during the September 2026 Houthi west-coast offensive",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/national-resistance-yemen.json",
+      "ssr_route": "/actors/national-resistance-yemen/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 5,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "67aa428fbb700ef21910b6c7aaef1e8a9dc14a54428f818a1f675b211a543b0a"
+    },
+    {
+      "actor_id": "RSI-ACT-YEM-007",
+      "slug": "aqap-isis-yemen",
+      "canonical_name": "Al-Qaeda in the Arabian Peninsula (`AQAP`) & Islamic State–Yemen Province",
+      "acronyms": [
+        "AQAP",
+        "ISIS-Yemen"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "YEM",
+      "administration_note": "Non-state jihadist networks — never conflate with Ansar Allah or southern PLC/NSF formations",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/aqap-isis-yemen.json",
+      "ssr_route": "/actors/aqap-isis-yemen/",
+      "id_assignment_status": "provisional_v1_4_supplementary",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "dbf7d0533c776fca251eb332bc17b7471c8d0b8251d3fbf38a30671ca91bad5f"
+    },
+    {
+      "actor_id": "RSI-ACT-SAU-001",
+      "slug": "saudi-armed-forces",
+      "canonical_name": "Saudi Arabian Armed Forces (MOD & National Guard)",
+      "acronyms": [
+        "RSLF",
+        "RSAF",
+        "RSNF",
+        "RSADF",
+        "SANG"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "SAU",
+      "administration_note": "Kingdom of Saudi Arabia (Riyadh)",
+      "geo_tier": "red_sea_theater_7",
+      "r2_key": "v1/actors/saudi-armed-forces.json",
+      "ssr_route": "/actors/saudi-armed-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-EASTWEST",
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-MIL-TIHAMA",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 4,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "56d3e0c4bea77f8af025e5cf38b8a2a3086ac2b6da7434c3810a6736d8dfdbfc"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-001",
+      "slug": "endf",
+      "canonical_name": "Ethiopian National Defense Force",
+      "acronyms": [
+        "ENDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "ETH",
+      "administration_note": "Federal Democratic Republic of Ethiopia",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/endf.json",
+      "ssr_route": "/actors/endf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2",
+        "RSI-COR-MIL-BADME",
+        "RSI-COR-MIL-ASSAB-BURE",
+        "RSI-COR-MIL-AMHARA-HIGHLANDS",
+        "RSI-COR-MIL-OROMIA",
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-DJI",
+        "RSI-COR-ECON-BERBERA",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 4,
+      "archive_a_count": 7,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "690109db44d22b9ebd2490099e66bf6b77b9c386117d6f964536613255a6e3a5"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-002",
+      "slug": "tdf",
+      "canonical_name": "Tigray Defense Forces",
+      "acronyms": [
+        "TDF"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": "Armed wing aligned with the TPLF Debretsion-led faction; separate military operational command from political party offices",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/tdf.json",
+      "ssr_route": "/actors/tdf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2",
+        "RSI-COR-MIL-BADME"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 3,
+      "unverified_flag_count": 3,
+      "archive_a_count": 8,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "b94b1d9d06ee062196cf0a8aebda6f891dbea1681b45bab0de10134319219aaf"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-003",
+      "slug": "tplf",
+      "canonical_name": "Tigray People's Liberation Front",
+      "acronyms": [
+        "TPLF"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "ETH",
+      "administration_note": "Hardline/Debretsion-aligned TPLF faction contesting federal authority in Tigray",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/tplf.json",
+      "ssr_route": "/actors/tplf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2",
+        "RSI-COR-MIL-BADME"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 8,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "6637835e8305aba4c5b283b4f7c71dadc241905d9a5e85c916cd8fc2e46247d4"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-004",
+      "slug": "tpf",
+      "canonical_name": "Tigray Peace Forces",
+      "acronyms": [
+        "TPF"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "ETH",
+      "administration_note": "Pro-federal / anti-TPLF Tigrayan armed faction formed in 2025 from splintered/dissident Tigrayan fighters cooperating with ENDF",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/tpf.json",
+      "ssr_route": "/actors/tpf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2",
+        "RSI-COR-MIL-BADME"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "cfa6a539c2ef6c5533ae9ac0face556c5b79efdaa0ebed39641702c2729b62db"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-005",
+      "slug": "simret-party",
+      "canonical_name": "Tigray Democratic Solidarity (Simret)",
+      "acronyms": [
+        "Simret"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "ETH",
+      "administration_note": "Tigrayan opposition political party aligned against Debretsion's TPLF",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/simret-party.json",
+      "ssr_route": "/actors/simret-party/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "80a4746676879802af8d4c85e13b8e46924fdd1c00bdbf642f57cc2091888d5c"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-006",
+      "slug": "afnm",
+      "canonical_name": "Amhara Fano National Movement",
+      "acronyms": [
+        "AFNM"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": "Umbrella political-military insurgent structure emerging across Amhara Fano commands in 2026",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/afnm.json",
+      "ssr_route": "/actors/afnm/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-AMHARA-HIGHLANDS",
+        "RSI-COR-MIL-A2"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 3,
+      "unverified_flag_count": 2,
+      "archive_a_count": 6,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "ee75623aab8cde58114fc25dd653fba352638853fae5d06565ee68a0b24e4049"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-007",
+      "slug": "fano-militias",
+      "canonical_name": "Decentralized Amhara Fano Militias",
+      "acronyms": [
+        "Fano"
+      ],
+      "actor_type": "communal_militia",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/fano-militias.json",
+      "ssr_route": "/actors/fano-militias/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-AMHARA-HIGHLANDS"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "578093eba7af9b14776b6f95a8b744497e6b2f6b7f4200fdda577548ed765f3f"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-008",
+      "slug": "amhara-regional-forces",
+      "canonical_name": "Amhara Regional Security & Militia Forces",
+      "acronyms": [
+        "ARF",
+        "Amhara Police"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "ETH",
+      "administration_note": "Amhara Regional State executive, Prosperity Party–Amhara branch; reconstituted following April 2023 federal dissolution/integration of Regional Special Forces",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/amhara-regional-forces.json",
+      "ssr_route": "/actors/amhara-regional-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-AMHARA-HIGHLANDS",
+        "RSI-COR-MIL-A2"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "17a1a631a110c91dd34f69ff56f4e638256f498d999a39e48d3b0ee832adb5b5"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-009",
+      "slug": "anurf-arduf",
+      "canonical_name": "Afar National Unity Revolutionary Front (ARDUF / Ugugumo)",
+      "acronyms": [
+        "ANURF",
+        "ANRUF",
+        "ARDUF",
+        "Ugugumo"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/anurf-arduf.json",
+      "ssr_route": "/actors/anurf-arduf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-ASSAB-BURE",
+        "RSI-COR-ECON-DJI"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "aa4a38777b68208dd42eaf2e9f8ac5ab132e72518ed262ff95f94ac11f32eef1"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-010",
+      "slug": "afar-regional-forces",
+      "canonical_name": "Afar Regional State Security Forces (Federal-Aligned)",
+      "acronyms": [
+        "Afar Regional Police/Militia"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "ETH",
+      "administration_note": "Afar Regional State government, Semera — Prosperity Party–Afar branch",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/afar-regional-forces.json",
+      "ssr_route": "/actors/afar-regional-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-DJI",
+        "RSI-COR-MIL-ASSAB-BURE",
+        "RSI-COR-MIL-A2"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "4015f22d2cadc9722fd2245afc5928c2fdd564b00d0ea407985057019d4f29d1"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-011",
+      "slug": "ola",
+      "canonical_name": "Oromo Liberation Army (WBO)",
+      "acronyms": [
+        "OLA",
+        "WBO",
+        "OLF-Shane"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/ola.json",
+      "ssr_route": "/actors/ola/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OROMIA",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "c29b2e032deac7489836fb53764388d2ee486ea28d173be59c26f0b65a4e0cec"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-012",
+      "slug": "oromia-regional-forces",
+      "canonical_name": "Oromia Regional Security & Anti-Riot Forces",
+      "acronyms": [
+        "OSF (reorganized)",
+        "Oromia Police"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "ETH",
+      "administration_note": "Oromia Regional State government — Prosperity Party–Oromia branch",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/oromia-regional-forces.json",
+      "ssr_route": "/actors/oromia-regional-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OROMIA",
+        "RSI-COR-ECON-LAPSSET",
+        "RSI-COR-ECON-DJI"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 1,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "cb22ea19e37f334528f7093f54bf3c890f1e0883dd8dd5dd3225d27096ffe78f"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-013",
+      "slug": "somali-regional-forces",
+      "canonical_name": "Somali Regional State Security Forces (Liyu Police / Regional Police)",
+      "acronyms": [
+        "Liyu Police",
+        "SRS Forces"
+      ],
+      "actor_type": "regional_state_force",
+      "primary_country_iso": "ETH",
+      "administration_note": "Somali Regional State of the Federal Democratic Republic of Ethiopia, capital Jijiga — strictly indexed under ETH, NEVER conflated with SOM, regardless of shared Somali language",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/somali-regional-forces.json",
+      "ssr_route": "/actors/somali-regional-forces/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-BERBERA",
+        "RSI-COR-ECON-LAPSSET"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 1,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "d7c0cebba03fba1f23570a9859cbf72767dd9b309b3a62daf0e46f2d88196354"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-014",
+      "slug": "onlf",
+      "canonical_name": "Ogaden National Liberation Front",
+      "acronyms": [
+        "ONLF",
+        "JWXO"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/onlf.json",
+      "ssr_route": "/actors/onlf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-OGADEN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "a68bee0526115130bbee6ea04ac2856dd96c69ccda4c152a23545233e97e1707"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-015",
+      "slug": "bplm",
+      "canonical_name": "Benishangul People's Liberation Movement",
+      "acronyms": [
+        "BPLM"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/bplm.json",
+      "ssr_route": "/actors/bplm/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-NILE-BLUE"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "f2f0c9112ea6e09219c77da6c5682d1f30437b34f69fa6ac779dd43757e71132"
+    },
+    {
+      "actor_id": "RSI-ACT-ETH-016",
+      "slug": "epfas",
+      "canonical_name": "Ethiopian Peoples' Forces Alliance for Survival",
+      "acronyms": [
+        "EPFAS",
+        "Alliance for Survival"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "ETH",
+      "administration_note": null,
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/epfas.json",
+      "ssr_route": "/actors/epfas/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-A2",
+        "RSI-COR-MIL-BADME",
+        "RSI-COR-MIL-AMHARA-HIGHLANDS",
+        "RSI-COR-MIL-OROMIA",
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-MIL-NILE-BLUE"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 6,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "93815e3240ca68497155a05cba8ac098e03c762e79c4eb549b656273eb9e0ffb"
+    },
+    {
+      "actor_id": "RSI-ACT-SSD-001",
+      "slug": "sspdf",
+      "canonical_name": "South Sudan People's Defence Forces",
+      "acronyms": [
+        "SSPDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "SSD",
+      "administration_note": "Government of South Sudan (Juba)",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/sspdf.json",
+      "ssr_route": "/actors/sspdf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-SSD-PIPE",
+        "RSI-COR-ECON-DJI",
+        "RSI-COR-ECON-LAPSSET",
+        "RSI-COR-ECON-NORTHERN",
+        "RSI-COR-MIL-NILE-BLUE",
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "0aaa8b868ae69358100a4cda3447028440802286653328b793c5b52432a4c935"
+    },
+    {
+      "actor_id": "RSI-ACT-SSD-002",
+      "slug": "splm-io",
+      "canonical_name": "Sudan People's Liberation Movement/Army–In Opposition",
+      "acronyms": [
+        "SPLM-IO",
+        "SPLA-IO"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "SSD",
+      "administration_note": "Opposition movement; leader Riek Machar stripped of FVP authority and on trial in Juba (Dec 2026)",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/splm-io.json",
+      "ssr_route": "/actors/splm-io/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-SSD-PIPE",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "30453a5b877a8fc224048ead037802ffd4336a73f9b0a1385a6f2f35651137e9"
+    },
+    {
+      "actor_id": "RSI-ACT-SSD-003",
+      "slug": "white-army",
+      "canonical_name": "Nuer White Army & Communal Defense Militias",
+      "acronyms": [
+        "White Army"
+      ],
+      "actor_type": "communal_militia",
+      "primary_country_iso": "SSD",
+      "administration_note": "Decentralized Lou/Jikany Nuer armed youth formations",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/white-army.json",
+      "ssr_route": "/actors/white-army/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-SSD-PIPE",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "edd8159505a0e44b3a9999b05be9b5b1003025bccccf9dec26503a0b6c685228"
+    },
+    {
+      "actor_id": "RSI-ACT-UGA-001",
+      "slug": "updf",
+      "canonical_name": "Uganda Peoples' Defence Forces",
+      "acronyms": [
+        "UPDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "UGA",
+      "administration_note": "Republic of Uganda (Kampala)",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/updf.json",
+      "ssr_route": "/actors/updf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-NORTHERN",
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 4,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "b79eaf414adfa6711c2d35ec87c0e8d43457ed838ed6a2f48241eb0a5d8fa884"
+    },
+    {
+      "actor_id": "RSI-ACT-KEN-001",
+      "slug": "kdf",
+      "canonical_name": "Kenya Defence Forces",
+      "acronyms": [
+        "KDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "KEN",
+      "administration_note": "Republic of Kenya (Nairobi)",
+      "geo_tier": "eritrean_region_11",
+      "r2_key": "v1/actors/kdf.json",
+      "ssr_route": "/actors/kdf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-LAPSSET",
+        "RSI-COR-ECON-NORTHERN",
+        "RSI-COR-MIL-OGADEN",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "bc102e612821a1be90e98245c8403a451ef0e7006025a954382a01b78dd6080c"
+    },
+    {
+      "actor_id": "RSI-ACT-JOR-001",
+      "slug": "jaf-jordan",
+      "canonical_name": "Jordanian Armed Forces — Arab Army",
+      "acronyms": [
+        "JAF",
+        "RJLF",
+        "RJAF",
+        "RJN"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "JOR",
+      "administration_note": "Hashemite Kingdom of Jordan (Amman; Royal Jordanian Navy HQ at Aqaba)",
+      "geo_tier": "extended_corridor",
+      "r2_key": "v1/actors/jaf-jordan.json",
+      "ssr_route": "/actors/jaf-jordan/",
+      "id_assignment_status": "provisional_tier3_crosscheck",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": true,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "38688fc5226bc505e162d2114343016bbbb43324c74566fd5097a2d85a54321c"
+    },
+    {
+      "actor_id": "RSI-ACT-TCD-001",
+      "slug": "ant-chad",
+      "canonical_name": "Chadian National Army (Armée Nationale Tchadienne)",
+      "acronyms": [
+        "ANT",
+        "DGSSIE"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "TCD",
+      "administration_note": "Republic of Chad, N'Djamena",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/ant-chad.json",
+      "ssr_route": "/actors/ant-chad/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-CHAD-DARFUR",
+        "RSI-COR-ECON-TRANSSAHARA",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "cddd9c5fac93ca6fe6f9ded973b34f180957ceee6d5b55c2bca633a88daab9b7"
+    },
+    {
+      "actor_id": "RSI-ACT-TCD-002",
+      "slug": "fact-chad",
+      "canonical_name": "Front for Change and Concord in Chad (FACT) & Northern Rebel Factions",
+      "acronyms": [
+        "FACT",
+        "CCMSR"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "TCD",
+      "administration_note": "Non-state Chadian armed opposition operating primarily from southern Libya / northern Chad borderlands",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/fact-chad.json",
+      "ssr_route": "/actors/fact-chad/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-CHAD-DARFUR",
+        "RSI-COR-ECON-TRANSSAHARA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "0a29de3cced3cb272da2d6f278a567b07e8a5cce8ff995f009e85befd740ea6a"
+    },
+    {
+      "actor_id": "RSI-ACT-TCD-003",
+      "slug": "boko-haram-iswap",
+      "canonical_name": "Lake Chad Insurgents (ISWAP & Boko Haram / JAS)",
+      "acronyms": [
+        "ISWAP",
+        "Boko Haram",
+        "JAS"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "TCD",
+      "administration_note": "Two rival jihadist factions operating across the Lake Chad Basin — never merge ISWAP and JAS operational attribution",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/boko-haram-iswap.json",
+      "ssr_route": "/actors/boko-haram-iswap/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-TRANSSAHARA"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "d30a429d14a878076cd8633901e5998e9bc437d6d2648b78f2e7e5b1ba36ebd7"
+    },
+    {
+      "actor_id": "RSI-ACT-CAF-001",
+      "slug": "faca-car",
+      "canonical_name": "Central African Armed Forces (FACA)",
+      "acronyms": [
+        "FACA"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "CAF",
+      "administration_note": "Central African Republic, Bangui",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/faca-car.json",
+      "ssr_route": "/actors/faca-car/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "bfb26b8175a4798e3d031a56d408cb4f59cd84fdd6b14e767db2bf4762fd180c"
+    },
+    {
+      "actor_id": "RSI-ACT-CAF-002",
+      "slug": "cpc-car",
+      "canonical_name": "Coalition of Patriots for Change (CPC / CPC-F & 3R)",
+      "acronyms": [
+        "CPC",
+        "CPC-F",
+        "3R"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "CAF",
+      "administration_note": "Fragmented anti-government rebel umbrella; partial 2025–2026 disarmament/demobilization of 3R and UPC elements under APPR-RCA/MINUSCA",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/cpc-car.json",
+      "ssr_route": "/actors/cpc-car/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-SOC-UNHCR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "7c17c5bf57aa7c890ba050844b55c0089aae2db4edf73d96c83f99fc1d6bbe7f"
+    },
+    {
+      "actor_id": "RSI-ACT-CAF-003",
+      "slug": "africa-corps-car",
+      "canonical_name": "Russian Africa Corps & Residual Wagner Group in CAR",
+      "acronyms": [
+        "Africa Corps",
+        "Wagner CAR"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "CAF",
+      "administration_note": "Dual/transitioning Russian state-MOD and legacy private-military security footprint operating in CAR under bilateral arrangements with Bangui",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/africa-corps-car.json",
+      "ssr_route": "/actors/africa-corps-car/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 2,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "8f5e0a703a28eb9150235d029abe45052680178a464e76d9b2c22a900af5999b"
+    },
+    {
+      "actor_id": "RSI-ACT-RWA-001",
+      "slug": "rdf-rwanda",
+      "canonical_name": "Rwanda Defence Force",
+      "acronyms": [
+        "RDF"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "RWA",
+      "administration_note": "Republic of Rwanda, Kigali",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/rdf-rwanda.json",
+      "ssr_route": "/actors/rdf-rwanda/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-ECON-NORTHERN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 6,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "5be059692441390df120fdd8ba41f6426b1758863c098e4daca99ee28a09b2ff"
+    },
+    {
+      "actor_id": "RSI-ACT-BDI-001",
+      "slug": "fdnb-burundi",
+      "canonical_name": "Burundi National Defence Force (FDNB)",
+      "acronyms": [
+        "FDNB"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "BDI",
+      "administration_note": "Republic of Burundi, Gitega / Bujumbura",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/fdnb-burundi.json",
+      "ssr_route": "/actors/fdnb-burundi/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-ECON-NORTHERN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 4,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "9fec6c5fe3ae5ed471cc7d97e54862fa2caff71eae20f5f3564b9a3e649972dd"
+    },
+    {
+      "actor_id": "RSI-ACT-BDI-002",
+      "slug": "red-tabara",
+      "canonical_name": "RED-Tabara (Resistance for a Rule of Law in Burundi)",
+      "acronyms": [
+        "RED-Tabara"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "BDI",
+      "administration_note": "Burundian armed opposition movement operating primarily from rear bases in South Kivu, DRC",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/red-tabara.json",
+      "ssr_route": "/actors/red-tabara/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 1,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "c8d59f4287d3d95863eb09e50cd1ffb26c4c429c58918cc3c21d84110077282a"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-001",
+      "slug": "fardc",
+      "canonical_name": "Armed Forces of the Democratic Republic of the Congo (FARDC)",
+      "acronyms": [
+        "FARDC"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "COD",
+      "administration_note": "Democratic Republic of the Congo, Kinshasa",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/fardc.json",
+      "ssr_route": "/actors/fardc/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-ECON-NORTHERN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 5,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "3e96634b86b2583ae7a354d669b79bf364a9257d0a4ab08887f5e00de77dc02d"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-002",
+      "slug": "m23-afc-frn",
+      "canonical_name": "M23 / Alliance Fleuve Congo (AFC) / Front for the Reformation of the Nation (FRN)",
+      "acronyms": [
+        "M23",
+        "AFC",
+        "FRN"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "COD",
+      "administration_note": "Politico-military insurgent coalition exercising de facto parallel administration over Goma, Bukavu, and broad swaths of North and South Kivu since Jan–Feb 2025",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/m23-afc-frn.json",
+      "ssr_route": "/actors/m23-afc-frn/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-ECON-NORTHERN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 3,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "d9030a0cbb0c5a14d35825032124409e4502ca7440d7b7add34d85d02832d982"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-003",
+      "slug": "wazalendo",
+      "canonical_name": "Wazalendo ('Patriots' Pro-Government Militia Coalition)",
+      "acronyms": [
+        "Wazalendo",
+        "VDP"
+      ],
+      "actor_type": "political_militia",
+      "primary_country_iso": "COD",
+      "administration_note": "Non-unified pro-Kinshasa local militia coalition — attribute every clash or statement to the specific constituent faction rather than treating Wazalendo as a monolithic army",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/wazalendo.json",
+      "ssr_route": "/actors/wazalendo/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 4,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "6519144963ba5532e03ac1383349d2c56093b5e65a51bf4caba364905cc05568"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-004",
+      "slug": "fdlr",
+      "canonical_name": "Democratic Forces for the Liberation of Rwanda (FDLR)",
+      "acronyms": [
+        "FDLR",
+        "FOCA"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "COD",
+      "administration_note": "UN-sanctioned Rwandan Hutu armed group operating in eastern DRC — core security grievance cited by Kigali",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/fdlr.json",
+      "ssr_route": "/actors/fdlr/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 2,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "95732197d0b4c7a09a08298075ed35325eaca93f092b532a2a1ce1bac02e5008"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-005",
+      "slug": "adf",
+      "canonical_name": "Allied Democratic Forces (ADF / ISIS-Central Africa Province)",
+      "acronyms": [
+        "ADF",
+        "ISCAP",
+        "MTM"
+      ],
+      "actor_type": "rebel_insurgent",
+      "primary_country_iso": "COD",
+      "administration_note": "UN/U.S.-sanctioned ISIS-affiliated Islamist insurgent group operating in northeastern DRC — distinct from the Kivu M23 conflict",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/adf.json",
+      "ssr_route": "/actors/adf/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES",
+        "RSI-COR-ECON-NORTHERN"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "ce983c5a6910dfbf26a58669fd7c26520f574a80ae7979ea17e7675995a05e56"
+    },
+    {
+      "actor_id": "RSI-ACT-COD-006",
+      "slug": "codeco",
+      "canonical_name": "CODECO (Cooperative for the Development of the Congo)",
+      "acronyms": [
+        "CODECO",
+        "URDPC"
+      ],
+      "actor_type": "communal_militia",
+      "primary_country_iso": "COD",
+      "administration_note": "Fragmented communal/ethnic militia network in Ituri Province — separate from M23 and ADF; attribute incidents to specific factions whenever known",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/codeco.json",
+      "ssr_route": "/actors/codeco/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MIL-GREAT-LAKES"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 2,
+      "archive_a_count": 2,
+      "archive_b_count": 3,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "a2deabab91b4ac9954230a41c3e19c4669f23c8f6710c5f566dcf20f2e2d7e35"
+    },
+    {
+      "actor_id": "RSI-ACT-TZA-001",
+      "slug": "tpdf-tanzania",
+      "canonical_name": "Tanzania People's Defence Force (TPDF)",
+      "acronyms": [
+        "TPDF",
+        "JWTZ"
+      ],
+      "actor_type": "state_military",
+      "primary_country_iso": "TZA",
+      "administration_note": "United Republic of Tanzania, Dodoma / Dar es Salaam",
+      "geo_tier": "adjacent_conflict_belt",
+      "r2_key": "v1/actors/tpdf-tanzania.json",
+      "ssr_route": "/actors/tpdf-tanzania/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": false,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-ECON-NORTHERN",
+        "RSI-COR-SOC-GEOEPR"
+      ],
+      "verified_facts_count": 3,
+      "claim_text_count": 1,
+      "unverified_flag_count": 3,
+      "archive_a_count": 3,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "fa5278b9ca504d89abbe85f1f8f92b47cce6cfa96becadc754ffb2be221f8f0b"
+    },
+    {
+      "actor_id": "RSI-ACT-GRC-001",
+      "slug": "eunavfor-aspides",
+      "canonical_name": "EUNAVFOR Operation ASPIDES",
+      "acronyms": [
+        "ASPIDES",
+        "EUNAVFOR ASPIDES"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "GRC",
+      "administration_note": "EU Common Security and Defence Policy (CSDP) defensive naval mission; OHQ in Larissa, Greece; AOO in Red Sea, Bab el-Mandeb, Gulf of Aden & Arabian Sea",
+      "geo_tier": "extended_corridor",
+      "r2_key": "v1/actors/eunavfor-aspides.json",
+      "ssr_route": "/actors/eunavfor-aspides/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": true,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 2,
+      "claim_text_count": 1,
+      "unverified_flag_count": 1,
+      "archive_a_count": 3,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "4618d8034ce990d50d274425283131c1c5984c623037c581f2821374c450dcb8"
+    },
+    {
+      "actor_id": "RSI-ACT-BHR-001",
+      "slug": "cmf-bahrain",
+      "canonical_name": "Combined Maritime Forces (CTF 150, 151, 152, 153 & 154)",
+      "acronyms": [
+        "CMF",
+        "CTF 151",
+        "CTF 153"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "BHR",
+      "administration_note": "47-nation voluntary maritime security coalition co-located with US 5th Fleet/NAVCENT",
+      "geo_tier": "extended_corridor",
+      "r2_key": "v1/actors/cmf-bahrain.json",
+      "ssr_route": "/actors/cmf-bahrain/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": true,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 2,
+      "claim_text_count": 1,
+      "unverified_flag_count": 1,
+      "archive_a_count": 4,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "9d1f4df7debdc21565ecdda428a01b301a4884bdaa2fe78986adfcd83062fb9d"
+    },
+    {
+      "actor_id": "RSI-ACT-USA-001",
+      "slug": "centcom-us5thfleet",
+      "canonical_name": "U.S. Central Command & U.S. 5th Fleet (NAVCENT)",
+      "acronyms": [
+        "CENTCOM",
+        "NAVCENT",
+        "US 5th Fleet"
+      ],
+      "actor_type": "external_coalition",
+      "primary_country_iso": "USA",
+      "administration_note": "U.S. combatant command overseeing Red Sea, Arabian Sea, Gulf of Aden & Persian Gulf (NSA Bahrain HQ heavily damaged in 2026 Iranian strikes)",
+      "geo_tier": "extended_corridor",
+      "r2_key": "v1/actors/centcom-us5thfleet.json",
+      "ssr_route": "/actors/centcom-us5thfleet/",
+      "id_assignment_status": "canonical_v1_3_master",
+      "is_tier1_maritime_pointer": true,
+      "is_jor_crosscheck": false,
+      "supply_corridor_ids": [
+        "RSI-COR-MAR-SUEZ",
+        "RSI-COR-ECON-SUBSEA"
+      ],
+      "verified_facts_count": 2,
+      "claim_text_count": 1,
+      "unverified_flag_count": 1,
+      "archive_a_count": 6,
+      "archive_b_count": 2,
+      "last_reviewed_utc": "2026-12-31T00:00:00Z",
+      "content_sha256": "355037cb3f1328a1956f59b55bf61c5c44d33bf57673c51e79779c89057b46f3"
+    }
+  ]
+}

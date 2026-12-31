@@ -1,0 +1,311 @@
+{
+  "actor_id": "RSI-ACT-SOM-001",
+  "slug": "sna",
+  "schema_version": "1.3",
+  "canonical_name": "Somali National Army",
+  "local_names": {
+    "ar": "الجيش الوطني الصومالي",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Xoogga Dalka Soomaaliyeed",
+    "fr": null
+  },
+  "acronyms": [
+    "SNA",
+    "Danab",
+    "Gorgor"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "SOM",
+  "administration_note": "Federal Government of Somalia, Mogadishu",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Banadir (Mogadishu)",
+      "Lower & Middle Shabelle",
+      "Hiiraan",
+      "Galguduud",
+      "Bay (Baidoa palace/airport perimeter)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/sna.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Hassan Sheikh Mohamud",
+        "role": "President & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Saadaq Omar Mohamed Hassan (Saadaq Joon)",
+        "role": "Minister of Defence (appointed late Nov 2026)",
+        "status": "confirmed"
+      },
+      {
+        "name": "Brig. Gen. Ibrahim Mohamed Mohamud",
+        "role": "Chief of Defence Forces / SNA Commander (assumed office early 2026)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Federal Government of Somalia (FGS)",
+    "parent_administration": "Federal Government of Somalia, Mogadishu",
+    "alliances": [
+      {
+        "target_actor_slug": "aussom",
+        "coalition_name": "FGS–AUSSOM Counter-Insurgency",
+        "relation_basis": "Joint stabilization & base-handover operations (strained with Ethiopian Sector 3 in Dec 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab",
+      "isis-somalia",
+      "jubaland-forces",
+      "southwest-state-forces"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "US (Danab/AFRICOM), Turkey (Gorgor/TURKSOM), UNSOS ($500M/yr logistics)",
+        "support_type": "Training, precision air support & logistics",
+        "evidence_basis": "Documented by Garowe Online (Nov 26, 2026) and CFR",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Danab Advanced Infantry Brigade (US-trained)",
+      "Gorgor Commandos (Turkey-trained)",
+      "Regional Sectors & Ma'awisley clan auxiliaries"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Kirpi MRAPs",
+        "Casspir/Streit APCs",
+        "Technicals"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Light towed artillery"
+      ],
+      "uav_air_assets": [
+        "Turkish Bayraktar TB2 support (Mogadishu)"
+      ],
+      "air_defense": [],
+      "maritime_naval_usv": [
+        "Limited Mogadishu coastal patrol"
+      ]
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Light infantry brigades, partner-trained quick-reaction/commando battalions (Danab, Gorgor), armored personnel carriers/MRAPs, technicals, mortars, and growing reliance on partner-provided ISR and close air support (U.S. AFRICOM, Turkey, AUSSOM aviation) during counter-Al-Shabaab campaigns. - Force Strength: Official biometric payroll vs. deployable combat-effective headcount is disputed and opaque; exact current active strength is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port of Mogadishu",
+      "Aden Adde International Airport",
+      "Baledogle (Bali Doogle) Airfield",
+      "Mogadishu–Afgooye–Baidoa supply highway (including Buurhakaba corridor)",
+      "Shabelle river crossings"
+    ],
+    "revenue_streams": [
+      "FGS domestic revenue ($404.31M FY2025)",
+      "UNSOS & bilateral donor stipends"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Somalia declares Ethiopian AUSSOM commander persona non grata, orders him to leave within 48 hours",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/somalia-declares-ethiopian-aussom-commander-persona-non-grata-orders-him-to-leave-within-48-hours-local-reports-say/",
+        "published_date": "2026-12-12",
+        "horizon": "historical_background",
+        "supports": "Documents Dec 6–12 Baidoa fighting between Laftagareen-loyal Southwest Darawish and federal troops, Ethiopian AUSSOM finding no Al-Shabaab link, and Mogadishu's 48h expulsion order."
+      },
+      {
+        "title": "The Letter That Confirms Ethiopia's Control: AUSSOM Sector 3 Steps Back from Baidoa Airport",
+        "publisher": "FTL Somalia",
+        "source_type": "local_social_osint",
+        "url": "https://ftlsomalia.com/the-letter-that-confirms-ethiopias-control-aussom-sector-3-steps-back-from-baidoa-airport/",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Publishes AUSSOM Sector 3 letter (AUSSOM ENDF/0328/26, Dec 10) lifting flight restrictions at Baidoa Airport effective Dec 11 after facilitating 18+ flights since Dec 6."
+      },
+      {
+        "title": "Broken Trust, Fractured State: Why Somalia Needs Leadership with Integrity",
+        "publisher": "Times of Israel Blogs (Regional Analysis)",
+        "source_type": "independent_wire",
+        "url": "https://blogs.timesofisrael.com/broken-trust-fractured-state-why-somalia-needs-leadership-with-integrity/",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Summarizes Dec 2026 federal-member-state ruptures: Southwest State urban warfare in Baidoa, Jubaland ending FGS recognition, and Puntland armed standoff/de facto autonomy."
+      },
+      {
+        "title": "Al-Shabaab's Resilience: How Somalia's Political Divisions Sustain the Insurgency",
+        "publisher": "Hudson Institute",
+        "source_type": "independent_wire",
+        "url": "https://www.hudson.org/national-security-defense/al-shabaabs-resilience-how-somalias-political-divisions-sustain",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents Al-Shabaab's capture of key towns around Baidoa in Bay region and persistent federal-vs-Jubaland clashes in Gedo across April–May and much of 2026."
+      },
+      {
+        "title": "As foreign troops withdraw from Somalia, could Al-Shabaab take over?",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/as-foreign-troops-withdraw-from-somalia-could-al-shabab-take-over",
+        "published_date": "2026-11-26",
+        "horizon": "historical_background",
+        "supports": "Details UNSOS $500M annual budget (25% US), Dec 5 airstrike killing senior Al-Shabaab bomb-maker, Dec 3 US arms-embargo warning, Nov 23 removal of Defense Minister Ahmed Moallim Fiqi, and UPDF 6th Air Force unit prep."
+      },
+      {
+        "title": "Conflict With Al-Shabaab in Somalia — Global Conflict Tracker",
+        "publisher": "Council on Foreign Relations",
+        "source_type": "independent_wire",
+        "url": "https://www.cfr.org/global-conflict-tracker/conflict/al-shabab-somalia",
+        "published_date": "2026-11-23",
+        "horizon": "historical_background",
+        "supports": "Tracks Nov 23 SNA claim of killing Al-Shabaab heavy-weapons commander, ICRC report of 18,000+ displaced around Baidoa since July 2026, and Ma'awisley clan militia structure."
+      },
+      {
+        "title": "Beyond the Battlefield: Can Somalia negotiate its way out of the Al-Shabaab war?",
+        "publisher": "Hiiraan Online",
+        "source_type": "independent_wire",
+        "url": "https://www.hiiraan.com/op4/2026/Oct/206439/beyond_the_battlefield_can_somalia_negotiate_its_way_out_of_the_alshabaab_war.aspx",
+        "published_date": "2026-10-04",
+        "horizon": "historical_background",
+        "supports": "Cites LSE/Oxford estimates of $100M–$150M/yr Al-Shabaab shadow taxation (vs. FGS $404.31M FY2025 domestic revenue) and 2025–2026 insurgent push within 45 km of Mogadishu."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "UN Security Council Resolution 2847 (2026) — Extension of AUSSOM Mandate through 31 December 2027 (10310th Meeting)",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://docs.un.org/en/S/RES/2847(2026)",
+        "published_date": "2026-12-23",
+        "horizon": "last_14_days",
+        "supports": "Unanimously extends AUSSOM mandate to Dec 31, 2027 with 11,826 uniformed ceiling, UNSOS support, and Phase 2 ISTP handover/closure of 21 bases (plan due Mar 1, 2027; Somalia post-AUSSOM plan Jul 31, 2027; joint transition arrangements Aug 31, 2027)."
+      },
+      {
+        "title": "Somalia: Reports of Snipers and Shoot Orders at Baidoa UK Camp",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-reports-of-snipers-and-shoot-orders-at-baidoa-uk-camp",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B security report on Baidoa theater under ISO: SOM."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Jubaland–Kenya security friction under ISO: SOM."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SOM · 4 anomalies, peak 14.2 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 14.2 MW near 3.610N, 42.120E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/sna.json",
+  "ssr_route": "/actors/sna/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "5.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Somali National Army (`SNA`); specialized/partner-trained components include the U.S.-trained `Danab` Brigade, Turkish-trained `Gorgor` infantry units, and Eritrean-trained troops (training provenance does **not** establish external operational command). Community-mobilized `Ma'awisley` (*Macawisley*) clan militias are tracked as distinct auxiliary actors rather than regular SNA brigades.",
+    "category": "`state_military` (Sovereign ISO-3: `SOM`; Band: `red_sea_theater_7`; `Administration Note`: Federal Government of Somalia, Mogadishu).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Hassan Sheikh Mohamud. Minister of Defence is **Saadaq Omar Mohamed Hassan (\"Saadaq Joon\")**, appointed in late November 2026 replacing Ahmed Moallim Fiqi; Chief of Defence Forces / SNA Commander is **Brig. Gen. Ibrahim Mohamed Mohamud**, who assumed command in early 2026 succeeding Maj. Gen. Odowaa Yusuf Raage. Operational reporting areas center on Banadir (Mogadishu), Lower and Middle Shabelle, Hiiraan, Galgaduud, and federal deployments in Bay (including contested Baidoa security zones).\n  - *Federal–State Friction:* Verified 2025–2026 constitutional and electoral disputes severely strained command coordination between the FGS/SNA and Federal Member State forces in Puntland, Jubaland, and Southwest State.",
+    "documented_capabilities": "- *Verified Facts:* Light infantry brigades, partner-trained quick-reaction/commando battalions (`Danab`, `Gorgor`), armored personnel carriers/MRAPs, technicals, mortars, and growing reliance on partner-provided ISR and close air support (U.S. AFRICOM, Turkey, AUSSOM aviation) during counter-Al-Shabaab campaigns.\n  - *Force Strength:* Official biometric payroll vs. deployable combat-effective headcount is disputed and opaque; exact current active strength is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-OGADEN` (Juba – Shabelle – Ogaden axis), `RSI-COR-MAR-SUEZ` (Gulf of Aden / Indian Ocean littoral approaches), `RSI-COR-ECON-SUBSEA` (Mogadishu cable landing).\n  - *Key Chokepoints & Nodes:* Port of Mogadishu, Aden Adde International Airport, Baledogle (`Bali Doogle`) Airfield, Mogadishu–Afgooye–Baidoa supply highway (including Buurhakaba corridor), Shabelle river crossings.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for late-2026 defense leadership changes (Saadaq Joon, Brig. Gen. Ibrahim Mohamed Mohamud), SNA–Danab–Gorgor structures, and ongoing AUSSOM security handover pressures; `authenticated_claim_uncorroborated` for FGS battlefield casualty and clearance claims.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited deployable combat strength of SNA vs. nominal payroll; (2) exact operational readiness to absorb 21 AUSSOM forward operating bases slated for handover by Dec 31, 2027 under UNSCR 2847; (3) exact command-and-control status of federal units deployed in Bay/Baidoa and Gedo."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Hassan Sheikh Mohamud. Minister of Defence is Saadaq Omar Mohamed Hassan (\"Saadaq Joon\"), appointed in late November 2026 replacing Ahmed Moallim Fiqi; Chief of Defence Forces / SNA Commander is Brig. Gen. Ibrahim Mohamed Mohamud, who assumed command in early 2026 succeeding Maj. Gen. Odowaa Yusuf Raage. Operational reporting areas center on Banadir (Mogadishu), Lower and Middle Shabelle, Hiiraan, Galgaduud, and federal deployments in Bay (including contested Baidoa security zones).",
+      "Verified Facts: Light infantry brigades, partner-trained quick-reaction/commando battalions (Danab, Gorgor), armored personnel carriers/MRAPs, technicals, mortars, and growing reliance on partner-provided ISR and close air support (U.S. AFRICOM, Turkey, AUSSOM aviation) during counter-Al-Shabaab campaigns.",
+      "Evidentiary Status: verified_multi_source for late-2026 defense leadership changes (Saadaq Joon, Brig. Gen. Ibrahim Mohamed Mohamud), SNA–Danab–Gorgor structures, and ongoing AUSSOM security handover pressures; authenticated_claim_uncorroborated for FGS battlefield casualty and clearance claims."
+    ],
+    "claim_text": [
+      "Force Strength: Official biometric payroll vs. deployable combat-effective headcount is disputed and opaque; exact current active strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for FGS battlefield casualty and clearance claims."
+    ],
+    "unverified_flags": [
+      "Force Strength: Official biometric payroll vs. deployable combat-effective headcount is disputed and opaque; exact current active strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited deployable combat strength of SNA vs. nominal payroll; (2) exact operational readiness to absorb 21 AUSSOM forward operating bases slated for handover by Dec 31, 2027 under UNSCR 2847; (3) exact command-and-control status of federal units deployed in Bay/Baidoa and Gedo."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 7,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-SHABELLE",
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "0331b2ffbf985ac64ab0648dde5ec71d824755331e7f7f8c4f57a8d94841e448"
+}

@@ -1,0 +1,228 @@
+{
+  "actor_id": "RSI-ACT-COD-003",
+  "slug": "wazalendo",
+  "schema_version": "1.3",
+  "canonical_name": "Wazalendo ('Patriots' Pro-Government Militia Coalition)",
+  "local_names": {
+    "ar": "ميليشيا وازاليندو",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Wazalendo (Coalition de milices pro-gouvernementales)"
+  },
+  "acronyms": [
+    "Wazalendo",
+    "VDP"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "political_militia",
+  "primary_country_iso": "COD",
+  "administration_note": "Non-unified pro-Kinshasa local militia coalition — attribute every clash or statement to the specific constituent faction rather than treating Wazalendo as a monolithic army",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "North Kivu (Masisi, Walikale, Lubero, Rutshuru fringes)",
+      "South Kivu (Kabare/Nindja chiefdom retaken Nov 20, Walungu, Uvira)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/wazalendo.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Decentralized Mai-Mai, APCLS, NDC-R & Nyatura faction commanders",
+        "role": "Factional Militia Leadership",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Informal pro-Kinshasa 'Patriots' reserve framework",
+    "parent_administration": "Non-unified pro-Kinshasa local militia coalition — attribute every clash or statement to the specific constituent faction rather than treating Wazalendo as a monolithic army",
+    "alliances": [
+      {
+        "target_actor_slug": "fardc",
+        "coalition_name": "Pro-Government Eastern DRC Defense",
+        "relation_basis": "Frontline infantry partners across North & South Kivu (Nov–Dec 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "m23-afc-frn",
+      "rdf-rwanda"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Dozens of autonomous local militias (APCLS, Nyatura, Mai-Mai factions)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "AK-47s",
+        "PKM",
+        "RPGs",
+        "Mortars"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Local-terrain guerrilla infantry armed with small arms, RPGs, light mortars, and improvised weapons; effective at rural harassment and holding highland/forest pockets, but lacking unified heavy combined-arms capability. - Force Strength: Aggregate headcount across dozens of autonomous constituent militias is UNVERIFIED / NEEDS PRIMARY SOURCE (never sum overlapping faction estimates)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Masisi",
+      "Walikale",
+      "Lubero",
+      "Kabare/Nindja",
+      "Walungu",
+      "Uvira rural hills"
+    ],
+    "revenue_streams": [
+      "Informal Kinshasa arms/stipends",
+      "Local roadblock & mining levies"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Congo War Security Review, December 2, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/december-2-2026",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents FRN (M23/AFC) gains on Ruzizi Plain & Lake Edward (Taliha, Kanjanja), Joseph Kabila's Nov 24 Goma parallel-admin decrees, FRN shootdown of Ugandan-linked aircraft, Wazalendo recapture of Nindja, and FDLR/Nyatura clashes in Rutshuru."
+      },
+      {
+        "title": "Congo War Security Review, November 18, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/november-18-2026",
+        "published_date": "2026-11-18",
+        "horizon": "historical_background",
+        "supports": "Logs FARDC/Wazalendo clashes with FRN on Masisi–Walikale (RP1030/RP529) & Bukavu–Kabare axes, UN/UK sanctions extension to FRN, and DRC–Rwanda OIF deadlock."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Goma / North Kivu AOI (S2A_35MQU_20261229_0_L2A, 65.1% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35MQU_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Goma / North Kivu [29.18,-1.72,29.30,-1.60]: 65.1% cloud cover — optical verification cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (COD · 19 anomalies, peak 752.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-20",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-20, peak 752.7 MW near -1.403N, 29.212E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "République démocratique du Congo : Présence opérationnelle des acteurs humanitaires",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/democratic-republic-congo/republique-democratique-du-congo-presence-operationnelle-des-acteurs-de-la-reponse-humanitaire-dans-les-zones-affectees-par-la-mve-au-31-aout-2026",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN OCHA Archive B operational presence baseline in eastern DRC."
+      },
+      {
+        "title": "IMF Approves $755 Million in Funding for DR Congo",
+        "publisher": "The Citizen (Tanzania)",
+        "source_type": "independent_wire",
+        "url": "https://www.thecitizen.co.tz/tanzania/news/africa/imf-approves-755-million-in-funding-for-dr-congo-amid-ebola-outbreak-11255372",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of DRC macro-security context."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/wazalendo.json",
+  "ssr_route": "/actors/wazalendo/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "17.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Wazalendo (*\"Patriots\"* — **umbrella label for decentralized pro-government local armed militias** mobilized across North and South Kivu alongside `FARDC`, encompassing `APCLS`, `NDC-R`, various `Mai-Mai` factions, and `Nyatura` subgroups).",
+    "category": "`political_militia` (Sovereign ISO-3: `COD`; Band: `adjacent_conflict_belt`; `Administration Note`: Non-unified pro-Kinshasa local militia coalition — attribute every clash or statement to the specific constituent faction rather than treating `Wazalendo` as a monolithic army).",
+    "command_and_control_theater": "- *Verified Facts:* Decentralized network of Congolese self-defense and ethnic/local militias mobilized to resist `M23`/`AFC` across North Kivu (Masisi, Walikale, Lubero, Rutshuru fringes) and South Kivu (Kabare, Walungu, Uvira, Kalehe — including late-2026 counter-clashes in Nindja/Bunyakiri areas). While loosely aligned with Kinshasa's anti-M23 effort, constituent factions frequently act autonomously and occasionally clash with one another or commit abuses against civilians.",
+    "documented_capabilities": "- *Verified Facts:* Local-terrain guerrilla infantry armed with small arms, RPGs, light mortars, and improvised weapons; effective at rural harassment and holding highland/forest pockets, but lacking unified heavy combined-arms capability.\n  - *Force Strength:* Aggregate headcount across dozens of autonomous constituent militias is **UNVERIFIED / NEEDS PRIMARY SOURCE** (never sum overlapping faction estimates).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`.\n  - *Key Chokepoints & Nodes:* Masisi, Walikale, Lubero, Kabare/Nindja, Walungu, Uvira rural hills.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for decentralized pro-government mobilization alongside `FARDC` in North and South Kivu (Africa Center, Critical Threats, UN); `single_source_unverified` for specific town recapture claims and exact `FARDC` arms-distribution channels.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active manpower across constituent factions; (2) exact legal/command relationship to `FARDC`'s Reserve Force (*Réserve Armée de la Défense*); (3) independent verification of claimed Nov 2026 territorial retakes in South Kivu."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Decentralized network of Congolese self-defense and ethnic/local militias mobilized to resist M23/AFC across North Kivu (Masisi, Walikale, Lubero, Rutshuru fringes) and South Kivu (Kabare, Walungu, Uvira, Kalehe — including late-2026 counter-clashes in Nindja/Bunyakiri areas). While loosely aligned with Kinshasa's anti-M23 effort, constituent factions frequently act autonomously and occasionally clash with one another or commit abuses against civilians.",
+      "Verified Facts: Local-terrain guerrilla infantry armed with small arms, RPGs, light mortars, and improvised weapons; effective at rural harassment and holding highland/forest pockets, but lacking unified heavy combined-arms capability.",
+      "Evidentiary Status: verified_multi_source for decentralized pro-government mobilization alongside FARDC in North and South Kivu (Africa Center, Critical Threats, UN); single_source_unverified for specific town recapture claims and exact FARDC arms-distribution channels."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for specific town recapture claims and exact FARDC arms-distribution channels.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active manpower across constituent factions; (2) exact legal/command relationship to FARDC's Reserve Force (Réserve Armée de la Défense); (3) independent verification of claimed Nov 2026 territorial retakes in South Kivu."
+    ],
+    "unverified_flags": [
+      "Force Strength: Aggregate headcount across dozens of autonomous constituent militias is UNVERIFIED / NEEDS PRIMARY SOURCE (never sum overlapping faction estimates).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active manpower across constituent factions; (2) exact legal/command relationship to FARDC's Reserve Force (Réserve Armée de la Défense); (3) independent verification of claimed Nov 2026 territorial retakes in South Kivu."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "6519144963ba5532e03ac1383349d2c56093b5e65a51bf4caba364905cc05568"
+}

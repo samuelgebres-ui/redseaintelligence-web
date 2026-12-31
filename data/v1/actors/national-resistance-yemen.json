@@ -1,0 +1,254 @@
+{
+  "actor_id": "RSI-ACT-YEM-006",
+  "slug": "national-resistance-yemen",
+  "schema_version": "1.3",
+  "canonical_name": "Yemeni National Resistance Forces (Guardians of the Republic — Tariq Saleh)",
+  "local_names": {
+    "ar": "المقاومة الوطنية اليمنية (حراس الجمهورية)",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "NRF",
+    "Guardians of the Republic"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "political_militia",
+  "primary_country_iso": "YEM",
+  "administration_note": "Force led by PLC member Brig. Gen. Tariq Mohammed Abdullah Saleh; displaced from Mokha during the September 2026 Houthi west-coast offensive",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Formerly Mokha, Dhubab, Al-Barh & Khokha (lost to Houthis Sep–Nov 2026); remnants regrouping in eastern/southern Yemen"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/national-resistance-yemen.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Brig. Gen. Tariq Mohammed Abdullah Saleh",
+        "role": "Commander & PLC Vice-Chair",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "National Resistance Political Bureau",
+    "parent_administration": "Force led by PLC member Brig. Gen. Tariq Mohammed Abdullah Saleh; displaced from Mokha during the September 2026 Houthi west-coast offensive",
+    "alliances": [
+      {
+        "target_actor_slug": "yemen-plc-army",
+        "coalition_name": "PLC / Joint West Coast Command",
+        "relation_basis": "Fought two-month attrition battle in Mokha & Al-Barh; Dec 10 statements signal openness to integration into wider government army",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "UAE (historical founder/patron) & Saudi Arabia (emerging Dec 2026 supervision)",
+        "support_type": "Funding, armor & maritime-intercept coordination",
+        "evidence_basis": "Confirmed by The New Arab (Dec 10, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Guardians of the Republic (incl. 5th Brigade)",
+      "Allied Tihamah Resistance units (displaced)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "MRAPs & technicals (heavy losses in Mokha retreat)"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Light artillery"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": [
+        "Formerly operated Mokha port & Red Sea smuggling interdiction"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Motorized infantry, MRAPs, light artillery, mortars, and historical maritime-interdiction / port security capabilities prior to the loss of Mokha port. - Post-Sep 2026 Force Strength & Hardware: Surviving combat-effective brigade count and heavy-equipment losses following the September 2026 Mokha withdrawal are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Formerly Mokha Port and Al-Barh (lost Sep 2026); remaining defensive/regrouping nodes in southern/eastern Yemen (exact current base locations UNVERIFIED / NEEDS PRIMARY SOURCE)"
+    ],
+    "revenue_streams": [
+      "External Gulf patronage (transitioning to Saudi/PLC oversight Dec 2026)"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Yemen's National Resistance Forces in limbo after losing bases",
+        "publisher": "The New Arab",
+        "source_type": "independent_wire",
+        "url": "https://www.newarab.com/news/yemens-national-resistance-forces-limbo-after-losing-bases",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Documents attrition and fragmentation of Tariq Saleh's National Resistance Forces (from 24 brigades) after losing Mokha/Al-Barh coastal bases and prospective Saudi-supervised integration."
+      },
+      {
+        "title": "Security Council Committee Established Pursuant to Resolution 2140 (2014) — Panel of Experts on Yemen",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://main.un.org/securitycouncil/en/sanctions/2140",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Official UNSC Panel of Experts on Yemen oversight framework covering Tihamah/Red Sea armed factions and maritime-interdiction posture."
+      },
+      {
+        "title": "Saudi Arabia Under Pressure: The Houthis, Iran, and the New Battle for the Red Sea",
+        "publisher": "Pressenza (citing Reuters/AP/ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.pressenza.com/2026/11/saudi-arabia-under-pressure-the-houthis-iran-and-the-new-battle-for-the-red-sea/",
+        "published_date": "2026-11-28",
+        "horizon": "historical_background",
+        "supports": "Cites Nov 15, 2026 withdrawal of Saudi-backed Yemeni forces from positions near Bab el-Mandeb, Yanbu pipeline reliance, and 3rd U.S. carrier deployment."
+      },
+      {
+        "title": "A Defining Moment for Yemen — The Yemen Review Quarterly: July–September 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/jul-sept-2026/28493",
+        "published_date": "2026-10-11",
+        "horizon": "historical_background",
+        "supports": "Examines 2026 Yemen escalation, Moscow–Riyadh intelligence dynamics, and PLC military restructuring challenges."
+      },
+      {
+        "title": "Yemen News Agency (Saba — Aden) Official PLC & Joint Command Statements",
+        "publisher": "Saba News Agency (Aden — Official Yemen Government)",
+        "source_type": "primary_official",
+        "url": "https://www.sabanew.net/",
+        "published_date": "2026-09-15",
+        "horizon": "historical_background",
+        "supports": "Official PLC reporting context on west-coast security coordination following the Sep 10, 2026 Mokha withdrawal."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Mokha / Bab el-Mandeb AOI (S2B_38PLV_20261230_0_L2A, 21.9% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38PLV_20261230_0_L2A",
+        "published_date": "2026-12-30",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Mokha / Bab el-Mandeb [43.20,13.25,43.35,13.40]: 21.9% cloud cover (partial cloud limit; 10m optical pass logged without uncorroborated kinetic attribution)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (YEM · 5 anomalies, peak 28.8 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 28.8 MW near 16.171N, 52.174E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: UN Succession, Yemen War Developments & Regional Escalation",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B digest tracking Yemen theater status and Mozambique/Rovuma corridor."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/national-resistance-yemen.json",
+  "ssr_route": "/actors/national-resistance-yemen/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "6.6",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Yemeni National Resistance Forces (`NRF`; core formation: Guardians of the Republic — *Hurras al-Jumhuriya*).",
+    "category": "`political_militia` (Sovereign ISO-3: `YEM`; Band: `red_sea_theater_7`; `Administration Note`: Force led by PLC member Brig. Gen. Tariq Mohammed Abdullah Saleh; displaced from Mokha during the September 2026 Houthi west-coast offensive).",
+    "command_and_control_theater": "- *Verified Facts:* Commanded by PLC Vice-Chair Brig. Gen. Tariq Mohammed Abdullah Saleh (nephew of former President Ali Abdullah Saleh), with Political Bureau arm. Historically centered on Mokha and Yemen's southern Tihama coast (Joint Forces on the West Coast). Bore the brunt of the Aug–Sep 2026 Houthi west-coast offensive, withdrawing from **Mokha on September 10, 2026** and losing surrounding Al-Barh/Dhubab/Khokha positions; surviving remnants retreated toward eastern/southern Yemen with Dec 10, 2026 reporting (*The New Arab*, *Sana'a Center*) documenting severe fragmentation from its prior 24-brigade structure and prospective Saudi-supervised restructuring alongside PLC coordination.\n  - *Claim vs. Fact:* Exact terms of prospective integration into formal PLC Ministry of Defense structures and specific casualty/defection figures from the Mokha fighting remain **ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE** (`military_losses_note: unverified_excluded`).",
+    "documented_capabilities": "- *Verified Facts:* Motorized infantry, MRAPs, light artillery, mortars, and historical maritime-interdiction / port security capabilities prior to the loss of Mokha port.\n  - *Post-Sep 2026 Force Strength & Hardware:* Surviving combat-effective brigade count and heavy-equipment losses following the September 2026 Mokha withdrawal are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-TIHAMA` (Mokha – Al-Barh – Taiz west-coast corridor — contested/lost in part Sep 2026), `RSI-COR-MAR-SUEZ` (Bab el-Mandeb approaches).\n  - *Key Chokepoints & Nodes:* Formerly Mokha Port and Al-Barh (lost Sep 2026); remaining defensive/regrouping nodes in southern/eastern Yemen (exact current base locations **UNVERIFIED / NEEDS PRIMARY SOURCE**).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Tariq Saleh leadership, historical west-coast deployment, September 10, 2026 loss of Mokha, and subsequent retreat toward eastern/southern Yemen under emerging Saudi/PLC oversight; `single_source_unverified` for surviving personnel strength, casualties, exact post-Mokha camp coordinates, and final command-integration decrees.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified surviving brigade structure and manpower post-September 2026; (2) exact current basing locations and operational sectors; (3) primary official PLC/MOD decree finalizing command integration and supervision terms."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Commanded by PLC Vice-Chair Brig. Gen. Tariq Mohammed Abdullah Saleh (nephew of former President Ali Abdullah Saleh), with Political Bureau arm. Historically centered on Mokha and Yemen's southern Tihama coast (Joint Forces on the West Coast). Bore the brunt of the Aug–Sep 2026 Houthi west-coast offensive, withdrawing from Mokha on September 10, 2026 and losing surrounding Al-Barh/Dhubab/Khokha positions; surviving remnants retreated toward eastern/southern Yemen with Dec 10, 2026 reporting (The New Arab, Sana'a Center) documenting severe fragmentation from its prior 24-brigade structure and prospective Saudi-supervised restructuring alongside PLC coordination.",
+      "Verified Facts: Motorized infantry, MRAPs, light artillery, mortars, and historical maritime-interdiction / port security capabilities prior to the loss of Mokha port.",
+      "Evidentiary Status: verified_multi_source for Tariq Saleh leadership, historical west-coast deployment, September 10, 2026 loss of Mokha, and subsequent retreat toward eastern/southern Yemen under emerging Saudi/PLC oversight; single_source_unverified for surviving personnel strength, casualties, exact post-Mokha camp coordinates, and final command-integration decrees."
+    ],
+    "claim_text": [
+      "Claim vs. Fact: Exact terms of prospective integration into formal PLC Ministry of Defense structures and specific casualty/defection figures from the Mokha fighting remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE (military_losses_note: unverified_excluded).",
+      "Evidentiary Claim Boundary: single_source_unverified for surviving personnel strength, casualties, exact post-Mokha camp coordinates, and final command-integration decrees."
+    ],
+    "unverified_flags": [
+      "Claim vs. Fact: Exact terms of prospective integration into formal PLC Ministry of Defense structures and specific casualty/defection figures from the Mokha fighting remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE (military_losses_note: unverified_excluded).",
+      "Post-Sep 2026 Force Strength & Hardware: Surviving combat-effective brigade count and heavy-equipment losses following the September 2026 Mokha withdrawal are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified surviving brigade structure and manpower post-September 2026; (2) exact current basing locations and operational sectors; (3) primary official PLC/MOD decree finalizing command integration and supervision terms."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 5,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-BAM"
+    ]
+  },
+  "content_sha256": "67aa428fbb700ef21910b6c7aaef1e8a9dc14a54428f818a1f675b211a543b0a"
+}

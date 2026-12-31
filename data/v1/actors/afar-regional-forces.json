@@ -1,0 +1,230 @@
+{
+  "actor_id": "RSI-ACT-ETH-010",
+  "slug": "afar-regional-forces",
+  "schema_version": "1.3",
+  "canonical_name": "Afar Regional State Security Forces (Federal-Aligned)",
+  "local_names": {
+    "ar": null,
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "Afar Regional Police/Militia"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "ETH",
+  "administration_note": "Afar Regional State government, Semera — Prosperity Party–Afar branch",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Afar Region (Semera, Mille, Galafi/Djibouti corridor, Afar–Somali & Afar–Tigray borders)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/afar-regional-forces.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Afar Regional State Government (Prosperity Party)",
+        "role": "Regional Executive",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Prosperity Party — Afar Branch",
+    "parent_administration": "Afar Regional State government, Semera — Prosperity Party–Afar branch",
+    "alliances": [
+      {
+        "target_actor_slug": "endf",
+        "coalition_name": "Federal Corridor Security",
+        "relation_basis": "Aligned with federal government securing Addis–Djibouti highway and Afar–Tigray border",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "anurf-arduf",
+      "tdf",
+      "somali-regional-forces"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Regional Police",
+      "Border/Kebele militia checkpoints"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Pickups/technicals"
+      ],
+      "artillery_rockets": [
+        "Small arms"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Regional policing, highway escort/security along the Mille–Galafi corridor, and pastoralist light-arms self-defense units. - Force Strength: Current active personnel strength is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MIL-A2"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Semera",
+      "Mille road junction",
+      "Galafi border crossing (Djibouti)",
+      "Awash railway/road choke",
+      "contested Afar–Somali kebeles (Sitti/Zone 3 interface)"
+    ],
+    "revenue_streams": [
+      "Regional state security budget"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia War Security Review, December 8, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-8-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Documents TPLF/TDF attacks near Rama, re-entry into North Western Tigray, interior ambushes, and reported RSF buildup in northern Amhara."
+      },
+      {
+        "title": "Territorial disputes, drought and dwindling resources fuel renewed fighting along Ethiopia's Afar–Somali border",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/territorial-disputes-drought-and-dwindling-resources-fuel-renewed-fighting-and-displacement-along-ethiopias-afar-somali-border/",
+        "published_date": "2026-11-24",
+        "horizon": "historical_background",
+        "supports": "Documents cyclical armed clashes and displacement along the contested Afar–Somali regional border."
+      },
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/afar-regional-forces.json",
+  "ssr_route": "/actors/afar-regional-forces/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.10",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Afar Regional State Security Forces (Afar Regional Police and community/pastoralist defense militias).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`; `Administration Note`: Afar Regional State government, Semera — Prosperity Party–Afar branch).",
+    "command_and_control_theater": "- *Verified Facts:* Reports to the Afar Regional State executive in Semera (check effective dates of federal reassignments post-2023 Special Forces restructuring before grouping all police/paramilitary elements under one office). Reporting regions cover Semera, Mille, the Galafi/Djibouti transport corridor, the Afar–Tigray borderlands, and contested kebeles along the Afar–Somali regional boundary (where renewed clashes and displacement occurred in late 2026).",
+    "documented_capabilities": "- *Verified Facts:* Regional policing, highway escort/security along the Mille–Galafi corridor, and pastoralist light-arms self-defense units.\n  - *Force Strength:* Current active personnel strength is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-DJI` (Addis Ababa – Awash – Mille – Galafi – Djibouti lifeline), `RSI-COR-MIL-ASSAB-BURE` (Afar–Eritrea border corridor), `RSI-COR-MIL-A2` (eastern escarpment interface).\n  - *Key Chokepoints & Nodes:* Semera, Mille road junction, Galafi border crossing (Djibouti), Awash railway/road choke, contested Afar–Somali kebeles (Sitti/Zone 3 interface).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Afar regional security structure and late-2026 Afar–Somali borderland clashes (Addis Standard); `single_source_unverified` for active manpower and specific unit dispositions along the Tigray and Eritrea frontiers.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active regional police and militia strength; (2) exact federal-vs.-regional command integration along the Djibouti highway and Eritrea frontier."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Reports to the Afar Regional State executive in Semera (check effective dates of federal reassignments post-2023 Special Forces restructuring before grouping all police/paramilitary elements under one office). Reporting regions cover Semera, Mille, the Galafi/Djibouti transport corridor, the Afar–Tigray borderlands, and contested kebeles along the Afar–Somali regional boundary (where renewed clashes and displacement occurred in late 2026).",
+      "Verified Facts: Regional policing, highway escort/security along the Mille–Galafi corridor, and pastoralist light-arms self-defense units.",
+      "Evidentiary Status: verified_multi_source for Afar regional security structure and late-2026 Afar–Somali borderland clashes (Addis Standard); single_source_unverified for active manpower and specific unit dispositions along the Tigray and Eritrea frontiers."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for active manpower and specific unit dispositions along the Tigray and Eritrea frontiers."
+    ],
+    "unverified_flags": [
+      "Force Strength: Current active personnel strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active regional police and militia strength; (2) exact federal-vs.-regional command integration along the Djibouti highway and Eritrea frontier."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MIL-A2"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-TIGRAY-ESC"
+    ]
+  },
+  "content_sha256": "4015f22d2cadc9722fd2245afc5928c2fdd564b00d0ea407985057019d4f29d1"
+}

@@ -1,0 +1,239 @@
+{
+  "actor_id": "RSI-ACT-BHR-001",
+  "slug": "cmf-bahrain",
+  "schema_version": "1.3",
+  "canonical_name": "Combined Maritime Forces (CTF 150, 151, 152, 153 & 154)",
+  "local_names": {
+    "ar": "القوات البحرية المشتركة",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces maritimes combinées"
+  },
+  "acronyms": [
+    "CMF",
+    "CTF 151",
+    "CTF 153"
+  ],
+  "acled_inter_code": 8,
+  "actor_type": "external_coalition",
+  "primary_country_iso": "BHR",
+  "administration_note": "47-nation voluntary maritime security coalition co-located with US 5th Fleet/NAVCENT",
+  "geo_tier": "extended_corridor",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Red Sea & Bab el-Mandeb (CTF 153)",
+      "Gulf of Aden & Somali Basin Counter-Piracy (CTF 151)",
+      "Arabian Sea & Gulf of Oman (CTF 150)",
+      "Arabian Gulf (CTF 152)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/cmf-bahrain.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Vice Adm. Curt Renshaw (USN)",
+        "role": "Commander, CMF / NAVCENT / US 5th Fleet",
+        "status": "confirmed"
+      },
+      {
+        "name": "UK Royal Navy Commodore",
+        "role": "Deputy Commander, CMF",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "47-Nation Voluntary Coalition (incl. Egypt, Saudi Arabia, Yemen, Djibouti, UAE, Bahrain, Oman, Jordan)",
+    "parent_administration": "Multinational Coalition",
+    "alliances": [
+      {
+        "target_actor_slug": "centcom-us5thfleet",
+        "coalition_name": "NAVCENT / CMF Dual-Hat Command",
+        "relation_basis": "Shared Vice Admiral command & JMIC maritime information sharing",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis",
+      "al-shabaab"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (live hull & rotational personnel count opaque: Exact current member-nation count (sources diverge between 34 and 47 nations depending on recent accessions — NEEDS DIRECT combinedmaritimeforces.com SNAPSHOT) and live ship count.)",
+      "as_of_year": 2026,
+      "source_citation": "Official coalition public announcements (live hull counts unpublished)"
+    },
+    "organizational_structure": [
+      "CTF 150 (Outside Arabian Gulf)",
+      "CTF 151 (Counter-Piracy — responded Dec 1 Gulf of Aden piracy)",
+      "CTF 152 (Arabian Gulf — Silent Sentinel II)",
+      "CTF 153 (Red Sea Maritime Security)",
+      "CTF 154 (Maritime Security Training)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [
+        "Partner MPA & uncrewed ISR (Silent Sentinel II)"
+      ],
+      "air_defense": [
+        "Partner frigate/destroyer air defense"
+      ],
+      "maritime_naval_usv": [
+        "Multinational destroyers, frigates, OPVs & uncrewed surface vessels"
+      ]
+    },
+    "fighting_doctrine": [
+      "naval_escort_air_defense"
+    ],
+    "doctrine_summary": "Multinational naval partnership co-located with U.S. 5th Fleet in Bahrain. CTF 153 (est. Apr 2022) covers Red Sea, Bab el-Mandeb, and Gulf of Aden maritime security; CTF 151 covers counter-piracy in Gulf of Aden / Somali Basin."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "JMIC / UKMTO Information Hub",
+      "Bab el-Mandeb (CTF 153)",
+      "Gulf of Aden (CTF 151)"
+    ],
+    "revenue_streams": [
+      "National defense budgets of 47 participating states"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "US 5th Fleet in Bahrain: Location, Commander, Area of Operations and Base Status in 2026",
+        "publisher": "Defence Arabia (citing NAVCENT/Navy Times)",
+        "source_type": "independent_wire",
+        "url": "https://defencearabia.com/en/us-fifth-fleet-bahrain-en/",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Confirms Vice Adm. Curt Renshaw command of NAVCENT/5th Fleet/CMF (2.5M sq mi AOO), heavy 2026 Iranian strike damage to NSA Bahrain, and Saudi coalition missile interceptions."
+      },
+      {
+        "title": "About Combined Maritime Forces (47 Member Nations & CTF 150–154)",
+        "publisher": "Combined Maritime Forces (CMF Official)",
+        "source_type": "primary_official",
+        "url": "https://combinedmaritimeforces.com/about/",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Confirms 47-nation coalition structure, five Combined Task Forces (including CTF 153 Red Sea Maritime Security & CTF 151 Counter-Piracy), and UK Royal Navy Deputy Commander."
+      },
+      {
+        "title": "Update 117 to JMIC Advisory Note (01 March – 26 November 2026)",
+        "publisher": "UKMTO / Joint Maritime Information Center (JMIC)",
+        "source_type": "primary_official",
+        "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_117_26-nov.pdf",
+        "published_date": "2026-11-26",
+        "horizon": "historical_background",
+        "supports": "Confirms SUBSTANTIAL threat in Bab el-Mandeb/Southern Red Sea (~24 transits/day Nov 22–25), Houthi coastal gains, ongoing Houthi–Saudi land exchanges, and 23 jammed vessels of 1,279 transmitting on Nov 24."
+      },
+      {
+        "title": "Silent Sentinel II explores uncrewed technology for maritime security (plus Dec 1 CTF 151 & Dec 7 conference)",
+        "publisher": "Combined Maritime Forces (CMF Official)",
+        "source_type": "primary_official",
+        "url": "https://combinedmaritimeforces.com/2026/11/09/silent-sentinel-ii-explores-uncrewed-technology-for-maritime-security/",
+        "published_date": "2026-11-09",
+        "horizon": "historical_background",
+        "supports": "Official CMF release covering CTF 152 uncrewed systems exercise Silent Sentinel II, Dec 1 CTF 151 Gulf of Aden piracy response, and Dec 7 Maritime Security Conference."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (TZA · 18 anomalies, peak 41.5 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 41.5 MW near -7.540N, 38.832E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "2026: The Year Shipping Monetised Mayhem",
+        "publisher": "Splash247 Maritime",
+        "source_type": "independent_wire",
+        "url": "https://splash247.com/2026-the-year-shipping-monetised-mayhem/",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible maritime wire Archive B synthesis covering Red Sea / Bab el-Mandeb commercial transit risk."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/cmf-bahrain.json",
+  "ssr_route": "/actors/cmf-bahrain/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step1",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "Part I — Tier 1 Maritime Pointer Table",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "extended_corridor",
+    "is_tier1_maritime_pointer": true,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Combined Maritime Forces (CTF 150, 151, 152, 153 & 154) (CMF, CTF 151, CTF 153)",
+    "category": "`external_coalition` (Home Sovereign ISO-3: `BHR`; Canonical Band: `extended_corridor`; Tier 1 Maritime Operational Pointer)",
+    "command_and_control_theater": "- *Verified Facts:* Multinational naval partnership co-located with U.S. 5th Fleet in Bahrain. CTF 153 (est. Apr 2022) covers Red Sea, Bab el-Mandeb, and Gulf of Aden maritime security; CTF 151 covers counter-piracy in Gulf of Aden / Somali Basin.\n- *Primary-Band Disjoint Rule:* Indexed under Tier 3 (`extended_corridor`) by command headquarters ISO (`BHR`) so Tier 1 sovereign totals never double-count.",
+    "documented_capabilities": "- *Verified Facts:* Flexible multinational maritime security covering 2.5–3.2 million sq miles: counter-piracy in the Gulf of Aden/Somali Basin (CTF 151), Red Sea security/interdiction (CTF 153), and uncrewed maritime ISR integration.\n- *Force Strength & Hull Count:* UNVERIFIED / NEEDS PRIMARY SOURCE (Exact current member-nation count (sources diverge between 34 and 47 nations depending on recent accessions — NEEDS DIRECT combinedmaritimeforces.com SNAPSHOT) and live ship count.)",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ`, `RSI-COR-ECON-SUBSEA`\n- *Key Chokepoints & Nodes:* JMIC / UKMTO Information Hub, Bab el-Mandeb (CTF 153), Gulf of Aden (CTF 151)",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for official mandate and command headquarters; live hull deployment counts are operational-security opaque.\n- *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* Exact current member-nation count (sources diverge between 34 and 47 nations depending on recent accessions — NEEDS DIRECT combinedmaritimeforces.com SNAPSHOT) and live ship count."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Multinational naval partnership co-located with U.S. 5th Fleet in Bahrain. CTF 153 (est. Apr 2022) covers Red Sea, Bab el-Mandeb, and Gulf of Aden maritime security; CTF 151 covers counter-piracy in Gulf of Aden / Somali Basin.",
+      "Indexed under Tier 3 extended_corridor (BHR) per Primary-Band Disjoint Storage Rule; operates directly inside Tier 1 Red Sea / Bab el-Mandeb waters."
+    ],
+    "claim_text": [
+      "No uncorroborated operational claims elevated to verified fact; daily warship disposition and strike damage claims require independent confirmation."
+    ],
+    "unverified_flags": [
+      "UNVERIFIED / NEEDS PRIMARY SOURCE — Exact current member-nation count (sources diverge between 34 and 47 nations depending on recent accessions — NEEDS DIRECT combinedmaritimeforces.com SNAPSHOT) and live ship count."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-BAM",
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "9d1f4df7debdc21565ecdda428a01b301a4884bdaa2fe78986adfcd83062fb9d"
+}

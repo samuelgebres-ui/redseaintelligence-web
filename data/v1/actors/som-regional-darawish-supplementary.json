@@ -1,0 +1,206 @@
+{
+  "actor_id": "RSI-ACT-SOM-010",
+  "slug": "som-regional-darawish-supplementary",
+  "schema_version": "1.3",
+  "canonical_name": "North Eastern State (formerly SSC-Khaatumo), Galmudug & Hirshabelle Regional Darawish Forces",
+  "local_names": {
+    "ar": null,
+    "am": null,
+    "ti": null,
+    "so": "Ciidamada Daraawiishta Dowlad-Goboleedyada",
+    "fr": null
+  },
+  "acronyms": [
+    "North Eastern State",
+    "SSC-Khaatumo",
+    "Galmudug Darawish",
+    "Hirshabelle Darawish"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "SOM",
+  "administration_note": "Separate Federal Member State administrations tracked distinctly under ISO: SOM",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Las Anod (Sool)",
+      "Dhusamareb & Hobyo coast (Galmudug)",
+      "Jowhar & Beledweyne Shabelle river crossings (Hirshabelle)"
+    ],
+    "aoo_geojson_ref": null,
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Separate Regional State Executives (North Eastern State / Galmudug / Hirshabelle)",
+        "role": "Regional Executive Authorities (ISO: SOM)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": null,
+    "parent_administration": "Federal Member State regional administrations tracked distinctly under ISO: SOM",
+    "alliances": [
+      {
+        "target_actor_slug": "sna",
+        "coalition_name": "Counter-Al-Shabaab Regional Coordination (Galmudug & Hirshabelle)",
+        "relation_basis": "Galmudug and Hirshabelle Darawish coordinate alongside SNA against Al-Shabaab",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab",
+      "somaliland-forces"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Grouped supplementary ISO: SOM regional-force specification covering three distinct regional administrations: (a) North Eastern State Security Forces (formerly SSC-Khaatumo, capital Las Anod; recognized by FGS following constitutional transition); (b) Galmudug Darawish Forces (capital Dhusamareb; constellation ID som-galmudug); and (c) Hirshabelle Darawish Forces (capital Jowhar; constellation ID som-hirshabelle)."
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "mobile_technical_raiding"
+    ],
+    "doctrine_summary": "- Verified Facts: Light motorized infantry, armed technicals, local checkpoint defense, and clan-mobilized auxiliary coordination. - Force Strength: Individual force headcounts across North Eastern State, Galmudug, and Hirshabelle are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-MIL-OGADEN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Las Anod (Sool)",
+      "Dhusamareb & Hobyo coast (Galmudug)",
+      "Jowhar & Beledweyne Shabelle river crossings (Hirshabelle)"
+    ],
+    "revenue_streams": [
+      "UNVERIFIED / NEEDS PRIMARY SOURCE"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "2.7. Sool, Sanaag, Cayn and North-Eastern State (NES) — Somalia Security Situation",
+        "publisher": "European Union Agency for Asylum (EUAA)",
+        "source_type": "primary_official",
+        "url": "https://www.euaa.europa.eu/somalia-security-situation/27-sool-sanaag-cayn-and-north-eastern-state-nes",
+        "published_date": "2026-04-16",
+        "horizon": "historical_background",
+        "supports": "Documents transition of SSC-Khaatumo into North Eastern State (capital Las Anod) under ISO: SOM."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Somalia: Reports of Snipers and Shoot Orders at Baidoa UK Camp",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-reports-of-snipers-and-shoot-orders-at-baidoa-uk-camp",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B security report on Baidoa theater under ISO: SOM."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Jubaland–Kenya security friction under ISO: SOM."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SOM · 4 anomalies, peak 14.2 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 14.2 MW near 3.610N, 42.120E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/som-regional-darawish-supplementary.json",
+  "ssr_route": "/actors/som-regional-darawish-supplementary/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "5.10",
+    "id_assignment_status": "provisional_v1_4_supplementary",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": false,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Grouped supplementary `ISO: SOM` regional-force specification covering three distinct regional administrations: (a) **North Eastern State Security Forces** (formerly `SSC-Khaatumo`, capital Las Anod; recognized by FGS following constitutional transition); (b) **Galmudug Darawish Forces** (capital Dhusamareb; constellation ID `som-galmudug`); and (c) **Hirshabelle Darawish Forces** (capital Jowhar; constellation ID `som-hirshabelle`).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `SOM`; Band: `red_sea_theater_7`; `Administration Note`: Separate Federal Member State administrations tracked distinctly under `ISO: SOM`).",
+    "command_and_control_theater": "- *Verified Facts:* Each force reports to its respective regional state executive under `ISO: SOM`: North Eastern State (Sool, Sanaag, and Cayn — Las Anod, contested along contact lines with Somaliland regional forces); Galmudug (Galgaduud and southern Mudug — active against Al-Shabaab alongside SNA); Hirshabelle (Hiiraan and Middle Shabelle — Shabelle valley counter-Al-Shabaab front alongside SNA and `Ma'awisley`).",
+    "documented_capabilities": "- *Verified Facts:* Light motorized infantry, armed technicals, local checkpoint defense, and clan-mobilized auxiliary coordination.\n  - *Force Strength:* Individual force headcounts across North Eastern State, Galmudug, and Hirshabelle are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-BERBERA` (eastern Sool/Las Anod road junction), `RSI-COR-MIL-OGADEN`.\n  - *Key Chokepoints & Nodes:* Las Anod (Sool), Dhusamareb & Hobyo coast (Galmudug), Jowhar & Beledweyne Shabelle river crossings (Hirshabelle).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence of all three regional administrations (including EUAA 2026 reporting on SSC-Khaatumo / North Eastern State transition); `single_source_unverified` for exact manpower, heavy-weapon inventories, and active frontlines.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active personnel counts for each administration; (2) separate promotion into canonical `RSI-ACT-SOM-010/011/012` IDs if added to v1.4 master register."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Each force reports to its respective regional state executive under ISO: SOM: North Eastern State (Sool, Sanaag, and Cayn — Las Anod, contested along contact lines with Somaliland regional forces); Galmudug (Galgaduud and southern Mudug — active against Al-Shabaab alongside SNA); Hirshabelle (Hiiraan and Middle Shabelle — Shabelle valley counter-Al-Shabaab front alongside SNA and Ma'awisley).",
+      "Verified Facts: Light motorized infantry, armed technicals, local checkpoint defense, and clan-mobilized auxiliary coordination.",
+      "Evidentiary Status: verified_multi_source for existence of all three regional administrations (including EUAA 2026 reporting on SSC-Khaatumo / North Eastern State transition); single_source_unverified for exact manpower, heavy-weapon inventories, and active frontlines."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact manpower, heavy-weapon inventories, and active frontlines."
+    ],
+    "unverified_flags": [
+      "Force Strength: Individual force headcounts across North Eastern State, Galmudug, and Hirshabelle are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active personnel counts for each administration; (2) separate promotion into canonical RSI-ACT-SOM-010/011/012 IDs if added to v1.4 master register."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 1,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-MIL-OGADEN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "7668301958953e743cf64ac90180c39c593fec135679a4ec06b2f5418342e9b0"
+}

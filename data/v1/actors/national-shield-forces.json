@@ -1,0 +1,222 @@
+{
+  "actor_id": "RSI-ACT-YEM-005",
+  "slug": "national-shield-forces",
+  "schema_version": "1.3",
+  "canonical_name": "National Shield Forces (Homeland Shield / Dera al-Watan)",
+  "local_names": {
+    "ar": "قوات درع الوطن",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "NSF",
+    "Homeland Shield",
+    "Dera al-Watan"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "YEM",
+  "administration_note": "Presidential reserve force established by PLC Chairman Rashad al-Alimi in January 2023 with direct Saudi backing",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Lahj (Al-Anad / Tur al-Baha approaches)",
+      "Abyan",
+      "Hadhramaut & Al-Mahrah (Saudi-border logistics belt)",
+      "Aden strategic checkpoints"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/national-shield-forces.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Brig. Gen. Bashir al-Subaihi",
+        "role": "Commander (reporting to PLC Chair Rashad al-Alimi)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Presidential Leadership Council (Al-Alimi Office)",
+    "parent_administration": "Presidential reserve force established by PLC Chairman Rashad al-Alimi in January 2023 with direct Saudi backing",
+    "alliances": [
+      {
+        "target_actor_slug": "saudi-armed-forces",
+        "coalition_name": "Saudi-Supervised Southern Restructuring",
+        "relation_basis": "Directly trained, equipped & financed by Saudi Arabia; 1st & 3rd Homeland Shield Divisions active in 2026",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Saudi Arabia",
+        "support_type": "Direct funding, weapons & supervision",
+        "evidence_basis": "Documented by Sana'a Center (Apr–Jun 2026) and Wikipedia 2026 Yemen offensives",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "1st Homeland Shield Division (incl. 6th Brigade)",
+      "3rd Homeland Shield Division",
+      "Border & highway security brigades"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Saudi-supplied MRAPs & technicals"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Light artillery"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "conventional_maneuver"
+    ],
+    "doctrine_summary": "- Verified Facts: Multiple Saudi-equipped motorized reserve divisions/brigades operating MRAPs, armored utility vehicles, light artillery, mortars, and checkpoint/border-security infrastructure across eastern and southern Yemen. - Force Strength: Open-source estimates of total division/brigade manpower vary and lack an audited public MOD roster; exact active strength is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Hadhramaut (Wadi Hadhramaut & Al-Mukalla approaches)",
+      "Al-Mahrah (Saudi/Oman border transit corridor)",
+      "Abyan coastal highway",
+      "Lahj / Al-Anad / Aden strategic checkpoints"
+    ],
+    "revenue_streams": [
+      "Direct Saudi Arabia defense funding"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "A Defining Moment for Yemen — The Yemen Review Quarterly: July–September 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/jul-sept-2026/28493",
+        "published_date": "2026-10-11",
+        "horizon": "historical_background",
+        "supports": "Examines 2026 Yemen escalation, Moscow–Riyadh intelligence dynamics, and PLC military restructuring challenges."
+      },
+      {
+        "title": "Military and Security — The Yemen Review Quarterly: April–June 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/april-june-2026/28068",
+        "published_date": "2026-07-01",
+        "horizon": "historical_background",
+        "supports": "Documents Southern Giants Brigades redeployment from Shabwa toward Abyan–Shabwa camps, Saudi-led southern military restructuring, and resurgent Yemen-coast piracy."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (YEM · 5 anomalies, peak 28.8 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 28.8 MW near 16.171N, 52.174E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: UN Succession, Yemen War Developments & Regional Escalation",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B digest tracking Yemen theater status and Mozambique/Rovuma corridor."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/national-shield-forces.json",
+  "ssr_route": "/actors/national-shield-forces/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "6.5",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "National Shield Forces (`NSF`; also rendered Homeland Shield Forces / *Quwat Dera al-Watan*).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `YEM`; Band: `red_sea_theater_7`; `Administration Note`: Presidential reserve force established by PLC Chairman Rashad al-Alimi in January 2023 with direct Saudi backing).",
+    "command_and_control_theater": "- *Verified Facts:* Established by presidential decree (Jan 2023) reporting directly to PLC Chairman Rashad al-Alimi; operational commander is Brig. Gen. Bashir al-Subaihi. Backed, equipped, and financed by Saudi Arabia. Spearheaded the January 2026 PLC counteroffensive that reclaimed Hadhramaut, Al-Mahrah, Abyan, and security checkpoints across Aden following the STC's collapse.",
+    "documented_capabilities": "- *Verified Facts:* Multiple Saudi-equipped motorized reserve divisions/brigades operating MRAPs, armored utility vehicles, light artillery, mortars, and checkpoint/border-security infrastructure across eastern and southern Yemen.\n  - *Force Strength:* Open-source estimates of total division/brigade manpower vary and lack an audited public MOD roster; exact active strength is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-TIHAMA` (southern approach defense), `RSI-COR-MAR-SUEZ` (Aden / Gulf of Aden littoral ports).\n  - *Key Chokepoints & Nodes:* Hadhramaut (Wadi Hadhramaut & Al-Mukalla approaches), Al-Mahrah (Saudi/Oman border transit corridor), Abyan coastal highway, Lahj / Al-Anad / Aden strategic checkpoints.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for presidential-decree creation under Rashad al-Alimi, Saudi patronage, command by Brig. Gen. Bashir al-Subaihi, and leading role in the Jan 2026 Hadhramaut/Abyan/Aden consolidation; `single_source_unverified` for exact troop headcount.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official verified active personnel headcount and brigade ORBAT; (2) exact operational integration between NSF and formal YNA Military Regions in Hadhramaut and Aden."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Established by presidential decree (Jan 2023) reporting directly to PLC Chairman Rashad al-Alimi; operational commander is Brig. Gen. Bashir al-Subaihi. Backed, equipped, and financed by Saudi Arabia. Spearheaded the January 2026 PLC counteroffensive that reclaimed Hadhramaut, Al-Mahrah, Abyan, and security checkpoints across Aden following the STC's collapse.",
+      "Verified Facts: Multiple Saudi-equipped motorized reserve divisions/brigades operating MRAPs, armored utility vehicles, light artillery, mortars, and checkpoint/border-security infrastructure across eastern and southern Yemen.",
+      "Evidentiary Status: verified_multi_source for presidential-decree creation under Rashad al-Alimi, Saudi patronage, command by Brig. Gen. Bashir al-Subaihi, and leading role in the Jan 2026 Hadhramaut/Abyan/Aden consolidation; single_source_unverified for exact troop headcount."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact troop headcount."
+    ],
+    "unverified_flags": [
+      "Force Strength: Open-source estimates of total division/brigade manpower vary and lack an audited public MOD roster; exact active strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official verified active personnel headcount and brigade ORBAT; (2) exact operational integration between NSF and formal YNA Military Regions in Hadhramaut and Aden."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "f61a1e59d0ee8a705585761ab6fd52692ca7059a0a8b62f718ec94557686a47a"
+}

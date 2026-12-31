@@ -1,0 +1,224 @@
+{
+  "actor_id": "RSI-ACT-ETH-005",
+  "slug": "simret-party",
+  "schema_version": "1.3",
+  "canonical_name": "Tigray Democratic Solidarity (Simret)",
+  "local_names": {
+    "ar": null,
+    "am": null,
+    "ti": "ዲሞክራስያዊ ስምረት ትግራይ",
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "Simret"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "political_militia",
+  "primary_country_iso": "ETH",
+  "administration_note": "Tigrayan opposition political party aligned against Debretsion's TPLF",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Tigray Region",
+      "Addis Ababa"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/simret-party.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Getachew Reda",
+        "role": "President",
+        "status": "confirmed"
+      },
+      {
+        "name": "Redae Halefom Woldeselassie",
+        "role": "Caretaker CEO of Political Mobilization",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Tigray Democratic Solidarity (Simret) — Political Party",
+    "parent_administration": "Tigrayan opposition political party aligned against Debretsion's TPLF",
+    "alliances": [
+      {
+        "target_actor_slug": "tpf",
+        "coalition_name": "Anti-TPLF Tigray Caretaker Bloc",
+        "relation_basis": "Co-governing Oct 2026 caretaker administration alongside TPF and Tigray Prosperity Party",
+        "corroboration_status": "authenticated_claim_uncorroborated"
+      }
+    ],
+    "rivals": [
+      "tplf",
+      "tdf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Executive Committee",
+      "31-member Council",
+      "Mekelle municipal & caretaker appointees"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Political organizing, media engagement, and federal-level diplomatic participation. No verified independent armed wing. - Membership Count: Reported founding membership numbers (e.g., ~5,600 cited in secondary wikis) are UNVERIFIED / NEEDS PRIMARY SOURCE (requires official NEBE filing)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-A2"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Mekelle",
+      "Addis Ababa (political offices only)"
+    ],
+    "revenue_streams": [
+      "Membership dues",
+      "Political party funding"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia: Unlawful Shelling Kills Civilians in Southern Tigray",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/11/ethiopia-unlawful-shelling-kills-civilians-in-southern-tigray",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents civilian casualties from ENDF/TPLF shelling in southern Tigray and confirms federal alliance with Tigray Peace Forces (TPF) formed in 2025."
+      },
+      {
+        "title": "Tigray's Six-Month Transition of Rotating Presidency? Who Is Really in Charge",
+        "publisher": "UMD Media",
+        "source_type": "local_social_osint",
+        "url": "https://www.umdmedia.com/article/tigrays-six-month-transition-of-rotating-presidency-who-is-really-in-charge-and-whose-interests-will-it-serve",
+        "published_date": "2026-10-18",
+        "horizon": "historical_background",
+        "supports": "Details Oct 16, 2026 federal 6-month Tigray caretaker administration including TPF commander Brig. Gen. Gebre-Egziabher Beyene (Wedi Antiru) and Simret officials."
+      },
+      {
+        "title": "CrisisWatch Africa — August 2025",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sites/default/files/crisiswatch/crisiswatch-august-2025-africa.pdf",
+        "published_date": "2025-08-31",
+        "horizon": "historical_background",
+        "supports": "Documents Lt. Gen. Tsadkan's Aug 2025 opposition coalition with Getachew Reda's Simret party, TPLF internal consolidation, and OLA Gida Ayana prison break."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/simret-party.json",
+  "ssr_route": "/actors/simret-party/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.5",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Tigray Democratic Solidarity (`Simret`).",
+    "category": "`political_militia` *(LEGACY v1.3 REGISTER CATEGORY — CRITICAL EDITORIAL FLAG: Primary open-source profile indicates a **non-combatant political party** founded by former Tigray Interim President Getachew Reda in 2025; retains v1.3 index slot strictly for political-alignment context and must NOT be coded as an armed combatant force absent verified armed-wing evidence)* (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`; `Administration Note`: Tigrayan opposition political party aligned against Debretsion's TPLF).",
+    "command_and_control_theater": "- *Verified Facts:* Political party led by Getachew Reda (former TPLF spokesperson and former Tigray Interim Regional Administration President), formed following the 2024–2025 TPLF internal split. Reporting areas span Tigray Region and Addis Ababa. Distinguish party council offices from any federal or caretaker municipal appointments held individually by party members.",
+    "documented_capabilities": "- *Verified Facts:* Political organizing, media engagement, and federal-level diplomatic participation. **No verified independent armed wing.**\n  - *Membership Count:* Reported founding membership numbers (e.g., ~5,600 cited in secondary wikis) are **UNVERIFIED / NEEDS PRIMARY SOURCE** (requires official NEBE filing).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-A2` (political/administrative context only — Mekelle–Addis Ababa corridor).\n  - *Key Chokepoints & Nodes:* Mekelle, Addis Ababa (political offices only).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence as a political party led by Getachew Reda; **RECOMMENDED RECLASSIFICATION** out of armed-actor combatant counts unless independent evidence of an armed wing emerges.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official NEBE registration and audited membership count; (2) primary official verification of any formal caretaker administration roles held in late 2026; (3) confirmation that no armed militia reports to Simret party organs."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Political party led by Getachew Reda (former TPLF spokesperson and former Tigray Interim Regional Administration President), formed following the 2024–2025 TPLF internal split. Reporting areas span Tigray Region and Addis Ababa. Distinguish party council offices from any federal or caretaker municipal appointments held individually by party members.",
+      "Verified Facts: Political organizing, media engagement, and federal-level diplomatic participation. No verified independent armed wing.",
+      "Evidentiary Status: verified_multi_source for existence as a political party led by Getachew Reda; RECOMMENDED RECLASSIFICATION out of armed-actor combatant counts unless independent evidence of an armed wing emerges."
+    ],
+    "claim_text": [
+      "No uncorroborated belligerent claims recorded separately in this edition; verify all operational assertions against >=2 independent origins."
+    ],
+    "unverified_flags": [
+      "Membership Count: Reported founding membership numbers (e.g., ~5,600 cited in secondary wikis) are UNVERIFIED / NEEDS PRIMARY SOURCE (requires official NEBE filing).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official NEBE registration and audited membership count; (2) primary official verification of any formal caretaker administration roles held in late 2026; (3) confirmation that no armed militia reports to Simret party organs."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-A2"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "80a4746676879802af8d4c85e13b8e46924fdd1c00bdbf642f57cc2091888d5c"
+}

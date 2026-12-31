@@ -1,0 +1,239 @@
+{
+  "actor_id": "RSI-ACT-DJI-002",
+  "slug": "djibouti-foreign-bases",
+  "schema_version": "1.3",
+  "canonical_name": "Djibouti Foreign Military Base Cluster (US / China / France / Japan / Italy)",
+  "local_names": {
+    "ar": "القواعد العسكرية الأجنبية في جيبوتي",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces étrangères à Djibouti"
+  },
+  "acronyms": [
+    "Camp Lemonnier",
+    "PLA Support Base",
+    "FFDj",
+    "JSDF",
+    "BMIS"
+  ],
+  "acled_inter_code": 8,
+  "actor_type": "external_coalition",
+  "primary_country_iso": "DJI",
+  "administration_note": "Sovereign host-nation leased installations in Djibouti",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Camp Lemonnier & Chabelley Airfield (USA)",
+      "Doraleh PLA Support Base (CHN)",
+      "BA 188 / FFDj (FRA)",
+      "Ambouli JSDF Base (JPN)",
+      "BMIS Loyada (ITA)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/djibouti-foreign-bases.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "CJTF-HOA (US) / PLAN Base Command (China) / FFDj Command (France)",
+        "role": "Separate National Base Commands",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Five separate sovereign basing agreements with Republic of Djibouti",
+    "parent_administration": "Sovereign host-nation leased installations in Djibouti",
+    "alliances": [
+      {
+        "target_actor_slug": "fad-djibouti",
+        "coalition_name": "Bilateral Status of Forces Agreements",
+        "relation_basis": "Separate bilateral leases with Djibouti for Bab el-Mandeb / Horn projection",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis",
+      "al-shabaab"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "US AFRICOM / CJTF-HOA (Camp Lemonnier & Chabelley UAV hub)",
+      "China PLAN Support Base (1,120-ft carrier-capable pier, upgraded Sep 2026 ISR/comms)",
+      "France FFDj / BA 188 (Mirage 2000-5)",
+      "Japan JSDF anti-piracy P-3C detachment",
+      "Italy BMIS"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Expeditionary tactical vehicles"
+      ],
+      "artillery_rockets": [],
+      "uav_air_assets": [
+        "US MQ-9 Reaper (Chabelley)",
+        "French Mirage 2000-5",
+        "Japanese P-3C Orion"
+      ],
+      "air_defense": [
+        "Base C-RAM / SHORAD"
+      ],
+      "maritime_naval_usv": [
+        "PLAN 1,120-ft warship pier",
+        "Allied destroyer/frigate replenishment"
+      ]
+    },
+    "fighting_doctrine": [
+      "naval_escort_air_defense",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Fixed-wing tactical/airlift/ISR aviation aprons (Ambouli/BA 188, Chabelley), deep-water naval berth capable of accommodating large PLAN amphibious/support vessels at the PLA Support Base pier, rapid-reaction / maritime patrol aircraft (U.S., French, Japanese), and regional logistics/medical hubs. - Personnel Headcounts & Sensitive Capabilities: Exact real-time rotating personnel headcounts across all five bases and classified ISR/electronic-warfare capabilities (including specific operational functions of reported 2026 PLA ISR/comms upgrades) are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bab el-Mandeb Strait",
+      "Port of Doraleh",
+      "Ambouli Airfield complex",
+      "Chabelley Airfield",
+      "Gulf of Tadjoura"
+    ],
+    "revenue_streams": [
+      "Respective national defense budgets (US, PRC, France, Japan, Italy)"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Despite hosting China's largest overseas military base, Africa's military hub holds latest exercise with US, France and 3 other nations",
+        "publisher": "Business Insider Africa",
+        "source_type": "independent_wire",
+        "url": "https://africa.businessinsider.com/local/markets/despite-hosting-chinas-largest-overseas-military-base-africas-military-hub-holds/8ymdpfd",
+        "published_date": "2026-11-08",
+        "horizon": "historical_background",
+        "supports": "Covers Nov 2026 multinational military exercises in Djibouti involving US, France, and regional partners alongside the 5-nation foreign base cluster."
+      },
+      {
+        "title": "Extended Range: China Upgrades Its Military Base in Djibouti",
+        "publisher": "CSIS (Hidden Reach)",
+        "source_type": "technical_telemetry",
+        "url": "https://features.csis.org/hiddenreach/china-djibouti-base-upgrade/",
+        "published_date": "2026-09-17",
+        "horizon": "historical_background",
+        "supports": "Planet satellite imagery analysis of 2026 PLA Support Base upgrades in Djibouti enhancing ISR, communications, and Red Sea/Middle East monitoring."
+      },
+      {
+        "title": "'Our geography is our oil': Why Djibouti hosts many foreign military bases",
+        "publisher": "Al Jazeera",
+        "source_type": "independent_wire",
+        "url": "https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases",
+        "published_date": "2026-04-08",
+        "horizon": "historical_background",
+        "supports": "Profiles Djibouti's strategic basing posture hosting US Camp Lemonnier, China PLA Support Base, France (FFDj / BA 188), Japan JSDF, and Italy BMIS."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Assab Port AOI (S2B_37PHQ_20261230_0_L2A, 48.7% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37PHQ_20261230_0_L2A",
+        "published_date": "2026-12-30",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Assab Port [42.68,12.95,42.82,13.08]: 48.7% cloud cover (moderate cloud limit; 10m optical pass logged)."
+      },
+      {
+        "title": "BBC News Middle East — Djibouti Regional Economic & Corridor Dispatch",
+        "publisher": "BBC News",
+        "source_type": "independent_wire",
+        "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Djibouti corridor posture."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/djibouti-foreign-bases.json",
+  "ssr_route": "/actors/djibouti-foreign-bases/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "4.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Djibouti Foreign Military Base Cluster — **explicitly non-unified index grouping** separately commanded sovereign installations: U.S. (`Camp Lemonnier` / `CJTF-HOA` & `Chabelley Airfield`), China (`PLA Support Base in Djibouti`), France (`FFDj` / `Base Aérienne 188`), Japan (`JSDF` Base at Ambouli), and Italy (`BMIS` — *Base Militare Italiana di Supporto*, Loyada).",
+    "category": "`external_coalition` *(analytical index container only — host-nation basing agreements do NOT create a unified command, alliance, or shared rules of engagement)* (Sovereign ISO-3: `DJI`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Each installation reports strictly to its own national chain of command under separate bilateral Status of Forces / basing agreements with the Republic of Djibouti:\n    - **United States:** Camp Lemonnier (U.S. Navy installation hosting Combined Joint Task Force – Horn of Africa / `CJTF-HOA`, under `USAFRICOM`) and Chabelley Airfield (RPA/UAV & aviation operations).\n    - **People's Republic of China:** PLA Support Base in Djibouti (adjacent to Doraleh Multipurpose Port; China's first overseas military base, operational since 2017; subject to CSIS satellite-imagery documented infrastructure/pier/ISR upgrades).\n    - **France:** *Forces Françaises stationnées à Djibouti* (`FFDj`), including Base Aérienne 188, operating under the bilateral France–Djibouti defense cooperation treaty.\n    - **Japan:** Japan Self-Defense Forces (`JSDF`) Djibouti Facility adjacent to Ambouli Airport (anti-piracy maritime patrol and NEO support).\n    - **Italy:** *Base Militare Italiana di Supporto* (`BMIS`, Loyada — supporting EUNAVFOR and bilateral Horn training missions).\n  - *Strict Separation Rule:* Never attribute actions, airstrikes, or ISR missions of one resident nation to another or to the host government of Djibouti without direct primary confirmation.",
+    "documented_capabilities": "- *Verified Facts:* Fixed-wing tactical/airlift/ISR aviation aprons (Ambouli/BA 188, Chabelley), deep-water naval berth capable of accommodating large PLAN amphibious/support vessels at the PLA Support Base pier, rapid-reaction / maritime patrol aircraft (U.S., French, Japanese), and regional logistics/medical hubs.\n  - *Personnel Headcounts & Sensitive Capabilities:* Exact real-time rotating personnel headcounts across all five bases and classified ISR/electronic-warfare capabilities (including specific operational functions of reported 2026 PLA ISR/comms upgrades) are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ` (Bab el-Mandeb chokepoint), `RSI-COR-ECON-DJI`, `RSI-COR-ECON-SUBSEA`.\n  - *Key Chokepoints & Nodes:* Bab el-Mandeb Strait, Port of Doraleh, Ambouli Airfield complex, Chabelley Airfield, Gulf of Tadjoura.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence, national chains of command, and physical basing locations of all five foreign installations; `technical_telemetry` (CSIS commercial imagery) for structural upgrades at the PLA base, while operational intent remains analytical assessment rather than confirmed fact.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Current exact deployed personnel numbers per country as of Dec 2026; (2) treaty lease terms/restrictions on kinetic launch authorities from Djiboutian soil for Red Sea/Yemen contingencies; (3) status of unverified reports regarding prospective additional foreign basing requests."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Each installation reports strictly to its own national chain of command under separate bilateral Status of Forces / basing agreements with the Republic of Djibouti:",
+      "Verified Facts: Fixed-wing tactical/airlift/ISR aviation aprons (Ambouli/BA 188, Chabelley), deep-water naval berth capable of accommodating large PLAN amphibious/support vessels at the PLA Support Base pier, rapid-reaction / maritime patrol aircraft (U.S., French, Japanese), and regional logistics/medical hubs.",
+      "Evidentiary Status: verified_multi_source for existence, national chains of command, and physical basing locations of all five foreign installations; technical_telemetry (CSIS commercial imagery) for structural upgrades at the PLA base, while operational intent remains analytical assessment rather than confirmed fact."
+    ],
+    "claim_text": [
+      "No uncorroborated belligerent claims recorded separately in this edition; verify all operational assertions against >=2 independent origins."
+    ],
+    "unverified_flags": [
+      "Personnel Headcounts & Sensitive Capabilities: Exact real-time rotating personnel headcounts across all five bases and classified ISR/electronic-warfare capabilities (including specific operational functions of reported 2026 PLA ISR/comms upgrades) are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Current exact deployed personnel numbers per country as of Dec 2026; (2) treaty lease terms/restrictions on kinetic launch authorities from Djiboutian soil for Red Sea/Yemen contingencies; (3) status of unverified reports regarding prospective additional foreign basing requests."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-BAM"
+    ]
+  },
+  "content_sha256": "1a9c19e3469ab72f32806f062b9f79e22cfb8203939ea6c4df1a57cd14334607"
+}

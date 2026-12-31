@@ -1,0 +1,211 @@
+{
+  "actor_id": "RSI-ACT-ETH-015",
+  "slug": "bplm",
+  "schema_version": "1.3",
+  "canonical_name": "Benishangul People's Liberation Movement",
+  "local_names": {
+    "ar": null,
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "BPLM"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "ETH",
+  "administration_note": null,
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Benishangul-Gumuz Region (Metekel, Kamashi, Assosa / GERD periphery)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/bplm.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "BPLM Command",
+        "role": "Insurgent Leadership",
+        "status": "claimed"
+      }
+    ],
+    "political_wing": "BPLM",
+    "parent_administration": null,
+    "alliances": [
+      {
+        "target_actor_slug": "epfas",
+        "coalition_name": "Ethiopian Peoples' Forces Alliance for Survival (EPFAS)",
+        "relation_basis": "Signatory to Sep 20, 2026 Alliance for Survival alongside TDF, AFNM, OLA, ONLF, ARDUF",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Small cross-border guerrilla cells"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "Small arms",
+        "RPGs"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Small-scale rural guerrilla and cross-border woodland insurgent tactics using small arms. - Force Strength & Casualty Claims: Active combatant strength is UNVERIFIED / NEEDS PRIMARY SOURCE (all unverified legacy secondary fatality statistics from earlier drafts are strictly excluded)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-NILE-BLUE"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Assosa",
+      "Metekel",
+      "Kamashi",
+      "Kurmuk border crossing (Sudan–Ethiopia frontier)",
+      "perimeter approaches toward the Grand Ethiopian Renaissance Dam (GERD — heavily garrisoned by ENDF; no verified BPLM capacity to seize GERD)"
+    ],
+    "revenue_streams": [
+      "Artisanal gold trade & local levies"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Reexamining Ethiopia's Ethnic Federal Model to Advance Peace",
+        "publisher": "Africa Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://africacenter.org/spotlight/reexamining-ethiopias-ethnic-federal-model/",
+        "published_date": "2026-11-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes 2023–2026 regional militia fatalities (Amhara 4,497; Benishangul-Gumuz 125; Afar 29), TPF alignment with ENDF, and ARDUF/BPLM entry into the 2026 Alliance for Survival."
+      },
+      {
+        "title": "Seven Ethiopian armed groups announce anti-government alliance (Reuters syndication)",
+        "publisher": "Reuters (via Genocide Watch)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/seven-ethiopian-armed-groups-announce-anti-government-alliance",
+        "published_date": "2026-09-29",
+        "horizon": "historical_background",
+        "supports": "Documents Sep 20, 2026 launch of the 7-group Ethiopian Peoples' Forces Alliance for Survival (EPFAS) read by Fano leader Zemene Kassie on Tigrai TV."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/bplm.json",
+  "ssr_route": "/actors/bplm/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.15",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Benishangul People's Liberation Movement (`BPLM`). *(Note: tracked alongside the separate **Gumuz People's Democratic Movement [`GPDM`]** — constellation ID `eth-gumuz` — which is also cited among the seven members of the September 2026 opposition coalition; keep `BPLM` and `GPDM` strictly distinct.)*",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Localized ethno-nationalist insurgent movement operating in Ethiopia's western Benishangul-Gumuz Region (Assosa, Kamashi, Metekel zones bordering Sudan's Blue Nile State). Documented by Africa Center for Strategic Studies (Nov 2026) and wire reporting as one of the seven signatories to the September 2026 anti-government alliance (`EPFAS`). Resolve spelling variants and faction signatures against original correspondence dates.",
+    "documented_capabilities": "- *Verified Facts:* Small-scale rural guerrilla and cross-border woodland insurgent tactics using small arms.\n  - *Force Strength & Casualty Claims:* Active combatant strength is **UNVERIFIED / NEEDS PRIMARY SOURCE** *(all unverified legacy secondary fatality statistics from earlier drafts are strictly excluded)*.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-NILE-BLUE` (Ethiopia–Sudan Blue Nile border interface).\n  - *Key Chokepoints & Nodes:* Assosa, Metekel, Kamashi, Kurmuk border crossing (Sudan–Ethiopia frontier), perimeter approaches toward the Grand Ethiopian Renaissance Dam (`GERD` — heavily garrisoned by ENDF; no verified BPLM capacity to seize GERD).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for existence in Benishangul-Gumuz and inclusion in the September 2026 `EPFAS` coalition roster; `single_source_unverified` for named operational commanders, active fighter strength, and alleged cross-border interactions with Sudanese belligerents (SAF/RSF/SPLM-N) near Kurmuk.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active leadership roster and manpower for both `BPLM` and `GPDM`; (2) independent corroboration of any cross-border arms or sanctuary links with Sudan's Blue Nile conflict."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Localized ethno-nationalist insurgent movement operating in Ethiopia's western Benishangul-Gumuz Region (Assosa, Kamashi, Metekel zones bordering Sudan's Blue Nile State). Documented by Africa Center for Strategic Studies (Nov 2026) and wire reporting as one of the seven signatories to the September 2026 anti-government alliance (EPFAS). Resolve spelling variants and faction signatures against original correspondence dates.",
+      "Verified Facts: Small-scale rural guerrilla and cross-border woodland insurgent tactics using small arms.",
+      "Evidentiary Status: verified_multi_source for existence in Benishangul-Gumuz and inclusion in the September 2026 EPFAS coalition roster; single_source_unverified for named operational commanders, active fighter strength, and alleged cross-border interactions with Sudanese belligerents (SAF/RSF/SPLM-N) near Kurmuk."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for named operational commanders, active fighter strength, and alleged cross-border interactions with Sudanese belligerents (SAF/RSF/SPLM-N) near Kurmuk."
+    ],
+    "unverified_flags": [
+      "Force Strength & Casualty Claims: Active combatant strength is UNVERIFIED / NEEDS PRIMARY SOURCE (all unverified legacy secondary fatality statistics from earlier drafts are strictly excluded).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active leadership roster and manpower for both BPLM and GPDM; (2) independent corroboration of any cross-border arms or sanctuary links with Sudan's Blue Nile conflict."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-NILE-BLUE"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "f2f0c9112ea6e09219c77da6c5682d1f30437b34f69fa6ac779dd43757e71132"
+}

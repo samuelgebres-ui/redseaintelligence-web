@@ -1,0 +1,283 @@
+{
+  "actor_id": "RSI-ACT-COD-001",
+  "slug": "fardc",
+  "schema_version": "1.3",
+  "canonical_name": "Armed Forces of the Democratic Republic of the Congo (FARDC)",
+  "local_names": {
+    "ar": "القوات المسلحة لجمهورية الكونغو الديمقراطية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": "Forces armées de la République démocratique du Congo"
+  },
+  "acronyms": [
+    "FARDC"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "COD",
+  "administration_note": "Democratic Republic of the Congo, Kinshasa",
+  "geo_tier": "adjacent_conflict_belt",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "North Kivu (Lubero, Beni, Walikale)",
+      "South Kivu (Uvira/RN5, Walungu, Kabare)",
+      "Ituri (Bunia, Djugu)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/fardc.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "President Félix Tshisekedi",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Government of the Democratic Republic of the Congo",
+    "parent_administration": "Democratic Republic of the Congo, Kinshasa",
+    "alliances": [
+      {
+        "target_actor_slug": "wazalendo",
+        "coalition_name": "Pro-Government Coalition",
+        "relation_basis": "Co-deployed across North & South Kivu against FRN/M23",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "fdnb-burundi",
+        "coalition_name": "DRC–Burundi Bilateral Pact",
+        "relation_basis": "Joint defense of South Kivu / Uvira",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "updf",
+        "coalition_name": "Operation Shujaa (vs. ADF)",
+        "relation_basis": "Joint counter-ADF operations in Beni/Ituri (strained Nov 2026 over Uganda–FRN rift)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "m23-afc-frn",
+      "rdf-rwanda",
+      "adf",
+      "codeco"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "3rd Defense Zone (Eastern DRC)",
+      "Republican Guard",
+      "Congolese Air Force (Su-25, CH-4 UCAVs, Mi-24)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-55/T-72",
+        "BMP-1",
+        "Panhard/CS/VP14 APCs"
+      ],
+      "artillery_rockets": [
+        "BM-21/RM-70 MLRS",
+        "122mm/152mm howitzers"
+      ],
+      "uav_air_assets": [
+        "Su-25",
+        "CH-4 armed UCAVs",
+        "Mi-24"
+      ],
+      "air_defense": [
+        "Legacy MANPADS"
+      ],
+      "maritime_naval_usv": [
+        "Lake Kivu / Lake Tanganyika patrol craft"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Large infantry-heavy national army (suffered severe command cohesion, logistics, and attrition challenges in 2025 Kivu defeats), armored vehicles, artillery/MLRS, ground-attack aircraft (Su-25), transport/attack helicopters, and armed UCAVs (CH-4) operating from rear airfields (Kisangani, Kavumu prior to fall, Kindu). - Force Strength: Audited combat-effective manpower vs. nominal payroll (historically distorted by ghost soldiers and wartime losses) is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Kisangani (rear air/logistics hub)",
+      "Beni & Lubero (North Kivu)",
+      "Uvira / RN5 highway (South Kivu)",
+      "Bunia (Ituri)",
+      "Kasindi border crossing (Uganda)"
+    ],
+    "revenue_streams": [
+      "DRC national defense budget",
+      "Mining & customs revenues"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "DR Congo: UN Commission calls for urgent action to protect civilians amid renewed violence",
+        "publisher": "UN News",
+        "source_type": "primary_official",
+        "url": "https://news.un.org/en/story/2026/12/1168945",
+        "published_date": "2026-12-07",
+        "horizon": "historical_background",
+        "supports": "UN Independent Commission of Inquiry warning on Dec 2026 escalation between FARDC and M23 (associated with FRN) in South Kivu and Rutshuru, North Kivu."
+      },
+      {
+        "title": "DR Congo: Islamist Armed Group's Wave of Killings",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/02/dr-congo-islamist-armed-groups-wave-of-killings",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents ADF wave of mass killings (66 civilians incl. 3 health workers killed, 3 health facilities burned) obstructing Ebola response across Ituri, North Kivu, South Kivu & Haut-Uele."
+      },
+      {
+        "title": "Congo War Security Review, December 2, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/december-2-2026",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents FRN (M23/AFC) gains on Ruzizi Plain & Lake Edward (Taliha, Kanjanja), Joseph Kabila's Nov 24 Goma parallel-admin decrees, FRN shootdown of Ugandan-linked aircraft, Wazalendo recapture of Nindja, and FDLR/Nyatura clashes in Rutshuru."
+      },
+      {
+        "title": "Militia kill at least 69 in DR Congo (Ituri / Djugu)",
+        "publisher": "New Vision (citing AFP)",
+        "source_type": "independent_wire",
+        "url": "https://www.newvision.co.ug/category/world/militia-kill-at-least-69-in-dr-congo-NV_233370_112026",
+        "published_date": "2026-11-21",
+        "horizon": "historical_background",
+        "supports": "Documents Lendu/Hema communal & mining militia violence (CODECO) in Djugu territory, Ituri province killing at least 69 civilians."
+      },
+      {
+        "title": "Congo War Security Review, November 18, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/congo-war-security-review/november-18-2026",
+        "published_date": "2026-11-18",
+        "horizon": "historical_background",
+        "supports": "Logs FARDC/Wazalendo clashes with FRN on Masisi–Walikale (RP1030/RP529) & Bukavu–Kabare axes, UN/UK sanctions extension to FRN, and DRC–Rwanda OIF deadlock."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Goma / North Kivu AOI (S2A_35MQU_20261229_0_L2A, 65.1% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_35MQU_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Goma / North Kivu [29.18,-1.72,29.30,-1.60]: 65.1% cloud cover — optical verification cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (COD · 19 anomalies, peak 752.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-20",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-20, peak 752.7 MW near -1.403N, 29.212E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "République démocratique du Congo : Présence opérationnelle des acteurs humanitaires",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/democratic-republic-congo/republique-democratique-du-congo-presence-operationnelle-des-acteurs-de-la-reponse-humanitaire-dans-les-zones-affectees-par-la-mve-au-31-aout-2026",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN OCHA Archive B operational presence baseline in eastern DRC."
+      },
+      {
+        "title": "IMF Approves $755 Million in Funding for DR Congo",
+        "publisher": "The Citizen (Tanzania)",
+        "source_type": "independent_wire",
+        "url": "https://www.thecitizen.co.tz/tanzania/news/africa/imf-approves-755-million-in-funding-for-dr-congo-amid-ebola-outbreak-11255372",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of DRC macro-security context."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/fardc.json",
+  "ssr_route": "/actors/fardc/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_WAVE6_ADJACENT_BELT_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "17.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "adjacent_conflict_belt",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Armed Forces of the Democratic Republic of the Congo (*Forces Armées de la République Démocratique du Congo* / `FARDC`).",
+    "category": "`state_military` (Sovereign ISO-3: `COD`; Band: `adjacent_conflict_belt`; `Administration Note`: Democratic Republic of the Congo, Kinshasa).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Félix Tshisekedi. Following the January–February 2025 loss of **Goma** (North Kivu) and **Bukavu** (South Kivu) to `M23`/`AFC`, `FARDC` operates across contested eastern fronts in North Kivu (Lubero, Beni, Walikale), South Kivu (Uvira/RN5, Fizi, Minembwe approaches), and Ituri Province. Coordinates operationally with: (1) `UPDF` (`RSI-ACT-UGA-001`) under *Operation Shujaa* against `ADF` in North Kivu/Ituri; (2) `FDNB` (`RSI-ACT-BDI-001`) in South Kivu; and (3) `Wazalendo` (`RSI-ACT-COD-003`) pro-government militias.\n  - *Coalition & Proxy Allegations (Claim vs. Fact):* Verified Facts: `FARDC` operates alongside `Wazalendo` and `FDNB` and employs combat aircraft/armed UAVs (e.g., CH-4 / Sukhoi assets documented in eastern DRC). Contested Claims: UN Group of Experts reports and Kigali allege localized battlefield collaboration between certain `FARDC` commanders and `FDLR` (`RSI-ACT-COD-004`), which Kinshasa officially prohibits and denies as state policy; specific unit-level collusion requires per-incident primary documentation.",
+    "documented_capabilities": "- *Verified Facts:* Large infantry-heavy national army (suffered severe command cohesion, logistics, and attrition challenges in 2025 Kivu defeats), armored vehicles, artillery/MLRS, ground-attack aircraft (Su-25), transport/attack helicopters, and armed UCAVs (CH-4) operating from rear airfields (Kisangani, Kavumu prior to fall, Kindu).\n  - *Force Strength:* Audited combat-effective manpower vs. nominal payroll (historically distorted by ghost soldiers and wartime losses) is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-GREAT-LAKES`, `RSI-COR-ECON-NORTHERN` (Eastern DRC – Uganda – Kenya Northern Corridor trade links).\n  - *Key Chokepoints & Nodes:* Kisangani (rear air/logistics hub), Beni & Lubero (North Kivu), Uvira / RN5 highway (South Kivu), Bunia (Ituri), Kasindi border crossing (Uganda).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for President Tshisekedi supreme command, Jan–Feb 2025 loss of Goma and Bukavu, active *Operation Shujaa* with `UPDF`, and reliance on `Wazalendo`/`FDNB` (UN, ISS Africa, Africa Center, Critical Threats); `single_source_unverified` for exact post-2025 combat-effective strength and status of remaining foreign private military contractors or SADC (`SAMIDRC`) transition units.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited active combat strength in North Kivu, South Kivu, and Ituri; (2) exact serviceable fleet counts of `FARDC` Su-25s and armed UCAVs; (3) exact operational status of `SAMIDRC` drawdown/residual posture as of Dec 31, 2026."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Félix Tshisekedi. Following the January–February 2025 loss of Goma (North Kivu) and Bukavu (South Kivu) to M23/AFC, FARDC operates across contested eastern fronts in North Kivu (Lubero, Beni, Walikale), South Kivu (Uvira/RN5, Fizi, Minembwe approaches), and Ituri Province. Coordinates operationally with: (1) UPDF (RSI-ACT-UGA-001) under Operation Shujaa against ADF in North Kivu/Ituri; (2) FDNB (RSI-ACT-BDI-001) in South Kivu; and (3) Wazalendo (RSI-ACT-COD-003) pro-government militias.",
+      "Verified Facts: Large infantry-heavy national army (suffered severe command cohesion, logistics, and attrition challenges in 2025 Kivu defeats), armored vehicles, artillery/MLRS, ground-attack aircraft (Su-25), transport/attack helicopters, and armed UCAVs (CH-4) operating from rear airfields (Kisangani, Kavumu prior to fall, Kindu).",
+      "Evidentiary Status: verified_multi_source for President Tshisekedi supreme command, Jan–Feb 2025 loss of Goma and Bukavu, active Operation Shujaa with UPDF, and reliance on Wazalendo/FDNB (UN, ISS Africa, Africa Center, Critical Threats); single_source_unverified for exact post-2025 combat-effective strength and status of remaining foreign private military contractors or SADC (SAMIDRC) transition units."
+    ],
+    "claim_text": [
+      "Coalition & Proxy Allegations (Claim vs. Fact): Verified Facts: FARDC operates alongside Wazalendo and FDNB and employs combat aircraft/armed UAVs (e.g., CH-4 / Sukhoi assets documented in eastern DRC). Contested Claims: UN Group of Experts reports and Kigali allege localized battlefield collaboration between certain FARDC commanders and FDLR (RSI-ACT-COD-004), which Kinshasa officially prohibits and denies as state policy; specific unit-level collusion requires per-incident primary documentation.",
+      "Evidentiary Claim Boundary: single_source_unverified for exact post-2025 combat-effective strength and status of remaining foreign private military contractors or SADC (SAMIDRC) transition units."
+    ],
+    "unverified_flags": [
+      "Force Strength: Audited combat-effective manpower vs. nominal payroll (historically distorted by ghost soldiers and wartime losses) is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited active combat strength in North Kivu, South Kivu, and Ituri; (2) exact serviceable fleet counts of FARDC Su-25s and armed UCAVs; (3) exact operational status of SAMIDRC drawdown/residual posture as of Dec 31, 2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 5,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-GREAT-LAKES",
+      "RSI-COR-ECON-NORTHERN"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "3e96634b86b2583ae7a354d669b79bf364a9257d0a4ab08887f5e00de77dc02d"
+}

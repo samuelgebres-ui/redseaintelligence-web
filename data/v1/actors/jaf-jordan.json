@@ -1,0 +1,210 @@
+{
+  "actor_id": "RSI-ACT-JOR-001",
+  "slug": "jaf-jordan",
+  "schema_version": "1.3",
+  "canonical_name": "Jordanian Armed Forces — Arab Army",
+  "local_names": {
+    "ar": "القوات المسلحة الأردنية – الجيش العربي",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "JAF",
+    "RJLF",
+    "RJAF",
+    "RJN"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "JOR",
+  "administration_note": "Hashemite Kingdom of Jordan (Amman; Royal Jordanian Navy HQ at Aqaba)",
+  "geo_tier": "extended_corridor",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Port of Aqaba (Jordan's sole maritime outlet, ~26 km shoreline)",
+      "Gulf of Aqaba",
+      "Strait of Tiran (maritime egress into main Red Sea basin bordered by Egypt and Saudi Arabia)",
+      "Aqaba–Saudi Arabia (Durra) and Aqaba–Egypt (Nuweiba ferry/cable) maritime/land links",
+      "King Hussein International Airport (Aqaba)"
+    ],
+    "aoo_geojson_ref": null,
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "King Abdullah II bin Al-Hussein",
+        "role": "Supreme Commander",
+        "status": "confirmed"
+      },
+      {
+        "name": "Maj. Gen. Majdi Al-Harasais",
+        "role": "Chairman of the Joint Chiefs of Staff (effective Sep 2, 2026)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Hashemite Kingdom of Jordan",
+    "parent_administration": "Hashemite Kingdom of Jordan (Amman; Royal Jordanian Navy HQ at Aqaba)",
+    "alliances": [
+      {
+        "target_actor_slug": "cmf-bahrain",
+        "coalition_name": "Combined Maritime Forces Participation",
+        "relation_basis": "Royal Jordanian Navy participates in multinational maritime frameworks including CMF",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [],
+    "external_backers": [
+      {
+        "backer_name": "United States / NATO Bilateral Defense Cooperation",
+        "support_type": "Defense training, F-16 & air-defense interoperability",
+        "evidence_basis": "Official bilateral defense partnership and public exercises",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Jordanian Armed Forces — Arab Army (JAF / Al-Quwwat al-Musallaha al-Urduniyya — Al-Jaysh al-Arabi); branches: Royal Jordanian Land Forces (RJLF), Royal Jordanian Air Force (RJAF), Royal Jordanian Naval Force / Navy (RJN — headquartered at Aqaba), and Integrated Air Defense Command."
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "naval_escort_air_defense"
+    ],
+    "doctrine_summary": "- Verified Facts: High-readiness professional conventional armed forces with extensive U.S./NATO interoperability: RJAF combat aviation (upgraded F-16 fleets, transport/rotary aviation), integrated air-defense batteries (including modernized/Modified HAWK and short/medium-range counter-UAS air-defense assets inspected publicly by JAF leadership), RJLF armored/mechanized and special-operations formations, and RJN coastal patrol craft and naval special-forces/port-security detachments based at Aqaba. - Force Strength & Classified Interception Totals: Exact current active personnel strength, exact operational counts of upgraded air-defense interceptors, and detailed engagement telemetry for classified regional missile/drone intercepts are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port of Aqaba (Jordan's sole maritime outlet, ~26 km shoreline)",
+      "Gulf of Aqaba",
+      "Strait of Tiran (maritime egress into main Red Sea basin bordered by Egypt and Saudi Arabia)",
+      "Aqaba–Saudi Arabia (Durra) and Aqaba–Egypt (Nuweiba ferry/cable) maritime/land links",
+      "King Hussein International Airport (Aqaba)"
+    ],
+    "revenue_streams": [
+      "UNVERIFIED / NEEDS PRIMARY SOURCE"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Royal Hashemite Court Official Portal — Royal Decrees",
+        "publisher": "Royal Hashemite Court (Jordan)",
+        "source_type": "primary_official",
+        "url": "https://kingabdullah.jo/",
+        "published_date": "2026-09-02",
+        "horizon": "historical_background",
+        "supports": "Official primary source for constitutional supreme command and Sep 2, 2026 JAF leadership transition."
+      },
+      {
+        "title": "Jordanian Armed Forces — Arab Army Official Portal (Royal Decree appointing Maj. Gen. Majdi Al-Harasis, Sep 2, 2026)",
+        "publisher": "Jordanian Armed Forces (JAF)",
+        "source_type": "primary_official",
+        "url": "https://www.jaf.mil.jo/",
+        "published_date": "2026-09-02",
+        "horizon": "historical_background",
+        "supports": "Confirms Royal Decree promoting and appointing Maj. Gen. Majdi Al-Harasis as Chairman of the Joint Chiefs of Staff succeeding retired Lt. Gen. Yousef Huneiti."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Jordan Executes Nine Convicts in Largest Mass Execution Since 2017",
+        "publisher": "Middle East Eye",
+        "source_type": "independent_wire",
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/jordan-hangs-nine-terror-convicts-largest-mass-execution-2017",
+        "published_date": "2026-12-20",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B internal-security dispatch for Jordan (Tier 3 cross-check)."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/jaf-jordan.json",
+  "ssr_route": "/actors/jaf-jordan/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "12.1",
+    "id_assignment_status": "provisional_tier3_crosscheck",
+    "scope_band": "extended_corridor",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": true,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": false,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Jordanian Armed Forces — Arab Army (`JAF` / *Al-Quwwat al-Musallaha al-Urduniyya — Al-Jaysh al-Arabi*); branches: Royal Jordanian Land Forces (`RJLF`), Royal Jordanian Air Force (`RJAF`), **Royal Jordanian Naval Force / Navy (`RJN` — headquartered at Aqaba)**, and Integrated Air Defense Command.",
+    "category": "`state_military` (Sovereign ISO-3: `JOR`; **Canonical Band: `extended_corridor` [Tier 3]** — **EXCLUDED from `red_sea_theater_7` and `eritrean_region_11`**).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Supreme Commander is King Abdullah II bin Al-Hussein. Chairman of the Joint Chiefs of Staff is **Major General Majdi Al-Harasais** (also spelled *Al-Harasis*), appointed by Royal Decree of King Abdullah II effective **September 2, 2026**, succeeding retired Lieutenant General Yousef Huneiti (who served from July 2019 until September 2026; verified via Royal Hashemite Court `kingabdullah.jo` primary announcement and wire reporting). Naval operations are conducted by the Royal Jordanian Navy based at **Aqaba**, safeguarding Jordan's ~26 km Gulf of Aqaba coastline and Port of Aqaba approaches while participating in multinational maritime frameworks including the Combined Maritime Forces (`CMF`). Integrated air-defense units and the `RJAF` defend sovereign Jordanian airspace across the Levant–Gulf of Aqaba air corridor against unauthorized UAV and missile transits (including spillovers from regional escalations affecting Red Sea/Levant airspace in 2024–2026).\n  - *Cross-Check Transmission Vector Rule (per `wave8-peripheral-macro-rules.json`):* `JAF` events are logged into RSI's extended-corridor feed **ONLY** when meeting a Direct Transmission Vector affecting Tier 1 / Tier 2 (e.g., Gulf of Aqaba / Strait of Tiran shipping disruptions, Aqaba port/cable/energy bypass traffic linked to Suez–Red Sea crises, or Red Sea-originating long-range UAV/missile trajectories transiting Aqaba airspace).",
+    "documented_capabilities": "- *Verified Facts:* High-readiness professional conventional armed forces with extensive U.S./NATO interoperability: `RJAF` combat aviation (upgraded F-16 fleets, transport/rotary aviation), integrated air-defense batteries (including modernized/Modified HAWK and short/medium-range counter-UAS air-defense assets inspected publicly by JAF leadership), `RJLF` armored/mechanized and special-operations formations, and `RJN` coastal patrol craft and naval special-forces/port-security detachments based at Aqaba.\n  - *Force Strength & Classified Interception Totals:* Exact current active personnel strength, exact operational counts of upgraded air-defense interceptors, and detailed engagement telemetry for classified regional missile/drone intercepts are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors (Interface Only — Tier 3 Link):* `RSI-COR-MAR-SUEZ` (northern Gulf of Aqaba spur connecting via the Strait of Tiran into the northern Red Sea trunk), `RSI-COR-ECON-SUBSEA` (Aqaba subsea fiber-optic cable landing connecting into the Red Sea corridor).\n  - *Key Chokepoints & Nodes:* Port of Aqaba (Jordan's sole maritime outlet, ~26 km shoreline), Gulf of Aqaba, Strait of Tiran (maritime egress into main Red Sea basin bordered by Egypt and Saudi Arabia), Aqaba–Saudi Arabia (Durra) and Aqaba–Egypt (Nuweiba ferry/cable) maritime/land links, King Hussein International Airport (Aqaba).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` (primary official `kingabdullah.jo`) for King Abdullah II supreme command, **September 2, 2026** appointment of **Maj. Gen. Majdi Al-Harasais** succeeding Lt. Gen. Yousef Huneiti, Aqaba naval headquarters, and CMF participation; `single_source_unverified` for specific 2026 air-defense interception tallies and exact Gulf of Aqaba maritime-security rules of engagement during Red Sea escalations.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Audited 2026 active manpower across `RJLF`, `RJAF`, and `RJN`; (2) exact operational inventory of newly modernized counter-UAS/air-defense systems deployed along the southern/Aqaba sector; (3) primary confirmation of any specific Aqaba-to-Red-Sea maritime convoy escorts or `CTF 153` rotational assignments in late 2026.\n  - *Cross-Check Compliance Confirmation:* Confirmed **NOT counted** in `red_sea_theater_7` (7 states) or `eritrean_region_11` (11 states) event, actor, or casualty rollups."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Supreme Commander is King Abdullah II bin Al-Hussein. Chairman of the Joint Chiefs of Staff is Major General Majdi Al-Harasais (also spelled Al-Harasis), appointed by Royal Decree of King Abdullah II effective September 2, 2026, succeeding retired Lieutenant General Yousef Huneiti (who served from July 2019 until September 2026; verified via Royal Hashemite Court kingabdullah.jo primary announcement and wire reporting). Naval operations are conducted by the Royal Jordanian Navy based at Aqaba, safeguarding Jordan's ~26 km Gulf of Aqaba coastline and Port of Aqaba approaches while participating in multinational maritime frameworks including the Combined Maritime Forces (CMF). Integrated air-defense units and the RJAF defend sovereign Jordanian airspace across the Levant–Gulf of Aqaba air corridor against unauthorized UAV and missile transits (including spillovers from regional escalations affecting Red Sea/Levant airspace in 2024–2026).",
+      "Verified Facts: High-readiness professional conventional armed forces with extensive U.S./NATO interoperability: RJAF combat aviation (upgraded F-16 fleets, transport/rotary aviation), integrated air-defense batteries (including modernized/Modified HAWK and short/medium-range counter-UAS air-defense assets inspected publicly by JAF leadership), RJLF armored/mechanized and special-operations formations, and RJN coastal patrol craft and naval special-forces/port-security detachments based at Aqaba.",
+      "Evidentiary Status: verified_multi_source (primary official kingabdullah.jo) for King Abdullah II supreme command, September 2, 2026 appointment of Maj. Gen. Majdi Al-Harasais succeeding Lt. Gen. Yousef Huneiti, Aqaba naval headquarters, and CMF participation; single_source_unverified for specific 2026 air-defense interception tallies and exact Gulf of Aqaba maritime-security rules of engagement during Red Sea escalations."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for specific 2026 air-defense interception tallies and exact Gulf of Aqaba maritime-security rules of engagement during Red Sea escalations."
+    ],
+    "unverified_flags": [
+      "Force Strength & Classified Interception Totals: Exact current active personnel strength, exact operational counts of upgraded air-defense interceptors, and detailed engagement telemetry for classified regional missile/drone intercepts are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Audited 2026 active manpower across RJLF, RJAF, and RJN; (2) exact operational inventory of newly modernized counter-UAS/air-defense systems deployed along the southern/Aqaba sector; (3) primary confirmation of any specific Aqaba-to-Red-Sea maritime convoy escorts or CTF 153 rotational assignments in late 2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 1,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "38688fc5226bc505e162d2114343016bbbb43324c74566fd5097a2d85a54321c"
+}

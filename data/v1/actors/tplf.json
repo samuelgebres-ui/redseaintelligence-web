@@ -1,0 +1,268 @@
+{
+  "actor_id": "RSI-ACT-ETH-003",
+  "slug": "tplf",
+  "schema_version": "1.3",
+  "canonical_name": "Tigray People's Liberation Front",
+  "local_names": {
+    "ar": "جبهة تحرير شعب تيغراي",
+    "am": "ህዝባዊ ወያነ ሓርነት ትግራይ",
+    "ti": "ህዝባዊ ወያነ ሓርነት ትግራይ",
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "TPLF"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "political_militia",
+  "primary_country_iso": "ETH",
+  "administration_note": "Hardline/Debretsion-aligned TPLF faction contesting federal authority in Tigray",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Tigray Region"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/tplf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Debretsion Gebremichael",
+        "role": "Chairman & Rival Regional President (claimed)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "TPLF (Debretsion faction)",
+    "parent_administration": "Hardline/Debretsion-aligned TPLF faction contesting federal authority in Tigray",
+    "alliances": [
+      {
+        "target_actor_slug": "tdf",
+        "coalition_name": "TPLF/TDF Command",
+        "relation_basis": "Political leadership of TDF",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "endf",
+      "tpf",
+      "simret-party"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Executive Committee",
+      "Regional/Woreda mobilization committees",
+      "Tigrai TV media apparatus"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "hybrid_proxy_operations",
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Political-administrative mobilization network, woreda-level organizational cells, regional broadcast communications, and coalition diplomacy (co-architect of September 2026 anti-federal coalition). Does not field heavy weaponry independently of TDF (RSI-ACT-ETH-002). - Active Membership & Financial Base: Current audited party membership and diaspora fundraising figures are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Tigray highland administrative centers (Mekelle, Adigrat, Axum, Shire — present administrative control contested/fluid)"
+    ],
+    "revenue_streams": [
+      "Internal taxation",
+      "Diaspora contributions"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia: Unlawful Shelling Kills Civilians in Southern Tigray",
+        "publisher": "Human Rights Watch",
+        "source_type": "independent_wire",
+        "url": "https://www.hrw.org/news/2026/12/11/ethiopia-unlawful-shelling-kills-civilians-in-southern-tigray",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents civilian casualties from ENDF/TPLF shelling in southern Tigray and confirms federal alliance with Tigray Peace Forces (TPF) formed in 2025."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 8, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-8-2026",
+        "published_date": "2026-12-08",
+        "horizon": "historical_background",
+        "supports": "Documents TPLF/TDF attacks near Rama, re-entry into North Western Tigray, interior ambushes, and reported RSF buildup in northern Amhara."
+      },
+      {
+        "title": "Ethiopia War Security Review, December 1, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/december-1-2026",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Tracks ENDF push against TPLF/TDF mountain strongholds near Zalambessa and AFNM claim of drone strike on Bahir Dar airport."
+      },
+      {
+        "title": "CrisisWatch Conflict Risk Alert — November 2026",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sv/crisiswatch",
+        "published_date": "2026-11-30",
+        "horizon": "historical_background",
+        "supports": "Flags Nov 2026 intensification of ENDF–TPLF fighting near Badme and the Ethiopia–Eritrea border."
+      },
+      {
+        "title": "Ethiopia Crisis Analysis & Briefings Portal (2025–2026)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/africa/horn-africa/ethiopia",
+        "published_date": "2026-10-15",
+        "horizon": "historical_background",
+        "supports": "Tracks Oct 2026 renewed northern Ethiopia war, Ethiopia–Eritrea escalation risks, and May 2026 Tigray internal power struggle."
+      },
+      {
+        "title": "War has returned to Tigray. This time it may not stay in Ethiopia",
+        "publisher": "Chatham House",
+        "source_type": "independent_wire",
+        "url": "https://www.chathamhouse.org/2026/10/war-has-returned-tigray-time-it-may-not-stay-ethiopia",
+        "published_date": "2026-10-01",
+        "horizon": "historical_background",
+        "supports": "Analyzes Sep 2026 renewed Tigray/Afar/Amhara war, Mekelle/Shire/Axum airport seizures, drone strikes, and cross-border spillover risks with Eritrea and Sudan."
+      },
+      {
+        "title": "Seven Ethiopian armed groups announce anti-government alliance (Reuters syndication)",
+        "publisher": "Reuters (via Genocide Watch)",
+        "source_type": "independent_wire",
+        "url": "https://www.genocidewatch.com/single-post/seven-ethiopian-armed-groups-announce-anti-government-alliance",
+        "published_date": "2026-09-29",
+        "horizon": "historical_background",
+        "supports": "Documents Sep 20, 2026 launch of the 7-group Ethiopian Peoples' Forces Alliance for Survival (EPFAS) read by Fano leader Zemene Kassie on Tigrai TV."
+      },
+      {
+        "title": "CrisisWatch Database — Ethiopia (Jan 2025)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/sq/crisiswatch/database?page=168",
+        "published_date": "2025-01-31",
+        "horizon": "historical_background",
+        "supports": "Documents early 2025 Fano unification mergers in Gondar/Wollo, OLA splinter peace deal (Jaal Sagni Negasa), and TPLF Debretsion vs. Getachew Reda split."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/tplf.json",
+  "ssr_route": "/actors/tplf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Tigray People's Liberation Front (`TPLF`).",
+    "category": "`political_militia` *(political-military party structure directing mobilization; strictly separated from TDF operational military command and from rival Tigrayan political/caretaker offices)* (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`; `Administration Note`: Hardline/Debretsion-aligned TPLF faction contesting federal authority in Tigray).",
+    "command_and_control_theater": "- *Verified Facts:* Historic dominant political organization in Tigray led by Chairman Debretsion Gebremichael (following the 2024–2025 internal party rift with former Interim Regional Administration President Getachew Reda, who subsequently formed `Simret`). Reasserted hardline control in Tigray during 2025–2026 amid breakdown of the Pretoria Agreement and renewed armed confrontation with Addis Ababa. Maintains party executive committee, mobilization committees, and regional media infrastructure (*Tigrai TV*).\n  - *Editorial Separation Rule:* Resolve every party endorsement or administrative proclamation against the exact issuing office and date; record rival federal/caretaker mandates separately.",
+    "documented_capabilities": "- *Verified Facts:* Political-administrative mobilization network, woreda-level organizational cells, regional broadcast communications, and coalition diplomacy (co-architect of September 2026 anti-federal coalition). Does not field heavy weaponry independently of `TDF` (`RSI-ACT-ETH-002`).\n  - *Active Membership & Financial Base:* Current audited party membership and diaspora fundraising figures are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-A2`, `RSI-COR-MIL-BADME`.\n  - *Key Chokepoints & Nodes:* Tigray highland administrative centers (Mekelle, Adigrat, Axum, Shire — present administrative control contested/fluid).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Debretsion Gebremichael leadership, split with Getachew Reda, and breakdown of Pretoria political track in 2025–2026; `contested_or_disproven` / `single_source_unverified` for competing claims of legitimate regional presidency.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified legal registration status with the National Election Board of Ethiopia (NEBE) as of Dec 2026; (2) exact civil-military authority boundaries between TPLF Executive Committee and TDF field commanders."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Historic dominant political organization in Tigray led by Chairman Debretsion Gebremichael (following the 2024–2025 internal party rift with former Interim Regional Administration President Getachew Reda, who subsequently formed Simret). Reasserted hardline control in Tigray during 2025–2026 amid breakdown of the Pretoria Agreement and renewed armed confrontation with Addis Ababa. Maintains party executive committee, mobilization committees, and regional media infrastructure (Tigrai TV).",
+      "Verified Facts: Political-administrative mobilization network, woreda-level organizational cells, regional broadcast communications, and coalition diplomacy (co-architect of September 2026 anti-federal coalition). Does not field heavy weaponry independently of TDF (RSI-ACT-ETH-002).",
+      "Evidentiary Status: verified_multi_source for Debretsion Gebremichael leadership, split with Getachew Reda, and breakdown of Pretoria political track in 2025–2026; contested_or_disproven / single_source_unverified for competing claims of legitimate regional presidency."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: contested_or_disproven / single_source_unverified for competing claims of legitimate regional presidency."
+    ],
+    "unverified_flags": [
+      "Active Membership & Financial Base: Current audited party membership and diaspora fundraising figures are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified legal registration status with the National Election Board of Ethiopia (NEBE) as of Dec 2026; (2) exact civil-military authority boundaries between TPLF Executive Committee and TDF field commanders."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 8,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-A2",
+      "RSI-COR-MIL-BADME"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-TIGRAY-ESC"
+    ]
+  },
+  "content_sha256": "6637835e8305aba4c5b283b4f7c71dadc241905d9a5e85c916cd8fc2e46247d4"
+}

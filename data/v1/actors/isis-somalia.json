@@ -1,0 +1,242 @@
+{
+  "actor_id": "RSI-ACT-SOM-003",
+  "slug": "isis-somalia",
+  "schema_version": "1.3",
+  "canonical_name": "Islamic State in Somalia (ISIS-Somalia / Abnaa ul-Calipha)",
+  "local_names": {
+    "ar": "تنظيم الدولة الإسلامية في الصومال",
+    "am": null,
+    "ti": null,
+    "so": "Daacish-Soomaaliya",
+    "fr": null
+  },
+  "acronyms": [
+    "ISIS-Somalia",
+    "ISS",
+    "ISSOM"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "SOM",
+  "administration_note": "Bari Region / Cal Miskaad mountain redoubts in Puntland, strictly indexed under ISO: SOM",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Bari Region (Cal Miskaad / Golis Mountains southeast of Bosaso)",
+      "Bosaso extortion network"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/isis-somalia.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abdulqadir Mumin",
+        "role": "Emir (global ISIS finance/Al-Karrar network figure)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Islamic State Central (Al-Karrar Office)",
+    "parent_administration": "Bari Region / Cal Miskaad mountain redoubts in Puntland, strictly indexed under ISO: SOM",
+    "alliances": [],
+    "rivals": [
+      "puntland-forces",
+      "sna",
+      "al-shabaab"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Mountain cave-network insurgent cells",
+      "Al-Karrar regional financial-transfer office",
+      "Urban Bosaso extortion/assassination cells"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [],
+      "artillery_rockets": [
+        "Small arms",
+        "IEDs",
+        "Mortars"
+      ],
+      "uav_air_assets": [
+        "Commercial quadcopters"
+      ],
+      "air_defense": [],
+      "maritime_naval_usv": [
+        "Red Sea / Gulf of Aden smuggling skiffs from Yemen"
+      ]
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency"
+    ],
+    "doctrine_summary": "- Verified Facts: Small mountain guerrilla cells, IEDs, small arms, extortion networks targeting Bosaso commercial actors, and recruitment/integration of foreign fighters from East Africa and the Middle East documented in Puntland operations and UN reporting. - Force Strength: Exact remaining fighter count following 2025–2026 Puntland counter-offensives and AFRICOM airstrikes is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Cal Miskaad / Golis Mountains",
+      "Port of Bosaso (extortion/maritime transit proximity)",
+      "Bari littoral skiff-landing coves"
+    ],
+    "revenue_streams": [
+      "Bosaso commercial extortion",
+      "Al-Karrar regional ISIS hawala/crypto financial transfers"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "OFAC:SDN:SDGT:ISIS-SOMALIA"
+    ],
+    "icc_or_unsc_filings": [
+      "Designated under U.S. SDGT/FTO and UNSC ISIL (Da'esh) & Al-Qaida sanctions frameworks (verify exact dated list snapshot).",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): U.S. OFAC SDN [SDGT] exact entity listing (aliases: Islamic State in Somalia, ISS, Abnaa ul-Calipha); UNSC entity-level match: no_verified_match (individual leaders listed under 1267)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Broken Trust, Fractured State: Why Somalia Needs Leadership with Integrity",
+        "publisher": "Times of Israel Blogs (Regional Analysis)",
+        "source_type": "independent_wire",
+        "url": "https://blogs.timesofisrael.com/broken-trust-fractured-state-why-somalia-needs-leadership-with-integrity/",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Summarizes Dec 2026 federal-member-state ruptures: Southwest State urban warfare in Baidoa, Jubaland ending FGS recognition, and Puntland armed standoff/de facto autonomy."
+      },
+      {
+        "title": "Puntland Says It Has Regained Control after Bosaso-Area Operation As Security Tensions Deepen",
+        "publisher": "Goobjoog English",
+        "source_type": "local_social_osint",
+        "url": "https://en.goobjoog.com/puntland-says-it-has-regained-control-after-bosaso-area-operation-as-security-tensions-deepen/",
+        "published_date": "2026-07-21",
+        "horizon": "historical_background",
+        "supports": "Documents 2026 Puntland counter-ISIS operations in the Cal Miskaad mountain range and Bosaso security perimeter."
+      },
+      {
+        "title": "The Puntland Model: A Somali State's Relentless War for Stability and Autonomy",
+        "publisher": "Small Wars Journal (ASU)",
+        "source_type": "independent_wire",
+        "url": "https://smallwarsjournal.com/2025/11/17/puntland-model-stability-autonomy/",
+        "published_date": "2025-11-17",
+        "horizon": "historical_background",
+        "supports": "Details Puntland's Operation Hilaac against ISIS-Somalia, UAE-funded PMPF structure, PSF counterterrorism role, and political schism with Mogadishu."
+      },
+      {
+        "title": "'Tip of the Spear': Decoding Washington's Strategic Endorsement of Puntland's Fight Against ISIS",
+        "publisher": "Daljir (citing AFRICOM/SOCAFRICA/Reuters)",
+        "source_type": "local_social_osint",
+        "url": "https://daljir.com/tip-of-the-spear-decoding-washingtons-strategic-endorsement-of-puntlands-fight-against-isis/",
+        "published_date": "2025-09-20",
+        "horizon": "historical_background",
+        "supports": "Documents SOCAFRICA/AFRICOM airstrikes in Cal Miskaad (Golis Mountains), July 2025 raid on ISIS-Somalia finance chief, and Puntland reclamation of ~250 km²."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Somalia: Reports of Snipers and Shoot Orders at Baidoa UK Camp",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-reports-of-snipers-and-shoot-orders-at-baidoa-uk-camp",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B security report on Baidoa theater under ISO: SOM."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Jubaland–Kenya security friction under ISO: SOM."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SOM · 4 anomalies, peak 14.2 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 14.2 MW near 3.610N, 42.120E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/isis-somalia.json",
+  "ssr_route": "/actors/isis-somalia/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "5.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Islamic State in Somalia (`ISIS-Somalia`, `ISS`, `ISSOM`; locally known as *Abnaa ul-Calipha*).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `SOM`; Band: `red_sea_theater_7`; `Administration Note`: Bari Region / Cal Miskaad mountain redoubts in Puntland, strictly indexed under `ISO: SOM`).",
+    "command_and_control_theater": "- *Verified Facts:* Founded in 2015 by former Al-Shabaab figure Abdulqadir Mumin. Operates primarily in the rugged Cal Miskaad / Golis Mountains of Bari Region (northeastern Somalia / Puntland) and has been documented by UN and U.S. Treasury reporting as tied to ISIS's regional financial hub (*Al-Karrar* office). Targeted intensively during 2025–2026 by Puntland security forces and U.S. AFRICOM airstrikes.\n  - *Claim vs. Fact:* Regional affiliation and financial-network reporting alone cannot establish exact global ISIS command hierarchy (claims that Abdulqadir Mumin assumed overall global ISIS leadership remain **UNVERIFIED / NEEDS PRIMARY SOURCE**).",
+    "documented_capabilities": "- *Verified Facts:* Small mountain guerrilla cells, IEDs, small arms, extortion networks targeting Bosaso commercial actors, and recruitment/integration of foreign fighters from East Africa and the Middle East documented in Puntland operations and UN reporting.\n  - *Force Strength:* Exact remaining fighter count following 2025–2026 Puntland counter-offensives and AFRICOM airstrikes is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ` (Gulf of Aden maritime smuggling approaches between southern Yemen and Bari coast).\n  - *Key Chokepoints & Nodes:* Cal Miskaad / Golis Mountains, Port of Bosaso (extortion/maritime transit proximity), Bari littoral skiff-landing coves.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Bari Region theater, Puntland/AFRICOM counter-ISIS operations in 2025–2026, and U.S./UN designations; `single_source_unverified` for exact surviving combatant headcount and claimed global ISIS leadership role of Abdulqadir Mumin.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified remaining manpower and foreign-fighter composition post-2025–2026 operations; (2) exact territorial extent remaining under ISIS-Somalia control in Cal Miskaad; (3) confirmed maritime smuggling routes across the Gulf of Aden.\n  - *Sanctions & Legal:* Designated under U.S. SDGT/FTO and UNSC ISIL (Da'esh) & Al-Qaida sanctions frameworks (verify exact dated list snapshot)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Founded in 2015 by former Al-Shabaab figure Abdulqadir Mumin. Operates primarily in the rugged Cal Miskaad / Golis Mountains of Bari Region (northeastern Somalia / Puntland) and has been documented by UN and U.S. Treasury reporting as tied to ISIS's regional financial hub (Al-Karrar office). Targeted intensively during 2025–2026 by Puntland security forces and U.S. AFRICOM airstrikes.",
+      "Verified Facts: Small mountain guerrilla cells, IEDs, small arms, extortion networks targeting Bosaso commercial actors, and recruitment/integration of foreign fighters from East Africa and the Middle East documented in Puntland operations and UN reporting.",
+      "Evidentiary Status: verified_multi_source for Bari Region theater, Puntland/AFRICOM counter-ISIS operations in 2025–2026, and U.S./UN designations; single_source_unverified for exact surviving combatant headcount and claimed global ISIS leadership role of Abdulqadir Mumin."
+    ],
+    "claim_text": [
+      "Claim vs. Fact: Regional affiliation and financial-network reporting alone cannot establish exact global ISIS command hierarchy (claims that Abdulqadir Mumin assumed overall global ISIS leadership remain UNVERIFIED / NEEDS PRIMARY SOURCE).",
+      "Evidentiary Claim Boundary: single_source_unverified for exact surviving combatant headcount and claimed global ISIS leadership role of Abdulqadir Mumin."
+    ],
+    "unverified_flags": [
+      "Claim vs. Fact: Regional affiliation and financial-network reporting alone cannot establish exact global ISIS command hierarchy (claims that Abdulqadir Mumin assumed overall global ISIS leadership remain UNVERIFIED / NEEDS PRIMARY SOURCE).",
+      "Force Strength: Exact remaining fighter count following 2025–2026 Puntland counter-offensives and AFRICOM airstrikes is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified remaining manpower and foreign-fighter composition post-2025–2026 operations; (2) exact territorial extent remaining under ISIS-Somalia control in Cal Miskaad; (3) confirmed maritime smuggling routes across the Gulf of Aden."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "0d2f575a2ab3e77e746b4f956aaf295b4a4b35da24322f3b1c72f737cba15770"
+}

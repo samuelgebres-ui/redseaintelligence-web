@@ -1,0 +1,293 @@
+{
+  "actor_id": "RSI-ACT-SDN-002",
+  "slug": "rsf",
+  "schema_version": "1.3",
+  "canonical_name": "Rapid Support Forces",
+  "local_names": {
+    "ar": "قوات الدعم السريع",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "RSF"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "SDN",
+  "administration_note": "RSF-led parallel political/military authorities in Darfur & parts of Kordofan/Blue Nile",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Darfur (North/South/West/East/Central)",
+      "West & South Kordofan (Al-Nahud)",
+      "Blue Nile (Kurmuk, Geissan, Baw)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/rsf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Lt. Gen. Mohamed Hamdan Dagalo (Hemedti)",
+        "role": "Commander",
+        "status": "confirmed"
+      },
+      {
+        "name": "Abdelrahim Dagalo",
+        "role": "Deputy Commander",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "RSF-aligned parallel coalition",
+    "parent_administration": "RSF-led parallel political/military authorities in Darfur & parts of Kordofan/Blue Nile",
+    "alliances": [],
+    "rivals": [
+      "saf",
+      "darfur-joint-force"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "UAE (alleged by Sudan, UN Panel & HRW; denied by Abu Dhabi)",
+        "support_type": "Weaponry, UAVs, airlift & foreign mercenary recruitment (claimed)",
+        "evidence_basis": "Sudan MFA Dec 10, 2026 statement citing HRW report on Colombian mercenaries & Reuters Feb 2026 imagery of border camps; denied by UAE",
+        "corroboration_status": "authenticated_claim_uncorroborated"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Mobile Desert Technical Columns",
+      "Darfur & Kordofan Sector Commands",
+      "Long-range UAV/drone strike units"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Toyota Land Cruiser technicals",
+        "Nimr/Spartan APCs",
+        "Captured T-55/T-72"
+      ],
+      "artillery_rockets": [
+        "107mm/122mm rockets",
+        "Howitzers",
+        "Heavy mortars"
+      ],
+      "uav_air_assets": [
+        "Long-range loitering munitions & strike drones (Port Sudan/Blue Nile)"
+      ],
+      "air_defense": [
+        "MANPADS",
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "mobile_technical_raiding",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Highly mobile motorized raiding formations (armed technical pickups, MRAPs, light armor), heavy machine guns, mortars, artillery, MANPADS/air-defense systems, and long-range/tactical strike UAVs documented in open-source reporting (including attacks on urban/infrastructure targets). Demonstrated sustained siege warfare capability (El Fasher, 2024–2025). - Force Strength & Financing: Open-source estimates of fighter numbers (including tribal auxiliaries) vary widely and cannot be independently audited; current strength and gold-trade revenue totals are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-CHAD-DARFUR",
+      "RSI-COR-ECON-TRANSSAHARA",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-ECON-SSD-PIPE"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Nyala airfield",
+      "El Fasher",
+      "Al-Nahud / West Kordofan highway junctions",
+      "Chad–Darfur border crossings (Adré / Tine)",
+      "Libya–Sudan desert tri-border (Kufra/Uweinat approaches)",
+      "Kurmuk / Geissan / Blue Nile–Ethiopia border approaches"
+    ],
+    "revenue_streams": [
+      "Artisanal & industrial gold mining (Jebel Amer)",
+      "Cross-border taxation & smuggling",
+      "External patronage (attributed)"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "no_verified_match"
+    ],
+    "icc_or_unsc_filings": [
+      "Senior RSF commanders (including Abdel Rahim Hamdan Dagalo and Mohamed Hamdan Dagalo) and affiliated commercial entities have been subjected to targeted bilateral sanctions (U.S. OFAC / EU / UK) and UNSCR 1591 scrutiny; UN Fact-Finding Mission and ICC Darfur jurisdiction proceedings remain active. Exact list-entry IDs must be verified against live dated OFAC/UN/EU snapshots prior to public entity badge display.",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): no_verified_match as an institutional entity on UNSC Consolidated or OFAC SDN lists (U.S. E.O. 14098 and UNSCR 1591 designations target senior RSF commanders and procurement front companies)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Fears mount over Sudan's Roseires Dam as Blue Nile fighting threatens water and power",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322235",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Documents Dec 2026 SAF–RSF fighting in Blue Nile threatening the Roseires Dam, power grid, and Ed Damazin water supply."
+      },
+      {
+        "title": "Blue Nile fighting puts Sudan's vital Roseires Dam at risk",
+        "publisher": "The Sudan Times",
+        "source_type": "independent_wire",
+        "url": "https://thesudantimes.com/sudan/blue-nile-fighting-puts-sudans-vital-roseires-dam-at-risk/",
+        "published_date": "2026-12-11",
+        "horizon": "historical_background",
+        "supports": "Details civilian infrastructure and IHL Additional Protocol II Article 15 risks around Roseires Dam and hospital closures in Blue Nile."
+      },
+      {
+        "title": "Sudan accuses UAE of recruiting mercenaries for RSF via camps in Ethiopia",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322231",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Records Dec 10, 2026 Sudanese diplomatic claim citing HRW reporting on UAE recruitment/training of Colombian mercenaries and RSF personnel near the Ethiopian border."
+      },
+      {
+        "title": "Egypt, Sudan and US discuss military buildup on Sudan's eastern border",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/322222",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Reports RSF capture of Kurmuk, Geissan, and parts of Baw locality in Blue Nile via Ethiopian border and SAF mobilization defending Ed Damazin/Roseires."
+      },
+      {
+        "title": "Sudan's Joint Force says it repelled RSF attack in North Darfur",
+        "publisher": "Sudan Tribune",
+        "source_type": "independent_wire",
+        "url": "https://sudantribune.com/article/321415",
+        "published_date": "2026-11-19",
+        "horizon": "historical_background",
+        "supports": "Documents Darfur Joint Force defense against RSF in western North Darfur and resulting civilian flight into Chad."
+      },
+      {
+        "title": "Territorial Control Map – Sudan Conflict (as of November 17, 2026)",
+        "publisher": "Sudans Post",
+        "source_type": "independent_wire",
+        "url": "https://www.sudanspost.com/territorial-control-map-sudan-conflict-as-of-november-17-2026/",
+        "published_date": "2026-11-17",
+        "horizon": "historical_background",
+        "supports": "Geolocates SAF and allied advances into Al-Khuwai (West Kordofan) toward Al-Nahud/Al-Sadarat Highway while RSF and allies consolidate Blue Nile gains."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Port Sudan AOI (S2B_37QBB_20261229_0_L2A, 90.6% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37QBB_20261229_0_L2A",
+        "published_date": "2026-12-29",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Port Sudan [37.15,19.55,37.30,19.68]: 90.6% cloud cover — optical verification occluded / cloud-limited."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SDN · 18 anomalies, peak 109.1 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 109.1 MW near 11.278N, 30.864E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Joint Statement: Urgent Action Needed to Avert Worsening Food and Nutrition Catastrophe in Sudan",
+        "publisher": "ReliefWeb (UN OCHA)",
+        "source_type": "primary_official",
+        "url": "https://reliefweb.int/report/sudan/joint-statement-urgent-action-needed-avert-worsening-food-and-nutrition-catastrophe-sudan",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN humanitarian monitoring update across active Sudan conflict theaters."
+      },
+      {
+        "title": "SAF Drone Strikes Kill 16 Civilians in West Kordofan",
+        "publisher": "Radio Dabanga — Sudan",
+        "source_type": "independent_wire",
+        "url": "https://www.dabangasudan.org/en/all-news/article/saf-drone-strikes-kill-16-civilians-in-west-kordofan",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B capture documenting West Kordofan aerial-strike reporting."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/rsf.json",
+  "ssr_route": "/actors/rsf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "2.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Rapid Support Forces (`RSF`).",
+    "category": "`rebel_insurgent` *(RSI native classification reflecting armed belligerency against the internationally recognized state military since April 2023; note statutory origin under Sudan's 2017 RSF Act as a state paramilitary force prior to September 2023 dissolution decree by SAF leadership)* (Sovereign ISO-3: `SDN`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Commanded by Lt. Gen. Mohamed Hamdan Dagalo (\"Hemedti\") with Deputy Commander Abdel Rahim Hamdan Dagalo (named directly in UN Panel of Experts and UN Fact-Finding Mission reporting). Following an 18-month siege, RSF captured El Fasher (North Darfur capital) on October 26, 2025, as documented by UN reporting and multiple independent wires. Historical reporting regions span all five Darfur states, West and South Kordofan, and late-2026 contested areas in Blue Nile State. Note: Political offices in parallel RSF-linked governance structures carry dates distinct from the military chain of command.\n  - *Alignments & External Backing (Claim vs. Fact):* Verified Facts: UN Panel of Experts assisting the Sudan Sanctions Committee (UNSCR 1591) has scrutinized external logistical and arms supply lines across western border corridors; independent reporting documents tactical alignment or parallel operations with SPLM-N (Al-Hilu) in select southeastern/Kordofan areas. Attributed Claims / Contested: Khartoum allegations and press/NGO reports accusing the UAE of weapons transfers, regional airlifts, or recruiting foreign mercenaries (e.g., Colombian fighters) via camps near Ethiopia or Chad/Libya are officially denied by the UAE; absent event-specific primary serial/imagery/UN Panel corroboration, specific transfers and mercenary counts remain **ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Highly mobile motorized raiding formations (armed technical pickups, MRAPs, light armor), heavy machine guns, mortars, artillery, MANPADS/air-defense systems, and long-range/tactical strike UAVs documented in open-source reporting (including attacks on urban/infrastructure targets). Demonstrated sustained siege warfare capability (El Fasher, 2024–2025).\n  - *Force Strength & Financing:* Open-source estimates of fighter numbers (including tribal auxiliaries) vary widely and cannot be independently audited; current strength and gold-trade revenue totals are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-CHAD-DARFUR` (Southern Libya → Chad → Darfur Resupply Belt), `RSI-COR-ECON-TRANSSAHARA` (Trans-Saharan gold/trade/smuggling corridors), `RSI-COR-MIL-NILE-BLUE` (Blue Nile – Roseires corridor), `RSI-COR-ECON-SSD-PIPE` (crosses contested Kordofan/White Nile zones).\n  - *Key Chokepoints & Nodes:* Nyala airfield, El Fasher, Al-Nahud / West Kordofan highway junctions, Chad–Darfur border crossings (Adré / Tine), Libya–Sudan desert tri-border (Kufra/Uweinat approaches), Kurmuk / Geissan / Blue Nile–Ethiopia border approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for RSF leadership, October 26, 2025 capture of El Fasher, and UN Fact-Finding Mission / UN Panel of Experts findings documenting ethnically targeted atrocities bearing \"hallmarks of genocide\" in El Fasher; `contested_or_disproven` / `authenticated_claim_uncorroborated` for contested external state sponsorship details and belligerent battlefield tallies.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Active combatant strength separating core RSF units from tribal militias and reported foreign contractors; (2) exact operational command cohesion between RSF and SPLM-N (Al-Hilu) in Blue Nile/Kordofan; (3) confirmed provenance of long-range strike UAVs and air-defense systems.\n  - *Sanctions & Legal:* Senior RSF commanders (including Abdel Rahim Hamdan Dagalo and Mohamed Hamdan Dagalo) and affiliated commercial entities have been subjected to targeted bilateral sanctions (U.S. OFAC / EU / UK) and UNSCR 1591 scrutiny; UN Fact-Finding Mission and ICC Darfur jurisdiction proceedings remain active. Exact list-entry IDs must be verified against live dated OFAC/UN/EU snapshots prior to public entity badge display."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Commanded by Lt. Gen. Mohamed Hamdan Dagalo (\"Hemedti\") with Deputy Commander Abdel Rahim Hamdan Dagalo (named directly in UN Panel of Experts and UN Fact-Finding Mission reporting). Following an 18-month siege, RSF captured El Fasher (North Darfur capital) on October 26, 2025, as documented by UN reporting and multiple independent wires. Historical reporting regions span all five Darfur states, West and South Kordofan, and late-2026 contested areas in Blue Nile State. Note: Political offices in parallel RSF-linked governance structures carry dates distinct from the military chain of command.",
+      "Verified Facts: Highly mobile motorized raiding formations (armed technical pickups, MRAPs, light armor), heavy machine guns, mortars, artillery, MANPADS/air-defense systems, and long-range/tactical strike UAVs documented in open-source reporting (including attacks on urban/infrastructure targets). Demonstrated sustained siege warfare capability (El Fasher, 2024–2025).",
+      "Evidentiary Status: verified_multi_source for RSF leadership, October 26, 2025 capture of El Fasher, and UN Fact-Finding Mission / UN Panel of Experts findings documenting ethnically targeted atrocities bearing \"hallmarks of genocide\" in El Fasher; contested_or_disproven / authenticated_claim_uncorroborated for contested external state sponsorship details and belligerent battlefield tallies."
+    ],
+    "claim_text": [
+      "Alignments & External Backing (Claim vs. Fact): Verified Facts: UN Panel of Experts assisting the Sudan Sanctions Committee (UNSCR 1591) has scrutinized external logistical and arms supply lines across western border corridors; independent reporting documents tactical alignment or parallel operations with SPLM-N (Al-Hilu) in select southeastern/Kordofan areas. Attributed Claims / Contested: Khartoum allegations and press/NGO reports accusing the UAE of weapons transfers, regional airlifts, or recruiting foreign mercenaries (e.g., Colombian fighters) via camps near Ethiopia or Chad/Libya are officially denied by the UAE; absent event-specific primary serial/imagery/UN Panel corroboration, specific transfers and mercenary counts remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: contested_or_disproven / authenticated_claim_uncorroborated for contested external state sponsorship details and belligerent battlefield tallies."
+    ],
+    "unverified_flags": [
+      "Alignments & External Backing (Claim vs. Fact): Verified Facts: UN Panel of Experts assisting the Sudan Sanctions Committee (UNSCR 1591) has scrutinized external logistical and arms supply lines across western border corridors; independent reporting documents tactical alignment or parallel operations with SPLM-N (Al-Hilu) in select southeastern/Kordofan areas. Attributed Claims / Contested: Khartoum allegations and press/NGO reports accusing the UAE of weapons transfers, regional airlifts, or recruiting foreign mercenaries (e.g., Colombian fighters) via camps near Ethiopia or Chad/Libya are officially denied by the UAE; absent event-specific primary serial/imagery/UN Panel corroboration, specific transfers and mercenary counts remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Force Strength & Financing: Open-source estimates of fighter numbers (including tribal auxiliaries) vary widely and cannot be independently audited; current strength and gold-trade revenue totals are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Active combatant strength separating core RSF units from tribal militias and reported foreign contractors; (2) exact operational command cohesion between RSF and SPLM-N (Al-Hilu) in Blue Nile/Kordofan; (3) confirmed provenance of long-range strike UAVs and air-defense systems."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 6,
+    "archive_b_last_14_days_count": 4,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-CHAD-DARFUR",
+      "RSI-COR-ECON-TRANSSAHARA",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-ECON-SSD-PIPE"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "f31b74f9f4864c2c552f4270139eb6ce4f7ef04f5c7b0d4027ac949ab4b6bb0c"
+}

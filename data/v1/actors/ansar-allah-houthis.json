@@ -1,0 +1,304 @@
+{
+  "actor_id": "RSI-ACT-YEM-001",
+  "slug": "ansar-allah-houthis",
+  "schema_version": "1.3",
+  "canonical_name": "Ansar Allah (Houthi Movement)",
+  "local_names": {
+    "ar": "أنصار الله (الحوثيون)",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "Houthis",
+    "Ansar Allah",
+    "SPC"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "YEM",
+  "administration_note": "De facto authority centered in Sana'a and northern/western Yemen",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Sana'a & Saada Highlands",
+      "Full Yemeni Red Sea Coast (Al Hudaydah, Hays, Al Khawkhah, Mokha, Dhubab, Hanish Islands — seized Sep–Nov 2026)",
+      "Taiz (At Turbah / siege lines)",
+      "Marib & Al-Bayda frontlines"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/ansar-allah-houthis.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abdul-Malik al-Houthi",
+        "role": "Supreme Leader",
+        "status": "confirmed"
+      },
+      {
+        "name": "Brig. Gen. Yahya Saree",
+        "role": "Military Spokesperson",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Supreme Political Council (Sana'a)",
+    "parent_administration": "De facto authority centered in Sana'a and northern/western Yemen",
+    "alliances": [],
+    "rivals": [
+      "yemen-plc-army",
+      "stc-yemen",
+      "giants-brigades",
+      "national-shield-forces",
+      "national-resistance-yemen",
+      "saudi-armed-forces",
+      "centcom-us5thfleet",
+      "eunavfor-aspides"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Iran (IRGC Quds Force — UN Panel & US/EU corroborated)",
+        "support_type": "Ballistic/cruise missile & UAV/USV components, ISR & maritime targeting",
+        "evidence_basis": "Documented by UN Panel of Experts, ICG (Sep 18, 2026), and Sana'a Center",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Missile Force (ASBM, MRBM, cruise missiles)",
+      "Unmanned Air & Surface Forces (OWA-UAVs, USVs, UUVs)",
+      "Regional Military Zones (4th/5th/6th)",
+      "Preventive Security & Intelligence"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured T-55/T-62/BMPs",
+        "Technicals"
+      ],
+      "artillery_rockets": [
+        "Anti-ship ballistic missiles (ASBMs)",
+        "Land-attack cruise missiles",
+        "Grad/Katyusha"
+      ],
+      "uav_air_assets": [
+        "Samad/Waeed long-range OWA-UAVs",
+        "Qasef tactical drones"
+      ],
+      "air_defense": [
+        "Barq/Saqr SAMs",
+        "MANPADS"
+      ],
+      "maritime_naval_usv": [
+        "Explosive USVs (Tufan)",
+        "Sea mines",
+        "Fast attack skiffs",
+        "Hanish Islands coastal radar/launch sites"
+      ]
+    },
+    "fighting_doctrine": [
+      "maritime_denial_asbm_usv",
+      "conventional_maneuver",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Large infantry and irregular/tribal combat apparatus integrated with legacy Yemeni Republican Guard technical cadres; documented arsenal of anti-ship ballistic missiles (ASBMs), anti-ship cruise missiles (ASCMs), land-attack ballistic and cruise missiles, one-way attack UAVs (e.g., Samad / Wa'id series), explosive uncrewed surface vessels (USVs), naval sea mines, coastal radar/AIS targeting networks, and tactical surface-to-air missiles. Demonstrated capability to strike commercial shipping in the Red Sea and Gulf of Aden, as well as cross-border targets in Saudi Arabia and Israel. - Force Strength & Stockpiles: Exact active combatant headcount and remaining missile/UAV/USV stockpile numbers are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bab el-Mandeb Strait (eastern littoral)",
+      "Ports of Al Hudaydah",
+      "Saleef",
+      "and Ras Isa",
+      "Mokha (captured Sep 10, 2026)",
+      "Taiz siege perimeter",
+      "Sana'a",
+      "Saada highlands",
+      "Hanish/Kamaran island approaches (note: exact garrison status on outer Red Sea islands requires independent satellite confirmation — UNVERIFIED / NEEDS PRIMARY SOURCE)"
+    ],
+    "revenue_streams": [
+      "Red Sea port customs (Al Hudaydah/Saleef)",
+      "Domestic taxation & fuel levies",
+      "Iranian material support"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "UNSC:YEe.001",
+      "OFAC:SDN:FTO-SDGT"
+    ],
+    "icc_or_unsc_filings": [
+      "Subject to UNSC Resolution 2216 targeted arms embargo and asset-freeze listings (including Abdul-Malik al-Houthi and senior commanders) and bilateral U.S. terrorist designations (exact dated list snapshot required for public entity badges).",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): UNSC Consolidated List permanent ref YEe.001 (Yemen 2140/2624 Committee) & U.S. OFAC SDN [FTO][SDGT]."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "UKMTO: Armed Attack Targets Oil Tanker in the Gulf of Aden",
+        "publisher": "Yemen Monitor",
+        "source_type": "independent_wire",
+        "url": "https://www.yemenmonitor.com/en/Details/ArtMID/908/ArticleID/190616",
+        "published_date": "2026-12-12",
+        "horizon": "historical_background",
+        "supports": "Reports Dec 11–12 UKMTO Gulf of Aden small-boat gunfire attack on an oil tanker (crew safe) and Dec 12 Taiz Axis shelling/battles."
+      },
+      {
+        "title": "Yemen's National Resistance Forces in limbo after losing bases",
+        "publisher": "The New Arab",
+        "source_type": "independent_wire",
+        "url": "https://www.newarab.com/news/yemens-national-resistance-forces-limbo-after-losing-bases",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Documents attrition and fragmentation of Tariq Saleh's National Resistance Forces (from 24 brigades) after losing Mokha/Al-Barh coastal bases and prospective Saudi-supervised integration."
+      },
+      {
+        "title": "Saudi Arabia Under Pressure: The Houthis, Iran, and the New Battle for the Red Sea",
+        "publisher": "Pressenza (citing Reuters/AP/ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.pressenza.com/2026/11/saudi-arabia-under-pressure-the-houthis-iran-and-the-new-battle-for-the-red-sea/",
+        "published_date": "2026-11-28",
+        "horizon": "historical_background",
+        "supports": "Cites Nov 15, 2026 withdrawal of Saudi-backed Yemeni forces from positions near Bab el-Mandeb, Yanbu pipeline reliance, and 3rd U.S. carrier deployment."
+      },
+      {
+        "title": "Update 117 to JMIC Advisory Note (01 March – 26 November 2026)",
+        "publisher": "UKMTO / Joint Maritime Information Center (JMIC)",
+        "source_type": "primary_official",
+        "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_117_26-nov.pdf",
+        "published_date": "2026-11-26",
+        "horizon": "historical_background",
+        "supports": "Confirms SUBSTANTIAL threat in Bab el-Mandeb/Southern Red Sea (~24 transits/day Nov 22–25), Houthi coastal gains, ongoing Houthi–Saudi land exchanges, and 23 jammed vessels of 1,279 transmitting on Nov 24."
+      },
+      {
+        "title": "A Defining Moment for Yemen — The Yemen Review Quarterly: July–September 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/jul-sept-2026/28493",
+        "published_date": "2026-10-11",
+        "horizon": "historical_background",
+        "supports": "Examines 2026 Yemen escalation, Moscow–Riyadh intelligence dynamics, and PLC military restructuring challenges."
+      },
+      {
+        "title": "Closing the New War Front in Yemen",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/stm/middle-east-north-africa/yemen-saudi-arabia-iran/closing-new-war-front-yemen",
+        "published_date": "2026-09-18",
+        "horizon": "historical_background",
+        "supports": "Analyzes Houthi rapid advance on Yemen's western coast as a new Red Sea front following the 2026 US–Israel–Iran war."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Mokha / Bab el-Mandeb AOI (S2B_38PLV_20261230_0_L2A, 21.9% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_38PLV_20261230_0_L2A",
+        "published_date": "2026-12-30",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Mokha / Bab el-Mandeb [43.20,13.25,43.35,13.40]: 21.9% cloud cover (partial cloud limit; 10m optical pass logged without uncorroborated kinetic attribution)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (YEM · 5 anomalies, peak 28.8 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 28.8 MW near 16.171N, 52.174E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: UN Succession, Yemen War Developments & Regional Escalation",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B digest tracking Yemen theater status and Mozambique/Rovuma corridor."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/ansar-allah-houthis.json",
+  "ssr_route": "/actors/ansar-allah-houthis/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "6.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Ansar Allah (commonly referred to as the Houthi Movement; political governing organ: Supreme Political Council — `SPC`).",
+    "category": "`rebel_insurgent` (Sovereign ISO-3: `YEM`; Band: `red_sea_theater_7`; `Administration Note`: De facto authority centered in Sana'a and northern/western Yemen).",
+    "command_and_control_theater": "- *Verified Facts:* Supreme Leader is Abdul-Malik al-Houthi; public military spokesperson is Brig. Gen. Yahya Saree (note: military communiqués prove *what Ansar Allah claimed*, never that a claimed ship hit, sinking, or casualty occurred). De facto governance operates via the Supreme Political Council (`SPC`) in Sana'a. Following a major multi-axis offensive launched in early September 2026, independent wires and UN reporting confirmed Houthi forces pushed rapidly down Yemen's southwestern coast, capturing **Mokha on September 10, 2026**, tightening the siege of Taiz, and expanding coastal pressure toward Dhubab and the Bab el-Mandeb approaches, alongside missile/UAV strikes targeting Aden and Saudi infrastructure.\n  - *External Backing (Claim vs. Fact):* Verified Facts: Multiple UN Panel of Experts on Yemen reports and physical maritime weapons interdictions by U.S./allied navies document Iranian-origin missile, UAV, and component transfers to Ansar Allah. Attributed Claims / Contested: Iran officially denies violating UN arms embargoes or exercising direct operational command over Houthi strike decisions; real-time command autonomy vs. Iranian advisory control on specific 2026 strikes remains **ATTRIBUTED CLAIM / ANALYTICAL ASSESSMENT** unless directly documented per incident.",
+    "documented_capabilities": "- *Verified Facts:* Large infantry and irregular/tribal combat apparatus integrated with legacy Yemeni Republican Guard technical cadres; documented arsenal of anti-ship ballistic missiles (`ASBMs`), anti-ship cruise missiles (`ASCMs`), land-attack ballistic and cruise missiles, one-way attack UAVs (e.g., *Samad* / *Wa'id* series), explosive uncrewed surface vessels (`USVs`), naval sea mines, coastal radar/AIS targeting networks, and tactical surface-to-air missiles. Demonstrated capability to strike commercial shipping in the Red Sea and Gulf of Aden, as well as cross-border targets in Saudi Arabia and Israel.\n  - *Force Strength & Stockpiles:* Exact active combatant headcount and remaining missile/UAV/USV stockpile numbers are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-TIHAMA` (Yemen Tihama Coastal Plain: Al Hudaydah – Mokha – Dhubab – Bab el-Mandeb & Highland Fronts), `RSI-COR-MAR-SUEZ` (Bab el-Mandeb eastern shore), `RSI-COR-ECON-SUBSEA` (Red Sea subsea cable corridor off Al Hudaydah / Bab el-Mandeb).\n  - *Key Chokepoints & Nodes:* Bab el-Mandeb Strait (eastern littoral), Ports of Al Hudaydah, Saleef, and Ras Isa, Mokha (captured Sep 10, 2026), Taiz siege perimeter, Sana'a, Saada highlands, Hanish/Kamaran island approaches (note: exact garrison status on outer Red Sea islands requires independent satellite confirmation — **UNVERIFIED / NEEDS PRIMARY SOURCE**).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Abdul-Malik al-Houthi leadership, ASBM/ASCM/UAV/USV maritime denial capabilities (UKMTO/JMIC/UN Panel of Experts), and September 2026 western-coast offensive capturing Mokha; `authenticated_claim_uncorroborated` for Yahya Saree strike-damage claims lacking UKMTO/satellite corroboration.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active troop strength and post-2026 attrition; (2) remaining inventories of IRBMs/ASBMs/USVs following coalition airstrikes; (3) independent satellite/multi-source verification of exact frontline holdings around Dhubab, Perim/Mayyun Island, and the Hanish Islands as of Dec 31, 2026.\n  - *Sanctions & Legal:* Subject to UNSC Resolution 2216 targeted arms embargo and asset-freeze listings (including Abdul-Malik al-Houthi and senior commanders) and bilateral U.S. terrorist designations (exact dated list snapshot required for public entity badges)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Supreme Leader is Abdul-Malik al-Houthi; public military spokesperson is Brig. Gen. Yahya Saree (note: military communiqués prove what Ansar Allah claimed, never that a claimed ship hit, sinking, or casualty occurred). De facto governance operates via the Supreme Political Council (SPC) in Sana'a. Following a major multi-axis offensive launched in early September 2026, independent wires and UN reporting confirmed Houthi forces pushed rapidly down Yemen's southwestern coast, capturing Mokha on September 10, 2026, tightening the siege of Taiz, and expanding coastal pressure toward Dhubab and the Bab el-Mandeb approaches, alongside missile/UAV strikes targeting Aden and Saudi infrastructure.",
+      "Verified Facts: Large infantry and irregular/tribal combat apparatus integrated with legacy Yemeni Republican Guard technical cadres; documented arsenal of anti-ship ballistic missiles (ASBMs), anti-ship cruise missiles (ASCMs), land-attack ballistic and cruise missiles, one-way attack UAVs (e.g., Samad / Wa'id series), explosive uncrewed surface vessels (USVs), naval sea mines, coastal radar/AIS targeting networks, and tactical surface-to-air missiles. Demonstrated capability to strike commercial shipping in the Red Sea and Gulf of Aden, as well as cross-border targets in Saudi Arabia and Israel.",
+      "Evidentiary Status: verified_multi_source for Abdul-Malik al-Houthi leadership, ASBM/ASCM/UAV/USV maritime denial capabilities (UKMTO/JMIC/UN Panel of Experts), and September 2026 western-coast offensive capturing Mokha; authenticated_claim_uncorroborated for Yahya Saree strike-damage claims lacking UKMTO/satellite corroboration."
+    ],
+    "claim_text": [
+      "External Backing (Claim vs. Fact): Verified Facts: Multiple UN Panel of Experts on Yemen reports and physical maritime weapons interdictions by U.S./allied navies document Iranian-origin missile, UAV, and component transfers to Ansar Allah. Attributed Claims / Contested: Iran officially denies violating UN arms embargoes or exercising direct operational command over Houthi strike decisions; real-time command autonomy vs. Iranian advisory control on specific 2026 strikes remains ATTRIBUTED CLAIM / ANALYTICAL ASSESSMENT unless directly documented per incident.",
+      "Evidentiary Claim Boundary: authenticated_claim_uncorroborated for Yahya Saree strike-damage claims lacking UKMTO/satellite corroboration."
+    ],
+    "unverified_flags": [
+      "Force Strength & Stockpiles: Exact active combatant headcount and remaining missile/UAV/USV stockpile numbers are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active troop strength and post-2026 attrition; (2) remaining inventories of IRBMs/ASBMs/USVs following coalition airstrikes; (3) independent satellite/multi-source verification of exact frontline holdings around Dhubab, Perim/Mayyun Island, and the Hanish Islands as of Dec 31, 2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 6,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-TIHAMA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-BAM",
+      "RSI-COR-MIL-MARIB"
+    ]
+  },
+  "content_sha256": "88fb57d88364026684ff3ebab408d5db527c4c751ac794d891dfdc677619414a"
+}

@@ -1,0 +1,250 @@
+{
+  "actor_id": "RSI-ACT-SOM-006",
+  "slug": "jubaland-forces",
+  "schema_version": "1.3",
+  "canonical_name": "Jubaland Security & Darwish Forces",
+  "local_names": {
+    "ar": "قوات أمن جوبالاند",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Daraawiishta Jubbaland",
+    "fr": null
+  },
+  "acronyms": [
+    "Jubaland Darwish",
+    "JSF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "SOM",
+  "administration_note": "Jubaland State of Somalia — indexed strictly under ISO: SOM",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Lower Juba (Kismayo, Dhobley, Ras Kamboni)",
+      "Gedo Region (expanded control incl. Beled Xaawo, Oct 2026)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/jubaland-forces.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Ahmed Mohamed Islam (Ahmed Madobe)",
+        "role": "President of Jubaland State",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Jubaland State Government (Kismayo)",
+    "parent_administration": "Jubaland State of Somalia — indexed strictly under ISO: SOM",
+    "alliances": [
+      {
+        "target_actor_slug": "kdf",
+        "coalition_name": "AUSSOM Sector 2 Buffer Coordination",
+        "relation_basis": "Kismayo security talks with KDF Brig. Joel Maiyo (Nov 30, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab",
+      "sna"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Kenya (buffer-zone security alignment) & Ethiopia (regional balancing)",
+        "support_type": "Cross-border security coordination",
+        "evidence_basis": "Documented by VantageKE (Nov 30, 2026) and WardheerNews (Oct 10, 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Jubaland Darwish Brigades",
+      "Jubaland Intelligence & Security Agency (JISA)",
+      "Kismayo Port Security"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Technicals",
+        "Light armored vehicles"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "RPGs",
+        "DShK/ZU-23"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": [
+        "Kismayo coastal patrol skiffs"
+      ]
+    },
+    "fighting_doctrine": [
+      "mobile_technical_raiding",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Light motorized infantry, armed technical pickups, regional intelligence (JISA), and coastal/port perimeter security around Kismayo. - Force Strength: Current active personnel strength is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port and Airport of Kismayo",
+      "Dhobley–Liboi border crossing (Kenya)",
+      "Ras Kamboni",
+      "Lower Juba – Gedo road approaches"
+    ],
+    "revenue_streams": [
+      "Kismayo port customs & charcoal/livestock trade",
+      "Regional taxation"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Broken Trust, Fractured State: Why Somalia Needs Leadership with Integrity",
+        "publisher": "Times of Israel Blogs (Regional Analysis)",
+        "source_type": "independent_wire",
+        "url": "https://blogs.timesofisrael.com/broken-trust-fractured-state-why-somalia-needs-leadership-with-integrity/",
+        "published_date": "2026-12-10",
+        "horizon": "historical_background",
+        "supports": "Summarizes Dec 2026 federal-member-state ruptures: Southwest State urban warfare in Baidoa, Jubaland ending FGS recognition, and Puntland armed standoff/de facto autonomy."
+      },
+      {
+        "title": "Al-Shabaab's Resilience: How Somalia's Political Divisions Sustain the Insurgency",
+        "publisher": "Hudson Institute",
+        "source_type": "independent_wire",
+        "url": "https://www.hudson.org/national-security-defense/al-shabaabs-resilience-how-somalias-political-divisions-sustain",
+        "published_date": "2026-12-02",
+        "horizon": "historical_background",
+        "supports": "Documents Al-Shabaab's capture of key towns around Baidoa in Bay region and persistent federal-vs-Jubaland clashes in Gedo across April–May and much of 2026."
+      },
+      {
+        "title": "KDF Raises Alarm Over Security Gaps as African Union Troops Prepare to Leave Somalia",
+        "publisher": "VantageKE",
+        "source_type": "independent_wire",
+        "url": "https://www.vantageke.com/news/kdf-raises-alarm-over-security-gaps-as-african-union-troops-prepare-to-leave-somalia-kygba",
+        "published_date": "2026-11-30",
+        "horizon": "historical_background",
+        "supports": "Reports Kismayo meeting between AUSSOM Sector 2 Commander Brig. Joel Maiyo (KDF) and Jubaland President Ahmed Madobe warning of vulnerabilities during AU drawdown."
+      },
+      {
+        "title": "Jubaland Strengthens Its Grip on Gedo",
+        "publisher": "WardheerNews",
+        "source_type": "local_social_osint",
+        "url": "https://wardheernews.com/jubaland-strengthens-its-grip-on-gedo/",
+        "published_date": "2026-10-10",
+        "horizon": "historical_background",
+        "supports": "Analyzes Jubaland's Oct 2026 expansion of authority over Beled Xaawo and contested Gedo security governance vs. Mogadishu."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Somalia: Reports of Snipers and Shoot Orders at Baidoa UK Camp",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-reports-of-snipers-and-shoot-orders-at-baidoa-uk-camp",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B security report on Baidoa theater under ISO: SOM."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Jubaland–Kenya security friction under ISO: SOM."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SOM · 4 anomalies, peak 14.2 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 14.2 MW near 3.610N, 42.120E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/jubaland-forces.json",
+  "ssr_route": "/actors/jubaland-forces/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "5.6",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Jubaland Security & Darwish Forces (`JSF`, Jubaland Darwish, Jubaland Intelligence and Security Agency / `JISA`).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `SOM`; Band: `red_sea_theater_7`; `Administration Note`: Jubaland State of Somalia — indexed strictly under `ISO: SOM`).",
+    "command_and_control_theater": "- *Verified Facts:* Reports to Jubaland State President Ahmed Mohamed Islam (\"Ahmed Madobe\") in Kismayo. Acute 2024–2026 political and military confrontation with the Federal Government of Somalia over regional elections and federal authority resulted in direct armed standoffs (e.g., Ras Kamboni / Lower Juba and Gedo friction) while maintaining counter-Al-Shabaab coordination with `AUSSOM` Sector 2 (`KDF`). Reporting areas cover Lower Juba (Kismayo, Dhobley, Afmadow, Ras Kamboni) and contested nodes in Gedo.\n  - *Attribution Rule:* Separate statements by Kismayo's regional executive from local Gedo district commanders or clan authorities.",
+    "documented_capabilities": "- *Verified Facts:* Light motorized infantry, armed technical pickups, regional intelligence (`JISA`), and coastal/port perimeter security around Kismayo.\n  - *Force Strength:* Current active personnel strength is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-OGADEN`, `RSI-COR-ECON-LAPSSET` (Kenya–Lower Juba border interface).\n  - *Key Chokepoints & Nodes:* Port and Airport of Kismayo, Dhobley–Liboi border crossing (Kenya), Ras Kamboni, Lower Juba – Gedo road approaches.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Ahmed Madobe leadership, Kismayo base, FGS–Jubaland crisis, and KDF Sector 2 coordination; `single_source_unverified` for specific unit headcounts and localized Gedo territorial control shifts.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active Darwish/JISA strength; (2) independent verification of extent of Jubaland operational control inside Gedo districts (e.g., Beled Xaawo) vs. federal/clan units; (3) exact external security-support arrangements."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Reports to Jubaland State President Ahmed Mohamed Islam (\"Ahmed Madobe\") in Kismayo. Acute 2024–2026 political and military confrontation with the Federal Government of Somalia over regional elections and federal authority resulted in direct armed standoffs (e.g., Ras Kamboni / Lower Juba and Gedo friction) while maintaining counter-Al-Shabaab coordination with AUSSOM Sector 2 (KDF). Reporting areas cover Lower Juba (Kismayo, Dhobley, Afmadow, Ras Kamboni) and contested nodes in Gedo.",
+      "Verified Facts: Light motorized infantry, armed technical pickups, regional intelligence (JISA), and coastal/port perimeter security around Kismayo.",
+      "Evidentiary Status: verified_multi_source for Ahmed Madobe leadership, Kismayo base, FGS–Jubaland crisis, and KDF Sector 2 coordination; single_source_unverified for specific unit headcounts and localized Gedo territorial control shifts."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for specific unit headcounts and localized Gedo territorial control shifts."
+    ],
+    "unverified_flags": [
+      "Force Strength: Current active personnel strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active Darwish/JISA strength; (2) independent verification of extent of Jubaland operational control inside Gedo districts (e.g., Beled Xaawo) vs. federal/clan units; (3) exact external security-support arrangements."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "c0c3601e45d03297dd9c59719ba59989f020859255d62d03e55759fa4ec66079"
+}

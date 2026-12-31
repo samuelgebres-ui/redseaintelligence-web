@@ -1,0 +1,241 @@
+{
+  "actor_id": "RSI-ACT-DJI-001",
+  "slug": "fad-djibouti",
+  "schema_version": "1.3",
+  "canonical_name": "Djiboutian Armed Forces",
+  "local_names": {
+    "ar": "القوات المسلحة الجيبوتية",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Jabuuti",
+    "fr": "Forces armées djiboutiennes"
+  },
+  "acronyms": [
+    "FAD"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "DJI",
+  "administration_note": "Republic of Djibouti (Djibouti City)",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Djibouti City / Doraleh",
+      "Bab el-Mandeb / Ras Doumeira coastal approaches",
+      "Galafi / Ethiopian border",
+      "AUSSOM Somalia sector (Hiiraan)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/fad-djibouti.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Ismail Omar Guelleh",
+        "role": "President & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Lt. Gen. Zakaria Cheikh Ibrahim",
+        "role": "Chief of General Staff of the Djiboutian Armed Forces",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Union for the Presidential Majority (UMP)",
+    "parent_administration": "Republic of Djibouti (Djibouti City)",
+    "alliances": [
+      {
+        "target_actor_slug": "djibouti-foreign-bases",
+        "coalition_name": "Host-Nation Security & Multinational Exercises",
+        "relation_basis": "Nov 2026 joint exercises with US, France & regional partners (Business Insider Africa)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "al-shabaab"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "France, US, China, Japan & Italy (Basing Rent & Training)",
+        "support_type": "Annual base lease revenues (~$125M+/yr est.) & military training",
+        "evidence_basis": "Documented by Al Jazeera (Apr 2026) and Business Insider Africa (Nov 2026)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Djiboutian National Army",
+      "Djiboutian Coast Guard & Navy",
+      "Air Force",
+      "Republican Guard",
+      "AUSSOM Peacekeeping Contingent"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Panhard AML/VBL",
+        "Cougar/RG-33 MRAPs",
+        "WMA301"
+      ],
+      "artillery_rockets": [
+        "122mm howitzers",
+        "Mortars"
+      ],
+      "uav_air_assets": [
+        "Bayraktar TB2 (documented)",
+        "Utility helicopters"
+      ],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Coastal patrol boats (Bab el-Mandeb)"
+      ]
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "naval_escort_air_defense"
+    ],
+    "doctrine_summary": "- Verified Facts: Light mechanized and motorized infantry, armored reconnaissance vehicles, coastal patrol vessels (Navy and separate Coast Guard), light utility/transport aviation, and peacekeeping training infrastructure. Routinely conducts bilateral and multinational tactical exercises with U.S., French, Chinese, and partner forces. - Force Strength: Exact current active-duty personnel headcount across Army, Navy, Air Force, Republican Guard, and Gendarmerie is UNVERIFIED / NEEDS PRIMARY SOURCE (open-source estimates vary and no official 2026 audited Djiboutian defense white paper is publicly accessible)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Bab el-Mandeb Strait (Ras Siyyan / Seven Brothers islands)",
+      "Port of Djibouti & Doraleh Container/Multipurpose Terminal",
+      "Ambouli International Airport",
+      "Galafi and Dewele border crossings (Ethiopia)",
+      "Loyada crossing (Somalia)",
+      "Ras Doumeira (Eritrea border)"
+    ],
+    "revenue_streams": [
+      "Foreign military base leases",
+      "Port/free-zone customs revenues"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Despite hosting China's largest overseas military base, Africa's military hub holds latest exercise with US, France and 3 other nations",
+        "publisher": "Business Insider Africa",
+        "source_type": "independent_wire",
+        "url": "https://africa.businessinsider.com/local/markets/despite-hosting-chinas-largest-overseas-military-base-africas-military-hub-holds/8ymdpfd",
+        "published_date": "2026-11-08",
+        "horizon": "historical_background",
+        "supports": "Covers Nov 2026 multinational military exercises in Djibouti involving US, France, and regional partners alongside the 5-nation foreign base cluster."
+      },
+      {
+        "title": "'Our geography is our oil': Why Djibouti hosts many foreign military bases",
+        "publisher": "Al Jazeera",
+        "source_type": "independent_wire",
+        "url": "https://www.aljazeera.com/news/2026/4/8/our-geography-is-our-oil-why-djibouti-hosts-many-foreign-military-bases",
+        "published_date": "2026-04-08",
+        "horizon": "historical_background",
+        "supports": "Profiles Djibouti's strategic basing posture hosting US Camp Lemonnier, China PLA Support Base, France (FFDj / BA 188), Japan JSDF, and Italy BMIS."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "UN Security Council Resolution 2847 (2026) — Extension of AUSSOM Mandate through 31 December 2027 (10310th Meeting)",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://docs.un.org/en/S/RES/2847(2026)",
+        "published_date": "2026-12-23",
+        "horizon": "last_14_days",
+        "supports": "Unanimously extends AUSSOM mandate to Dec 31, 2027 with 11,826 uniformed ceiling, UNSOS support, and Phase 2 ISTP handover/closure of 21 bases (plan due Mar 1, 2027; Somalia post-AUSSOM plan Jul 31, 2027; joint transition arrangements Aug 31, 2027)."
+      },
+      {
+        "title": "BBC News Middle East — Djibouti Regional Economic & Corridor Dispatch",
+        "publisher": "BBC News",
+        "source_type": "independent_wire",
+        "url": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Djibouti corridor posture."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/fad-djibouti.json",
+  "ssr_route": "/actors/fad-djibouti/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "4.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Djiboutian Armed Forces (`FAD` / *Forces Armées Djiboutiennes*); distinct institutional components: Djiboutian National Army, Djiboutian Air Force, Djiboutian Navy, and Republican Guard — **strictly differentiated** from the Djiboutian Coast Guard (*Garde-Côtes Djiboutienne*, civilian/ministry maritime agency) and National Gendarmerie, as well as visiting foreign contingents.",
+    "category": "`state_military` (Sovereign ISO-3: `DJI`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Ismail Omar Guelleh; Chief of General Staff of the FAD is Lt. Gen. Zakaria Cheikh Ibrahim (verified via Janes, U.S. AFRICOM, and official Djiboutian/multinational exercise reporting through 2025–2026). FAD manages sovereign territorial defense, border security (Eritrea/Ethiopia/Somalia frontiers), interoperability exercises with hosted foreign forces (including upgraded Maryama Regional Peacekeeping Centre near Wea), and Djibouti's national contingent contributing to `AUSSOM` in Somalia (historically Sector 4 / Hiiraan).\n  - *Deduplication Rule:* Do not double-count Djibouti's national AUSSOM contingent under both `FAD` and `AUSSOM` (`RSI-ACT-SOM-009`).",
+    "documented_capabilities": "- *Verified Facts:* Light mechanized and motorized infantry, armored reconnaissance vehicles, coastal patrol vessels (Navy and separate Coast Guard), light utility/transport aviation, and peacekeeping training infrastructure. Routinely conducts bilateral and multinational tactical exercises with U.S., French, Chinese, and partner forces.\n  - *Force Strength:* Exact current active-duty personnel headcount across Army, Navy, Air Force, Republican Guard, and Gendarmerie is **UNVERIFIED / NEEDS PRIMARY SOURCE** (open-source estimates vary and no official 2026 audited Djiboutian defense white paper is publicly accessible).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ` (Bab el-Mandeb western shore), `RSI-COR-ECON-DJI` (Addis Ababa – Djibouti Railway & Highway Corridor), `RSI-COR-ECON-SUBSEA` (major Red Sea–Indian Ocean subsea fiber-optic cable landing hub).\n  - *Key Chokepoints & Nodes:* Bab el-Mandeb Strait (Ras Siyyan / Seven Brothers islands), Port of Djibouti & Doraleh Container/Multipurpose Terminal, Ambouli International Airport, Galafi and Dewele border crossings (Ethiopia), Loyada crossing (Somalia), Ras Doumeira (Eritrea border).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for command under President Guelleh and Lt. Gen. Zakaria Cheikh Ibrahim, Maryama training center upgrades, and multinational host-nation exercises; `single_source_unverified` for exact active headcount and current AUSSOM Sector 4 troop rotation totals.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official 2026 FAD personnel strength by branch; (2) exact current deployed strength of the Djiboutian contingent in AUSSOM following UNSCR 2847 (Dec 2026); (3) exact operational demarcation between Djiboutian Navy and Djiboutian Coast Guard hulls."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Ismail Omar Guelleh; Chief of General Staff of the FAD is Lt. Gen. Zakaria Cheikh Ibrahim (verified via Janes, U.S. AFRICOM, and official Djiboutian/multinational exercise reporting through 2025–2026). FAD manages sovereign territorial defense, border security (Eritrea/Ethiopia/Somalia frontiers), interoperability exercises with hosted foreign forces (including upgraded Maryama Regional Peacekeeping Centre near Wea), and Djibouti's national contingent contributing to AUSSOM in Somalia (historically Sector 4 / Hiiraan).",
+      "Verified Facts: Light mechanized and motorized infantry, armored reconnaissance vehicles, coastal patrol vessels (Navy and separate Coast Guard), light utility/transport aviation, and peacekeeping training infrastructure. Routinely conducts bilateral and multinational tactical exercises with U.S., French, Chinese, and partner forces.",
+      "Evidentiary Status: verified_multi_source for command under President Guelleh and Lt. Gen. Zakaria Cheikh Ibrahim, Maryama training center upgrades, and multinational host-nation exercises; single_source_unverified for exact active headcount and current AUSSOM Sector 4 troop rotation totals."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for exact active headcount and current AUSSOM Sector 4 troop rotation totals."
+    ],
+    "unverified_flags": [
+      "Force Strength: Exact current active-duty personnel headcount across Army, Navy, Air Force, Republican Guard, and Gendarmerie is UNVERIFIED / NEEDS PRIMARY SOURCE (open-source estimates vary and no official 2026 audited Djiboutian defense white paper is publicly accessible).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official 2026 FAD personnel strength by branch; (2) exact current deployed strength of the Djiboutian contingent in AUSSOM following UNSCR 2847 (Dec 2026); (3) exact operational demarcation between Djiboutian Navy and Djiboutian Coast Guard hulls."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-BAM"
+    ]
+  },
+  "content_sha256": "4ca6309b7aade7053273d2040caab2720e7ae4f1cc11db1f093956fd591fa3ac"
+}

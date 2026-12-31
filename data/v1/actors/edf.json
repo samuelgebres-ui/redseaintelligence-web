@@ -1,0 +1,242 @@
+{
+  "actor_id": "RSI-ACT-ERI-001",
+  "slug": "edf",
+  "schema_version": "1.3",
+  "canonical_name": "Eritrean Defense Forces",
+  "local_names": {
+    "ar": "قوات الدفاع الإريترية",
+    "am": null,
+    "ti": "ሓይልታት ምክልኻል ኤርትራ",
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "EDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "ERI",
+  "administration_note": "State of Eritrea (Asmara)",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Eritrea–Ethiopia Frontier (Badme, Zalambessa, Bure/Assab highway)",
+      "Massawa & Assab Littoral",
+      "Dahlak Archipelago",
+      "Sudan–Eritrea border (Teseney)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/edf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "President Isaias Afwerki",
+        "role": "Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Filipos Woldeyohannes",
+        "role": "Chief of General Staff",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "People's Front for Democracy and Justice (PFDJ)",
+    "parent_administration": "State of Eritrea (Asmara)",
+    "alliances": [],
+    "rivals": [
+      "endf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "4 Operational Zones (Infantry & Mechanized Divisions)",
+      "Eritrean Air Force (Asmara/Massawa/Assab)",
+      "Eritrean Navy (Massawa/Assab/Dahlak)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-55",
+        "T-62",
+        "BMP-1",
+        "BTR-60/80"
+      ],
+      "artillery_rockets": [
+        "2S1/2S3 SP artillery",
+        "D-30/M-46",
+        "BM-21/BM-27 MLRS"
+      ],
+      "uav_air_assets": [
+        "MiG-29",
+        "Su-27 (limited operational readiness)"
+      ],
+      "air_defense": [
+        "SA-2/SA-3/MANPADS"
+      ],
+      "maritime_naval_usv": [
+        "Fast attack & coastal patrol craft"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver"
+    ],
+    "doctrine_summary": "- Verified Facts: Infantry-heavy, conscription-sustained conventional land force structured around operational zones/corps and mechanized/artillery divisions; operates Soviet/Russian-origin armor and artillery (T-55/T-62, towed/self-propelled artillery, BM-21 multiple rocket launchers), legacy fixed-wing combat/training aircraft (MiG-29/Su-27 airframes — current serviceability opaque), and small coastal patrol/fast-attack naval craft at Massawa and Assab. - Force Strength: UNVERIFIED / NEEDS PRIMARY SOURCE. Eritrea publishes zero official defense budgets, personnel figures, or unit ORBATs. Crucially, National Service enrollment (which includes civil/construction cadres) is not a measure of active combat strength and must never be cited as verified active military headcount."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-BADME",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port of Massawa",
+      "Port of Assab & Assab Airfield",
+      "Dahlak Archipelago",
+      "Mereb–Badme–Zalambessa frontier",
+      "Bure border crossing",
+      "Teseney (Sudan border)",
+      "Ras Doumeira (Djibouti border)"
+    ],
+    "revenue_streams": [
+      "State budget",
+      "Mining royalties (Bisha/Colluli)",
+      "Diaspora 2% tax"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "no_verified_match"
+    ],
+    "icc_or_unsc_filings": [
+      "Gen. Filipos Woldeyohannes is listed under U.S. Global Magnitsky sanctions (Aug 23, 2021) and the EDF as an entity was designated by U.S. OFAC (Nov 12, 2021, E.O. 14046); exact active SDN entry verification requires a dated list_snapshot_utc pull from OFAC/EU registries.",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): no_verified_match on active UNSC Consolidated or OFAC SDN entity lists (previously designated Nov 12, 2021 under U.S. E.O. 14046; removed by OFAC in September 2026 following expiration of the E.O. 14046 national emergency)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Ethiopia War Security Review, November 20, 2026",
+        "publisher": "Critical Threats Project (AEI / ISW)",
+        "source_type": "independent_wire",
+        "url": "https://www.criticalthreats.org/briefs/ethiopia-war-security-review/november-20-2026",
+        "published_date": "2026-11-20",
+        "horizon": "historical_background",
+        "supports": "Reports satellite imagery indicating EDF reinforcement along the highway toward Assab and resumed border clashes around Badme."
+      },
+      {
+        "title": "Pulling Ethiopia and Eritrea Back from War",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/alr/africa/ethiopia-eritrea/pulling-ethiopia-and-eritrea-back-war",
+        "published_date": "2026-10-12",
+        "horizon": "historical_background",
+        "supports": "Analyzes post-Pretoria Ethiopia–Eritrea deterioration, EDF border readiness, and regional escalation risks."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Copernicus Sentinel-2 L2A Blind-First Pass — Assab Port AOI (S2B_37PHQ_20261230_0_L2A, 48.7% Cloud Cover)",
+        "publisher": "Copernicus Sentinel-2 STAC (TEL-002)",
+        "source_type": "technical_telemetry",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_37PHQ_20261230_0_L2A",
+        "published_date": "2026-12-30",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-002 check over Assab Port [42.68,12.95,42.82,13.08]: 48.7% cloud cover (moderate cloud limit; 10m optical pass logged)."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ERI · 1 anomalies, peak 7.2 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 7.2 MW near 15.425N, 37.094E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Eritrea Al-Haditha — Ministry of Information Bulletin (19 December 2026)",
+        "publisher": "Shabait (Eritrea Ministry of Information)",
+        "source_type": "primary_official",
+        "url": "https://shabait.com/2026/12/19/eritrea-alhaditha-19-december-2026/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Official Eritrean state media Archive B baseline publication (state-controlled source; kept separate from independent wires)."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/edf.json",
+  "ssr_route": "/actors/edf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "3.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Eritrean Defense Forces (`EDF`); service components: Eritrean Ground Forces, Eritrean Air Force, Eritrean Navy.",
+    "category": "`state_military` (Sovereign ISO-3: `ERI`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Supreme Commander-in-Chief is President Isaias Afwerki. Chief of General Staff of the EDF is Gen. Filipos Woldeyohannes (appointed March 2014; designated under U.S. Global Magnitsky sanctions on August 23, 2021, per U.S. Department of State / Treasury primary records). Historical former Defense Minister Sebhat Ephrem transitioned out of the Defense portfolio in 2013; note that Eritrea has operated without a publicly announced active Minister of Defense replacement since that period — do **not** conflate the Presidency, General Staff, Ministry of Defense administrative office, and National Service administration. Primary theater covers Eritrea's sovereign borders (southern frontier with Ethiopia, western frontier with Sudan, southeastern frontier with Djibouti), the Red Sea littoral (Massawa, Assab), and the Dahlak Archipelago.\n  - *Alignments & Frontier Posture (Claim vs. Fact):* Verified Facts: Relations between Asmara and Addis Ababa deteriorated sharply post-2023 following Ethiopia's maritime-access rhetoric and the 2025–2026 northern Ethiopia crisis. Attributed Claims / Contested: Ethiopian federal allegations and think-tank/press reports attributing EDF cross-border coordination with TDF/TPLF or specific late-2026 deployments at Badme and along the Bure–Assab highway are officially denied or unconfirmed by Asmara; absent independently dated high-resolution satellite imagery + multi-source ground confirmation per site, specific tactical movements and alignments remain **ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Infantry-heavy, conscription-sustained conventional land force structured around operational zones/corps and mechanized/artillery divisions; operates Soviet/Russian-origin armor and artillery (T-55/T-62, towed/self-propelled artillery, BM-21 multiple rocket launchers), legacy fixed-wing combat/training aircraft (MiG-29/Su-27 airframes — current serviceability opaque), and small coastal patrol/fast-attack naval craft at Massawa and Assab.\n  - *Force Strength:* **UNVERIFIED / NEEDS PRIMARY SOURCE.** Eritrea publishes zero official defense budgets, personnel figures, or unit ORBATs. Crucially, National Service enrollment (which includes civil/construction cadres) is **not** a measure of active combat strength and must never be cited as verified active military headcount.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-BADME` (Mereb / Badme – Zalambessa – Irob Border Axis), `RSI-COR-MIL-ASSAB-BURE` (Bure – Assab Highway & Danakil Desert Corridor), `RSI-COR-MAR-SUEZ` (Red Sea Maritime Trunk — ~1,150 km coastline including Dahlak Archipelago and northern Bab el-Mandeb approaches).\n  - *Key Chokepoints & Nodes:* Port of Massawa, Port of Assab & Assab Airfield, Dahlak Archipelago, Mereb–Badme–Zalambessa frontier, Bure border crossing, Teseney (Sudan border), Ras Doumeira (Djibouti border).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for supreme command (Isaias Afwerki), Chief of General Staff (Gen. Filipos Woldeyohannes), and August 2021 U.S. Global Magnitsky sanctions designation of Gen. Filipos Woldeyohannes; `single_source_unverified` / `contested_or_disproven` for unconfirmed 2026 cross-border troop deployments and active air/naval readiness.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Official or independently verifiable active combat force strength and mobilization scale; (2) current airworthiness/serviceability of Eritrean Air Force aircraft and Eritrean Navy patrol vessels; (3) independent satellite/multi-source verification of 2026 fortification or troop deployments along the Badme and Bure–Assab axes; (4) verified current status of foreign defense partnerships (e.g., Russia/China naval port calls vs. permanent basing — no verified permanent foreign military base is established on Eritrean territory as of Dec 2026).\n  - *Sanctions & Legal:* Gen. Filipos Woldeyohannes is listed under U.S. Global Magnitsky sanctions (Aug 23, 2021) and the EDF as an entity was designated by U.S. OFAC (Nov 12, 2021, E.O. 14046); exact active SDN entry verification requires a dated `list_snapshot_utc` pull from OFAC/EU registries."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Supreme Commander-in-Chief is President Isaias Afwerki. Chief of General Staff of the EDF is Gen. Filipos Woldeyohannes (appointed March 2014; designated under U.S. Global Magnitsky sanctions on August 23, 2021, per U.S. Department of State / Treasury primary records). Historical former Defense Minister Sebhat Ephrem transitioned out of the Defense portfolio in 2013; note that Eritrea has operated without a publicly announced active Minister of Defense replacement since that period — do not conflate the Presidency, General Staff, Ministry of Defense administrative office, and National Service administration. Primary theater covers Eritrea's sovereign borders (southern frontier with Ethiopia, western frontier with Sudan, southeastern frontier with Djibouti), the Red Sea littoral (Massawa, Assab), and the Dahlak Archipelago.",
+      "Verified Facts: Infantry-heavy, conscription-sustained conventional land force structured around operational zones/corps and mechanized/artillery divisions; operates Soviet/Russian-origin armor and artillery (T-55/T-62, towed/self-propelled artillery, BM-21 multiple rocket launchers), legacy fixed-wing combat/training aircraft (MiG-29/Su-27 airframes — current serviceability opaque), and small coastal patrol/fast-attack naval craft at Massawa and Assab.",
+      "Evidentiary Status: verified_multi_source for supreme command (Isaias Afwerki), Chief of General Staff (Gen. Filipos Woldeyohannes), and August 2021 U.S. Global Magnitsky sanctions designation of Gen. Filipos Woldeyohannes; single_source_unverified / contested_or_disproven for unconfirmed 2026 cross-border troop deployments and active air/naval readiness."
+    ],
+    "claim_text": [
+      "Alignments & Frontier Posture (Claim vs. Fact): Verified Facts: Relations between Asmara and Addis Ababa deteriorated sharply post-2023 following Ethiopia's maritime-access rhetoric and the 2025–2026 northern Ethiopia crisis. Attributed Claims / Contested: Ethiopian federal allegations and think-tank/press reports attributing EDF cross-border coordination with TDF/TPLF or specific late-2026 deployments at Badme and along the Bure–Assab highway are officially denied or unconfirmed by Asmara; absent independently dated high-resolution satellite imagery + multi-source ground confirmation per site, specific tactical movements and alignments remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: single_source_unverified / contested_or_disproven for unconfirmed 2026 cross-border troop deployments and active air/naval readiness."
+    ],
+    "unverified_flags": [
+      "Alignments & Frontier Posture (Claim vs. Fact): Verified Facts: Relations between Asmara and Addis Ababa deteriorated sharply post-2023 following Ethiopia's maritime-access rhetoric and the 2025–2026 northern Ethiopia crisis. Attributed Claims / Contested: Ethiopian federal allegations and think-tank/press reports attributing EDF cross-border coordination with TDF/TPLF or specific late-2026 deployments at Badme and along the Bure–Assab highway are officially denied or unconfirmed by Asmara; absent independently dated high-resolution satellite imagery + multi-source ground confirmation per site, specific tactical movements and alignments remain ATTRIBUTED CLAIMS / UNVERIFIED — NEEDS PRIMARY SOURCE.",
+      "Force Strength: UNVERIFIED / NEEDS PRIMARY SOURCE. Eritrea publishes zero official defense budgets, personnel figures, or unit ORBATs. Crucially, National Service enrollment (which includes civil/construction cadres) is not a measure of active combat strength and must never be cited as verified active military headcount.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Official or independently verifiable active combat force strength and mobilization scale; (2) current airworthiness/serviceability of Eritrean Air Force aircraft and Eritrean Navy patrol vessels; (3) independent satellite/multi-source verification of 2026 fortification or troop deployments along the Badme and Bure–Assab axes; (4) verified current status of foreign defense partnerships (e.g., Russia/China naval port calls vs. permanent basing — no verified permanent foreign military base is established on Eritrean territory as of Dec 2026)."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 2,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-BADME",
+      "RSI-COR-MIL-ASSAB-BURE",
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "6c76d2e6ab0272ef0d0e0fd87922867ff969229acf120cae9ff625002f7b85f2"
+}

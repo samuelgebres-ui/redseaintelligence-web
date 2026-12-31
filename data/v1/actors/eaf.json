@@ -1,0 +1,275 @@
+{
+  "actor_id": "RSI-ACT-EGY-001",
+  "slug": "eaf",
+  "schema_version": "1.3",
+  "canonical_name": "Egyptian Armed Forces",
+  "local_names": {
+    "ar": "القوات المسلحة المصرية",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "EAF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "EGY",
+  "administration_note": "Arab Republic of Egypt (Cairo)",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Suez Canal & Sinai",
+      "Southern Red Sea Fleet (Berenice / Safaga)",
+      "Sudan Border / Southern Military Zone",
+      "Somalia Bilateral/AUSSOM Deployment (Ceelcade/Cisiley north of Mogadishu)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/eaf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abdel Fattah el-Sisi",
+        "role": "President & Supreme Commander",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Abdel Mageed Saqr",
+        "role": "Minister of Defense and Military Production",
+        "status": "confirmed"
+      },
+      {
+        "name": "Lt. Gen. Ahmed Khalifa",
+        "role": "Chief of Staff of the Armed Forces",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Government of Egypt (Ministry of Defense)",
+    "parent_administration": "Arab Republic of Egypt (Cairo)",
+    "alliances": [
+      {
+        "target_actor_slug": "sna",
+        "coalition_name": "Egypt–Somalia Strategic Partnership (Jan 2025)",
+        "relation_basis": "Dec 1, 2026 Cairo Army Chiefs talks; reported ~1,100-troop deployment to Somalia",
+        "corroboration_status": "verified_multi_source"
+      },
+      {
+        "target_actor_slug": "saf",
+        "coalition_name": "Nile–Red Sea Border Coordination",
+        "relation_basis": "Dec 10, 2026 Egypt–Sudan–US consultations on Sudan's eastern border",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "ansar-allah-houthis",
+      "al-shabaab"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "US ($1.3B/yr FMF), France & Germany (naval/air procurement)",
+        "support_type": "Military financing, Rafale/FREMM/MEKO A200 platforms",
+        "evidence_basis": "Public defense procurement & bilateral security records",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "2nd & 3rd Field Armies (Suez/Sinai)",
+      "Southern Military Zone (Sudan border)",
+      "Egyptian Navy Southern Fleet (Berenice Naval Base, Mistral LHDs, FREMM/MEKO frigates)",
+      "Egyptian Air Force (Rafale, F-16, MiG-29M)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "M1A1 Abrams",
+        "M60A3",
+        "BMP-1/YPR-765"
+      ],
+      "artillery_rockets": [
+        "K9A1 EGY",
+        "M109",
+        "BM-21/Sakr MLRS"
+      ],
+      "uav_air_assets": [
+        "Rafale",
+        "F-16C/D",
+        "AH-64D/Ka-52",
+        "Wing Loong UCAVs"
+      ],
+      "air_defense": [
+        "S-300VM",
+        "IRIS-T SLM",
+        "Buk-M2",
+        "Tor-M2"
+      ],
+      "maritime_naval_usv": [
+        "Mistral-class LHDs",
+        "FREMM & MEKO A200 frigates",
+        "Type 209/1400 submarines"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "naval_escort_air_defense"
+    ],
+    "doctrine_summary": "- Verified Facts: Multi-domain conventional armed forces operating modern naval surface combatants and amphibious vessels (including Mistral-class LHDs, FREMM/MEKO A-200 frigates, Gowind corvettes, and Type 209 submarines distributed across Northern and Southern Fleets), multi-role combat aviation (Rafale, F-16, MiG-29M), layered integrated air defense, and mechanized land divisions. Operates major dual-use Red Sea naval/air infrastructure at Berenice Military Base (commissioned 2020) and Safaga. - Force Strength & Readiness: Exact current active-duty headcount, Southern Fleet hull allocation at any given date, and reserve mobilization readiness are UNVERIFIED / NEEDS PRIMARY SOURCE (Egypt does not publish audited unit-by-unit active ORBAT rosters)."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUMED",
+      "RSI-COR-ECON-SUBSEA",
+      "RSI-COR-MIL-PZU-KRT"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Suez Canal (Port Said to Port Tewfik/Suez)",
+      "Gulf of Suez",
+      "Strait of Tiran (northern Red Sea egress)",
+      "Sokhna Port",
+      "Safaga",
+      "Berenice Military Base",
+      "Egypt–Sudan border crossings (Arqin / Qustul)"
+    ],
+    "revenue_streams": [
+      "Egyptian defense budget",
+      "US FMF ($1.3B/yr)",
+      "Suez Canal sovereign revenues (pressured by Red Sea crisis)"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": [
+      "No exact entity-level UNSC/OFAC/EU sanctions designation applied to EAF in this edition; no inference of clearance beyond reviewed exact identifiers."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Egypt and Somalia army chiefs discuss Red Sea security in Cairo",
+        "publisher": "Daily News Egypt (DNE Africa)",
+        "source_type": "independent_wire",
+        "url": "https://africa.dailynewsegypt.com/egypt-somalia-red-sea-security/",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Documents Dec 1, 2026 Cairo defense talks between EAF Chief of Staff Lt. Gen. Ahmed Khalifa and Somali Army Chief Maj. Gen. Ibrahim Mohamed Mohamud on Red Sea security and training."
+      },
+      {
+        "title": "Egyptian Army Prepares to Send Troops to Somalia",
+        "publisher": "Wasl News",
+        "source_type": "local_social_osint",
+        "url": "https://wasl.news/en/egyptian-army-prepares-to-send-troops-to-somalia/",
+        "published_date": "2026-11-29",
+        "horizon": "historical_background",
+        "supports": "Reports late-Nov 2026 Egyptian troop deployment preparations to support Somali security transition."
+      },
+      {
+        "title": "Egypt Prepares to Deploy Troops to Somalia as Horn of Africa Tensions Escalate",
+        "publisher": "FTL Somalia",
+        "source_type": "local_social_osint",
+        "url": "https://www.ftlsomalia.com/egypt-prepares-to-deploy-troops-to-somalia-as-horn-of-africa-tensions-escalate/",
+        "published_date": "2026-10-10",
+        "horizon": "historical_background",
+        "supports": "Details reported ~1,100-troop Egyptian deployment with APCs and attack/transport helicopters at Ceelcade/Cisiley airfield north of Mogadishu."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (EGY · 18 anomalies, peak 104.3 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 104.3 MW near 22.931N, 31.440E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "AllAfrica Sudan–Egypt Regional Political Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180077.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture covering Egypt–Sudan corridor diplomacy during 2026-12-17..2026-12-31."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/eaf.json",
+  "ssr_route": "/actors/eaf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "1.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Egyptian Armed Forces (`EAF`); primary service branches: Egyptian Army, Egyptian Navy (`EN`), Egyptian Air Force (`EAF` / Air Force), Egyptian Air Defense Forces (`EADF`), plus Border Guard Forces.",
+    "category": "`state_military` (Sovereign ISO-3: `EGY`; Band: `red_sea_theater_7`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Supreme Commander is President Abdel Fattah el-Sisi. Minister of Defense and Military Production is Gen. Abdel Mageed Saqr; Chief of Staff of the Armed Forces is Lt. Gen. Ahmed Khalifa (confirmed via official Egyptian Ministry of Defense / state media and 2026 bilateral defense meetings, including Cairo consultations with Somalia's army chief). Institutional command separates the Presidency, Supreme Council of the Armed Forces (SCAF), Ministry of Defense, and General Staff. Primary Red Sea maritime theater is assigned to the Egyptian Navy Southern Fleet, anchored at Berenice Military Base and Safaga Naval Base; land/border theaters include Suez Canal security zones, Sinai, and the Southern Military Zone bordering Sudan.\n  - *External Deployments & Alignments (Claim vs. Fact):* Verified Facts: Egypt and Somalia upgraded bilateral defense ties in 2024–2026, and Egypt formally pledged troop contributions to the African Union Support and Stabilization Mission in Somalia (`AUSSOM`). Attributed Claims / Unverified: Specific regional press reports citing ~1,100 Egyptian troops, armored personnel carriers, and helicopters deployed bilaterally to sites north of Mogadishu (Ceelcade/Cisiley) remain **UNVERIFIED / NEEDS PRIMARY SOURCE** (requires official Egyptian MoD deployment manifest or independent satellite/imagery confirmation).",
+    "documented_capabilities": "- *Verified Facts:* Multi-domain conventional armed forces operating modern naval surface combatants and amphibious vessels (including Mistral-class LHDs, FREMM/MEKO A-200 frigates, Gowind corvettes, and Type 209 submarines distributed across Northern and Southern Fleets), multi-role combat aviation (Rafale, F-16, MiG-29M), layered integrated air defense, and mechanized land divisions. Operates major dual-use Red Sea naval/air infrastructure at Berenice Military Base (commissioned 2020) and Safaga.\n  - *Force Strength & Readiness:* Exact current active-duty headcount, Southern Fleet hull allocation at any given date, and reserve mobilization readiness are **UNVERIFIED / NEEDS PRIMARY SOURCE** (Egypt does not publish audited unit-by-unit active ORBAT rosters).",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ` (Suez Canal – Red Sea – Bab el-Mandeb Maritime Trade Trunk), `RSI-COR-ECON-SUMED` (Egypt SUMED Crude Oil Pipeline: Ain Sokhna – Sidi Kerir), `RSI-COR-ECON-SUBSEA` (Red Sea & Bab el-Mandeb Subsea Fiber-Optic Funnel — Suez/Zafarana terrestrial cable crossings), `RSI-COR-MIL-PZU-KRT` (Sudan northern border interface).\n  - *Key Chokepoints & Nodes:* Suez Canal (Port Said to Port Tewfik/Suez), Gulf of Suez, Strait of Tiran (northern Red Sea egress), Sokhna Port, Safaga, Berenice Military Base, Egypt–Sudan border crossings (Arqin / Qustul).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for constitutional leadership, Southern Fleet basing at Berenice/Safaga, and Egypt–Somalia defense agreement; `single_source_unverified` for specific bilateral troop totals in Somalia and operational border postures along Sudan.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Current exact Southern Fleet order of battle and active warship patrol cadence in the Red Sea; (2) exact scale, basing coordinates, and legal mandate separation between bilateral Egyptian deployments in Somalia vs. UNSC-authorized AUSSOM contingent status; (3) audited active personnel headcount.\n  - *Sanctions & Legal:* No exact entity-level UNSC/OFAC/EU sanctions designation applied to EAF in this edition; no inference of clearance beyond reviewed exact identifiers."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Supreme Commander is President Abdel Fattah el-Sisi. Minister of Defense and Military Production is Gen. Abdel Mageed Saqr; Chief of Staff of the Armed Forces is Lt. Gen. Ahmed Khalifa (confirmed via official Egyptian Ministry of Defense / state media and 2026 bilateral defense meetings, including Cairo consultations with Somalia's army chief). Institutional command separates the Presidency, Supreme Council of the Armed Forces (SCAF), Ministry of Defense, and General Staff. Primary Red Sea maritime theater is assigned to the Egyptian Navy Southern Fleet, anchored at Berenice Military Base and Safaga Naval Base; land/border theaters include Suez Canal security zones, Sinai, and the Southern Military Zone bordering Sudan.",
+      "Verified Facts: Multi-domain conventional armed forces operating modern naval surface combatants and amphibious vessels (including Mistral-class LHDs, FREMM/MEKO A-200 frigates, Gowind corvettes, and Type 209 submarines distributed across Northern and Southern Fleets), multi-role combat aviation (Rafale, F-16, MiG-29M), layered integrated air defense, and mechanized land divisions. Operates major dual-use Red Sea naval/air infrastructure at Berenice Military Base (commissioned 2020) and Safaga.",
+      "Evidentiary Status: verified_multi_source for constitutional leadership, Southern Fleet basing at Berenice/Safaga, and Egypt–Somalia defense agreement; single_source_unverified for specific bilateral troop totals in Somalia and operational border postures along Sudan."
+    ],
+    "claim_text": [
+      "External Deployments & Alignments (Claim vs. Fact): Verified Facts: Egypt and Somalia upgraded bilateral defense ties in 2024–2026, and Egypt formally pledged troop contributions to the African Union Support and Stabilization Mission in Somalia (AUSSOM). Attributed Claims / Unverified: Specific regional press reports citing ~1,100 Egyptian troops, armored personnel carriers, and helicopters deployed bilaterally to sites north of Mogadishu (Ceelcade/Cisiley) remain UNVERIFIED / NEEDS PRIMARY SOURCE (requires official Egyptian MoD deployment manifest or independent satellite/imagery confirmation).",
+      "Evidentiary Claim Boundary: single_source_unverified for specific bilateral troop totals in Somalia and operational border postures along Sudan."
+    ],
+    "unverified_flags": [
+      "External Deployments & Alignments (Claim vs. Fact): Verified Facts: Egypt and Somalia upgraded bilateral defense ties in 2024–2026, and Egypt formally pledged troop contributions to the African Union Support and Stabilization Mission in Somalia (AUSSOM). Attributed Claims / Unverified: Specific regional press reports citing ~1,100 Egyptian troops, armored personnel carriers, and helicopters deployed bilaterally to sites north of Mogadishu (Ceelcade/Cisiley) remain UNVERIFIED / NEEDS PRIMARY SOURCE (requires official Egyptian MoD deployment manifest or independent satellite/imagery confirmation).",
+      "Force Strength & Readiness: Exact current active-duty headcount, Southern Fleet hull allocation at any given date, and reserve mobilization readiness are UNVERIFIED / NEEDS PRIMARY SOURCE (Egypt does not publish audited unit-by-unit active ORBAT rosters).",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Current exact Southern Fleet order of battle and active warship patrol cadence in the Red Sea; (2) exact scale, basing coordinates, and legal mandate separation between bilateral Egyptian deployments in Somalia vs. UNSC-authorized AUSSOM contingent status; (3) audited active personnel headcount."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUMED",
+      "RSI-COR-ECON-SUBSEA",
+      "RSI-COR-MIL-PZU-KRT"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "dca3832f2fa37cf74666f8cdfac3f7802ed2fe3a7482df778332fddaaf2c0dce"
+}

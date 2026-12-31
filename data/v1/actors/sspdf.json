@@ -1,0 +1,289 @@
+{
+  "actor_id": "RSI-ACT-SSD-001",
+  "slug": "sspdf",
+  "schema_version": "1.3",
+  "canonical_name": "South Sudan People's Defence Forces",
+  "local_names": {
+    "ar": "قوات دفاع شعب جنوب السودان",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "SSPDF"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "state_military",
+  "primary_country_iso": "SSD",
+  "administration_note": "Government of South Sudan (Juba)",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Central Equatoria (Juba)",
+      "Upper Nile (Malakal, Nasir)",
+      "Jonglei (Bor)",
+      "Unity State oilfields",
+      "Western Equatoria"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/sspdf.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Salva Kiir Mayardit",
+        "role": "President & Commander-in-Chief",
+        "status": "confirmed"
+      },
+      {
+        "name": "Gen. Santino Deng Wol",
+        "role": "Chief of Defence Forces (reappointed by May 6, 2026 presidential decree / May 7 Bilpham handover relieving Gen. Dr. Paul Nang Majok; status kept disputed pending official Gazette / UNMISS primary confirmation)",
+        "status": "disputed"
+      }
+    ],
+    "political_wing": "SPLM (Juba Government)",
+    "parent_administration": "Government of South Sudan (Juba)",
+    "alliances": [
+      {
+        "target_actor_slug": "updf",
+        "coalition_name": "Juba–Kampala Security Support",
+        "relation_basis": "Ugandan air/military backing during 2025 Nasir/Upper Nile crisis (Crisis Group / Wikipedia)",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "splm-io",
+      "white-army"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "Uganda (UPDF air/security support)",
+        "support_type": "Airstrikes & regime security backing",
+        "evidence_basis": "Documented by Crisis Group (Nov 2026) and Nasir crisis reporting",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Infantry Divisions 1–9",
+      "Tiger Division (Presidential Guard)",
+      "Allied militias (Agwelek Forces / Padang Dinka auxiliaries)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-72AV",
+        "BMP-1",
+        "Cougar/Streit APCs (7 APCs lost at Nasir)"
+      ],
+      "artillery_rockets": [
+        "BM-21 Grad",
+        "122mm howitzers"
+      ],
+      "uav_air_assets": [
+        "Mi-24 Hind",
+        "L-39"
+      ],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Nile/Sobat riverine barges"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Infantry divisions, legacy Soviet-origin armor/artillery (T-72/T-55, BTRs, towed artillery/BM-21 — serviceability heavily degraded), limited utility/attack helicopter assets (Mi-24/Mi-17 — exact operational airframe availability opaque), and periodic bilateral security/airlift coordination with Uganda (UPDF). - Force Strength: Nominal payroll figures are widely documented as heavily inflated by ghost soldiers and unintegrated militia rolls; actual deployable combat strength is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-LAPSSET",
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Juba International Airport",
+      "Nimule border crossing (Uganda — primary commercial import artery)",
+      "Paloch / Upper Nile oilfields",
+      "Unity State oilfields",
+      "Malakal",
+      "Nasir (Sobat River / Ethiopia border)",
+      "Bor"
+    ],
+    "revenue_streams": [
+      "Crude oil export revenues (disrupted by Sudan war)",
+      "External credit lines"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [
+      "no_verified_match"
+    ],
+    "icc_or_unsc_filings": [
+      "Subject to UNSC Resolution 2428 South Sudan arms embargo (renewed annually; monitor UN Panel of Experts reports for embargo violations) and targeted bilateral sanctions on specific individuals (verify exact dated list snapshot).",
+      "Exact-identifier snapshot (list_snapshot_utc: 2026-12-31T00:00:00Z): no_verified_match as a blanket institutional entity on UNSC Consolidated, OFAC SDN, or EU lists (subject to UNSCR 2428 arms embargo and individual-level designations under E.O. 13664 / EU Council Decision 2014/432/CFSP)."
+    ]
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Machar says airstrikes disrupted evacuation of Nasir survivors",
+        "publisher": "Radio Tamazuj",
+        "source_type": "independent_wire",
+        "url": "https://www.radiotamazuj.org/en/news/article/machar-says-airstrikes-disrupted-evacuation-of-nasir-survivors",
+        "published_date": "2026-12-05",
+        "horizon": "historical_background",
+        "supports": "Covers Dec 5, 2026 Juba special court testimony by former FVP Riek Machar on the March 2025 Nasir garrison assault and airstrikes."
+      },
+      {
+        "title": "Stopping South Sudan from Sliding Further into War (Briefing 214)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/brf/africa/south-sudan/b214-stopping-south-sudan-sliding-further-war",
+        "published_date": "2026-11-24",
+        "horizon": "historical_background",
+        "supports": "Documents SSPDF leadership churn (Gen. Paul Nang Majok), Dec 2025–2026 joint SPLA-IO + White Army offensive in Jonglei (Yuai, Pajut, Akobo), 280,000 displaced, and Unity/Upper Nile oil-sector threats."
+      },
+      {
+        "title": "Gen. Santino Deng Wol Assumes Command at Bilpham General Headquarters Handover Ceremony",
+        "publisher": "Eye Radio (South Sudan)",
+        "source_type": "local_social_osint",
+        "url": "https://eyeradio.org/",
+        "published_date": "2026-05-07",
+        "horizon": "historical_background",
+        "supports": "Corroborates May 7, 2026 Bilpham HQ handover from Gen. Dr. Paul Nang Majok to reappointed CDF Gen. Santino Deng Wol following the May 6, 2026 presidential decree."
+      },
+      {
+        "title": "Presidential Decree Reappointing Gen. Santino Deng Wol as SSPDF Chief of Defence Forces (May 6, 2026)",
+        "publisher": "South Sudan News (SZN)",
+        "source_type": "local_social_osint",
+        "url": "https://szn.ss/",
+        "published_date": "2026-05-06",
+        "horizon": "historical_background",
+        "supports": "Logs President Salva Kiir's May 6, 2026 decree relieving Gen. Dr. Paul Nang Majok (reassigned to Undersecretary for Veterans' Affairs) and reappointing Gen. Santino Deng Wol as SSPDF CDF (primary Gazette PDF pending)."
+      },
+      {
+        "title": "Govt confirms White Army assault on Nasir Garrison, SSPDF withdrawal",
+        "publisher": "Eye Radio (South Sudan)",
+        "source_type": "local_social_osint",
+        "url": "https://eyeradio.org/govt-confirms-white-army-assault-on-nasir-garrison-sspdf-withdrawal/",
+        "published_date": "2025-03-05",
+        "horizon": "historical_background",
+        "supports": "Records official Juba confirmation of White Army assault on Nasir garrison and SPLA-IO spokesperson denial of direct operational control over White Army youth."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SSD · 19 anomalies, peak 955.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 955.7 MW near 5.711N, 28.285E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Machar Challenges Legality of Ugandan Troops in South Sudan, Cites Peace Deal Violations",
+        "publisher": "Eye Radio (South Sudan)",
+        "source_type": "local_social_osint",
+        "url": "https://eyeradio.org/machar-challenges-legality-of-ugandan-troops-in-south-sudan-cites-peace-deal-violations/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible local-wire Archive B capture logging Riek Machar's legal challenge to bilateral UPDF presence in South Sudan."
+      },
+      {
+        "title": "UN News: South Sudan Humanitarian & Security Aid Update (Dec 17, 2026)",
+        "publisher": "UN News",
+        "source_type": "primary_official",
+        "url": "https://news.un.org/feed/view/en/story/2026/12/1169023",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN Archive B update on South Sudan humanitarian and security conditions."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/sspdf.json",
+  "ssr_route": "/actors/sspdf/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "9.1",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "South Sudan People's Defence Forces (`SSPDF`; formerly Sudan People's Liberation Army / `SPLA`).",
+    "category": "`state_military` (Sovereign ISO-3: `SSD`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Constitutional Commander-in-Chief is President Salva Kiir Mayardit. High-level CDF appointments experienced documented presidential rotations across 2024–2026: President Kiir removed **Gen. Santino Deng Wol** in **December 2024** and appointed **Gen. Dr. Paul Nang Majok** as CDF, then issued a subsequent presidential decree on **May 6, 2026** (formal Bilpham HQ handover on **May 7, 2026**) relieving Gen. Dr. Paul Nang Majok (reassigned to Undersecretary for Veterans' Affairs) and reappointing **Gen. Santino Deng Wol** as SSPDF CDF (corroborated across Eye Radio, SZN, and Sudans Post; leadership `status` remains `disputed` pending primary official South Sudan Gazette / UNMISS text confirmation). Operational theater covers Central Equatoria (Juba), Upper Nile (Malakal, Nasir — where the SSPDF garrison was overrun in March 2025 with >250 personnel killed), Jonglei (Bor, contested 2026 operations across Akobo/Nyirol/Uror/Ayod), Unity State oilfields, and Western Equatoria.\n  - *Fragmentation Caveat:* Nominally unified national military under the 2018 Revitalized Peace Agreement (`R-ARCSS`), but structurally fragmented across patronage divisions, delayed unified-force graduation, and allied local militias.",
+    "documented_capabilities": "- *Verified Facts:* Infantry divisions, legacy Soviet-origin armor/artillery (T-72/T-55, BTRs, towed artillery/BM-21 — serviceability heavily degraded), limited utility/attack helicopter assets (Mi-24/Mi-17 — exact operational airframe availability opaque), and periodic bilateral security/airlift coordination with Uganda (`UPDF`).\n  - *Force Strength:* Nominal payroll figures are widely documented as heavily inflated by ghost soldiers and unintegrated militia rolls; actual deployable combat strength is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-SSD-PIPE` (South Sudan – Port Sudan Crude Oil Export Pipelines: Upper Nile & Unity oilfields to Sudan — vital state revenue artery repeatedly disrupted by Sudan's war and domestic clashes), `RSI-COR-ECON-DJI` / `RSI-COR-ECON-LAPSSET` / `RSI-COR-ECON-NORTHERN` (Juba – Nimule – Uganda/Kenya trade lifeline), `RSI-COR-MIL-NILE-BLUE` (Upper Nile – Sudan border), `RSI-COR-MIL-GREAT-LAKES`.\n  - *Key Chokepoints & Nodes:* Juba International Airport, Nimule border crossing (Uganda — primary commercial import artery), Paloch / Upper Nile oilfields, Unity State oilfields, Malakal, Nasir (Sobat River / Ethiopia border), Bor.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for President Salva Kiir supreme command, alternating CDF chronology (Dec 2024 Paul Nang Majok appointment; May 6, 2026 decree reappointing Santino Deng Wol with May 7 Bilpham handover), March 2025 Nasir garrison loss, and 2026 Jonglei clashes (Radio Tamazuj, Eye Radio, SZN, Crisis Group); `single_source_unverified` for official Gazette decree text / UNMISS primary confirmation and exact combat losses.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Primary official South Sudan Gazette decree text / UNMISS confirmation of May 6, 2026 CDF reappointment and current division commanders as of Dec 31, 2026; (2) audited deployable combat manpower vs. nominal payroll; (3) exact current oil-pipeline throughput status (`DPOC` / `GNPOC` lines into Sudan); (4) verified scope and legal mandate of any bilateral Ugandan (`UPDF`) military support inside South Sudan in 2025–2026.\n  - *Sanctions & Legal:* Subject to UNSC Resolution 2428 South Sudan arms embargo (renewed annually; monitor UN Panel of Experts reports for embargo violations) and targeted bilateral sanctions on specific individuals (verify exact dated list snapshot)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Constitutional Commander-in-Chief is President Salva Kiir Mayardit. High-level CDF appointments experienced documented presidential rotations across 2024–2026: President Kiir removed Gen. Santino Deng Wol in December 2024 and appointed Gen. Dr. Paul Nang Majok as CDF, then issued a subsequent presidential decree on May 6, 2026 (formal Bilpham HQ handover on May 7, 2026) relieving Gen. Dr. Paul Nang Majok (reassigned to Undersecretary for Veterans' Affairs) and reappointing Gen. Santino Deng Wol as SSPDF CDF (corroborated across Eye Radio, SZN, and Sudans Post; leadership status remains disputed pending primary official South Sudan Gazette / UNMISS text confirmation). Operational theater covers Central Equatoria (Juba), Upper Nile (Malakal, Nasir — where the SSPDF garrison was overrun in March 2025 with >250 personnel killed), Jonglei (Bor, contested 2026 operations across Akobo/Nyirol/Uror/Ayod), Unity State oilfields, and Western Equatoria.",
+      "Verified Facts: Infantry divisions, legacy Soviet-origin armor/artillery (T-72/T-55, BTRs, towed artillery/BM-21 — serviceability heavily degraded), limited utility/attack helicopter assets (Mi-24/Mi-17 — exact operational airframe availability opaque), and periodic bilateral security/airlift coordination with Uganda (UPDF).",
+      "Evidentiary Status: verified_multi_source for President Salva Kiir supreme command, alternating CDF chronology (Dec 2024 Paul Nang Majok appointment; May 6, 2026 decree reappointing Santino Deng Wol with May 7 Bilpham handover), March 2025 Nasir garrison loss, and 2026 Jonglei clashes (Radio Tamazuj, Eye Radio, SZN, Crisis Group); single_source_unverified for official Gazette decree text / UNMISS primary confirmation and exact combat losses."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for official Gazette decree text / UNMISS primary confirmation and exact combat losses."
+    ],
+    "unverified_flags": [
+      "Force Strength: Nominal payroll figures are widely documented as heavily inflated by ghost soldiers and unintegrated militia rolls; actual deployable combat strength is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Primary official South Sudan Gazette decree text / UNMISS confirmation of May 6, 2026 CDF reappointment and current division commanders as of Dec 31, 2026; (2) audited deployable combat manpower vs. nominal payroll; (3) exact current oil-pipeline throughput status (DPOC / GNPOC lines into Sudan); (4) verified scope and legal mandate of any bilateral Ugandan (UPDF) military support inside South Sudan in 2025–2026."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 5,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-ECON-DJI",
+      "RSI-COR-ECON-LAPSSET",
+      "RSI-COR-ECON-NORTHERN",
+      "RSI-COR-MIL-NILE-BLUE",
+      "RSI-COR-MIL-GREAT-LAKES"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MIL-JUBA-NIMULE"
+    ]
+  },
+  "content_sha256": "0aaa8b868ae69358100a4cda3447028440802286653328b793c5b52432a4c935"
+}

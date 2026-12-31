@@ -1,0 +1,237 @@
+{
+  "actor_id": "RSI-ACT-SSD-002",
+  "slug": "splm-io",
+  "schema_version": "1.3",
+  "canonical_name": "Sudan People's Liberation Movement/Army–In Opposition",
+  "local_names": {
+    "ar": "الحركة الشعبية لتحرير السودان - في المعارضة",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "SPLM-IO",
+    "SPLA-IO"
+  ],
+  "acled_inter_code": 2,
+  "actor_type": "rebel_insurgent",
+  "primary_country_iso": "SSD",
+  "administration_note": "Opposition movement; leader Riek Machar stripped of FVP authority and on trial in Juba (Dec 2026)",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Jonglei (Akobo, Yuai, Pajut, Uror, Nyirol)",
+      "Upper Nile (Nasir environs)",
+      "Unity State"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/splm-io.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Dr. Riek Machar",
+        "role": "Chairman (on trial in Juba as of Dec 2026)",
+        "status": "confirmed"
+      },
+      {
+        "name": "Col. Lam Paul Gabriel",
+        "role": "SPLA-IO Spokesperson",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "SPLM-IO",
+    "parent_administration": "Opposition movement; leader Riek Machar stripped of FVP authority and on trial in Juba (Dec 2026)",
+    "alliances": [
+      {
+        "target_actor_slug": "white-army",
+        "coalition_name": "Jonglei/Upper Nile Operational Alignment",
+        "relation_basis": "Crisis Group (Nov 2026) documents Dec 2025–2026 joint SPLA-IO + White Army offensive in Jonglei; SPLA-IO officially denies command over White Army",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "sspdf"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Regional Sector Commands (Upper Nile, Jonglei, Unity, Equatoria)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Captured technicals/APCs"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "RPGs",
+        "PKM/DShK"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "asymmetric_guerrilla_insurgency",
+      "mobile_technical_raiding"
+    ],
+    "doctrine_summary": "- Verified Facts: Light infantry and rural guerrilla formations armed with small arms, RPGs, mortars, and captured SSPDF light weaponry; reliant on seasonal dry-season mobility across Sudd wetlands and Jonglei savannah. - Force Strength: Active combatant numbers (fragmented across rival sub-factions and incomplete R-ARCSS cantonment sites) are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-SOC-UNHCR"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Akobo",
+      "Nasir / Sobat River corridor (Ethiopia Gambella border)",
+      "Yuai",
+      "Lankien",
+      "Pajut (Jonglei)"
+    ],
+    "revenue_streams": [
+      "Local levies",
+      "Captured government arms",
+      "Cross-border Gambella/Sudan trade"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Machar says airstrikes disrupted evacuation of Nasir survivors",
+        "publisher": "Radio Tamazuj",
+        "source_type": "independent_wire",
+        "url": "https://www.radiotamazuj.org/en/news/article/machar-says-airstrikes-disrupted-evacuation-of-nasir-survivors",
+        "published_date": "2026-12-05",
+        "horizon": "historical_background",
+        "supports": "Covers Dec 5, 2026 Juba special court testimony by former FVP Riek Machar on the March 2025 Nasir garrison assault and airstrikes."
+      },
+      {
+        "title": "Stopping South Sudan from Sliding Further into War (Briefing 214)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/brf/africa/south-sudan/b214-stopping-south-sudan-sliding-further-war",
+        "published_date": "2026-11-24",
+        "horizon": "historical_background",
+        "supports": "Documents SSPDF leadership churn (Gen. Paul Nang Majok), Dec 2025–2026 joint SPLA-IO + White Army offensive in Jonglei (Yuai, Pajut, Akobo), 280,000 displaced, and Unity/Upper Nile oil-sector threats."
+      },
+      {
+        "title": "Govt confirms White Army assault on Nasir Garrison, SSPDF withdrawal",
+        "publisher": "Eye Radio (South Sudan)",
+        "source_type": "local_social_osint",
+        "url": "https://eyeradio.org/govt-confirms-white-army-assault-on-nasir-garrison-sspdf-withdrawal/",
+        "published_date": "2025-03-05",
+        "horizon": "historical_background",
+        "supports": "Records official Juba confirmation of White Army assault on Nasir garrison and SPLA-IO spokesperson denial of direct operational control over White Army youth."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SSD · 19 anomalies, peak 955.7 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 955.7 MW near 5.711N, 28.285E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Machar Challenges Legality of Ugandan Troops in South Sudan, Cites Peace Deal Violations",
+        "publisher": "Eye Radio (South Sudan)",
+        "source_type": "local_social_osint",
+        "url": "https://eyeradio.org/machar-challenges-legality-of-ugandan-troops-in-south-sudan-cites-peace-deal-violations/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible local-wire Archive B capture logging Riek Machar's legal challenge to bilateral UPDF presence in South Sudan."
+      },
+      {
+        "title": "UN News: South Sudan Humanitarian & Security Aid Update (Dec 17, 2026)",
+        "publisher": "UN News",
+        "source_type": "primary_official",
+        "url": "https://news.un.org/feed/view/en/story/2026/12/1169023",
+        "published_date": "2026-12-17",
+        "horizon": "last_14_days",
+        "supports": "Primary-official UN Archive B update on South Sudan humanitarian and security conditions."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/splm-io.json",
+  "ssr_route": "/actors/splm-io/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "9.2",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Sudan People's Liberation Movement/Army–In Opposition (`SPLM-IO` political wing; `SPLA-IO` armed wing — separate political representatives from field commanders and limit spokesperson authority to stated scope).",
+    "category": "`rebel_insurgent` *(following collapse of R-ARCSS transitional security implementation, house arrest of leader Riek Machar in March 2025, and renewed 2025–2026 armed hostilities with SSPDF)* (Sovereign ISO-3: `SSD`; Band: `eritrean_region_11`).",
+    "command_and_control_theater": "- *Verified Facts:* Long-standing leader Dr. **Riek Machar** (former First Vice President under R-ARCSS) was placed under house arrest in Juba in March 2025 following the Nasir garrison attack and stood trial throughout 2026 in a Juba special court facing charges of treason, murder, conspiracy, and crimes against humanity. Public military spokesperson is Col. Lam Paul Gabriel. Reporting areas span Jonglei State (Akobo, Yuai, Pajut, Uror, Nyirol, Ayod, Lankien), Upper Nile (Nasir environs), and Unity State.\n  - *Claim vs. Fact (CRITICAL SEPARATION):* The Juba government accuses SPLA-IO leadership of directing the March 2025 Nasir assault jointly with the White Army. During late-2026 court testimony, Riek Machar **denied** commanding or sponsoring the White Army, describing it as a decentralized community defense force. RSI records both the prosecution indictment and Machar's sworn denial as attributed official/legal positions without adjudicating criminal liability.",
+    "documented_capabilities": "- *Verified Facts:* Light infantry and rural guerrilla formations armed with small arms, RPGs, mortars, and captured SSPDF light weaponry; reliant on seasonal dry-season mobility across Sudd wetlands and Jonglei savannah.\n  - *Force Strength:* Active combatant numbers (fragmented across rival sub-factions and incomplete R-ARCSS cantonment sites) are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-SSD-PIPE` (proximity to Upper Nile / Unity oilfields), `RSI-COR-SOC-UNHCR` (South Sudan–Ethiopia Gambella displacement/border routes).\n  - *Key Chokepoints & Nodes:* Akobo, Nasir / Sobat River corridor (Ethiopia Gambella border), Yuai, Lankien, Pajut (Jonglei).",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Riek Machar's March 2025 house arrest, 2026 special-court trial in Juba, and renewed 2025–2026 Jonglei fighting and mass displacement (UN/ICG/Radio Tamazuj/Eye Radio); `contested_or_disproven` / `single_source_unverified` for operational command linkages between detained Juba-based SPLM-IO politicians, field SPLA-IO commanders, and White Army units.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified operational chain of command inside SPLA-IO while Riek Machar remains on trial in Juba; (2) audited active fighter strength; (3) verification of status of previously splintered IO factions (e.g., Kitgwang / Simon Gatwech Dual factions)."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Long-standing leader Dr. Riek Machar (former First Vice President under R-ARCSS) was placed under house arrest in Juba in March 2025 following the Nasir garrison attack and stood trial throughout 2026 in a Juba special court facing charges of treason, murder, conspiracy, and crimes against humanity. Public military spokesperson is Col. Lam Paul Gabriel. Reporting areas span Jonglei State (Akobo, Yuai, Pajut, Uror, Nyirol, Ayod, Lankien), Upper Nile (Nasir environs), and Unity State.",
+      "Verified Facts: Light infantry and rural guerrilla formations armed with small arms, RPGs, mortars, and captured SSPDF light weaponry; reliant on seasonal dry-season mobility across Sudd wetlands and Jonglei savannah.",
+      "Evidentiary Status: verified_multi_source for Riek Machar's March 2025 house arrest, 2026 special-court trial in Juba, and renewed 2025–2026 Jonglei fighting and mass displacement (UN/ICG/Radio Tamazuj/Eye Radio); contested_or_disproven / single_source_unverified for operational command linkages between detained Juba-based SPLM-IO politicians, field SPLA-IO commanders, and White Army units."
+    ],
+    "claim_text": [
+      "Claim vs. Fact (CRITICAL SEPARATION): The Juba government accuses SPLA-IO leadership of directing the March 2025 Nasir assault jointly with the White Army. During late-2026 court testimony, Riek Machar denied commanding or sponsoring the White Army, describing it as a decentralized community defense force. RSI records both the prosecution indictment and Machar's sworn denial as attributed official/legal positions without adjudicating criminal liability.",
+      "Evidentiary Claim Boundary: contested_or_disproven / single_source_unverified for operational command linkages between detained Juba-based SPLM-IO politicians, field SPLA-IO commanders, and White Army units."
+    ],
+    "unverified_flags": [
+      "Force Strength: Active combatant numbers (fragmented across rival sub-factions and incomplete R-ARCSS cantonment sites) are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified operational chain of command inside SPLA-IO while Riek Machar remains on trial in Juba; (2) audited active fighter strength; (3) verification of status of previously splintered IO factions (e.g., Kitgwang / Simon Gatwech Dual factions)."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 3,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-SSD-PIPE",
+      "RSI-COR-SOC-UNHCR"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "30453a5b877a8fc224048ead037802ffd4336a73f9b0a1385a6f2f35651137e9"
+}

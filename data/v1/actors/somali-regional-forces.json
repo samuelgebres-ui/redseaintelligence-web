@@ -1,0 +1,213 @@
+{
+  "actor_id": "RSI-ACT-ETH-013",
+  "slug": "somali-regional-forces",
+  "schema_version": "1.3",
+  "canonical_name": "Somali Regional State Security Forces (Liyu Police / Regional Police)",
+  "local_names": {
+    "ar": null,
+    "am": "የሶማሌ ክልል ልዩ ኃይል",
+    "ti": null,
+    "so": "Ciidanka Liyu Boolis",
+    "fr": null
+  },
+  "acronyms": [
+    "Liyu Police",
+    "SRS Forces"
+  ],
+  "acled_inter_code": 1,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "ETH",
+  "administration_note": "Somali Regional State of the Federal Democratic Republic of Ethiopia, capital Jijiga — strictly indexed under ETH, NEVER conflated with SOM, regardless of shared Somali language",
+  "geo_tier": "eritrean_region_11",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Somali Region (Jijiga, Moyale border, Afar–Somali border, Ethiopia–Somalia frontier)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/somali-regional-forces.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Somali Regional State Government (Prosperity Party)",
+        "role": "Regional Executive",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Prosperity Party — Somali Region Branch",
+    "parent_administration": "Somali Regional State of the Federal Democratic Republic of Ethiopia, capital Jijiga — strictly indexed under ETH, NEVER conflated with SOM, regardless of shared Somali language",
+    "alliances": [
+      {
+        "target_actor_slug": "endf",
+        "coalition_name": "Federal Border Counter-Terrorism",
+        "relation_basis": "Joint border security against Al-Shabaab incursions",
+        "corroboration_status": "verified_multi_source"
+      }
+    ],
+    "rivals": [
+      "oromia-regional-forces",
+      "afar-regional-forces",
+      "al-shabaab"
+    ],
+    "external_backers": []
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Regional Security & Border Units",
+      "Cross-border counter-Al-Shabaab patrols"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Technicals / light tactical trucks"
+      ],
+      "artillery_rockets": [
+        "Small arms",
+        "PKM/DShK"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [],
+      "maritime_naval_usv": []
+    },
+    "fighting_doctrine": [
+      "mobile_technical_raiding",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Light motorized regional police/paramilitary units experienced in semi-arid counterinsurgency and border-patrol operations along the Somalia frontier. - Force Strength: Post-2023 restructuring active headcount is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Jijiga",
+      "Tog Wajaale (Somalia/Berbera trade crossing)",
+      "Ferfer / Dollo (Ethiopia–Somalia border)",
+      "Afar–Somali border kebeles",
+      "Moyale"
+    ],
+    "revenue_streams": [
+      "Regional state budget"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Territorial disputes, drought and dwindling resources fuel renewed fighting along Ethiopia's Afar–Somali border",
+        "publisher": "Addis Standard",
+        "source_type": "independent_wire",
+        "url": "https://addisstandard.com/territorial-disputes-drought-and-dwindling-resources-fuel-renewed-fighting-and-displacement-along-ethiopias-afar-somali-border/",
+        "published_date": "2026-11-24",
+        "horizon": "historical_background",
+        "supports": "Documents cyclical armed clashes and displacement along the contested Afar–Somali regional border."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (ETH · 18 anomalies, peak 151.8 MW)",
+        "publisher": "NASA FIRMS MODIS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 151.8 MW near 7.727N, 34.291E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "Ethiopia Drone & Military Theater Dispatch (Dec 19, 2026)",
+        "publisher": "Mada Masr",
+        "source_type": "independent_wire",
+        "url": "https://www.madamasr.com/en/2026/12/19/news/u/402180/",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B dispatch covering Ethiopia military/drone developments."
+      },
+      {
+        "title": "AllAfrica East Africa & Horn — Ethiopia Airstrike Dispatch (Dec 18, 2026)",
+        "publisher": "AllAfrica (RSS)",
+        "source_type": "independent_wire",
+        "url": "https://allafrica.com/stories/202612180292.html",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible RSS Archive B capture tracking regional airstrike reporting in Ethiopia."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/somali-regional-forces.json",
+  "ssr_route": "/actors/somali-regional-forces/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "8.13",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "eritrean_region_11",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Somali Regional State Security Forces (historically `Liyu Police` / restructured Somali Regional State Police & Regional Security Forces).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `ETH`; Band: `eritrean_region_11`; `Administration Note`: Somali Regional State of the Federal Democratic Republic of Ethiopia, capital Jijiga — **strictly indexed under `ETH`, NEVER conflated with `SOM`**, regardless of shared Somali language).",
+    "command_and_control_theater": "- *Verified Facts:* Reports to the Somali Regional State executive in Jijiga (Prosperity Party–Somali Region branch), subject to 2023 federal Special Forces restructuring directives. Operates across Ethiopia's Somali Region (Jijiga, Gode, Dollo, Tog Wajaale approaches, Afar–Somali contested border kebeles, Moyale borderlands, and Ethiopia–Somalia border counter-Al-Shabaab defense).",
+    "documented_capabilities": "- *Verified Facts:* Light motorized regional police/paramilitary units experienced in semi-arid counterinsurgency and border-patrol operations along the Somalia frontier.\n  - *Force Strength:* Post-2023 restructuring active headcount is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MIL-OGADEN`, `RSI-COR-ECON-BERBERA` (Tog Wajaale – Jijiga – Dire Dawa trade axis), `RSI-COR-ECON-LAPSSET` (Moyale border interface).\n  - *Key Chokepoints & Nodes:* Jijiga, Tog Wajaale (Somalia/Berbera trade crossing), Ferfer / Dollo (Ethiopia–Somalia border), Afar–Somali border kebeles, Moyale.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for institutional status under Ethiopia (`ETH`), 2023 restructuring framework, and 2026 borderland clashes along the Afar–Somali and Oromia–Somali frontiers; `single_source_unverified` for current armed headcount and exact degree of integration into federal police/ENDF.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified active personnel strength post-restructuring; (2) exact chain of command during inter-regional clashes in Sitti and Moyale."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Reports to the Somali Regional State executive in Jijiga (Prosperity Party–Somali Region branch), subject to 2023 federal Special Forces restructuring directives. Operates across Ethiopia's Somali Region (Jijiga, Gode, Dollo, Tog Wajaale approaches, Afar–Somali contested border kebeles, Moyale borderlands, and Ethiopia–Somalia border counter-Al-Shabaab defense).",
+      "Verified Facts: Light motorized regional police/paramilitary units experienced in semi-arid counterinsurgency and border-patrol operations along the Somalia frontier.",
+      "Evidentiary Status: verified_multi_source for institutional status under Ethiopia (ETH), 2023 restructuring framework, and 2026 borderland clashes along the Afar–Somali and Oromia–Somali frontiers; single_source_unverified for current armed headcount and exact degree of integration into federal police/ENDF."
+    ],
+    "claim_text": [
+      "Evidentiary Claim Boundary: single_source_unverified for current armed headcount and exact degree of integration into federal police/ENDF."
+    ],
+    "unverified_flags": [
+      "Force Strength: Post-2023 restructuring active headcount is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified active personnel strength post-restructuring; (2) exact chain of command during inter-regional clashes in Sitti and Moyale."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 1,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MIL-OGADEN",
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-ECON-LAPSSET"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": []
+  },
+  "content_sha256": "d7c0cebba03fba1f23570a9859cbf72767dd9b309b3a62daf0e46f2d88196354"
+}

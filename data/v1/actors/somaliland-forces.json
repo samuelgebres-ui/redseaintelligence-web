@@ -1,0 +1,229 @@
+{
+  "actor_id": "RSI-ACT-SOM-004",
+  "slug": "somaliland-forces",
+  "schema_version": "1.3",
+  "canonical_name": "Somaliland Regional Security Forces",
+  "local_names": {
+    "ar": "قوات صوماليلاند",
+    "am": null,
+    "ti": null,
+    "so": "Ciidanka Somaliland",
+    "fr": null
+  },
+  "acronyms": [
+    "Somaliland Armed Forces",
+    "Somaliland Coast Guard"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "regional_state_force",
+  "primary_country_iso": "SOM",
+  "administration_note": "De facto Hargeisa regional administration in northwest Somalia — indexed strictly under ISO: SOM per One-Somalia Rule; public offices in Hargeisa do not alter international sovereign borders or resolve territorial boundary disputes",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Woqooyi Galbeed (Hargeisa)",
+      "Sahil (Berbera Port)",
+      "Togdheer (Burao)",
+      "Awdal & Selel (Borama, Zeila)",
+      "Western Sool (Oog, Qorilugud) & parts of Sanaag (Erigavo)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/somaliland-forces.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Abdirahman Mohamed Abdullahi (Irro)",
+        "role": "Regional President (Hargeisa)",
+        "status": "confirmed"
+      }
+    ],
+    "political_wing": "Waddani Party / Hargeisa De Facto Administration",
+    "parent_administration": "De facto Hargeisa regional administration in northwest Somalia — indexed strictly under ISO: SOM per One-Somalia Rule; public offices in Hargeisa do not alter international sovereign borders or resolve territorial boundary disputes",
+    "alliances": [],
+    "rivals": [
+      "puntland-forces",
+      "sna"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "UAE (DP World Berbera / diplomatic cooperation) & Israel (Nov 2026 diplomatic ties)",
+        "support_type": "Port infrastructure, security/diplomatic engagement",
+        "evidence_basis": "ICG Nov 2026 CrisisWatch: Israel ambassador credentials Nov 1; President Irro 17-day UAE visit ending Nov 26",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Regional Infantry & Mechanized Brigades (Oog/Qorilugud/Awdal)",
+      "Berbera Coast Guard",
+      "Rapid Reaction Unit (RRU)"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "T-55",
+        "Technicals",
+        "BTR/armored pickups"
+      ],
+      "artillery_rockets": [
+        "BM-21 Grad",
+        "122mm howitzers",
+        "Mortars"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Berbera coastal patrol craft"
+      ]
+    },
+    "fighting_doctrine": [
+      "conventional_maneuver",
+      "counter_insurgency_stabilization"
+    ],
+    "doctrine_summary": "- Verified Facts: Light motorized infantry, legacy Soviet-era armor/artillery (depleted in 2023 Las Anod fighting), regional police, and small coastal patrol boats operated by the Somaliland Coast Guard out of Berbera. - Force Strength: Post-2023 reconstitution headcount and current heavy-weapons serviceability are UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Port of Berbera & Berbera Airport",
+      "Hargeisa",
+      "Tog Wajaale (Ethiopia border crossing)",
+      "Zeila / Lowyacado (Djibouti border)",
+      "western Sool / Sanaag contact lines"
+    ],
+    "revenue_streams": [
+      "Berbera port & customs revenues (DP World concession)",
+      "Regional taxation"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Somaliland CrisisWatch & Analysis Portal (Nov 2026)",
+        "publisher": "International Crisis Group",
+        "source_type": "independent_wire",
+        "url": "https://www.crisisgroup.org/africa/horn-africa/somaliland",
+        "published_date": "2026-11-26",
+        "horizon": "historical_background",
+        "supports": "Documents Nov 1 Israel ambassador credentials in Hargeisa, President Irro's Nov 26 UAE visit return, Nov 26 Somaliland security reinforcements to Awdal/Selel (Borama/Zeila), and Nov 16 Sanaag troop defections."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "Somalia: Reports of Snipers and Shoot Orders at Baidoa UK Camp",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/security/somalia-reports-of-snipers-and-shoot-orders-at-baidoa-uk-camp",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B security report on Baidoa theater under ISO: SOM."
+      },
+      {
+        "title": "Somalia: Jubaland Rejects Accusations Against Kenya Intelligence Chief",
+        "publisher": "Garowe Online",
+        "source_type": "independent_wire",
+        "url": "https://www.garoweonline.com/en/news/somalia/politics/somalia-jubaland-rejects-accusations-against-kenya-intelligence-chief",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B coverage of Jubaland–Kenya security friction under ISO: SOM."
+      },
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (SOM · 4 anomalies, peak 14.2 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 14.2 MW near 3.610N, 42.120E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/somaliland-forces.json",
+  "ssr_route": "/actors/somaliland-forces/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "5.4",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Somaliland Regional Security Forces (comprising Somaliland National Army / regional ground forces, Somaliland Police, and Somaliland Coast Guard).",
+    "category": "`regional_state_force` (Sovereign ISO-3: `SOM`; Band: `red_sea_theater_7`; `Administration Note`: De facto Hargeisa regional administration in northwest Somalia — indexed strictly under `ISO: SOM` per One-Somalia Rule; public offices in Hargeisa do not alter international sovereign borders or resolve territorial boundary disputes).",
+    "command_and_control_theater": "- *Verified Facts:* Reports to the Hargeisa regional executive (President Abdirahman Mohamed Abdullahi \"Irro\", elected November 2024 and inaugurated December 2024). Historical reporting areas cover Woqooyi Galbeed (Hargeisa), Sahil (Berbera), Togdheer (Burao), Awdal/Selel (Borama/Zeila), and western approaches to Sool and Sanaag following the 2023 loss of Las Anod to local SSC-Khaatumo (now North Eastern State) forces.\n  - *Disputed Diplomatic & Territorial Alignments (Claim vs. Fact):* Any bilateral memorandums or diplomatic outreach between Hargeisa and external states (e.g., Ethiopia's January 2024 MoU, UAE Berbera port/airfield links, or reported late-2026 diplomatic contacts) do **not** alter `ISO: SOM` coding; unconfirmed defense-pact terms remain **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "documented_capabilities": "- *Verified Facts:* Light motorized infantry, legacy Soviet-era armor/artillery (depleted in 2023 Las Anod fighting), regional police, and small coastal patrol boats operated by the Somaliland Coast Guard out of Berbera.\n  - *Force Strength:* Post-2023 reconstitution headcount and current heavy-weapons serviceability are **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-ECON-BERBERA` (Port of Berbera – Hargeisa – Tog Wajaale – Ethiopia Trade Corridor), `RSI-COR-MAR-SUEZ` (Gulf of Aden southern littoral), `RSI-COR-ECON-SUBSEA` (Berbera subsea cable landing).\n  - *Key Chokepoints & Nodes:* Port of Berbera & Berbera Airport, Hargeisa, Tog Wajaale (Ethiopia border crossing), Zeila / Lowyacado (Djibouti border), western Sool / Sanaag contact lines.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for Hargeisa regional command structure, Berbera corridor infrastructure, and 2023 Las Anod territorial loss; `single_source_unverified` for 2026 troop strength and unconfirmed external security agreements.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Verified current personnel strength and armor reconstitution post-2023; (2) exact operational disposition along Sool/Sanaag and Awdal internal friction zones; (3) primary text/legal status of any external maritime or base-access agreements at Berbera."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Reports to the Hargeisa regional executive (President Abdirahman Mohamed Abdullahi \"Irro\", elected November 2024 and inaugurated December 2024). Historical reporting areas cover Woqooyi Galbeed (Hargeisa), Sahil (Berbera), Togdheer (Burao), Awdal/Selel (Borama/Zeila), and western approaches to Sool and Sanaag following the 2023 loss of Las Anod to local SSC-Khaatumo (now North Eastern State) forces.",
+      "Verified Facts: Light motorized infantry, legacy Soviet-era armor/artillery (depleted in 2023 Las Anod fighting), regional police, and small coastal patrol boats operated by the Somaliland Coast Guard out of Berbera.",
+      "Evidentiary Status: verified_multi_source for Hargeisa regional command structure, Berbera corridor infrastructure, and 2023 Las Anod territorial loss; single_source_unverified for 2026 troop strength and unconfirmed external security agreements."
+    ],
+    "claim_text": [
+      "Disputed Diplomatic & Territorial Alignments (Claim vs. Fact): Any bilateral memorandums or diplomatic outreach between Hargeisa and external states (e.g., Ethiopia's January 2024 MoU, UAE Berbera port/airfield links, or reported late-2026 diplomatic contacts) do not alter ISO: SOM coding; unconfirmed defense-pact terms remain UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Evidentiary Claim Boundary: single_source_unverified for 2026 troop strength and unconfirmed external security agreements."
+    ],
+    "unverified_flags": [
+      "Disputed Diplomatic & Territorial Alignments (Claim vs. Fact): Any bilateral memorandums or diplomatic outreach between Hargeisa and external states (e.g., Ethiopia's January 2024 MoU, UAE Berbera port/airfield links, or reported late-2026 diplomatic contacts) do not alter ISO: SOM coding; unconfirmed defense-pact terms remain UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Force Strength: Post-2023 reconstitution headcount and current heavy-weapons serviceability are UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Verified current personnel strength and armor reconstitution post-2023; (2) exact operational disposition along Sool/Sanaag and Awdal internal friction zones; (3) primary text/legal status of any external maritime or base-access agreements at Berbera."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 1,
+    "archive_b_last_14_days_count": 3,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-ECON-BERBERA",
+      "RSI-COR-MAR-SUEZ",
+      "RSI-COR-ECON-SUBSEA"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "e47dc4aa3a4cd460135a2125912fbe8b4262cf6080d3b5dff08b1500fe939ae9"
+}

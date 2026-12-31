@@ -1,0 +1,235 @@
+{
+  "actor_id": "RSI-ACT-YEM-003",
+  "slug": "stc-yemen",
+  "schema_version": "1.3",
+  "canonical_name": "Southern Transitional Council Forces — Dissolved / Legacy & Residual Elements",
+  "local_names": {
+    "ar": "قوات المجلس الانتقالي الجنوبي (الحزام الأمني)",
+    "am": null,
+    "ti": null,
+    "so": null,
+    "fr": null
+  },
+  "acronyms": [
+    "STC",
+    "Security Belt",
+    "Southern Resistance"
+  ],
+  "acled_inter_code": 3,
+  "actor_type": "political_militia",
+  "primary_country_iso": "YEM",
+  "administration_note": "Formerly de facto southern separatist authority in Aden/Lahj/Abyan/Socotra; formally announced dissolution on January 9, 2026",
+  "geo_tier": "red_sea_theater_7",
+  "admin1_admin2_aoo": {
+    "regions": [
+      "Historical only (formerly Aden, Lahj, Abyan, Hadhramaut, Socotra — STC formally dissolved Jan 9, 2026; former Security Belt rebranded into PLC/MOI National Security Forces; Socotra garrison control UNVERIFIED / NEEDS PRIMARY SOURCE)"
+    ],
+    "aoo_geojson_ref": "https://data.redseaintelligence.org/v1/actors/aoo/stc-yemen.geojson",
+    "aoo_as_of_utc": "2026-12-31T00:00:00Z"
+  },
+  "command_and_alignment": {
+    "leadership": [
+      {
+        "name": "Aidarous al-Zubaidi",
+        "role": "Former STC President & Former PLC Member (stripped of PLC posts & exiled Jan 2026; STC announced formal dissolution Jan 9, 2026)",
+        "status": "deceased_or_removed"
+      }
+    ],
+    "political_wing": "Southern Transitional Council (STC)",
+    "parent_administration": "Formerly de facto southern separatist authority in Aden/Lahj/Abyan/Socotra; formally announced dissolution on January 9, 2026",
+    "alliances": [],
+    "rivals": [
+      "ansar-allah-houthis"
+    ],
+    "external_backers": [
+      {
+        "backer_name": "UAE (historical patron prior to Jan 2026 withdrawal/dissolution)",
+        "support_type": "Historical backing (active backing withdrawn amid Dec 2025–Jan 2026 southern campaign)",
+        "evidence_basis": "Multi-source reporting on Jan 2026 STC dissolution and PLC/NSF takeover; residual support UNVERIFIED / NEEDS PRIMARY SOURCE",
+        "corroboration_status": "verified_multi_source"
+      }
+    ]
+  },
+  "orbat_and_capabilities": {
+    "estimated_strength": {
+      "min_est": null,
+      "max_est": null,
+      "range_text": "UNVERIFIED / NEEDS PRIMARY SOURCE (audited primary active personnel roster unavailable)",
+      "as_of_year": 2026,
+      "source_citation": "Red Sea Intelligence Desk Audit (2026-12-31) — primary official roster required"
+    },
+    "organizational_structure": [
+      "Security Belt Forces (Aden, Lahj, Abyan, Al-Dhale)",
+      "Shabwa Defense Forces",
+      "Southern Resistance Brigades"
+    ],
+    "documented_platforms": {
+      "armor_vehicles": [
+        "Nimr/Oshkosh MRAPs",
+        "Technicals"
+      ],
+      "artillery_rockets": [
+        "Mortars",
+        "Light towed artillery",
+        "ATGMs"
+      ],
+      "uav_air_assets": [],
+      "air_defense": [
+        "ZU-23-2"
+      ],
+      "maritime_naval_usv": [
+        "Aden & Socotra coastal security units"
+      ]
+    },
+    "fighting_doctrine": [
+      "counter_insurgency_stabilization",
+      "urban_siege_warfare"
+    ],
+    "doctrine_summary": "- Verified Facts: Historically operated UAE-equipped light infantry, MRAPs, urban counterterrorism units, and checkpoint networks across southern Yemen prior to January 2026 disintegration and subsequent Security Belt rebranding/integration into state-aligned National Security Forces. - Current Residual Capabilities: Any active operational capability remaining under exiled STC command as of Dec 31, 2026 is UNVERIFIED / NEEDS PRIMARY SOURCE."
+  },
+  "logistics_and_financing": {
+    "supply_corridor_ids": [
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "corridor_arcs_ref": "https://data.redseaintelligence.org/v1/corridors/arcs.geojson",
+    "key_nodes": [
+      "Aden",
+      "Al-Dhale",
+      "Zinjibar (Abyan)",
+      "Socotra Archipelago (current garrison affiliation on Socotra requires fresh primary confirmation: UNVERIFIED / NEEDS PRIMARY SOURCE)"
+    ],
+    "revenue_streams": [
+      "Historical pre-Jan 2026 local levies & Gulf patronage (discontinued); current residual financing UNVERIFIED / NEEDS PRIMARY SOURCE"
+    ]
+  },
+  "sanctions_and_legal": {
+    "sanctions_match_ids": [],
+    "icc_or_unsc_filings": []
+  },
+  "verified_activity_rollup": {
+    "linked_event_ids": [],
+    "events_30d": 0,
+    "events_90d": 0,
+    "civilian_fatalities_verified_min": 0,
+    "events_with_unverified_casualties": 0,
+    "military_losses_note": "unverified_excluded"
+  },
+  "bibliography": {
+    "archive_a_historical": [
+      {
+        "title": "Security Council Committee Established Pursuant to Resolution 2140 (2014) — Panel of Experts on Yemen",
+        "publisher": "United Nations Security Council",
+        "source_type": "primary_official",
+        "url": "https://main.un.org/securitycouncil/en/sanctions/2140",
+        "published_date": "2026-12-01",
+        "horizon": "historical_background",
+        "supports": "Official UNSC Panel of Experts on Yemen oversight framework covering southern Yemen armed-group realignments, arms embargoes, and coastal security."
+      },
+      {
+        "title": "A Defining Moment for Yemen — The Yemen Review Quarterly: July–September 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/jul-sept-2026/28493",
+        "published_date": "2026-10-11",
+        "horizon": "historical_background",
+        "supports": "Examines 2026 Yemen escalation, Moscow–Riyadh intelligence dynamics, and PLC military restructuring challenges."
+      },
+      {
+        "title": "Military and Security — The Yemen Review Quarterly: April–June 2026",
+        "publisher": "Sana'a Center for Strategic Studies",
+        "source_type": "independent_wire",
+        "url": "https://sanaacenter.org/the-yemen-review/april-june-2026/28068",
+        "published_date": "2026-07-01",
+        "horizon": "historical_background",
+        "supports": "Documents Southern Giants Brigades redeployment from Shabwa toward Abyan–Shabwa camps, Saudi-led southern military restructuring, and resurgent Yemen-coast piracy."
+      },
+      {
+        "title": "Yemen News Agency (Saba — Aden) Official PLC & Ministry of Interior Security Restructuring Portal",
+        "publisher": "Saba News Agency (Aden — Official Yemen Government)",
+        "source_type": "primary_official",
+        "url": "https://www.sabanew.net/",
+        "published_date": "2026-01-15",
+        "horizon": "historical_background",
+        "supports": "Official Aden government decrees and statements covering post-Jan 2026 southern security consolidation and re-subordination of former Security Belt units under PLC/MOI National Security Forces."
+      }
+    ],
+    "archive_b_last_14_days": [
+      {
+        "title": "NASA FIRMS Blind-First Thermal Telemetry (YEM · 5 anomalies, peak 28.8 MW)",
+        "publisher": "NASA FIRMS VIIRS (TEL-001)",
+        "source_type": "technical_telemetry",
+        "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+        "published_date": "2026-12-19",
+        "horizon": "last_14_days",
+        "supports": "Blind-first TEL-001 capture (2026-12-19, peak 28.8 MW near 16.171N, 52.174E): FALSE-POSITIVE LIMIT — wildfires, agricultural burning, and industrial flares are common; thermal anomalies alone cannot confirm a kinetic strike."
+      },
+      {
+        "title": "The Cheat Sheet: UN Succession, Yemen War Developments & Regional Escalation",
+        "publisher": "The New Humanitarian",
+        "source_type": "independent_wire",
+        "url": "https://www.thenewhumanitarian.org/news/2026/12/18/un-succession-yemen-war-massacre-mozambique-cheat-sheet",
+        "published_date": "2026-12-18",
+        "horizon": "last_14_days",
+        "supports": "Eligible independent wire Archive B digest tracking Yemen theater status and Mozambique/Rovuma corridor."
+      }
+    ]
+  },
+  "last_reviewed_utc": "2026-12-31T00:00:00Z",
+  "reviewer_id": "RSI-DESK-01",
+  "r2_key": "v1/actors/stc-yemen.json",
+  "ssr_route": "/actors/stc-yemen/",
+  "bridge_metadata": {
+    "bridge_version": "1.4-step2",
+    "source_spec": "docs/RSI_TIER1_TIER2_ARMED_ACTOR_DOSSIER_SPECS.md",
+    "spec_section": "6.3",
+    "id_assignment_status": "canonical_v1_3_master",
+    "scope_band": "red_sea_theater_7",
+    "is_tier1_maritime_pointer": false,
+    "is_jor_crosscheck": false,
+    "one_somalia_enforced": true,
+    "tier_exclusion_compliant": true,
+    "has_aoo_polygon": true,
+    "acled_redistribution": "none_zero_data_redistributed"
+  },
+  "dossier_6_fields": {
+    "canonical_name_and_acronym": "Southern Transitional Council Forces (`STC`; formerly encompassing the Security Belt Forces, Southern Resistance, and Shabwa/Hadhramaut Elite/Defense formations).",
+    "category": "`political_militia` *(STATUS UPDATE — DISSOLVED / LEGACY ENTITY WITH UNVERIFIED RESIDUAL ELEMENTS as of Jan 2026)* (Sovereign ISO-3: `YEM`; Band: `red_sea_theater_7`; `Administration Note`: Formerly de facto southern separatist authority in Aden/Lahj/Abyan/Socotra; formally announced dissolution on January 9, 2026).",
+    "command_and_control_theater": "- *Verified Facts:* Following a December 2025 STC offensive into Hadhramaut and a rapid Saudi-backed PLC / National Shield Forces counteroffensive, the STC lost control of Hadhramaut, Al-Mahrah, and Aden and **formally announced its dissolution on January 9, 2026**. Former STC President and PLC member **Aidarous al-Zubaidi** was stripped of his government posts, faced high-treason accusations by PLC authorities, and fled into exile in the UAE (subsequently issuing remote video statements later in 2026 calling for political mobilization). Following PLC consolidation in Aden and southern governorates in early 2026, former STC-affiliated **Security Belt Forces** (Aden, Lahj, Abyan, Al-Dhale) were structurally reorganized and rebranded into the **National Security Forces** under PLC and Ministry of Interior authority (per *Sana'a Center for Strategic Studies — The Yemen Review* and official Aden reporting), though localized integration friction persisted in sectors of Abyan and Al-Dhale.\n  - *Claim vs. Fact (CRITICAL 2026 CORRECTION vs. Legacy v1.3 Register):* Legacy v1.3 records showing active STC territorial control of Aden, Lahj, Abyan, and Socotra are **SUPERSEDED / OBSOLETE**. Competing claims of residual clandestine loyalist mobilization in Abyan, Al-Dhale, Lahj, or Socotra are tracked strictly as attributed claims without independent multi-source corroboration (see unit-level disposition and Socotra garrison gaps below).",
+    "documented_capabilities": "- *Verified Facts:* Historically operated UAE-equipped light infantry, MRAPs, urban counterterrorism units, and checkpoint networks across southern Yemen prior to January 2026 disintegration and subsequent Security Belt rebranding/integration into state-aligned National Security Forces.\n  - *Current Residual Capabilities:* Any active operational capability remaining under exiled STC command as of Dec 31, 2026 is **UNVERIFIED / NEEDS PRIMARY SOURCE**.",
+    "key_corridors_chokepoints": "- *Canonical RSI Corridors:* `RSI-COR-MAR-SUEZ` (historical Aden/Socotra maritime proximity — no verified current STC control).\n  - *Historical Nodes (Status Reassigned):* Aden, Al-Dhale, Zinjibar (Abyan), Socotra Archipelago *(current garrison affiliation on Socotra requires fresh primary confirmation: **UNVERIFIED / NEEDS PRIMARY SOURCE**)*.",
+    "verification_status_and_gaps": "- *Evidentiary Status:* `verified_multi_source` for December 2025–January 2026 Hadhramaut/southern campaign, January 9, 2026 formal dissolution announcement, Aidarous al-Zubaidi's removal and exile, and early-2026 Security Belt restructuring/rebranding into PLC/MOI-aligned National Security Forces; `single_source_unverified` for claims of residual underground mobilization.\n  - *Gaps (`UNVERIFIED / NEEDS PRIMARY SOURCE`):* (1) Unit-by-unit brigade disposition/re-subordination ledger for every former Security Belt brigade and Shabwa Defense unit; (2) verified current unit-level administrative and military garrison control on Socotra Archipelago; (3) whether any armed wing remains responsive to exiled Aidarous al-Zubaidi."
+  },
+  "attribution_separation": {
+    "verified_facts": [
+      "Verified Facts: Following a December 2025 STC offensive into Hadhramaut and a rapid Saudi-backed PLC / National Shield Forces counteroffensive, the STC lost control of Hadhramaut, Al-Mahrah, and Aden and formally announced its dissolution on January 9, 2026. Former STC President and PLC member Aidarous al-Zubaidi was stripped of his government posts, faced high-treason accusations by PLC authorities, and fled into exile in the UAE (subsequently issuing remote video statements later in 2026 calling for political mobilization). Following PLC consolidation in Aden and southern governorates in early 2026, former STC-affiliated Security Belt Forces (Aden, Lahj, Abyan, Al-Dhale) were structurally reorganized and rebranded into the National Security Forces under PLC and Ministry of Interior authority (per Sana'a Center for Strategic Studies — The Yemen Review and official Aden reporting), though localized integration friction persisted in sectors of Abyan and Al-Dhale.",
+      "Verified Facts: Historically operated UAE-equipped light infantry, MRAPs, urban counterterrorism units, and checkpoint networks across southern Yemen prior to January 2026 disintegration and subsequent Security Belt rebranding/integration into state-aligned National Security Forces.",
+      "Evidentiary Status: verified_multi_source for December 2025–January 2026 Hadhramaut/southern campaign, January 9, 2026 formal dissolution announcement, Aidarous al-Zubaidi's removal and exile, and early-2026 Security Belt restructuring/rebranding into PLC/MOI-aligned National Security Forces; single_source_unverified for claims of residual underground mobilization."
+    ],
+    "claim_text": [
+      "Claim vs. Fact (CRITICAL 2026 CORRECTION vs. Legacy v1.3 Register): Legacy v1.3 records showing active STC territorial control of Aden, Lahj, Abyan, and Socotra are SUPERSEDED / OBSOLETE. Competing claims of residual clandestine loyalist mobilization in Abyan, Al-Dhale, Lahj, or Socotra are tracked strictly as attributed claims without independent multi-source corroboration (see unit-level disposition and Socotra garrison gaps below).",
+      "Evidentiary Claim Boundary: single_source_unverified for claims of residual underground mobilization."
+    ],
+    "unverified_flags": [
+      "Current Residual Capabilities: Any active operational capability remaining under exiled STC command as of Dec 31, 2026 is UNVERIFIED / NEEDS PRIMARY SOURCE.",
+      "Gaps (UNVERIFIED / NEEDS PRIMARY SOURCE): (1) Unit-by-unit brigade disposition/re-subordination ledger for every former Security Belt brigade and Shabwa Defense unit; (2) verified current unit-level administrative and military garrison control on Socotra Archipelago; (3) whether any armed wing remains responsive to exiled Aidarous al-Zubaidi."
+    ]
+  },
+  "dual_horizon_status": {
+    "cutoff_utc": "2026-12-31T00:00:00Z",
+    "archive_a_historical_count": 4,
+    "archive_b_last_14_days_count": 2,
+    "archive_b_window_utc": "2026-12-17..2026-12-31",
+    "archive_b_gap_status": "populated_verified_primary"
+  },
+  "corridor_validation": {
+    "validated_against": "data/v1.3/geo/corridors-all-25.geojson",
+    "valid_corridor_ids": [
+      "RSI-COR-MAR-SUEZ"
+    ],
+    "unmapped_corridor_ids": [],
+    "remediated_legacy_v13_ids": [
+      "RSI-COR-MAR-ADEN"
+    ]
+  },
+  "content_sha256": "a5a1c33f7d9b2055ed86c453d2c93c3e6cd164cac84087cedc4abb8106491fc3"
+}
