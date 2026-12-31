@@ -1,10 +1,10 @@
 'use strict';
 window.Matrix=(()=>{
   const V=RSI_V2,S=V.state,H=RSI_DECK_HOOK;
-  const missing='No verified control data in window',slate='#475569';
+  const slate='#475569';
   let map,last='',texture;
   function controls(){
-    return S.controlMode==='defacto'?'<p class="small">■ Slate · '+missing+'</p>':'';
+    return S.controlMode==='defacto'?'<p class="small">Incumbent colors provide a baseline. Local control may differ.</p>':'';
   }
   // A single reusable Mercator atlas. Clip every island and interior ring before
   // drawing, so changing the camera never shifts a flag relative to its border.
@@ -51,20 +51,26 @@ window.Matrix=(()=>{
     map=m;last='';
     const ghana=RSI.land.filter(f=>f.properties.iso==='GHA');
     m.addSource('coverage-context',{type:'geojson',data:{type:'FeatureCollection',features:ghana}});
-    m.addLayer({id:'ghana-context',type:'fill',source:'coverage-context',paint:{'fill-color':slate,'fill-opacity':.22}},'relief');
+    m.addLayer({id:'ghana-context',type:'fill',source:'coverage-context',layout:{visibility:'none'},paint:{'fill-color':slate,'fill-opacity':.22}},'relief');
     // Keep the entire footprint underneath sparse observations, including
     // countries where only a single pocket has usable evidence.
     const colors=Scope.views.macro39[0].slice().sort().flatMap((iso,i)=>
       [iso,'hsl('+Math.round(i*137.508%360)+',65%,60%)']);
-    m.addLayer({id:'control-gaps',type:'fill',source:'src-human-terrain',
-      layout:{visibility:'none'},paint:{'fill-color':slate,'fill-opacity':.22,
+    const palette=['match',['get','country_iso']];
+    for(let i=0;i<colors.length;i+=2){
+      const iso=colors[i];
+      palette.push(iso,Factions.incumbent(iso)?.color||colors[i+1]);
+    }
+    palette.push('#38BDF8');
+    m.addLayer({id:'incumbent-base',type:'fill',source:'src-human-terrain',
+      layout:{visibility:'none'},paint:{'fill-color':palette,'fill-opacity':.22,
         'fill-antialias':false}},'lyr-military-control-solid');
     m.addLayer({id:'sovereign-base',type:'fill',source:'src-human-terrain',
       layout:{visibility:'none'},paint:{'fill-color':['match',['get','country_iso'],...colors,slate],
         'fill-opacity':.22}},'lyr-military-control-solid');
   }
   function sync(m){
-    if(map!==m||!m.getLayer('control-gaps'))install(m);
+    if(map!==m||!m.getLayer('incumbent-base'))install(m);
     const dim=H.getState().dim,political=dim==='political',military=dim==='military';
     const operational=S.controlMode==='defacto';
     const active=(military||political)&&(!S.soloLayer||S.soloLayer===(military?'military-control':'control-defacto'));
@@ -72,45 +78,63 @@ window.Matrix=(()=>{
     const overlay=active&&!operational;
     if(overlay)flags(m);
     const {since,until}=RSIHistory.bounds();
-    const key=[S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
+    const key=[S.revision,S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
     if(key===last)return;
     last=key;
     const show=(id,on)=>m.setLayoutProperty(id,'visibility',on?'visible':'none');
     if(m.getLayer('country-flags'))show('country-flags',overlay);
-    show('ghana-context',fill||dim==='sociological');
+    show('ghana-context',dim==='sociological');
     m.setFilter('lyr-political-flags',['==',['get','kind'],operational?'capital':'none']);
-    show('control-gaps',fill);
+    show('incumbent-base',fill);
     show('sovereign-base',overlay);
-    const labels='lyr-admin1-labels';
-    m.setLayoutProperty(labels,'text-field',['get','name']);
     if(!fill)return;
 
-    // A region-wide attribution in Ethiopia or Sudan is not an operational pocket.
+    // The scrubber end is the assessment cutoff. The start limits shift
+    // reporting only. Expired observations never establish current control.
+    const latest=new Map();
     const rows=S.cache['geo/military-control.geojson']?.features||[];
-    const regions=new Set(),latest=new Map();
     for(const {properties:p} of rows){
-      if(!p.ink||p.corroboration_status!=='verified_multi_source')continue;
-      if(['ETH','SDN'].includes(p.country_iso)&&p.feature_kind!=='pocket')continue;
-      if(p.country_iso!=='ERI'&&!RSIHistory.overlaps(p.as_of_utc||p.date,p.valid_until))continue;
-      const day=(p.as_of_utc||p.date||'').slice(0,10);
-      const id=p.code||p.record_id;
-      if(id&&day&&day>(latest.get(id)||''))latest.set(id,day);
-      if(p.code&&p.feature_kind!=='pocket')regions.add(p.code);
+      const iso=p.country_iso, pocket=p.feature_kind==='pocket';
+      if(iso==='ERI'||(!pocket&&['ETH','SDN'].includes(iso)))continue;
+      if(!p.ink||p.corroboration_status!=='verified_multi_source'||p.counts_in_totals===false)continue;
+      const date=p.as_of_utc||p.date;
+      if(!date||date.slice(0,10)>until)continue;
+      const key=iso+'/'+(pocket?'pocket/'+(p.pocket_id||p.record_id||p.controlIndex):p.code||p.record_id||p.controlIndex);
+      if(!latest.has(key)||latest.get(key).date<date)latest.set(key,{date,p});
     }
-    const date=['slice',['coalesce',['get','as_of_utc'],['get','date'],''],0,10];
-    const verified=['all',['!=',['coalesce',['get','ink'],''],''],['==',['get','corroboration_status'],'verified_multi_source'],
-      ['any',['==',['get','feature_kind'],'pocket'],['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]]],
-      ['any',['==',['get','country_iso'],'ERI'],['all',['!=',date,''],['<=',date,until],
-        ['>=',['coalesce',['get','valid_until'],date],since]]]];
-    if(latest.size)verified.push(['>=',date,['coalesce',['get',['coalesce',['get','code'],['get','record_id'],''],['literal',Object.fromEntries(latest)]],'']]);
-    const name=['coalesce',['get','name'],['get','country_iso'],''];
-    m.setLayoutProperty(labels,'text-field',['case',
-      ['in',['get','code'],['literal',[...regions]]],name,
-      ['concat',name,'\n',missing]]);
+    const selected=[];
+    for(const {p} of latest.values()){
+      if(p.valid_until&&p.valid_until.slice(0,10)<until)continue;
+      selected.push(p.controlIndex);
+    }
+    const verified=['in',['get','controlIndex'],['literal',selected]];
     for(const id of ['lyr-military-control-solid','lyr-control-defacto-fill']){
       m.setFilter(id,verified);
       m.setPaintProperty(id,'fill-color',Factions.ink);
+      // Keep matching records pickable without double-tinting the baseline.
+      m.setPaintProperty(id,'fill-opacity',['case',['==',Factions.ink,
+        m.getPaintProperty('incumbent-base','fill-color')],0,.22]);
     }
   }
-  return {controls,sync};
+  function pick(m,pt){
+    if(!m.getLayer('incumbent-base')||m.getLayoutProperty('incumbent-base','visibility')!=='visible')return null;
+    const layers=['pocket-fill','pocket-edge','lyr-military-control-solid','lyr-control-defacto-fill','incumbent-base'];
+    const hits=m.queryRenderedFeatures(pt,{layers:layers.filter(id=>m.getLayer(id))});
+    const feature=hits.find(f=>f.layer.id.startsWith('pocket-'))||hits[0];
+    if(!feature)return null;
+    const p=feature.properties,esc=H.esc;
+    if(feature.layer.id.startsWith('pocket-'))return {feature,tooltipHtml:
+      '<strong style="color:#F59E0B">Attributed OSINT — Treat With Caution</strong><br>'+esc(p.tag||p.name||p.country_iso)};
+    const actor=Factions.incumbent(p.country_iso);
+    const date=p.as_of_utc||p.date;
+    const shift=p.shift_date||p.territorial_shift_utc||(p.territorial_shift===true||p.sub_type==='territorial_shift'?date:null);
+    const range=RSIHistory.bounds(),[win,,start]=RSIHistory.key().split('/');
+    const period=start?range.since+' – '+range.until:win==='all'?'all-time':win;
+    const status=shift&&RSIHistory.overlaps(shift)?'Verified territorial shift · '+shift.slice(0,10):
+      'No territorial shift reported in '+period+' window · Baseline incumbent';
+    return {feature,tooltipHtml:'<strong>'+esc(p.region_name||p.name||p.country_iso)+' · '+
+      esc(p.tag||actor?.short||p.country_iso)+'</strong><br>'+esc(status)+
+      '<br><small>'+esc(date?'Last assessment · '+date.slice(0,10):'Reference only · Local control may differ')+'</small>'};
+  }
+  return {controls,sync,pick};
 })();

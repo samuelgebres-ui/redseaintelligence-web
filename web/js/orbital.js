@@ -82,7 +82,7 @@ window.Orbital=(()=>{
     const refs=(S.cache['geo/political-pins.geojson']?.features||[]).filter(f=>f.properties.kind==='capital').map(f=>{
       const iso=f.properties.country_iso;
       const group=[...Factions.actors.values()].filter(a=>a.country_iso===iso);
-      const a=group.find(a=>a.entity_class==='state_military'&&!a.id.startsWith('gov-')&&!a.id.startsWith('ext-'))||group.find(a=>a.entity_class==='state_military')||group.find(a=>a.id==='ref-pse-pasf')||group[0];
+      const a=Factions.incumbent(iso)||group[0];
       return {...f,properties:{...f.properties,ink:a?.color||'#94A3B8',tag:iso,group:group.map(x=>x.id)}};
     });
     m.addSource('force-directory',{type:'geojson',data:fc(refs)});

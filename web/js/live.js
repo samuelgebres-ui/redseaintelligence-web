@@ -123,6 +123,7 @@ window.RSILive = (() => {
     const a=opacity/100, b=Math.min(.18,a*.72);
     for(const id of ['woreda-fill','priority-fill'])if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',0);
     for (const id of fills) {
+      if(id==='lyr-military-control-solid'||id==='lyr-control-defacto-fill')continue;
       const value=id.includes('hatch')?b*.35:id.includes('defacto')?b*.65:/gnss|dark-zone/.test(id)?b:a;
       map.setPaintProperty(id,'fill-opacity',/control|human-terrain/.test(id)?.22:value);
     }

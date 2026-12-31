@@ -389,6 +389,7 @@
     const addGeo = (srcId, fc) => {
       const safe = fc && fc.type === 'FeatureCollection' ? fc : { type: 'FeatureCollection', features: [] };
       if(window.Factions&&['src-military-control','src-events'].includes(srcId))safe.features=safe.features.map(Factions.feature);
+      if(srcId==='src-military-control')safe.features.forEach((f,i)=>{f.properties.controlIndex=i});
       Corridors.index(srcId,safe);
       const existing=m.getSource(srcId);
       if(existing)existing.setData(safe);
@@ -897,7 +898,7 @@
     'lyr-hinterland-links', 'lyr-subsea-cables', 'lyr-oil', 'lyr-gas',
     'lyr-regional-rail', 'lyr-arteries', 'lyr-treaty-arcs', 'lyr-adsb-arcs',
     'lyr-refugee-flows-verified', 'lyr-refugee-flows-ghost',
-    'lyr-control-defacto-fill', 'lyr-military-control-solid', 'lyr-human-terrain-fill',
+    'lyr-human-terrain-fill',
   ];
 
   function pickFeature(m, pt) {
@@ -905,7 +906,8 @@
     if (!avail.length) return null;
     const pad = 5;
     const feats = m.queryRenderedFeatures([[pt.x - pad, pt.y - pad], [pt.x + pad, pt.y + pad]], { layers: avail });
-    if (!feats.length) return null;
+    // Test polygons at the cursor itself, never across a padded border.
+    if (!feats.length) return window.Matrix?.pick(m,pt)||null;
     const f = feats.find(f=>f.layer.id==='lyr-refugee-camps')||feats.find(f=>f.layer.id.endsWith('-corridors'))||feats[0];
     const p = f.properties || {};
     let badge = '';

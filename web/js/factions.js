@@ -100,6 +100,19 @@ window.Factions=(()=>{
     'TZA:TPDF':'tpdf-tanzania','UGA:UPDF':'updf','YEM:ANSAR-ALLAH':'ansar-allah-houthis',
     'YEM:STC-PLC':'stc-yemen+yemen-plc-army'
   };
+  // Explicit local references where a country has multiple forces or aliases.
+  // This lookup is for cartographic context only. Never use it to attribute events.
+  const defaults={
+    ETH:'endf',SDN:'saf',ERI:'edf',SOM:'sna',EGY:'eaf',YEM:'yemen-plc-army',
+    LBY:'lby-gnu',IRQ:'isf-iraq',SYR:'syr-trans-army',IRN:'irn-artesh',
+    ARM:'arm-forces',ARE:'are-forces',TUR:'tur-tsk',PSE:'ref-pse-pasf',
+    BEN:'ref-ben-fab',TGO:'ref-tgo-fat'
+  };
+  function incumbent(iso){
+    if(defaults[iso])return actors.get(defaults[iso]);
+    const local=[...actors.values()].filter(a=>a.country_iso===iso&&a.entity_class==='state_military');
+    return local.length===1?local[0]:undefined;
+  }
   function feature(f){
     const p=f.properties;
     if(!p.region_name||!p.actor_code||p.feature_kind==='pocket')return {...f,properties:mark(p)};
@@ -115,14 +128,14 @@ window.Factions=(()=>{
   const ink=['coalesce',['get','ink'],neutral];
   const key=document.createElement('details');
   key.id='factions';key.hidden=true;key.open=innerWidth>780;
-  key.innerHTML='<summary>Actor colors</summary><div></div><small>Similar hues suggest affinity, not a formal alliance. Slate · No verified control data in window. Amber dashes and rings mark attributed reports.</small>';
+  key.innerHTML='<summary>Actor colors</summary><div></div><small>Similar hues suggest affinity, not a formal alliance. Baseline colors indicate incumbents. Local control may differ. Amber dashes and rings mark attributed reports.</small>';
   document.getElementById('stage').append(key);
   const esc=x=>window.RSI_DECK_HOOK.esc(x);
   const label=a=>'<b style="color:'+a.color+'">'+a.glyph+' '+esc(a.short)+'</b> · '+a.kind;
   function legend(m){
     if(key.hidden||!key.open||m!==RSI_DECK_HOOK.getMap())return;
-    const layers=['pocket-fill','pocket-edge','lead-pins','lyr-military-control-solid','units','lyr-events-verified','lyr-events-ghost','live-signals','strike-claim','strike-verified','lyr-adsb-arcs','airlift-confirmed'];
-    const ids=new Set(m.queryRenderedFeatures({layers:layers.filter(id=>m.getLayer(id))}).map(f=>f.properties.faction).filter(Boolean));
+    const layers=['incumbent-base','pocket-fill','pocket-edge','lead-pins','lyr-military-control-solid','units','lyr-events-verified','lyr-events-ghost','live-signals','strike-claim','strike-verified','lyr-adsb-arcs','airlift-confirmed'];
+    const ids=new Set(m.queryRenderedFeatures({layers:layers.filter(id=>m.getLayer(id))}).map(f=>f.layer.id==='incumbent-base'?incumbent(f.properties.country_iso)?.id:f.properties.faction).filter(Boolean));
     for(const id of ids)if(id.includes('+'))for(const part of id.split('+'))ids.add(part);
     const visible=[...ids].map(id=>actors.get(id)).filter(Boolean).sort((a,b)=>a.h-b.h);
     key.querySelector('div').innerHTML=Object.entries(kinds).map(([kind,[glyph,caption]])=>{
@@ -162,5 +175,5 @@ window.Factions=(()=>{
     }
     legend(m);
   }
-  return {ready,mark,feature,ink,install,sync,actors,label};
+  return {incumbent,ready,mark,feature,ink,install,sync,actors,label};
 })();
