@@ -269,7 +269,7 @@ window.RSILive = (() => {
     const snapshot=RSI_V2.state.cache['geo/firms.geojson'];
     const thermalRows=thermal.length?thermal:snapshot?.features||[];
     m.getSource('src-firms').setData({type:'FeatureCollection',features:thermalRows.filter(f=>window.RSIHistory?.overlaps(f.properties.date)).map(f=>({...f,properties:ranked(f.properties)}))});
-    const active=f=>!window.Terminal||Terminal.accept(f)&&(!window.RSIHistory||RSIHistory.overlaps(f.properties.date,f.properties.end));
+    const active=f=>!window.Terminal||Terminal.accept(f)&&(!window.RSIHistory||RSIHistory.overlaps(f.properties.observed||f.properties.date,f.properties.end));
     const kinetic=window.RSIHistory?.focused()?[]:signals.filter(f=>f.properties.dim==='military'&&f.properties.signal_kind!=='firms_thermal'&&active(f)&&
       (RSI_V2.state.milFilter==='all'||subtype(f.properties)===RSI_V2.state.milFilter));
     m.getSource('live-signals').setData({type:'FeatureCollection',features:kinetic.map(f=>({...f,properties:{...ranked(f.properties),sub_type:subtype(f.properties),sprite:tactical(f.properties)}}))});

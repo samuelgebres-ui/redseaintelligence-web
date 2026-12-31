@@ -165,7 +165,7 @@ window.Terminal=(()=>{
   }
   function dimension(r,all=false){
     if(!all&&window.RSIHistory?.focused())return r.id.startsWith('RSI-')&&r.kind!=='Wire';
-    if(!all&&window.RSIHistory&&!window.RSIHistory.overlaps(String(r.utc).slice(0,10)))return false;
+    if(!all&&window.RSIHistory&&!window.RSIHistory.overlaps(r.utc))return false;
     if(r.kind==='Wire')return !r.dim||r.dim===S().dim;
     if(r.kind==='Signal')return r.dim===S().dim&&(r.dim!=='military'||filters.milFilter==='all'||r.kinetic===filters.milFilter);
     switch(S().dim){

@@ -8,14 +8,21 @@ window.RSIHistory=(()=>{
   let focus=military()&&params.get('focus')==='strikes',weapon='',latest='',ged=null,areas={},previous='',serial=0,installed;
   const title='Strikes Analytics',focused=()=>military()&&focus;
   const windows={'24h':'24H','7d':'7D','30d':'30D','90d':'90D',all:'All-Time'};
-  let win=Object.keys(windows).includes(params.get('win'))?params.get('win'):end?'24h':'30d';
+  let win=[...Object.keys(windows),'live'].includes(params.get('win'))?params.get('win'):end?'24h':'30d';
   function bounds(){
-    const until=end||iso(Date.now()),days=win==='24h'?1:parseInt(win,10);
+    const until=end||iso(Date.now()),days=win==='24h'||win==='live'?1:parseInt(win,10);
     return {until,since:start||(win==='all'?'':iso(Date.parse(until)-(days-1)*day))};
   }
   const key=()=>[win,end||iso(Date.now()),start,focus,weapon,serial].join('/');
   let range=bounds();
-  const overlaps=(a,b)=>typeof a==='string'&&a.slice(0,10)<=range.until&&String(b||a).slice(0,10)>=range.since;
+  function overlaps(a,b){
+    if(!a||typeof a!=='string')return false;
+    if(!end&&!start&&(win==='24h'||win==='live')&&a.length>10){
+      const now=Date.now();
+      return Date.parse(a)<=now&&Date.parse(b||a)>=now-(win==='live'?3600000:86400000);
+    }
+    return a.slice(0,10)<=range.until&&String(b||a).slice(0,10)>=range.since;
+  }
   const weapons=['UCAV / Drone','Airstrike','Artillery / Missile','Loitering Munition','Air / UAV unspecified'];
   function classify(e){
     const k=e.kinetic_type;
@@ -28,7 +35,7 @@ window.RSIHistory=(()=>{
     if(k==='airstrike_uav'&&(e.event_category==='air_drone_strike'||/\bstrike\b/i.test(e.summary)))return weapons[4];
     return '';
   }
-  const include=e=>overlaps(e.event_date_utc)&&(!focused()||!!classify(e)&&(!weapon||classify(e)===weapon));
+  const include=e=>overlaps(e.timestamp_utc||e.event_date_utc)&&(!focused()||!!classify(e)&&(!weapon||classify(e)===weapon));
   const scoped=e=>T.scoped({xy:[e.lon,e.lat],iso:e.country_iso,status:e.corroboration_status});
   const strikes=()=>V.getAllEvents().filter(e=>e.public_display!==0&&!e.is_training_example&&classify(e)&&scoped(e));
   const fc=features=>({type:'FeatureCollection',features});
@@ -59,7 +66,7 @@ window.RSIHistory=(()=>{
     if(focused()){T.panel(title);return}
     focus=true;V.state.milFilter='all';apply();T.panel(title,true);
   };
-  $('latestDay').onclick=()=>{start=end='';win='30d';apply()};
+  $('latestDay').onclick=()=>{start=end='';win='live';apply()};
   $('fromDay').onchange=e=>{
     start=valid(e.target.value)?e.target.value:'';
     if(start&&!end)end=last;
@@ -106,7 +113,7 @@ window.RSIHistory=(()=>{
       <p class="eyebrow">Region / woreda</p>${Array.from(counts,([k,v])=>'<div class="teleRow">'+esc(k)+'<strong>'+v+'</strong></div>').join('')||'No matching strikes in this scope.'}
       <p>Solid icons mark verified events. Dashed rings mark claims. A verified event can still have an unidentified platform.</p>
       <div class="actions"><button id="strikeCsv">Export Strikes CSV</button><button id="strikeGeo">Export Strikes GeoJSON</button></div>
-      <p><a href="/map/?dim=military&amp;focus=strikes">Strikes permalink ↗</a> · <a href="/map/?dim=military&amp;focus=strikes&amp;r=macro39">39-country view</a></p>
+      <p><a href="/map/?dim=military&amp;focus=strikes">Strikes permalink ↗</a> · <a href="/map/?dim=military&amp;focus=strikes&amp;r=macro39">45-country view</a></p>
       ${list.map(e=>`<button class="notice" data-go="e:${esc(e.record_id)}"><small>${e.event_date_utc} · ${esc(e.corroboration_status)}</small><br>${esc(e.summary)}</button>`).join('')}`;
     $('weapon').value=weapon;
     $('weapon').onchange=e=>{weapon=e.target.value;apply()};
@@ -126,7 +133,7 @@ window.RSIHistory=(()=>{
     $('normal').setAttribute('aria-pressed',!focused());
     $('strikeMode').setAttribute('aria-pressed',focused());
     $('latestDay').textContent='Live';
-    $('latestDay').setAttribute('aria-pressed',!end&&win==='30d');
+    $('latestDay').setAttribute('aria-pressed',!end&&win==='live');
     $('fromDay').value=start;$('toDay').value=end||last;
     $('snapshot').value=(Date.parse(end||last)-Date.parse(first))/day;
     $('snapshot').setAttribute('aria-valuetext',end||'Live · today UTC');
@@ -206,7 +213,7 @@ window.RSIHistory=(()=>{
   let linked=false;
   function refresh(date){
     if(valid(date))latest=date;
-    $('latestDay').title='Live ledger · today UTC '+last;
+    $('latestDay').title='Live feed · past hour UTC '+last;
     if(!focused()&&state().id&&V.findEvent(state().id)===undefined&&end)H.clearEvent();
     if(!linked&&state().id&&V.findEvent(state().id)){linked=true;H.jump('e:'+state().id)}
     serial++;sync();H.paint();

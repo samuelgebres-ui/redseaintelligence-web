@@ -6,6 +6,33 @@ window.Corridors=(()=>{
     sociological:['sociological-corridors','sociological-refugees'],
     political:['treaty-arcs']
   };
+  for(const list of Object.values(groups))list.push('local-transport');
+  // Representative published alignments near administrative centres, never inferred movements.
+  function local(m){
+    const roads=Scope.cache('arteries'),pins=Scope.cache('political-pins');
+    if(!roads.length||!pins.length||m.getSource('src-local-transport'))return;
+    const data={type:'FeatureCollection',features:[]},seen=new Set();
+    for(const pin of pins.filter(f=>f.properties.kind==='capital')){
+      const [x,y]=pin.geometry.coordinates;
+      const near=[];
+      for(const f of roads){
+        const point=lines(f.geometry)[0]?.[0];
+        if(!point||seen.has(f))continue;
+        const d=Math.hypot((point[0]-x)*Math.cos(y*Math.PI/180),point[1]-y)*111;
+        if(d<=95)near.push({d,f});
+      }
+      for(const {f,d} of near.sort((a,b)=>a.d-b.d).slice(0,3)){
+        seen.add(f);
+        const iso=pin.properties.country_iso;
+        data.features.push({...f,properties:{...f.properties,country_iso:iso,name:pin.properties.name+' · '+title(f)+' · '+Math.round(d)+' km',detail:'Approximate distance from the reference city to the first mapped vertex. '+(f.properties.detail||'OpenStreetMap contributors · ODbL')}});
+      }
+    }
+    index('src-local-transport',data);
+    m.addSource('src-local-transport',{type:'geojson',data});
+    for(const [id,color,width] of [['edge','#0B0F14',5],['ink','#38BDF8',2.5]])
+      m.addLayer({id:'local-'+id,type:'line',minzoom:6,source:'src-local-transport',paint:{'line-color':color,'line-width':width}},'lyr-events-verified');
+    m.addLayer({id:'local-arrows',type:'symbol',minzoom:6,source:'src-local-transport',layout:{'symbol-placement':'line','icon-image':'rsi-arrow-verified','symbol-spacing':100,'icon-size':.6}},'lyr-events-verified');
+  }
   const paths=new Map(), empty={type:'FeatureCollection',features:[]};
   const esc=v=>RSI_DECK_HOOK.esc(v);
   let selected='',map;
@@ -89,5 +116,5 @@ window.Corridors=(()=>{
     }
     return false;
   }
-  return {index,list,hit,clear,select,paths};
+  return {local,index,list,hit,clear,select,paths};
 })();

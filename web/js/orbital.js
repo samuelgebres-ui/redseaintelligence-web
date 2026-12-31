@@ -88,7 +88,7 @@ window.Orbital=(()=>{
     popup?.remove();
     const wire=show&&pins?RSILive.wire().filter(p=>p.dim===dim&&Scope.has(p.country_iso)&&Number.isFinite(p.lon)&&Number.isFinite(p.lat)&&D.overlaps(p.published||p.timestamp_utc||p.published_at)).map(p=>({type:'Feature',properties:{...p,name:p.title,date:p.published,source_url:p.url,counts_in_totals:false},geometry:{type:'Point',coordinates:[p.lon,p.lat]}})):[];
     m.getSource('wire-events').setData(fc(wire));
-    const dated=({properties:p})=>D.overlaps(p.date||p.as_of_utc);
+    const dated=({properties:p})=>D.overlaps(p.as_of_utc||p.observed||p.date);
     const allowed=f=>Scope.has(f.properties.country_iso)&&dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
       (!S.activeBlocs.size||S.manifest.blocs.some(b=>S.activeBlocs.has(b.id)&&b.members.includes(f.properties.country_iso)));
     const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed).map(Factions.feature):[];
@@ -137,6 +137,19 @@ window.Orbital=(()=>{
             (a.has_dossier?'<p><a href="/actors/'+encodeURIComponent(a.slug)+'/">Full profile ↗</a></p>':'');
           if(a.administration_note)body.insertAdjacentHTML('beforeend','<p>'+esc(a.administration_note)+'</p>');
           if(a.url)body.insertAdjacentHTML('beforeend','<p><a href="'+esc(a.url)+'" target="_blank" rel="noopener">Directory source ↗</a></p>');
+          const links=[...Corridors.paths.values()].filter(({f})=>f.properties.countries_iso?.includes(a.country_iso)||f.properties.capital_iso===a.country_iso).map(({f})=>f.properties.name);
+          const mentions=T.rows().filter(r=>r.status===T.verified&&matches(a,[r.summary,r.claim,r.facts].join(' ')));
+          const field=x=>esc(Array.isArray(x)?x.join(' · '):typeof x==='object'&&x?JSON.stringify(x):x||'No figure documented');
+          const fields=[
+            ['Role',a.entity_class.replace(/_/g,' ')],['Jurisdiction',Scope.name(a.country_iso)],
+            ['Area of operations',a.area_of_operations||a.region||'Unspecified'],
+            ['Reported strength',a.strength||a.estimated_posture_note],
+            ['Capabilities',a.key_capabilities?.length?a.key_capabilities:'No asset inventory documented'],
+            ['Country corridors · geographic context only',links.slice(0,4).join(' · ')||'No linked corridor'],
+            ['Verified mentions in this view',String(mentions.length)],
+            ['Evidence status','Directory context. A mention alone does not establish responsibility.']
+          ];
+          body.insertAdjacentHTML('beforeend',fields.map(([k,v])=>'<p><small>'+esc(k)+'</small><br>'+field(v)+'</p>').join('')+(a.sources||[]).filter(u=>/^https:\/\//.test(u)).slice(0,3).map((u,i)=>'<a target="_blank" rel="noopener" href="'+esc(u)+'">Reference '+(i+1)+' ↗</a> ').join(''));
           const ged=await RSI59.records();
           if(select.value!==a.id)return;
           const rows=[...ged,...(RSILive.data['live-signals.geojson']?.features||[]),...(S.cache['events.geojson']?.features||[])]

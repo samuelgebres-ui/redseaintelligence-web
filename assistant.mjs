@@ -60,7 +60,7 @@ export async function assistant(request,env,readWire){
   const json=async r=>r.ok?await r.json():null;
   const local=origin+'/snapshots/events.geojson';
   const results=await Promise.allSettled([
-    fetch(ledger,{redirect:'error',signal:AbortSignal.timeout(3000)}).then(json),
+    fetch(ledger,{cf:{cacheEverything:true,cacheTtl:120},redirect:'error',signal:AbortSignal.timeout(3000)}).then(json),
     env.ASSETS.fetch(new Request(local)).then(json),
     readWire(new Request(origin+wire)).then(json)
   ]);

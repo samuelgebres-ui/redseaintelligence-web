@@ -2,69 +2,76 @@
 window.Matrix=(()=>{
   const V=RSI_V2,S=V.state,H=RSI_DECK_HOOK;
   const missing='No verified control data in window',slate='#475569';
-  // Stable sovereign hues are independent of sector, actor affiliations and time.
-  const hues={
-    AFG:192,ARE:330,ARM:107,AZE:245,BDI:22,BEN:160,BFA:297,BHR:75,CAF:212,
-    COD:350,DJI:60,DZA:265,EGY:42,ERI:172,ETH:317,IRN:95,IRQ:232,ISR:10,
-    JOR:147,KEN:285,KWT:62,LBN:200,LBY:337,MAR:115,MLI:252,MRT:30,NER:167,
-    NGA:305,OMN:82,PAK:270,PSE:287,QAT:135,RWA:272,SAU:55,SDN:222,SOM:132,
-    SSD:102,SYR:303,TCD:17,TGO:15,TUN:292,TUR:70,TZA:207,UGA:345,YEM:122
-  };
-  let map,flags=false,opacity=80,last='';
+  let map,last='',texture;
   function controls(){
-    if(S.controlMode==='defacto')return '<p class="small"><span style="color:#94A3B8">■ Slate</span> · '+missing+'</p>';
-    return '<div class="row"><button type="button" id="sovereignFlags" aria-pressed="'+flags+'">Sovereign flags</button><output for="flagOpacity" id="flagPercent">'+opacity+'%</output></div>'+
-      '<label class="tint">Flag opacity<input type="range" id="flagOpacity" min="0" max="100" step="5" value="'+opacity+'" '+(flags?'':'disabled')+'></label>';
+    return S.controlMode==='defacto'?'<p class="small">■ Slate · '+missing+'</p>':'';
   }
-  document.addEventListener('click',e=>{
-    if(e.target.id!=='sovereignFlags')return;
-    flags=!flags;
-    e.target.setAttribute('aria-pressed',String(flags));
-    document.getElementById('flagOpacity').disabled=!flags;
-    H.paint();
-  });
-  document.addEventListener('input',e=>{
-    if(e.target.id!=='flagOpacity')return;
-    opacity=Number(e.target.value);
-    document.getElementById('flagPercent').textContent=opacity+'%';
-    if(map?.getLayer('sovereign-flags'))map.setPaintProperty('sovereign-flags','icon-opacity',opacity/100);
-  });
+  // A single reusable Mercator atlas. Clip every island and interior ring before
+  // drawing, so changing the camera never shifts a flag relative to its border.
+  async function build(flags,features){
+    const canvas=document.createElement('canvas'),g=canvas.getContext('2d');
+    const merc=y=>Math.asinh(Math.tan(y*Math.PI/180))*180/Math.PI;
+    canvas.width=4096;canvas.height=2560;
+    const colors=new Map(flags.filter(f=>f.properties.kind==='capital').map(f=>[f.properties.country_iso,f.properties.flag]));
+    let count=0;
+    await Promise.all(features.map(async f=>{
+      const code=colors.get(f.properties.country_iso);
+      if(!code)return;
+      const image=new Image();
+      image.src='/assets/flags/'+code+'.svg';
+      try{await image.decode()}catch{return}
+      const path=new Path2D();
+      let l=Infinity,t=Infinity,r=-Infinity,b=-Infinity;
+      const polygons=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+      for(const rings of polygons)for(const ring of rings){
+        ring.forEach(([lon,lat],i)=>{
+          const x=(lon+20)*40.96,y=(merc(46)-merc(lat))*canvas.height/(merc(46)-merc(-16));
+          l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+          if(i)path.lineTo(x,y);else path.moveTo(x,y);
+        });
+        path.closePath();
+      }
+      g.save();g.clip(path,'evenodd');g.drawImage(image,l,t,r-l,b-t);g.restore();count++;
+    }));
+    canvas.dataset.countries=count;
+    return canvas;
+  }
+  function flags(m){
+    const features=Scope.cache('human-terrain'),pins=Scope.cache('political-pins');
+    if(!features.length||!pins.length||m.getSource('country-flags'))return;
+    if(!texture)texture=build(pins,features);
+    texture.then(canvas=>{
+      if(m!==H.getMap()||m.getSource('country-flags'))return;
+      m.addSource('country-flags',{type:'canvas',canvas,animate:false,coordinates:[[-20,46],[80,46],[80,-16],[-20,-16]]});
+      m.addLayer({id:'country-flags',source:'country-flags',type:'raster',layout:{visibility:'none'},paint:{'raster-opacity':.26,'raster-fade-duration':0}},'relief');
+      last='';sync(m);
+    });
+  }
   function install(m){
     map=m;last='';
-    const colors=['match',['get','country_iso']];
-    for(const [iso,hue] of Object.entries(hues))colors.push(iso,'hsl('+hue+',78%,64%)');
-    colors.push(slate);
-    for(const [id,source,color] of [
-      ['sovereign-colors','src-human-terrain',colors],
-      ['control-gaps','src-human-terrain',slate],
-      ['control-local-gaps','src-military-control',slate]
-    ]){
-      m.addLayer({id,type:'fill',source,layout:{visibility:'none'},
-        paint:{'fill-color':color,'fill-opacity':.22,'fill-antialias':false}},'lyr-military-control-solid');
+    const ghana=RSI.land.filter(f=>f.properties.iso==='GHA');
+    m.addSource('coverage-context',{type:'geojson',data:{type:'FeatureCollection',features:ghana}});
+    m.addLayer({id:'ghana-context',type:'fill',source:'coverage-context',paint:{'fill-color':slate,'fill-opacity':.22}},'relief');
+    for(const [id,source] of [['control-gaps','src-human-terrain'],['control-local-gaps','src-military-control']]){
+      m.addLayer({id,type:'fill',source,layout:{visibility:'none'},paint:{'fill-color':slate,'fill-opacity':.22,'fill-antialias':false}},'lyr-military-control-solid');
     }
-    m.addLayer({id:'sovereign-flags',type:'symbol',source:'src-political-pins',
-      filter:['==',['get','kind'],'capital'],
-      layout:{visibility:'none','icon-image':['concat','flag-',['get','flag']],
-        'icon-size':['interpolate',['linear'],['zoom'],1,.82,5,1.35,8,1.6],
-        'icon-allow-overlap':true,'icon-ignore-placement':true},
-      paint:{'icon-opacity':opacity/100}});
   }
   function sync(m){
-    if(map!==m||!m.getLayer('sovereign-colors'))install(m);
+    if(map!==m||!m.getLayer('control-gaps'))install(m);
     const dim=H.getState().dim,political=dim==='political',military=dim==='military';
     const operational=S.controlMode==='defacto';
     const active=(military||political)&&(!S.soloLayer||S.soloLayer===(military?'military-control':'control-defacto'));
     const fill=active&&operational&&V.isLayerVisible(dim,military?'military-control':'control-defacto',dim);
-    const overlay=flags&&active&&!operational;
+    const overlay=active&&!operational;
+    if(overlay)flags(m);
     const {since,until}=RSIHistory.bounds();
     const key=[S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
     if(key===last)return;
     last=key;
     const show=(id,on)=>m.setLayoutProperty(id,'visibility',on?'visible':'none');
-    show('sovereign-colors',active&&!operational);
-    show('sovereign-flags',overlay);
-    // The capital layer keeps the contested badges while the optional overlay owns state flags.
-    m.setFilter('lyr-political-flags',['in',['get','kind'],['literal',overlay?['contested']:['capital','contested']]]);
+    if(m.getLayer('country-flags'))show('country-flags',overlay);
+    show('ghana-context',fill||dim==='sociological');
+    m.setFilter('lyr-political-flags',['==',['get','kind'],operational?'capital':'none']);
     show('control-gaps',fill);
     show('control-local-gaps',fill);
     if(!fill)return;
@@ -72,11 +79,14 @@ window.Matrix=(()=>{
     // The two neutral masks are disjoint. Never tint a corroborated area twice.
     // A region-wide attribution in Ethiopia or Sudan is not an operational pocket.
     const rows=S.cache['geo/military-control.geojson']?.features||[];
-    const covered=new Set();
+    const covered=new Set(),latest=new Map();
     for(const {properties:p} of rows){
       if(!p.ink||p.corroboration_status!=='verified_multi_source')continue;
       if(['ETH','SDN'].includes(p.country_iso)&&p.feature_kind!=='pocket')continue;
       if(p.country_iso!=='ERI'&&!RSIHistory.overlaps(p.as_of_utc||p.date,p.valid_until))continue;
+      const day=(p.as_of_utc||p.date||'').slice(0,10);
+      const id=p.code||p.record_id;
+      if(id&&day&&day>(latest.get(id)||''))latest.set(id,day);
       covered.add(p.country_iso);
     }
     const date=['slice',['coalesce',['get','as_of_utc'],['get','date'],''],0,10];
@@ -84,6 +94,7 @@ window.Matrix=(()=>{
       ['any',['==',['get','feature_kind'],'pocket'],['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]]],
       ['any',['==',['get','country_iso'],'ERI'],['all',['!=',date,''],['<=',date,until],
         ['>=',['coalesce',['get','valid_until'],date],since]]]];
+    if(latest.size)verified.push(['>=',date,['coalesce',['get',['coalesce',['get','code'],['get','record_id'],''],['literal',Object.fromEntries(latest)]],'']]);
     const hasCoverage=['in',['get','country_iso'],['literal',[...covered]]];
     m.setFilter('control-gaps',['!',hasCoverage]);
     m.setFilter('control-local-gaps',['all',hasCoverage,['!',verified]]);

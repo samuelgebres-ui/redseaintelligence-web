@@ -57,6 +57,7 @@ CORRIDORS = [
     ("Bab el-Mandeb & Gulf of Aden", 120, [(11,42,14,47),(10,47,16,53)]),
     ("Somali, Kenyan & Tanzanian coast", 105, [(3,44,11,53),(-4,39,4,48),(-12,38,-4,45)]),
     ("Hormuz & Persian Gulf", 155, [(23,49,30,59),(25,47,31,49)]),
+    ("West Africa", 100, [(3,-2,10,7),(10,-20,20,-10),(0,-10,10,-2)]),
     ("Mediterranean & Maghreb", 180, [(31.4,28,36.5,36),(30,18,37,28),(31,8,39,18),(34,-3,38,8)]),
 ]
 CORRIDORS=[(name,cap,[tile for box in boxes for tile in tiles(box)]) for name,cap,boxes in CORRIDORS]
@@ -71,7 +72,7 @@ for i in range(3):
     y,x=row*10-90,col*10-180
     world.append((y,x,y+10,x+10))
 CORRIDORS.append(('Global sample',120,world))
-schedule=fixed+[(CORRIDORS[-1][0],box) for box in world]+[extra[(cycle+i)%len(extra)] for i in range(6)]
+schedule=fixed+[(CORRIDORS[-1][0],box) for box in world]+[extra[(cycle+i)%len(extra)] for i in range(5)]
 records, static = {}, {}
 
 def collect(label, box):

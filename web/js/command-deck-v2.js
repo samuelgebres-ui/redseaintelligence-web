@@ -6,7 +6,7 @@
   const state = {
     unit: 'both',           // 'both' | 'ships' | 'tons'
     darkZonesOn: true,
-    controlMode: 'sovereign',   // 'sovereign' | 'split' | 'defacto'
+    controlMode: 'defacto',   // 'sovereign' | 'split' | 'defacto'
     activeBlocs: new Set(), // combinable 15 geopolitical blocs
     milFilter: 'all',       // 'all' | 'airstrike_uav' | 'ground_clash' | 'artillery_missile' | 'territorial_shift' | 'maritime_kinetic'
     showCaution: false,      // Treat With Caution quarantine switch
@@ -727,6 +727,7 @@
 
     if (hypothesis && !m.getSource('verify-ring')) plotHypothesis(m);
     state.installedMap=m;
+    Corridors.local(m);
     const hook=window.RSI_DECK_HOOK;
     let task;
     function update(){
@@ -741,6 +742,7 @@
       if(state.cache[path])return;
       const fc=await fetchJson(path);
       if(!fc||m!==hook.getMap())return;
+      if(path==='geo/arteries.geojson')Corridors.local(m);
       const name=path.split('/').pop().split('.')[0],key=aliases[name]||name;
       if(fc.type==='FeatureCollection'&&key!=='events'&&m.getSource('src-'+key)){
         state.counts[key]=addGeo('src-'+key,fc);
@@ -1222,7 +1224,7 @@
     if (S.dim === 'military') {
       const signals=(RSILive.data['live-signals.geojson']?.features||[]).filter(f=>f.properties.dim==='military'&&window.RSIHistory?.overlaps(f.properties.date)&&window.Terminal?.accept(f))
         .map(({properties:p,geometry:g})=>({...p,summary:p.headline||p.name,event_date_utc:p.date,fly:'fly:'+g.coordinates.slice(0,2).join(',')+',7'}));
-      const evs = [...signals,...getAllEvents().filter(e=>Scope.has(e.country_iso))].sort((a,b)=>RSILive.ranked(b).recency_rank-RSILive.ranked(a).recency_rank).filter(e => (state.showCaution || e.corroboration_status === 'verified_multi_source') && (state.milFilter === 'all' || RSILive.subtype(e) === state.milFilter));
+      const evs = [...signals,...getAllEvents().filter(e=>Scope.has(e.country_iso))].filter(e=>e.corroboration_status==='verified_multi_source'&&e.counts_in_totals!==false).sort((a,b)=>RSILive.ranked(b).recency_rank-RSILive.ranked(a).recency_rank).filter(e => (state.showCaution || e.corroboration_status === 'verified_multi_source') && (state.milFilter === 'all' || RSILive.subtype(e) === state.milFilter));
       const filters = [
         ['all', 'All Events'], ['airstrike_uav', 'Airstrike / UAV'], ['ground_clash', 'Ground Clash'],
         ['artillery_missile', 'Artillery / Missile'], ['territorial_shift', 'Territorial / Border'], ['maritime_kinetic', 'Maritime Kinetic'], ['aviation_airlift','Airlift'],
