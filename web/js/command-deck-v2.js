@@ -57,31 +57,40 @@
     PSE: { name: 'Palestine', tier: 'Tier 3 (Levant)', ports: 'Gaza Coast (Restricted)', blocs: 'Arab League, OIC', note: 'West Bank & Gaza monitored via UN OCHA verified sitreps.' },
   };
 
-  const fetchJson = async (relPath) => {
-    if (state.cache[relPath]) return state.cache[relPath];
-    const urls = relPath.startsWith('config/')
-      ? [`${root}${relPath}`]
-      : [
-          `${root}snapshots/${relPath}`,
-          `${root}data/v1/${relPath}`,
-          `${root}${relPath}`,
-        ];
-    for (const u of urls) {
-      try {
-        const r = await fetch(u, { credentials: 'omit' });
-        if (r.ok) {
-          const j = await r.json();
-          if (relPath === 'events.geojson') {
-            acceptLedger(j);
-            return state.cache[relPath];
-          }
-          state.cache[relPath] = j;
-          return j;
-        }
-      } catch {}
+  const pending=new Map();
+  // Cache only public reference geometry. Claims, live tracks and the reviewed ledger
+  // have separate freshness and withdrawal rules. A refresh replaces the next read.
+  async function snapshot(url){
+    const cache=await window.caches?.open('rsi-atlas-683-v2').catch(()=>null);
+    const saved=await cache?.match(url);
+    const update=async()=>{
+      const r=await fetch(url,{credentials:'omit',cache:'no-cache'});
+      if(r.ok&&cache)cache.put(url,r.clone()).catch(()=>{});
+      return r;
+    };
+    if(saved){update().catch(()=>{});return saved}
+    return update();
+  }
+  async function readJson(path){
+    const urls=path.startsWith('config/')?[root+path]:[root+'snapshots/'+path,root+'data/v1/'+path];
+    for(const url of urls){
+      try{
+        const res=path.startsWith('geo/')&&!/control|firms|political-pins|refugees|human-terrain/.test(path)
+          ?await snapshot(url):await fetch(url,{credentials:'omit'});
+        if(!res.ok)continue;
+        const value=await res.json();
+        if(path==='events.geojson')acceptLedger(value);
+        else state.cache[path]=value;
+        return state.cache[path];
+      }catch{}
     }
     return null;
-  };
+  }
+  function fetchJson(path){
+    if(state.cache[path])return Promise.resolve(state.cache[path]);
+    if(!pending.has(path))pending.set(path,readJson(path).finally(()=>pending.delete(path)));
+    return pending.get(path);
+  }
 
   // A successful request can still be an uninitialized R2 collection.
   // A dated empty edition can withdraw records. An undated stub cannot.
@@ -129,39 +138,14 @@
     ];
   }
 
-  // Preload core manifest + telemetry datasets immediately
-  Promise.all([
-    fetchJson('config/map-layers-manifest.json'),
-    fetchJson('maritime/portwatch-tonnage.json'),
-    fetchJson('maritime/vessels-hourly.json'),
-    fetchJson('geo/maritime-dark-zones.geojson'),
-    fetchJson('events.geojson'),
-    fetchJson('geo/military-control.geojson'),
-    fetchJson('geo/control-defacto.geojson'),
-    fetchJson('geo/admin1-substate-horn.geojson'),
-    fetchJson('geo/admin1-labels.geojson'),
-    fetchJson('geo/political-pins.geojson'),
-    fetchJson('geo/treaty-arcs.geojson'),
-    fetchJson('geo/sociological-refugees.geojson'),
-    fetchJson('geo/human-terrain.geojson'),
-  ]).then(([man]) => {
-    if (man) {
-      state.manifest = man;
-      for (const d of ['economic', 'military', 'political', 'sociological']) {
-        if (!state.activeLayers.has(d)) {
-          state.activeLayers.set(d, new Set(man.layers.filter(l => l.dim === d && l.default_on).map(l => l.id)));
-        }
-      }
-    }
-    const hook = window.RSI_DECK_HOOK;
-    if (hook) {
-      const m = hook.getMap();
-      if (m && m.isStyleLoaded()) {
-        installDeckLayers(m, hook.getState(), { ports: window.RSI?.ports || [], land: window.RSI?.land || [], root, highlightedHinterlandIso: '' });
-      }
-      hook.render();
-      if (typeof hook.paint === 'function') hook.paint();
-    }
+  const manifestReady=fetchJson('config/map-layers-manifest.json').then(man=>{
+    if(!man)return;
+    state.manifest=man;
+    const hook=window.RSI_DECK_HOOK;
+    const s=hook.getState();
+    if(s.l)syncUrlLayers(s.dim,s.l);
+    RSILive.syncTracks();
+    hook.render();
   });
 
   function getActiveSet(dim) {
@@ -386,7 +370,7 @@
     const textInk = light ? '#1E293B' : '#F1F5F9';
     const haloInk = light ? '#FBF9F6' : '#0B0F14';
 
-    // Load all manifest GeoJSONs in parallel
+    // Sources exist before slower reference snapshots finish. Keep requests shared across style switches.
     const paths = [
       'corridors/lanes.geojson', 'geo/straits.geojson', 'geo/maritime-dark-zones.geojson',
       'maritime/vessels-hourly.json', 'geo/subsea-cables.geojson', 'geo/cable-landings.geojson',
@@ -394,17 +378,20 @@
       'geo/connectors.geojson', 'geo/hinterland-links.geojson', 'geo/econ-nodes.geojson', 'geo/nile.geojson',
       'geo/military-control.geojson', 'events.geojson', 'geo/orbat-bases.geojson', 'corridors/arcs.geojson',
       'geo/gnss-jamming.geojson', 'geo/firms.geojson', 'geo/admin1-substate-horn.geojson',
-      'geo/admin1-labels.geojson', 'geo/control-defacto.geojson', 'geo/treaty-arcs.geojson',
+      'geo/admin1-labels.geojson', 'geo/treaty-arcs.geojson',
       'geo/political-pins.geojson', 'geo/human-terrain.geojson', 'geo/sociological-refugees.geojson',
       'geo/cities.geojson','geo/economic-corridors.geojson','geo/military-corridors.geojson','geo/sociological-corridors.geojson',
     ];
-    await Promise.all([...paths.map(fetchJson),window.Factions?.ready]);
+    await Promise.all([manifestReady,window.Factions?.ready,fetchJson('geo/political-pins.geojson')]);
     if (m !== window.RSI_DECK_HOOK?.getMap?.()) return;
 
     const addGeo = (srcId, fc) => {
       const safe = fc && fc.type === 'FeatureCollection' ? fc : { type: 'FeatureCollection', features: [] };
       if(window.Factions&&['src-military-control','src-events'].includes(srcId))safe.features=safe.features.map(Factions.feature);
-      if (!m.getSource(srcId)) m.addSource(srcId, { type: 'geojson', data: safe, tolerance: 0.35 });
+      Corridors.index(srcId,safe);
+      const existing=m.getSource(srcId);
+      if(existing)existing.setData(safe);
+      else m.addSource(srcId,{type:'geojson',data:safe,tolerance:.35});
       return safe.features.length;
     };
 
@@ -445,7 +432,7 @@
     state.counts['admin1'] = addGeo('src-admin1', state.cache['geo/admin1-substate-horn.geojson']);
     state.counts['admin1-soc'] = state.counts['admin1'];
     addGeo('src-admin1-labels', state.cache['geo/admin1-labels.geojson']);
-    state.counts['control-defacto'] = addGeo('src-control-defacto', state.cache['geo/control-defacto.geojson']);
+    state.counts['control-defacto']=state.counts['military-control'];
     state.counts['treaty-arcs'] = addGeo('src-treaty-arcs', state.cache['geo/treaty-arcs.geojson']);
     state.counts['political-pins'] = addGeo('src-political-pins', state.cache['geo/political-pins.geojson']);
 
@@ -475,13 +462,13 @@
       source: 'src-human-terrain',
       meta: { dim: 'sociological', key: 'human-terrain' },
       paint: {
-        'fill-color': ['interpolate', ['linear'], ['get', 'idps'], 0, '#0F172A', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'],
+        'fill-color': ['interpolate', ['linear'], ['get', 'idps'], 0, '#2A8093', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'],
         'fill-opacity': 0.22,
       },
-    }, beforeEdge);
+    }, 'relief');
 
     // Admin-1 reference geometry cannot establish operational control.
-    for(const [id,source] of [['lyr-military-control-solid','src-military-control'],['lyr-control-defacto-fill','src-control-defacto']]){
+    for(const [id,source] of [['lyr-military-control-solid','src-military-control'],['lyr-control-defacto-fill','src-military-control']]){
       addL({id,source,type:'fill',filter:['all',
         ['==',['get','corroboration_status'],'verified_multi_source'],
         ['any',['==',['get','country_iso'],'ERI'],['all',
@@ -535,8 +522,8 @@
     // --- ECONOMIC INFRASTRUCTURE & MARITIME LAYERS ---
     addL({ id: 'lyr-nile', type: 'line', source: 'src-nile', minzoom: 2.5, paint: { 'line-color': '#379BCC', 'line-width': 1.7, 'line-opacity': 0.82 } });
     const isDark = S.bm !== 'harbor_paper';
-    addL({id:'cable-glow',type:'line',source:'src-subsea-cables',minzoom:2,paint:{'line-color':'#22D3EE','line-width':6,'line-blur':4,'line-opacity':.35}});
-    addL({ id: 'lyr-subsea-cables', type: 'line', source: 'src-subsea-cables', minzoom: 2.0, paint: { 'line-color': isDark ? '#22D3EE' : '#0284C7', 'line-width': ['interpolate', ['linear'], ['zoom'], 2.5, 1.4, 8, 2.6], 'line-opacity': 0.85 } });
+    addL({id:'cable-glow',type:'line',source:'src-subsea-cables',minzoom:0,paint:{'line-color':'#22D3EE','line-width':6,'line-blur':4,'line-opacity':.35}});
+    addL({ id: 'lyr-subsea-cables', type: 'line', source: 'src-subsea-cables', minzoom: 0, paint: { 'line-color': isDark ? '#22D3EE' : '#0284C7', 'line-width': ['interpolate', ['linear'], ['zoom'], 2.5, 1.4, 8, 2.6], 'line-opacity': 0.85 } });
     addL({ id: 'lyr-lanes', type: 'line', source: 'src-lanes', minzoom: 2.0, paint: { 'line-color': '#38BDF8', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.8, 6, 3.0], 'line-dasharray': [3, 2], 'line-opacity': 0.9 } });
     addL({ id: 'lyr-dark-zones-fill', type: 'fill', source: 'src-dark-zones', minzoom: 2.5, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
     addL({ id: 'lyr-dark-zones-line', type: 'line', source: 'src-dark-zones', minzoom: 2.5, paint: { 'line-color': '#F59E0B', 'line-width': 2.6, 'line-dasharray': [4, 2] } });
@@ -600,9 +587,11 @@
           ...(verified?{}:{'line-dasharray':[4,3]})}});
     }
     addL({
-      id: 'lyr-orbat-bases', type: 'symbol', source: 'src-orbat-bases', minzoom: 4.5, maxzoom: 7.5,
+      id: 'lyr-orbat-bases', type: 'symbol', source: 'src-orbat-bases', minzoom: 4.5,
       layout: {
-        'icon-image': 'rsi-facility',
+        'icon-image': ['match',['get','branch'],'air','rsi-airfield','naval','rsi-naval','air_naval','rsi-joint','rsi-facility'],
+        'icon-allow-overlap': true,
+        'text-optional': true,
         'icon-size': 0.85,
         'text-field': ['step', ['zoom'], '', 6.5, ['get', 'name']],
         'text-font': FONT,
@@ -737,8 +726,43 @@
     });
 
     if (hypothesis && !m.getSource('verify-ring')) plotHypothesis(m);
-    state.installedMap = m;
-    syncWebGLLayers(m, S, ctx.highlightedHinterlandIso || '');
+    state.installedMap=m;
+    const hook=window.RSI_DECK_HOOK;
+    let task;
+    function update(){
+      if(task)return;
+      task=setTimeout(()=>{
+        task=null;
+        if(hook.getMap()===m)hook.render();
+      },140);
+    }
+    const aliases={'maritime-dark-zones':'dark-zones','admin1-substate-horn':'admin1','arcs':'adsb-arcs'};
+    async function load(path){
+      if(state.cache[path])return;
+      const fc=await fetchJson(path);
+      if(!fc||m!==hook.getMap())return;
+      const name=path.split('/').pop().split('.')[0],key=aliases[name]||name;
+      if(fc.type==='FeatureCollection'&&key!=='events'&&m.getSource('src-'+key)){
+        state.counts[key]=addGeo('src-'+key,fc);
+        if(key==='admin1')state.counts['admin1-soc']=state.counts[key];
+        if(key==='military-control')state.counts['control-defacto']=state.counts[key];
+      }
+      state.revision=(state.revision||0)+1;
+      hook.paint();update();
+    }
+    const slow=/arteries|connectors|admin1-substate|gnss|gas\.|oil\.|cities|rail|firms|vessels-hourly/;
+    const lazy=paths.filter(path=>slow.test(path));
+    const main=paths.filter(path=>!slow.test(path));
+    main.push('maritime/portwatch-tonnage.json');
+    main.forEach(load);
+    async function background(){
+      for(const path of lazy){
+        if(hook.getMap()!==m)return;
+        await load(path);
+      }
+    }
+    if(window.requestIdleCallback)requestIdleCallback(background,{timeout:1800});
+    else setTimeout(background,350);
   }
 
   const LAYER_BINDINGS = [
@@ -852,13 +876,13 @@
     // Sociological Choropleth Metric Switcher
     if (m.getLayer('lyr-human-terrain-fill')) {
       const expr = state.socMetric === 'poverty'
-        ? ['interpolate', ['linear'], ['get', 'wb_poverty_pct'], 0, '#0F172A', 15, '#0F766E', 35, '#D97706', 60, '#EF4444']
+        ? ['interpolate', ['linear'], ['get', 'wb_poverty_pct'], 0, '#2A8093', 15, '#0F766E', 35, '#D97706', 60, '#EF4444']
         : state.socMetric === 'hdi'
         ? ['interpolate', ['linear'], ['get', 'undp_hdi'], 0.35, '#EF4444', 0.50, '#F59E0B', 0.70, '#14B8A6', 0.90, '#38BDF8']
         : state.socMetric === 'ipc'
-        ? ['interpolate', ['linear'], ['get', 'ipc_phase3_pct'], 0, '#0F172A', 15, '#0D9488', 35, '#F59E0B', 55, '#EF4444']
-        : ['interpolate', ['linear'], ['get', 'idps'], 0, '#0F172A', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'];
-      m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', ['case',['==',['typeof',expr[2]],'number'],expr,'#94A3B8']);
+        ? ['interpolate', ['linear'], ['get', 'ipc_phase3_pct'], 0, '#2A8093', 15, '#0D9488', 35, '#F59E0B', 55, '#EF4444']
+        : ['interpolate', ['linear'], ['get', 'idps'], 0, '#2A8093', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'];
+      m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', ['case',['==',['typeof',expr[2]],'number'],expr,'#475569']);
     }
   }
 
@@ -1109,12 +1133,15 @@
     return `<div class="seg-toggle" role="group" aria-label="Control boundaries">
       <button data-ctrl="sovereign" aria-pressed="${state.controlMode==='sovereign'}">De Jure (Sovereign)</button>
       <button data-ctrl="defacto" aria-pressed="${state.controlMode==='defacto'}">De Facto (Operational Pockets)</button>
-      </div><button id="toggleCaution" aria-pressed="${state.showCaution}">Show Unverified / Attributed OSINT (Ghost)</button>
+      </div>
+      ${window.Matrix?.controls()||''}
+      <button id="toggleCaution" aria-pressed="${state.showCaution}">Show Unverified / Attributed OSINT (Ghost)</button>
       <p class="small">${state.controlMode==='sovereign'?(state.showCaution?'Low-signal claims are non-actionable. They cannot alter sovereign recognition.':'International borders and Admin-1 outlines.'):'Corroborated polygons only where supported. No fill means no assessment.'}</p>
       ${state.showCaution?'<p class="small">Attributed OSINT — Treat With Caution · Excluded from verified totals</p>':''}`;
   }
 
   function renderDimensionOverview({ S, ports, root, esc, row, highlightedHinterlandIso, maxObsDate }) {
+    ports=ports.filter(p=>Scope.has(p.country_iso));
     // --- A. ECONOMIC & TRADE DIMENSION ---
     if (S.dim === 'economic') {
       const ton = state.cache['maritime/portwatch-tonnage.json'];
@@ -1141,12 +1168,12 @@
       return `
         <div class="chart">
           <div class="row"><h3>Chokepoint transits</h3><a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a></div>
-          ${['Suez Canal','Bab el-Mandeb Strait','Strait of Hormuz','Cape of Good Hope','Malacca Strait','Panama Canal','Gibraltar Strait','Bosporus Strait'].map(name=>{
+          ${Scope.points().map(name=>{
             const obs=window.RSILive?.data['ships-live.geojson']?.portwatch?.find(x=>x.portname===name);
             return '<div class="row"><span>'+name+'</span><small>'+(obs?esc(String(obs.date))+' · '+esc(String(obs.n_total??'—')):'Unavailable')+'</small></div>';
           }).join('')}
           <p class="small">Open Waters AIS samples rotate globally. Coastal receivers, licensing and commercial plans limit coverage. ADS-B gaps can reflect receiver range or withheld transmissions.</p>
-          <div class="seg-toggle" role="group" aria-label="Telemetry unit">
+          ${Scope.points().includes('Cape of Good Hope')&&l7c.length&&l7s.length?`<div class="seg-toggle" role="group" aria-label="Telemetry unit">
             <button type="button" data-unit="both" aria-pressed="${state.unit === 'both'}">Dual</button>
             <button type="button" data-unit="ships" aria-pressed="${state.unit === 'ships'}">Ships</button>
             <button type="button" data-unit="tons" aria-pressed="${state.unit === 'tons'}">Metric Tons</button>
@@ -1175,16 +1202,18 @@
             <button type="button" id="exportCardX">Export X Card (1200×675)</button>
             <button type="button" id="exportCardTT">Export TikTok (1080×1350)</button>
           </div>
+          ` : ''}
           <p class="small" style="margin-top:6px">Latest complete UTC day: <code>${esc(maxObsDate)}</code> · Open Waters AIS / Global Fishing Watch / IMF PortWatch.</p>
         </div>
         <div class="chart">
           <h3>Hinterland-to-Chokepoint Dependency Links</h3>
           <p class="small">Select a landlocked capital to highlight its maritime trade &amp; pipeline lifelines:</p>
           <div class="filter-pills">
-            ${landlocked.map(([iso, lbl]) => `<button type="button" data-hinter="${iso}" aria-pressed="${highlightedHinterlandIso === iso}">${esc(lbl)}</button>`).join('')}
+            ${landlocked.filter(([iso])=>Scope.has(iso)).map(([iso, lbl]) => `<button type="button" data-hinter="${iso}" aria-pressed="${highlightedHinterlandIso === iso}">${esc(lbl)}</button>`).join('')}
           </div>
         </div>
-        <h3>Nine Monitored Littoral Ports</h3>
+        ${Scope.has('KEN')?'<div class="actions"><button data-go="fly:39.65,-4.05,9">Mombasa</button><button data-go="fly:40.9,-2.25,9">Lamu</button></div>':''}
+        <h3>Monitored ports · ${ports.length}</h3>
         <div class="list">${ports.map(p => row('p:' + p.id, p.name, `${p.country_iso} · Fly to berth precision (z8.7)`)).join('')}</div>
       `;
     }
@@ -1193,7 +1222,7 @@
     if (S.dim === 'military') {
       const signals=(RSILive.data['live-signals.geojson']?.features||[]).filter(f=>f.properties.dim==='military'&&window.RSIHistory?.overlaps(f.properties.date)&&window.Terminal?.accept(f))
         .map(({properties:p,geometry:g})=>({...p,summary:p.headline||p.name,event_date_utc:p.date,fly:'fly:'+g.coordinates.slice(0,2).join(',')+',7'}));
-      const evs = [...signals,...getAllEvents()].sort((a,b)=>RSILive.ranked(b).recency_rank-RSILive.ranked(a).recency_rank).filter(e => (state.showCaution || e.corroboration_status === 'verified_multi_source') && (state.milFilter === 'all' || RSILive.subtype(e) === state.milFilter));
+      const evs = [...signals,...getAllEvents().filter(e=>Scope.has(e.country_iso))].sort((a,b)=>RSILive.ranked(b).recency_rank-RSILive.ranked(a).recency_rank).filter(e => (state.showCaution || e.corroboration_status === 'verified_multi_source') && (state.milFilter === 'all' || RSILive.subtype(e) === state.milFilter));
       const filters = [
         ['all', 'All Events'], ['airstrike_uav', 'Airstrike / UAV'], ['ground_clash', 'Ground Clash'],
         ['artillery_missile', 'Artillery / Missile'], ['territorial_shift', 'Territorial / Border'], ['maritime_kinetic', 'Maritime Kinetic'], ['aviation_airlift','Airlift'],
@@ -1205,7 +1234,7 @@
       ];
       return `
         <div class="chart">
-          <div class="row"><h3>Berkeley Protocol Kinetic Ledger</h3><span class="mono">45 states · ISO labels open rosters</span></div>
+          <div class="row"><h3>Berkeley Protocol Kinetic Ledger</h3><span class="mono">${Scope.countries().length} states · ISO labels open rosters</span></div>
           ${controlSwitch()}
           <span class="k-lbl">Kinetic Event-Type Quick-Filter</span>
           <div class="filter-pills">
@@ -1215,16 +1244,23 @@
         </div>
         <div class="chart">
           <h3>Regional Theater Focus</h3>
-          <div class="actions">${quickZones.map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
+          <div class="actions">${quickZones.filter((_,i)=>['ERI','ETH','SDN','YEM','SOM','COD','TCD'].map(Scope.has)[i]).map(([lbl, coords]) => `<button type="button" data-go="fly:${coords}">${esc(lbl)}</button>`).join('')}</div>
         </div>
         <h3>Verified events · ${evs.filter(e=>e.corroboration_status==='verified_multi_source'&&e.counts_in_totals!==false).length}</h3>
-        <div class="list" id="recentEvents">${evs.map(e => row(e.fly||'e:' + e.record_id, e.summary, `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
+        <div class="list" id="recentEvents">${evs.slice(0,5).map(e => row(e.fly||'e:' + e.record_id, Scope.clean(e.summary), `${e.observed||e.timestamp_utc||e.event_date_utc} · ${e.country_iso} · ${e.corroboration_status === 'verified_multi_source' ? 'VERIFIED' : 'GHOST CLAIM'}`)).join('')}</div>
       `;
     }
 
     // --- C. POLITICAL DIMENSION ---
     if (S.dim === 'political') {
-      const blocs = state.manifest?.blocs || [];
+      const blocs=(state.manifest?.blocs||[]).filter(b=>b.members.some(Scope.has));
+      const isos=Scope.countries();
+      for(const iso of isos){
+        if(!COUNTRY_PROFILES[iso])COUNTRY_PROFILES[iso]={name:Scope.name(iso),tier:'Extended corridor',ports:'—',note:'Country reference'};
+        COUNTRY_PROFILES[iso].blocs=blocs.filter(b=>b.members.includes(iso)).map(b=>b.label).concat(iso==='ERI'?['Arab League observer']:iso==='SAU'?['BRICS invited · status ambiguous']:['NGA','UGA'].includes(iso)?['BRICS partner']:[]).join(' · ')||'—';
+      }
+      if(!Scope.has(state.compareA))state.compareA=isos[0];
+      if(!Scope.has(state.compareB)||state.compareB===state.compareA)state.compareB=isos.find(k=>k!==state.compareA);
       const a = COUNTRY_PROFILES[state.compareA] || COUNTRY_PROFILES.ERI;
       const b = COUNTRY_PROFILES[state.compareB] || COUNTRY_PROFILES.ETH;
       return `
@@ -1237,17 +1273,17 @@
           </div>
         </div>
         <div class="chart">
-          <div class="row"><h3>15 Combinable Geopolitical Blocs</h3><button type="button" id="clearBlocsBtn" class="solo-btn">Clear</button></div>
-          <details><summary>Bloc status and sources</summary><p>Signature and entry into force are separate. The Red Sea Council is a coastal forum. Saudi participation in BRICS meetings does not settle membership. Hexagon is a proposal.</p>${blocs.filter(b=>b.source).map(b=>`<p><a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.label)} ↗</a></p>`).join('')}<a href="https://spa.gov.sa/en/N2586193" target="_blank" rel="noopener">Saudi participation ↗</a></details>
+          <div class="row"><h3>${blocs.length} regional groupings</h3><button type="button" id="clearBlocsBtn" class="solo-btn">Clear</button></div>
+          <details><summary>Bloc status and sources</summary><p>Signature and entry into force are separate. The Red Sea Council is a coastal forum. Saudi participation in BRICS meetings does not settle membership. Hexagon is a proposal. Eritrea is an Arab League observer and withdrew from IGAD. Nigeria and Uganda are BRICS partners.</p>${blocs.filter(b=>b.source).map(b=>`<p><a href="${esc(b.source)}" target="_blank" rel="noopener">${esc(b.label)} ↗</a></p>`).join('')}<a href="https://spa.gov.sa/en/N2586193" target="_blank" rel="noopener">Saudi participation ↗</a></details>
           <div class="bloc-chips">
-            ${blocs.map(bl => `<button type="button" data-bloc="${bl.id}" aria-pressed="${state.activeBlocs.has(bl.id)}"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${bl.color};margin-right:4px"></i>${esc(bl.label)}</button>`).join('')}
+            ${blocs.map(bl => `<button type="button" data-bloc="${bl.id}" aria-pressed="${state.activeBlocs.has(bl.id)}"><i style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${bl.color};margin-right:4px"></i>${esc(bl.label)}<small> · ${esc(bl.members.join(" "))}</small></button>`).join('')}
           </div>
         </div>
         <div class="chart">
           <h3>Side-by-Side Country Comparison <span class="mono">(or Shift-Click 2 States)</span></h3>
           <div class="row" style="gap:6px;margin:6px 0">
-            <select id="cmpA" aria-label="Country A">${Object.entries(COUNTRY_PROFILES).map(([k, v]) => `<option value="${k}" ${k === state.compareA ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
-            <select id="cmpB" aria-label="Country B">${Object.entries(COUNTRY_PROFILES).map(([k, v]) => `<option value="${k}" ${k === state.compareB ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+            <select id="cmpA" aria-label="Country A">${Object.entries(COUNTRY_PROFILES).filter(([k])=>Scope.has(k)).map(([k, v]) => `<option value="${k}" ${k === state.compareA ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+            <select id="cmpB" aria-label="Country B">${Object.entries(COUNTRY_PROFILES).filter(([k])=>Scope.has(k)).map(([k, v]) => `<option value="${k}" ${k === state.compareB ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
           </div>
           <div class="mirror-grid">
             <div class="mirror-col"><strong>${esc(a.name)}</strong><small>${esc(a.tier)}</small><small><strong>Ports:</strong> ${esc(a.ports)}</small><small><strong>Blocs:</strong> ${esc(a.blocs)}</small><small>${esc(a.note)}</small></div>
@@ -1258,14 +1294,11 @@
     }
 
     // --- D. SOCIOLOGICAL DIMENSION (ZERO STRAY MARITIME / SUEZ WIDGETS!) ---
-    const htFc = state.cache['geo/human-terrain.geojson'];
-    const selFeat = htFc?.features?.find(f => f.properties.country_iso === state.selectedCountryIso) || htFc?.features?.find(f => f.properties.country_iso === 'SDN');
-    const hp = selFeat?.properties || {
-      country_iso: 'SDN', name: 'Sudan', idps: 9139309, refugees_out: 2820737,
-      wb_poverty_pct: 37.4, undp_hdi: 0.516, ipc_phase3_pct: 52.0,
-      geoepr_groups: 'Sudanese Arab, Fur, Beja, Nuba, Zaghawa, Masalit', religious_profile: 'Sunni Islam majority',
-    };
-    const camps = (state.cache['geo/sociological-refugees.geojson']?.features || []).filter(f => f.properties.kind === 'camp_cluster');
+    const htFc={features:Scope.cache('human-terrain').filter(f=>Scope.has(f.properties.country_iso))};
+    const selFeat = htFc?.features?.find(f => f.properties.country_iso === state.selectedCountryIso) || htFc.features[0];
+    if(!selFeat)return '<p>Loading the selected human terrain snapshot…</p>';
+    const hp=selFeat.properties;
+    const camps = (state.cache['geo/sociological-refugees.geojson']?.features || []).filter(f => f.properties.kind === 'camp_cluster'&&Scope.has(f.properties.country_iso));
 
     return `
       <div class="chart">
@@ -1310,10 +1343,7 @@
     }
     let html = `
       <div class="chart">
-        <div class="row"><h3>4-Dimension Layer Dock</h3><button type="button" id="resetLayersBtn" class="solo-btn">Reset</button></div>
-        <div class="filter-pills" role="group" aria-label="Switch dimension">
-          ${['economic', 'military', 'political', 'sociological'].map(d => `<button type="button" data-dim="${d}" aria-pressed="${S.dim === d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}
-        </div>
+        <div class="row"><h3>Layers · ${esc(Scope.label())}</h3><button type="button" id="resetLayersBtn" class="solo-btn">Reset</button></div>
         <div id="imports"></div>
         ${RSILive.dock()}
         ${['military','economic'].includes(S.dim)?'<small>Open Waters AIS · Not for navigation</small>'+RSILive.coverageNote():''}

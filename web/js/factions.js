@@ -83,11 +83,39 @@ window.Factions=(()=>{
     const a=identify(p);
     return a?{...p,faction:a.id,ink:a.color,tag:a.short}:p;
   }
-  const feature=f=>({...f,properties:mark(f.properties)});
+  // Explicit data-provider identifiers. The same abbreviation can have different
+  // meanings across states. Country alone is never used to assign a force.
+  const controller={
+    'AFG:IEA':'afg-iea-taliban','ARE:UAE-AF':'are-forces','ARM:ARM-AF':'arm-forces',
+    'AZE:AZE-AF':'aze-forces','BDI:FDNB':'fdnb-burundi','BFA:FABF':'fabf-burkina',
+    'BHR:BDF':'bhr-bdf','CAF:FACA':'faca-car','COD:FARDC':'fardc','DJI:FAD':'fad-djibouti',
+    'DZA:ANP':'anp-algeria','EGY:EAF':'eaf','ERI:EDF':'edf','IRN:IRN':'ext-iran',
+    'IRQ:ISF-PMF':'isf-iraq+irq-pmf','IRQ:KRG':'irq-peshmerga','ISR:IDF':'ext-israel',
+    'JOR:JAF':'jaf-jordan','KEN:KDF':'kdf','KWT:KAF':'kwt-forces','LBN:LAF':'laf-lebanon',
+    'LBY:GNU':'lby-gnu','LBY:LNA':'lby-lna','MAR:FAR':'far-morocco','MLI:FAMA':'fama-mali',
+    'MRT:MAF':'mrt-forces','NER:FAN':'fan-niger','NGA:NAF':'naf-nigeria','OMN:SAF-OMN':'omn-forces',
+    'PAK:PAK-AF':'pak-forces','QAT:QAF':'ext-qatar','RWA:RDF':'rdf-rwanda','SAU:RSAF':'saudi-armed-forces',
+    'SOM:SNA':'sna','SOM:SOM-PL':'puntland-forces','SOM:SOM-SL':'somaliland-forces',
+    'SSD:SSPDF':'sspdf','TCD:ANT':'ant-chad','TUN:TAF':'taf-tunisia','TUR:TUR':'tur-tsk',
+    'TZA:TPDF':'tpdf-tanzania','UGA:UPDF':'updf','YEM:ANSAR-ALLAH':'ansar-allah-houthis',
+    'YEM:STC-PLC':'stc-yemen+yemen-plc-army'
+  };
+  function feature(f){
+    const p=f.properties;
+    if(!p.region_name||!p.actor_code||p.feature_kind==='pocket')return {...f,properties:mark(p)};
+    const faction=controller[p.country_iso+':'+p.actor_code];
+    if(!faction||p.corroboration_status!=='verified_multi_source')return f;
+    const [a,b]=faction.split('+').map(id=>actors.get(id));
+    if(!a||(!b&&faction.includes('+')))return f;
+    const ink=b?'hsl('+((a.h+((b.h-a.h+540)%360-180)/2+360)%360)+',76%,62%)':a.color;
+    const properties={...p,faction,ink,tag:b?a.short+' + '+b.short:a.short};
+    if(p.country_iso==='SOM')properties.administration_note=p.actor_label;
+    return {...f,properties};
+  }
   const ink=['coalesce',['get','ink'],neutral];
   const key=document.createElement('details');
   key.id='factions';key.hidden=true;key.open=innerWidth>780;
-  key.innerHTML='<summary>Actor colors</summary><div></div><small>Similar hues suggest affinity, not a formal alliance. Slate = contested or unclear. Dashes and amber rings mark attributed reports.</small>';
+  key.innerHTML='<summary>Actor colors</summary><div></div><small>Similar hues suggest affinity, not a formal alliance. Slate · No verified control data in window. Amber dashes and rings mark attributed reports.</small>';
   document.getElementById('stage').append(key);
   const esc=x=>window.RSI_DECK_HOOK.esc(x);
   const label=a=>'<b style="color:'+a.color+'">'+a.glyph+' '+esc(a.short)+'</b> · '+a.kind;
@@ -95,7 +123,7 @@ window.Factions=(()=>{
     if(key.hidden||!key.open||m!==RSI_DECK_HOOK.getMap())return;
     const layers=['pocket-fill','pocket-edge','lead-pins','lyr-military-control-solid','units','lyr-events-verified','lyr-events-ghost','live-signals','strike-claim','strike-verified','lyr-adsb-arcs','airlift-confirmed'];
     const ids=new Set(m.queryRenderedFeatures({layers:layers.filter(id=>m.getLayer(id))}).map(f=>f.properties.faction).filter(Boolean));
-    if(ids.has('tplf+tdf')){ids.add('tplf');ids.add('tdf')}
+    for(const id of ids)if(id.includes('+'))for(const part of id.split('+'))ids.add(part);
     const visible=[...ids].map(id=>actors.get(id)).filter(Boolean).sort((a,b)=>a.h-b.h);
     key.querySelector('div').innerHTML=Object.entries(kinds).map(([kind,[glyph,caption]])=>{
       const group=visible.filter(a=>a.entity_class===kind);

@@ -30,6 +30,14 @@
   "ai": {
     "binding": "AI"
   },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ASSISTANT_BUDGET", "class_name": "AssistantBudget" }
+    ]
+  },
+  "migrations": [
+    { "tag": "assistant-budget-v1", "new_sqlite_classes": ["AssistantBudget"] }
+  ],
   "ratelimits": [
     {
       "name": "ASSISTANT_LIMIT",

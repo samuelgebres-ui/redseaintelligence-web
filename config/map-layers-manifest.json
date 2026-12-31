@@ -48,7 +48,7 @@
     },
     {
       "id": "abraham",
-      "label": "Abraham Accords · Sudan pending",
+      "label": "Abraham Accords · normalization agreements",
       "color": "#60A5FA",
       "members": [
         "ISR",
@@ -60,7 +60,7 @@
     },
     {
       "id": "hexagon",
-      "label": "Hexagon · proposal only",
+      "label": "Hexagon · Proposed Concept (Non-Treaty)",
       "color": "#A78BFA",
       "members": [
         "ISR",
@@ -72,7 +72,7 @@
     },
     {
       "id": "makkah",
-      "label": "Makkah Joint Defence · signed",
+      "label": "Mecca Joint Defense Agreement (MJDA) · signed",
       "members": [
         "SAU",
         "TUR",
@@ -99,7 +99,9 @@
     },
     {
       "id": "brics",
-      "label": "BRICS · Saudi status disputed",
+      "label": "BRICS · Saudi Arabia invited, status ambiguous",
+      "partners": ["NGA", "UGA"],
+      "invited": ["SAU"],
       "members": [
         "BRA",
         "RUS",
@@ -161,6 +163,7 @@
       "id": "arab_league",
       "label": "Arab League",
       "color": "#10B981",
+      "observers": ["ERI"],
       "members": [
         "EGY",
         "SDN",

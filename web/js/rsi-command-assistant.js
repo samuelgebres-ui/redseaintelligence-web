@@ -4,9 +4,14 @@
   const chips=['Explain my view','Fly to Bab el-Mandeb','Show Tigray–Eritrea 3D terrain','Compare Suez vs Cape','Active MARAD/UKMTO alerts'];
   const storage='rsi.byok.',history=[], log=document.createElement('div');
   const form=document.createElement('div');
-  form.innerHTML=`<p class="eyebrow">Local commands · No key required</p><div class="filter-pills">${chips.map(t=>'<button>'+t+'</button>').join('')}</div>
-    <form><input id="ask" aria-label="Command" placeholder="Ask about this view…" required maxlength="2000"><button>Run</button><button type="button" id="freeAI">Ask AI · Free</button><small>Send question to Workers AI for a public evidence summary. Omit sensitive details.</small></form>
-    <details><summary>Add API Key · Optional synthesis</summary><p>Stored locally in your browser only. Never sent to Red Sea Intelligence servers. Other scripts on this origin can access stored keys. Use a restricted key on a trusted device.</p>
+  form.className='chart';
+  form.style.color='var(--ink)';
+  form.innerHTML=`<label class="eyebrow" for="ask">Map command or evidence question</label>
+    <form id="assistantQuery"><input id="ask" placeholder="Ask about this view…" required maxlength="2000" autocomplete="off"></form>
+    <div class="actions"><button type="submit" form="assistantQuery">Run locally</button><button type="button" id="freeAI">Ask AI · Free</button></div>
+    <p class="small">Ask AI sends your question to Workers AI with matching public records. Omit sensitive details.</p>
+    <div class="filter-pills">${chips.map(t=>'<button>'+t+'</button>').join('')}</div>
+    <details><summary>Use your own API key</summary><p>Keys stay in this browser and go directly to your chosen provider. Other scripts on this origin can access stored keys. Use a restricted key on a trusted device.</p>
     <select id="provider" aria-label="Provider"><option>OpenAI</option><option>Gemini</option><option>Claude</option></select>
     <input id="model" aria-label="Model ID" placeholder="Provider model ID"><input type="password" id="secret" autocomplete="off" placeholder="API key" aria-label="API key">
     <button id="saveKey">Save locally</button> <button id="removeKey">Forget key</button><p id="keystate"></p>
@@ -14,7 +19,7 @@
     <button id="synthesize">Send to provider</button></details>`;
   const q=id=>form.querySelector('#'+id);
   form.insertBefore(log,form.querySelector('details'));
-  function answer(text){form.querySelector('.filter-pills').hidden=true;log.textContent=text;log.scrollTop=0;log.className='notice';log.setAttribute('role','status')}
+  function answer(text){form.querySelector('.filter-pills').style.display='none';log.textContent=text;log.scrollTop=0;log.className='notice';log.setAttribute('role','status')}
   function local(text){
     const s=text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const dim=['economic','military','political','sociological'].find(d=>s.includes(d));
@@ -56,8 +61,11 @@
         const a=document.createElement('a');
         if(new URL(c.url).protocol!=='https:')continue;
         a.href=c.url;a.target='_blank';a.rel='noopener noreferrer';
-        a.textContent='['+(i+1)+'] '+c.date+' · '+c.source+' · '+c.tag+' — '+c.title;
-        log.append(document.createElement('br'),a);
+        const ref=document.createElement('p'),meta=document.createElement('small');
+        meta.textContent=c.date+' · '+c.source+' · '+c.tag;
+        a.textContent='['+(i+1)+'] '+c.title;
+        ref.append(meta,document.createElement('br'),a);
+        log.append(ref);
       }
     }catch{answer('Assistant temporarily unavailable. Local commands remain available.')}
     finally{q('freeAI').disabled=false}
@@ -101,7 +109,7 @@
     }catch{answer('Provider unavailable. Check browser access, key and model. Local commands remain available.')}
     finally{q('synthesize').disabled=false}
   };
-  T.panels['RSI Command Assistant']=node=>{form.querySelector('.filter-pills').hidden=false;node.append(form);q('ask').focus()};
+  T.panels['RSI Command Assistant']=node=>{form.querySelector('.filter-pills').style.removeProperty('display');node.append(form);q('ask').focus()};
   $('assistant').onclick=()=>T.panel('RSI Command Assistant');
   document.addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='KeyA'&&!e.target.closest('input,select,textarea,[contenteditable]')){e.preventDefault();$('assistant').click()}});
 })();

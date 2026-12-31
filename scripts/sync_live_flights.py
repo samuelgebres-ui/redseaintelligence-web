@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Live Flight Tracker across the 43-country arc (zero-key ADS-B.lol + ADS-B.one across strategic hubs with regional retention quotas).
+Live Flight Tracker across 45 countries plus rotating global samples.
+ADS-B.lol data © ADS-B.lol contributors, ODbL 1.0.
+Optionally set ADSB_LOL_API_KEY to a free ad-hoc key in the local environment.
 Classifies tracks cleanly into Military, Economic (Cargo/Commercial), and Sociological (Humanitarian/UNHAS).
 Deduplicates by ICAO24 hex; preserves recent flight trails.
 """
@@ -15,6 +17,13 @@ from urllib.parse import urlparse
 SCRIPT_BUDGET_S = 60
 SCRIPT_STARTED = time.monotonic()
 ADSB_BLOCK = None  # 'timeout' or '429'
+LOL_KEY = os.getenv('ADSB_LOL_API_KEY','').strip()
+LOL_DAILY = 1000 if LOL_KEY else 500
+# Reserve headroom for retries at 72 scheduled snapshots a day. Carry counts
+# through the published snapshot so manual runs share the same UTC bucket.
+LOL_RUN = LOL_DAILY // 72
+lol_run_used = 0
+lol_budget = dict(day=utc()[:10],used=0)
 
 def remaining_budget():
     return SCRIPT_BUDGET_S - (time.monotonic() - SCRIPT_STARTED)
@@ -32,7 +41,9 @@ def fetch(url, key=None):
         print('warning: flight script budget exhausted before', host)
         return {}
     headers = {'User-Agent': 'RedSeaIntelligence/2.5', 'Accept': 'application/json'}
-    if key:
+    if host == 'api.adsb.lol' and LOL_KEY:
+        headers['x-api-key'] = LOL_KEY
+    elif key:
         headers['Authorization'] = 'Bearer ' + os.environ[key]
     parsed = urlparse(url)
     conn = None
@@ -91,6 +102,7 @@ def preserve_last_flights(reason):
             doc = None
         if isinstance(doc, dict) and isinstance(doc.get('features'), list):
             doc['checked_at'] = utc()
+            doc['adsb_lol_budget'] = lol_budget
             tmp = previous.with_name(previous.name + '.tmp')
             tmp.write_text(json.dumps(doc, allow_nan=False, separators=(',', ':')))
             tmp.replace(previous)
@@ -102,7 +114,11 @@ previous = OUT / "flights-live.geojson"
 prior = {}
 if previous.exists():
     try:
-        prior = {f["properties"].get("icao24"): f for f in json.loads(previous.read_text()).get("features", [])}
+        previous_feed=json.loads(previous.read_text())
+        prior = {f["properties"].get("icao24"): f for f in previous_feed.get("features", [])}
+        carried=previous_feed.get('adsb_lol_budget',{})
+        if carried.get('day')==lol_budget['day']:
+            lol_budget['used']=max(0,int(carried.get('used',0)))
     except Exception:
         prior = {}
 
@@ -198,6 +214,12 @@ def nearest(feature):
     return min(hubs,key=lambda h:(lat-h[2])**2+((lon-h[3])*math.cos(math.radians(lat)))**2)[:2]
 
 def adsb(path,source,mil=False):
+    global lol_run_used
+    if source=='adsb.lol':
+        if lol_run_used>=LOL_RUN or lol_budget['used']>=LOL_DAILY:
+            return False
+        lol_run_used+=1
+        lol_budget['used']+=1
     j=fetch('https://api.'+source+'/v2/'+path)
     if not isinstance(j,dict) or not isinstance(j.get('ac'),list) or not j.get('now'):return False
     ts=float(j['now'])
@@ -226,6 +248,7 @@ if not os.getenv('RSI_OFFLINE'):
             break
         for provider in failures:
             if failures[provider]>=3:continue
+            if provider=='adsb.lol' and (lol_run_used>=LOL_RUN or lol_budget['used']>=LOL_DAILY):continue
             pause=6.2 if provider=='adsb.lol' else 1.2
             if remaining_budget()<=pause+1:
                 print('Flight sweep budget reached. Publishing retained observations.')
@@ -260,10 +283,10 @@ for region,(cap,_) in REGIONS.items():
     coverage[region]=dict(available=len(pool),civil_quota=cap,civil_retained=len(chosen),
                           retained=sum(f['properties']['region']==region for f in features))
 counts={c:sum(f['properties']['category']==c for f in features) for c in ('military','economic','sociological')}
-if ADSB_BLOCK:
+if ADSB_BLOCK and not tracks:
     preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
 if features or not previous.exists():
-    write('flights-live',features,mode='live' if features else 'unavailable',coverage=coverage,counts=counts)
-    print(counts,coverage)
-else:
-    print("No fresh positions. Preserving the last snapshot and its timestamp.")
+    write('flights-live',features,mode='live' if features else 'unavailable',coverage=coverage,counts=counts,
+          adsb_lol_budget=lol_budget,attribution='ADS-B.lol contributors · ODbL 1.0 · https://www.adsb.lol/')
+elif not os.getenv('RSI_OFFLINE'):
+    preserve_last_flights('No fresh positions.')

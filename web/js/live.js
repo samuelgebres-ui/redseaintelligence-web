@@ -28,11 +28,11 @@ window.RSILive = (() => {
   async function get(file) {
     const local = root+'data/v1/live/';
     // Reviewed tactical reference units ship with the site.
-    const urls=file===files[2]?[local]:['https://raw.githubusercontent.com/samuelgebres-ui/redseaintelligence-web/main/data/v1/live/',local];
+    const urls=[local]; // The first-party Worker revalidates against the upstream feed.
     for (const url of urls) {
       const abort = new AbortController(), timeout = setTimeout(()=>abort.abort(),9000);
       try {
-        const res = await fetch(url+file+'?t='+Date.now(),{cache:'no-store',credentials:'omit',signal:abort.signal});
+        const res = await fetch(url+file,{cache:'no-cache',credentials:'omit',signal:abort.signal});
         if (!res.ok) continue;
         const obj = await res.json();
         for(const p of obj.items||obj.features?.map(f=>f.properties)||[]){
@@ -64,7 +64,10 @@ window.RSILive = (() => {
     busy=true;
     status();
     await Promise.all([
-      ...files.filter(f=>f!==files[2]||!data[f]).map(get),
+      ...files.filter(f=>f!==files[2]||!data[f]).map(async file=>{
+        await get(file);
+        if(file===files[0]||file===files[1]){key='';syncTracks()}
+      }),
       (async () => {
         if (ucdpFc.features.length) return;
         try {
@@ -109,7 +112,8 @@ window.RSILive = (() => {
   function relief(style,dark) {
     style.sources['terrarium-dem']={type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14};
     style.sky={'sky-color':dark?'#20384e':'#a2c7db','horizon-color':dark?'#577080':'#edf6fb','fog-color':dark?'#1b3346':'#ddebf2','sky-horizon-blend':0.6,'horizon-fog-blend':0.6,'fog-ground-blend':0.15};
-    const i=style.layers.findIndex(l=>l.type==='line'||l.type==='symbol'||/water/.test(l['source-layer']));
+    const imagery=style.layers.findIndex(l=>l.id==='imagery');
+    const i=imagery>=0?imagery+1:style.layers.findIndex(l=>l.type==='line'||l.type==='symbol'||/water/.test(l['source-layer']));
     style.layers.splice(i<0?style.layers.length:i,0,{id:'relief',type:'hillshade',source:'terrarium-dem',paint:{
       'hillshade-exaggeration':dark?0.72:0.62,'hillshade-illumination-direction':315,
       'hillshade-highlight-color':dark?'#93b4c9':'#fffef4','hillshade-shadow-color':dark?'#020814':'#526472','hillshade-accent-color':dark?'#101c2a':'#adaca5'
@@ -134,7 +138,7 @@ window.RSILive = (() => {
   });
   const verified='verified_multi_source';
   // Regional tracks can cross a theater edge while still in the viewport.
-  const trackVisible=f=>(!window.RSIHistory||RSIHistory.overlaps(String(f.properties.observed).slice(0,10)))&&(!window.Terminal||Terminal.scoped({iso:f.properties.country_iso,status:f.properties.status||'external_dataset'}));
+  const trackVisible=f=>(!window.RSIHistory||RSIHistory.overlaps(String(f.properties.observed).slice(0,10)))&&(!window.Terminal||Terminal.scoped({track:true,iso:f.properties.country_iso,status:f.properties.status||'external_dataset'}));
   const reliefFlight=p=>p.category==='sociological'||/UNHAS|^UNO|^WFP|humanitarian|relief/i.test([p.callsign||p.name,p.role].join(' '));
   const flights=()=>data[files[1]]?.features||[];
   const civilFallback=()=>!flights().some(f=>reliefFlight(f.properties)&&trackVisible(f));
@@ -154,8 +158,8 @@ window.RSILive = (() => {
     if(/aviation_airlift|military_cargo|airlift_logistics/.test(tag))return 'aviation_airlift';
     if(/maritime_incident|naval|interdiction/.test(tag))return 'maritime_kinetic';
     if(/deploy|convoy|troop|territorial|orbat/.test(tag))return 'territorial_shift';
-    if(/artillery|shelling|rocket/.test(tag))return 'artillery_missile';
-    if(/drone|airstrike|air_strike|missile|uav|ucav|loitering/.test(tag))return 'airstrike_uav';
+    if(/artillery|shelling|rocket|missile/.test(tag))return 'artillery_missile';
+    if(/drone|airstrike|air_strike|uav|ucav|loitering/.test(tag))return 'airstrike_uav';
     if(/armed_clash|skirmish|ground_clash/.test(tag))return 'ground_clash';
     if(tag.includes('maritime_kinetic'))return 'maritime_kinetic';
     return 'unspecified';
@@ -189,9 +193,7 @@ window.RSILive = (() => {
   function install(m) {
     map=m;
     key='';
-    fills=m.getStyle().layers.filter(l=>l.type==='fill'&&l.id.startsWith('lyr-')).map(l=>l.id);
-    for(const id of fills) m.moveLayer(id,'relief');
-    tint();
+    fills=[];
     function tilt() {
       window.Terminal?.project(m);
     }
@@ -212,18 +214,28 @@ window.RSILive = (() => {
         'text-color':'#fff','text-halo-color':'#0B0F14','text-halo-width':1.5}});
     }
     for(const id of ['uncertainty','trails']) m.addLayer({id,type:'line',source:id,minzoom:id==='trails'?4.5:7.5,paint:{'line-color':id==='trails'?'#64bfee':'#F59E0B','line-dasharray':[3,3],'line-width':1.7}});
-    ids.forEach((id,i)=>m.addLayer({id,source:id,minzoom:2,type:'symbol',layout:{
-      'icon-image':['get','sprite'],'icon-size':['interpolate',['linear'],['zoom'],2.5,.55,8,.95],
+    ids.forEach((id,i)=>m.addLayer({id,source:id,minzoom:i===2?2:0,type:'symbol',layout:{
+      'icon-image':i===0?['coalesce',['image',['get','sprite']],['image','rsi-ship-other']]:['get','sprite'],'icon-size':['interpolate',['linear'],['zoom'],2.5,.55,8,.95],
       'icon-rotate':['coalesce',['get',i===1?'track':'heading'],['get',i===1?'heading':'course'],0],
-      'icon-rotation-alignment':'map','icon-pitch-alignment':'viewport','icon-allow-overlap':true
+      'icon-rotation-alignment':i===2?'viewport':'map','icon-pitch-alignment':'viewport','icon-allow-overlap':true
     },paint:i===2?{'icon-opacity':['case',['in',['get','status'],['literal',['authenticated_claim_uncorroborated','single_source_unverified']]],.45,1]}:{}}));
-    for(const id of ['live-signals','lyr-events-verified','lyr-events-ghost','lyr-refugee-camps'])m.moveLayer(id);
+    syncTracks();
+  }
+  function underlays(m){
+    fills=m.getStyle().layers.filter(l=>l.type==='fill'&&l.id.startsWith('lyr-')).map(l=>l.id);
+    for(const id of fills)m.moveLayer(id,'relief');
+    tint();
+    for(const id of ['ships','flights','units','live-signals','lyr-events-verified','lyr-events-ghost','lyr-refugee-camps'])m.moveLayer(id);
     key='';
+  }
+  function syncTracks(){
+    const h=window.RSI_DECK_HOOK,v=window.RSI_V2;
+    if(map&&h?.getMap()===map&&v?.state.manifest)sync(map,h.getState(),v.isLayerVisible,v.geodesicRingCoords);
   }
   function sync(m,S,on,ring) {
     if(m!==map||!m.getLayer('units')) return;
     const flags=[on(S.dim,'vessels',S.dim),on(S.dim,'flights',S.dim),S.dim==='military'&&on(S.dim,'orbat-bases',S.dim)];
-    const current=S.dim+flags.join()+window.Terminal?.scopeKey();
+    const current=S.dim+flags.join()+window.Terminal?.scopeKey()+'|'+(RSI_V2.state.counts.firms||0);
     if(key===current) return;
     key=current;
     const eligible=flightFilter(S.dim);
@@ -232,12 +244,14 @@ window.RSILive = (() => {
       const fc=empty();
       if(flags[i]) for(const f of data[files[i]]?.features||[]) {
         const p=f.properties;
+        // Static ORBAT badges are drawn separately, including above z7.5.
+        if(i===2&&p.status==='baseline_snapshot'&&p.branch)continue;
         if(i===2?window.Terminal&&!Terminal.accept(f):!trackVisible(f))continue;
         if(i===1&&!eligible(p))continue;
         const claim=p.status==='authenticated_claim_uncorroborated'||p.status==='single_source_unverified';
         const sprite=i===0?(/tanker/i.test(p.hull)?'rsi-ship-tanker':/cargo|bulk|container|pctc/i.test(p.hull)?'rsi-ship-cargo':'rsi-ship-other'):
           i===1?(reliefFlight(p)?'rsi-plane-hum':p.category==='military'?'rsi-plane-mil':'rsi-plane-econ'):
-          'rsi-facility';
+          ({air:'rsi-airfield',naval:'rsi-naval',air_naval:'rsi-joint'})[p.branch]||'rsi-facility';
         const props={...(i===2&&window.Factions?Factions.mark(p):p),sprite};
         if(i===1)props.track=p.track??p.heading??p.heading_deg??0;
         else props.heading=p.heading??p.course??p.heading_deg??0;
@@ -249,6 +263,7 @@ window.RSILive = (() => {
     });
     m.getSource('uncertainty').setData(circles);
     m.getSource('trails').setData(trails);
+    if(!m.getSource('src-firms'))return;
     const signals=data[files[4]]?.features||[];
     const thermal=signals.filter(f=>f.properties.signal_kind==='firms_thermal');
     const snapshot=RSI_V2.state.cache['geo/firms.geojson'];
@@ -279,7 +294,7 @@ window.RSILive = (() => {
     const elev=m.queryTerrainElevation(f.geometry.coordinates);
     const fields=[
       {'Source':p.attribution||p.source,'Position type':p.synthesized?'Source-reconstructed AIS':'AIS report','Hull class':p.hull,Flag:p.flag,MMSI:p.mmsi,IMO:p.imo,'Speed · kt':p.speed,'Heading · °':p.heading_deg,Route:(p.origin||'—')+' → '+(p.destination||'—'),'OpenSanctions · exact IMO':p.screen||'Unchecked'},
-      {ICAO24:p.icao24,Aircraft:p.model,'Altitude · ft':p.altitude,'Ground speed · kt':p.speed,'Heading · °':p.heading_deg,'Inferred category':{military:'Military',economic:'Cargo',sociological:'Humanitarian'}[p.category],Corridor:p.corridor},
+      {ICAO24:p.icao24,Aircraft:p.model,'Altitude · ft':p.altitude,'Ground speed · kt':p.speed,'Heading · °':p.heading_deg,'Inferred category':{military:'Military',economic:'Commercial / cargo',sociological:'Humanitarian'}[p.category],Corridor:p.corridor},
       {Platform:p.platform,Location:p.country_iso,Elevation:elev==null?'Enable 3D':Math.round(elev/1.8)+' m',Claim:p.claim_text,Facts:p.verified_facts,Status:p.status,Archives:p.archives||p.source}
     ][i];
     byId('dt').textContent=['Vessel Telemetry','Flight Telemetry','Unit & Terrain Inspector'][i];
@@ -298,7 +313,7 @@ window.RSILive = (() => {
   }
   function coverageNote(){
     const items=[['ships-live.geojson','AIS'],['flights-live.geojson','ADS-B']];
-    return items.map(([file,label])=>{
+    return '<p class="small"><a href="https://openwaters.io/terms/" target="_blank" rel="noopener">Open Waters AIS</a> · Rotating coastal samples. Commercial use requires a plan or permission. <a href="https://www.adsb.lol/docs/open-data/free-adsb-api" target="_blank" rel="noopener">ADS-B.lol contributors · ODbL 1.0</a> · Terrestrial receivers have blind spots.</p>'+items.map(([file,label])=>{
       const gaps=Object.entries(data[file]?.coverage||{}).filter(([,v])=>!v.retained).map(([name])=>name);
       return gaps.length?'<p class="small">'+label+' · No public positions returned for '+RSI_DECK_HOOK.esc(gaps.join(', '))+'. Coverage gaps do not establish absence.</p>':'';
     }).join('');
@@ -316,5 +331,5 @@ window.RSILive = (() => {
     const day=window.RSIHistory?.bounds().until||new Date().toISOString().slice(0,10);
     return {...(window.Factions&&(p.actor||p.actor_id||p.actor_tags||p.actors||p.actor_code)?Factions.mark(p):p),age_days:Math.max(0,Math.floor(Date.parse(day)/86400000)-Math.floor(when/86400000)),recency_rank:when};
   };
-  return {size,solid,ghost,order,weight,ranked,newest,health,data,coverageNote,loadArchive,trackVisible,legend,types,subtype,tactical,tacticalLayout,tacticalPaint,civilFallback,flightFilter,ged:()=>ucdpFc.features,tint,count,relief,install,dock,sync,inspect,wire:()=>data[files[3]]?.items||[]};
+  return {underlays,syncTracks,size,solid,ghost,order,weight,ranked,newest,health,data,coverageNote,loadArchive,trackVisible,legend,types,subtype,tactical,tacticalLayout,tacticalPaint,civilFallback,flightFilter,ged:()=>ucdpFc.features,tint,count,relief,install,dock,sync,inspect,wire:()=>data[files[3]]?.items||[]};
 })();

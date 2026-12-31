@@ -53,7 +53,7 @@ window.Orbital=(()=>{
     for(const id of ['pockets','leads','lead-rings'])m.addSource(id,{type:'geojson',data:fc([])});
     m.addLayer({id:'pocket-fill',type:'fill',source:'pockets',filter:['==',['geometry-type'],'Polygon'],
       paint:{'fill-color':Factions.ink,'fill-opacity':.22}},'relief');
-    m.addLayer({id:'pocket-edge',type:'line',source:'pockets',paint:{...dash,'line-color':Factions.ink,'line-width':3}},'lyr-events-verified');
+    m.addLayer({id:'pocket-edge',type:'line',source:'pockets',paint:{...dash,'line-width':2.5}},'lyr-events-verified');
     m.addLayer({id:'lead-rings',type:'line',source:'lead-rings',minzoom:5,paint:dash});
     m.addLayer({id:'lead-pins',type:'circle',source:'leads',minzoom:4,
       paint:{'circle-color':Factions.ink,'circle-opacity':.45,'circle-radius':6,'circle-stroke-width':1,'circle-stroke-color':'#F59E0B','circle-stroke-opacity':.45}});
@@ -75,20 +75,21 @@ window.Orbital=(()=>{
   function sync(m){
     if(!m.getLayer('lyr-adsb-arcs')||!m.getSource('woredas'))return;
     if(m!==map)install(m);
+    window.Matrix?.sync(m);
     const dim=H.getState().dim, mil=dim==='military';
     const territorial=S.controlMode==='defacto'&&V.isLayerVisible(dim,mil?'military-control':'control-defacto',dim);
     const show=S.showCaution&&S.controlMode==='defacto'&&(mil||dim==='political')&&!D.focused();
     const pins=mil?V.isLayerVisible(dim,'events-kinetic',dim):territorial;
-    const key=[revision,T.scopeKey(),territorial,pins,show,V.serializeActiveLayers(dim)].join('|');
+    const key=[revision,S.counts['adsb-arcs'],T.scopeKey(),S.controlMode,territorial,pins,show,V.serializeActiveLayers(dim)].join('|');
     if(last===key)return;
     last=key;
-    m.setLayoutProperty('force-directory','visibility',mil&&V.isLayerVisible(dim,'military-control',dim)?'visible':'none');
+    m.setLayoutProperty('force-directory','visibility',mil&&S.controlMode==='defacto'&&V.isLayerVisible(dim,'military-control',dim)?'visible':'none');
     Factions.sync(m,mil);
     popup?.remove();
-    const wire=show&&pins?RSILive.wire().filter(p=>p.dim===dim&&Number.isFinite(p.lon)&&Number.isFinite(p.lat)&&D.overlaps(p.published||p.timestamp_utc||p.published_at)).map(p=>({type:'Feature',properties:{...p,name:p.title,date:p.published,source_url:p.url,counts_in_totals:false},geometry:{type:'Point',coordinates:[p.lon,p.lat]}})):[];
+    const wire=show&&pins?RSILive.wire().filter(p=>p.dim===dim&&Scope.has(p.country_iso)&&Number.isFinite(p.lon)&&Number.isFinite(p.lat)&&D.overlaps(p.published||p.timestamp_utc||p.published_at)).map(p=>({type:'Feature',properties:{...p,name:p.title,date:p.published,source_url:p.url,counts_in_totals:false},geometry:{type:'Point',coordinates:[p.lon,p.lat]}})):[];
     m.getSource('wire-events').setData(fc(wire));
     const dated=({properties:p})=>D.overlaps(p.date||p.as_of_utc);
-    const allowed=f=>dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
+    const allowed=f=>Scope.has(f.properties.country_iso)&&dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
       (!S.activeBlocs.size||S.manifest.blocs.some(b=>S.activeBlocs.has(b.id)&&b.members.includes(f.properties.country_iso)));
     const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed).map(Factions.feature):[];
     m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed).map(Factions.feature):[]));

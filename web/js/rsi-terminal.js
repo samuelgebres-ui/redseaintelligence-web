@@ -20,7 +20,18 @@ window.Terminal=(()=>{
     active=name;
     if(!name)$('bodyPanel').replaceChildren();
     $('drawer').hidden=!name;
+    const button=name==='Share map'?$('share'):name==='Live Alerts'?$('alerts'):null;
+    const drawer=$('drawer');
+    drawer.style.cssText='';
+    if(button){
+      const rect=button.getBoundingClientRect();
+      drawer.style.top=rect.bottom-stage.getBoundingClientRect().top+6+'px';
+      drawer.style.width='min('+(button.id==='share'?255:368)+'px,calc(100% - 20px))';
+      drawer.style.right=Math.max(10,Math.min(innerWidth-drawer.offsetWidth-10,innerWidth-rect.right))+'px';
+      drawer.style.maxHeight='min(56vh,490px)';
+    }
     if(name){
+      window.Orbital?.dismiss();
       if(innerWidth<1024) hook.toggle(false);
       $('panelName').textContent=name;
       $('bodyPanel').onclick=null;
@@ -32,14 +43,22 @@ window.Terminal=(()=>{
   }
   panels['Share map']=node=>{
     const ref='https://redseaintelligence.org/map/'+location.search+location.hash;
-    for(const [name,value] of [['Link',ref],['Embed','<iframe title="Red Sea Intelligence" src="'+ref.replace('/map/','/embed/').replace(/&/g,'&amp;')+'" width="100%" height="560" loading="lazy"></iframe>'],['Citation','Red Sea Intelligence. '+S().dim+' map, through '+RSIHistory.bounds().until+' UTC. '+ref]]){
-      const input=document.createElement('textarea'),button=document.createElement('button');
-      input.readOnly=true;input.value=value;input.setAttribute('aria-label',name);button.textContent='Copy '+name;
-      button.onclick=async()=>{try{await navigator.clipboard.writeText(value);hook.msg(name+' copied')}catch{input.select();hook.msg('Selected for copying')}};
-      node.append(input,button);
+    const day=window.RSIHistory?.bounds().until||'undated';
+    const title=Scope.label()+' · '+S().dim+' map';
+    const values=[['Copy Map Link',ref],['Copy Embed <iframe>','<iframe title="Red Sea Intelligence" src="'+ref.replace('/map/','/embed/').replace(/&/g,'&amp;')+'" width="100%" height="560" loading="lazy"></iframe>'],['Copy Legal Citation','Red Sea Intelligence, '+title+', '+day+' UTC, '+ref],['Copy APA Citation','Red Sea Intelligence. ('+day+'). '+title+' [Interactive map]. '+ref]];
+    node.classList.remove('list');
+    for(const [label,value] of values){
+      const b=document.createElement('button');b.type='button';b.textContent=label;b.style.width='100%';
+      b.onclick=async()=>{try{await navigator.clipboard.writeText(value);hook.msg('Copied!')}catch{window.prompt('Copy selection',value)}};
+      node.append(b);
     }
   };
   $('share').onclick=()=>panel('Share map');
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest('#drawer,.maplibregl-popup,#inspector,dialog'))return;
+    if(active&&!e.target.closest('#share,#alerts,#assistant,#draw')&&active!=='Draw & Measure')panel('');
+    if(!e.target.closest('#map'))hook.clearInspection();
+  });
   $('shut').onclick=()=>panel('');
   $('alerts').onclick=()=>panel('Live Alerts');
   $('layers').addEventListener('click',()=>panel(''));
@@ -91,22 +110,17 @@ window.Terminal=(()=>{
   function members(){
     return new Set((filters.manifest?.blocs||[]).filter(b=>filters.activeBlocs.has(b.id)).flatMap(b=>b.members));
   }
-  function inside(x,y){
-    // The landing camera shows a much wider area than the Red Sea preset box.
-    // Let the visible macro map include adjacent theaters without changing the camera.
-    const region=S().r==='maritime_red_sea'&&S().dim==='military'?'macro39':S().r;
-    const [w,s,e,n]=RSI.theaters.find(t=>t.id===region).bbox;
-    return x>=w&&x<=e&&y>=s&&y<=n;
+  function inside(x,y){return Scope.within([x,y])}
+  function inScope(iso,xy){
+    if(iso&&Scope.views.macro39[0].includes(iso))return Scope.has(iso);
+    return xy?inside(...xy):Scope.id()==='macro39';
   }
   function accept(f){
     const p=f.properties;
-    return inside(...f.geometry.coordinates)&&(!filters.activeBlocs.size||members().has(p.country_iso))&&(filters.showCaution||p.status===verified||p.corroboration_status===verified||p.corroboration_status==='historical_ged');
+    return inScope(p.country_iso,f.geometry.coordinates)&&(!filters.activeBlocs.size||members().has(p.country_iso))&&(filters.showCaution||p.status===verified||p.corroboration_status===verified||p.corroboration_status==='historical_ged');
   }
   function graphScope(){
-    const countries=new Set();
-    for(const f of filters.cache['geo/admin1-labels.geojson']?.features||[]){
-      if(S().r==='macro39'||inside(...f.geometry.coordinates))countries.add(f.properties.country_iso);
-    }
+    const countries=Scope.countries();
     return {countries:[...countries].filter(c=>!filters.activeBlocs.size||members().has(c)),dim:S().dim,verified:!filters.showCaution,theme:document.documentElement.dataset.theme};
   }
   function ledger(all=false){
@@ -118,11 +132,11 @@ window.Terminal=(()=>{
   }
   function records(all=false){
     const ports=(maritime.ports||[]).map(p=>({id:p.port_id||p.id,utc:maritime.as_of_utc||maritime.generated_at,category:'port_status',iso:p.country_iso||p.iso3||'',summary:(p.name||p.port_name||p.port_id||'Port')+' · '+(p.status||p.operational_status||'Monitored'),status:p.corroboration_status||'single_source_unverified',type:'primary_official',sources:maritime.source||'IMF PortWatch',kind:'Maritime',xy:[p.lon,p.lat],facts:p.note||p.summary||''}));
-    const wire=RSILive.wire().map((p,i)=>({dim:p.dim,id:p.record_id||'WIRE-'+i,utc:p.timestamp_utc||p.published_at||p.published||live['rapid-wire.json']?.as_of,category:'wire',iso:p.country_iso||'',summary:p.title||p.summary||'Live Wire Signal',status:p.corroboration_status||p.status||'single_source_unverified',sources:p.source||p.url||'Rapid wire',severity:p.severity,type:p.source_type||(p.status==='independent_wire'?'independent_wire':'caution'),kind:'Wire',xy:p.lon!=null&&p.lat!=null?[p.lon,p.lat]:null,claim:p.claim_text,facts:p.verified_facts}));
+    const wire=RSILive.wire().map((p,i)=>({dim:p.dim,id:p.record_id||'WIRE-'+i,utc:p.timestamp_utc||p.published_at||p.published||live['rapid-wire.json']?.as_of,category:'wire',iso:p.country_iso||'',summary:Scope.clean(p.title||p.summary||'Live Wire Signal'),status:p.corroboration_status||p.status||'single_source_unverified',sources:p.source||p.url||'Rapid wire',severity:p.severity,type:p.source_type||(p.status==='independent_wire'?'independent_wire':'caution'),kind:'Wire',xy:p.lon!=null&&p.lat!=null?[p.lon,p.lat]:null,claim:p.claim_text,facts:p.verified_facts}));
     const feed=live['live-signals.geojson']?.features||[];
     const thermal=feed.some(f=>f.properties.signal_kind==='firms_thermal')?[]:filters.cache['geo/firms.geojson']?.features||[];
     const signals=[...feed,...thermal].map(({properties:p,geometry})=>({
-      id:p.record_id,utc:p.observed||p.date,category:p.signal_kind,iso:p.country_iso,summary:p.headline||p.name,
+      id:p.record_id,utc:p.observed||p.date,category:p.signal_kind,iso:p.country_iso,summary:Scope.clean(p.headline||p.name),
       status:p.corroboration_status,sources:p.source,kind:'Signal',dim:p.dim,xy:geometry.coordinates,kinetic:RSILive.subtype(p),claim:p.detail
     }));
     const leads=filters.showCaution&&filters.controlMode==='defacto'?(window.Orbital?.leads()||[]).map(({properties:p,geometry:g},i)=>({
@@ -147,7 +161,7 @@ window.Terminal=(()=>{
     return chronological(list);
   }
   function scoped(r){
-    return (!r.xy||inside(...r.xy))&&(!filters.activeBlocs.size||members().has(r.iso))&&(filters.showCaution||r.status===verified||r.status==='external_dataset');
+    return (r.track||inScope(r.iso,r.xy))&&(!filters.activeBlocs.size||members().has(r.iso))&&(filters.showCaution||r.status===verified||r.status==='external_dataset');
   }
   function dimension(r,all=false){
     if(!all&&window.RSIHistory?.focused())return r.id.startsWith('RSI-')&&r.kind!=='Wire';
@@ -203,7 +217,8 @@ window.Terminal=(()=>{
   function jump(r){
     show(0);panel('');
     hook.clearInspection();
-    if(r.xy) hook.flyTo(...r.xy,7,0);
+    if(r.xy)hook.flyTo(...r.xy,7,0);
+    else if(Scope.center(r.iso))hook.flyTo(...Scope.center(r.iso),4.5,0);
     $('dt').textContent=r.summary;
     $('modal').innerHTML=`<p class="mono">${esc(r.utc)} · ${esc(r.status)}</p><h3>Verified facts</h3><p>${esc(r.facts||'None recorded')}</p><h3>Claim</h3><p>${esc(r.claim||'None recorded')}</p><small>${esc(r.sources)}</small>`+
       (meta.citations?.[r.id]||[]).filter(s=>/^https:\/\//.test(s.url)).map(s=>`<p><a target="_blank" rel="noopener" href="${esc(s.url)}">${esc(s.publisher)} ↗</a></p>`).join('');
@@ -212,6 +227,7 @@ window.Terminal=(()=>{
   const rowHtml=(r,i)=>`<button class="notice" data-row="${i}"><small style="color:var(${r.status===verified?'--t':'--ox'})">● ${esc(r.status)} · ${esc(r.utc)}</small><br>${esc(r.summary)}<br><small>${esc(r.sources)} · ${esc(r.location||r.iso)}</small></button>`;
   const columns=['id','utc','category','iso','summary','status','sources'];
   function show(n){
+    if(n!==view)hook.clearInspection();
     view=n;toggle('view',Math.min(2,n));work.hidden=!n;work.replaceChildren();
     if(!n)return;
     panel('');
@@ -277,8 +293,11 @@ window.Terminal=(()=>{
     node.innerHTML=`<p class="mono" id="health"></p><div id="tiles"></div><div class="filter-pills">${buttons('tabalert',kinds)}</div><input type="search" id="queryAlerts" placeholder="Headline or location" aria-label="Search alerts"><select id="classAlert" aria-label="Source class">${Object.entries(classes).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><div id="notices"></div>`;
     function update(){
       const health=feeds(),fresh=health.filter(f=>f.date&&f.age>=0&&f.age<=40);
-      $('health').textContent=fresh.length+' feeds updated within 40 min · '+(window.RSIHistory?.bounds().until||'')+' UTC · '+(filters.showCaution?'Includes attributed reports':'Verified only');
+      $('health').textContent=fresh.length+'/'+health.length+' SOURCES LIVE · 40 min · '+(window.RSIHistory?.bounds().until||'')+' UTC · '+(filters.showCaution?'Includes attributed reports':'Verified only');
       const all=rows().filter(r=>(!source||(source==='caution'?r.status==='single_source_unverified':r.type===source))&&[r.summary,r.location,r.iso,r.sources].join(' ').toLowerCase().includes(search.toLowerCase()));
+      const end=Math.min(Date.now(),Date.parse(RSIHistory.bounds().until)+86400000-1);
+      const count=n=>all.filter(r=>Date.parse(r.utc)>end-n*86400000&&Date.parse(r.utc)<=end).length;
+      $('health').textContent+=' · 24H '+count(1)+' · 7D '+count(7);
       const match=(r,k)=>k==='All'||r.kind===k||(k==='Severe'&&r.severity==='severe');
       $('tiles').innerHTML=stats.map(k=>`<button data-stat="${k}" aria-pressed="${tab===k}">${k}<br><strong>${all.filter(r=>match(r,k)).length}</strong></button>`).join('');
       toggle('tabalert',kinds.indexOf(tab));
@@ -352,5 +371,5 @@ window.Terminal=(()=>{
   window.addEventListener('rsi:telemetry',()=>{tick();hook.render();refresh()});
   window.addEventListener('rsi:themechange',()=>{if(view===1)show(1)});
   setInterval(tick,1000);tick();refresh();show(0);changed();toggle('projection',0);
-  return {install,project,scoped,inside,scopeKey,accept,graphScope,allowed,changed,download,panels,panel,show,visible,digest,comparison,verified,meta:()=>meta,alerts:()=>{tab='Maritime';search='';source='';panel('Live Alerts',true)}};
+  return {rows,install,project,scoped,inside,scopeKey,accept,graphScope,allowed,changed,download,panels,panel,show,visible,digest,comparison,verified,meta:()=>meta,alerts:()=>{tab='Maritime';search='';source='';panel('Live Alerts',true)}};
 })();

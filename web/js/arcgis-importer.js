@@ -157,6 +157,14 @@ window.ArcLayers=(()=>{
       Riyadh:[46.7,24.96],Baghdad:[44.23,33.26],Tehran:[51.15,35.42],"N'Djamena":[15.03,12.13]}
   };
   const toggle=q('#weather input'),label=q('#weather small');
+  label.insertAdjacentHTML('beforebegin','<label><input type="checkbox" id="animateWind"> Animate wind direction</label>');
+  const animateWind=q('#animateWind'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,drawn=0;
+  function animate(t){
+    if(!active||!animateWind.checked||reduced.matches)return;
+    if(t-drawn>=80){drawn=t;draw()}
+    frame=requestAnimationFrame(animate);
+  }
   const overlay=document.createElement('canvas');
   overlay.id='marine-weather';
   overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
@@ -174,7 +182,7 @@ window.ArcLayers=(()=>{
     ctx.font='bold 12px monospace';ctx.textBaseline='middle';
     for(const {x,y,sea,value,angle} of projected){
       if(x<0||y<0||x>width||y>height)continue;
-      const color=sea?'#49e4ff':'#ffd380',radius=sea?13+Math.min(18,value*8):11;
+      const color=sea?'#38BDF8':'#FFD487',radius=sea?13+Math.min(18,value*8):11;
       ctx.save();ctx.translate(x,y);
       ctx.strokeStyle=color;ctx.fillStyle=color;
       if(sea){
@@ -187,6 +195,13 @@ window.ArcLayers=(()=>{
       if(Number.isFinite(angle)){
         ctx.rotate((angle+180-m.getBearing())*Math.PI/180);
         ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4,4);ctx.lineTo(0,2);ctx.lineTo(-4,4);ctx.fill();
+        if(!sea&&value>0&&animateWind.checked&&!reduced.matches){
+          const phase=(performance.now()/2000)%1;
+          ctx.globalAlpha=Math.sin(Math.PI*phase)*.85;
+          ctx.translate(0,-11-phase*15);
+          ctx.lineWidth=2;
+          ctx.beginPath();ctx.moveTo(-4,3);ctx.lineTo(0,0);ctx.lineTo(4,3);ctx.stroke();
+        }
       }else ctx.fillRect(-2,-2,4,4);
       ctx.restore();
       const text=sea?value.toFixed(1)+' m':Math.round(value)+' km/h',w=ctx.measureText(text).width+12;
@@ -204,12 +219,14 @@ window.ArcLayers=(()=>{
     if(input)overlay.style.opacity=String(Math.sqrt(input.valueAsNumber/Number(input.max)));
   }
   function weather(){
+    cancelAnimationFrame(frame);
     if(active){active.off('move',draw);active.off('resize',draw);overlay.remove();active=null}
     if(!toggle.checked||q('#weather').hidden||window.RSI_V2?.state.soloLayer||!map())return;
     const feed=RSILive.data['weather-marine.json'];
     points=[];
     for(const kind of Object.keys(stations))for(const row of feed?.[kind]||[]){
       const xy=stations[kind][row.name],sea=kind==='marine',value=sea?row.wave_height:row.wind_speed_10m;
+      if(window.RSIHistory&&!RSIHistory.overlaps(String(row.time||feed.generated_at).slice(0,10)))continue;
       if(xy&&row.status==='current'&&Number.isFinite(value))points.push({xy,sea,value,angle:sea?row.wave_direction:row.wind_direction_10m});
     }
     label.textContent=points.length?'Waves (m) · Wind (km/h) · Open-Meteo · '+feed.generated_at:'Awaiting weather observations';
@@ -217,8 +234,11 @@ window.ArcLayers=(()=>{
     active=map();active.getCanvasContainer().append(overlay);
     opacity(document.getElementById('tint'));
     active.on('move',draw);active.on('resize',draw);draw();
+    if(animateWind.checked&&!reduced.matches)frame=requestAnimationFrame(animate);
   }
   toggle.onchange=()=>{label.textContent='';weather()};
+  animateWind.onchange=()=>{if(animateWind.checked)toggle.checked=true;weather()};
+  reduced.addEventListener('change',weather);
   document.addEventListener('input',e=>{if(e.target.id==='tint')opacity(e.target)});
   window.addEventListener('rsi:telemetry',weather);
   function mount(){

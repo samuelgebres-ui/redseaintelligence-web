@@ -39,7 +39,19 @@ def classify_hull(raw):
             return "Tug / Escort"
     return 'Other' if s.isdigit() else s or 'Vessel'
 
-# Independent caps. South,west,north,east, <=100 square degrees per request.
+# Independent caps. Each footprint is split on both axes before scheduling.
+token = os.getenv("OPENWATERS_AIS_TOKEN") or os.getenv("OPENWATERS_TOKEN") or ""
+tile_limit = 20 if token else 10
+
+def tiles(box):
+    south,west,north,east=box
+    while south<north:
+        left=west
+        while left<east:
+            yield south,left,min(north,south+tile_limit),min(east,left+tile_limit)
+            left+=tile_limit
+        south+=tile_limit
+
 CORRIDORS = [
     ("Red Sea & Suez", 180, [(29,32,31.4,32.8),(23,32,29,38),(17,35,23,41),(13,38,17,43)]),
     ("Bab el-Mandeb & Gulf of Aden", 120, [(11,42,14,47),(10,47,16,53)]),
@@ -47,6 +59,7 @@ CORRIDORS = [
     ("Hormuz & Persian Gulf", 155, [(23,49,30,59),(25,47,31,49)]),
     ("Mediterranean & Maghreb", 180, [(31.4,28,36.5,36),(30,18,37,28),(31,8,39,18),(34,-3,38,8)]),
 ]
+CORRIDORS=[(name,cap,[tile for box in boxes for tile in tiles(box)]) for name,cap,boxes in CORRIDORS]
 # Keep a tile in each core corridor. Cycle through the remainder and a
 # worldwide 10° grid within the two-minute ingestion job.
 cycle=int(time.time()//1200)
@@ -59,7 +72,6 @@ for i in range(3):
     world.append((y,x,y+10,x+10))
 CORRIDORS.append(('Global sample',120,world))
 schedule=fixed+[(CORRIDORS[-1][0],box) for box in world]+[extra[(cycle+i)%len(extra)] for i in range(6)]
-token = os.getenv("OPENWATERS_AIS_TOKEN") or os.getenv("OPENWATERS_TOKEN") or ""
 records, static = {}, {}
 
 def collect(label, box):
@@ -108,7 +120,7 @@ def collect(label, box):
             f=point(lon,lat,world=True,name='MMSI '+m,mmsi=m,corridor=label,heading_deg=hdg if hdg and 0<=hdg<360 else 0,
                     speed=speed if speed is not None and 0<=speed<102.3 else None,
                     observed=utc(ts),source='Open Waters AIS',source_type='technical_telemetry',
-                    attribution=v.get('attribution','Open Waters AIS'),license=v.get('license'),
+                    attribution=v.get('attribution') or 'Open Waters AIS',license=v.get('license'),
                     synthesized=bool(v.get('synthesized')),hull=classify_hull(v.get('ship_type')),imo=v.get('imo'))
             if f:records[m]=f
         except (AttributeError,ValueError,TypeError,OverflowError):
@@ -116,10 +128,10 @@ def collect(label, box):
 
 if not os.getenv('RSI_OFFLINE'):
     last=0
-    deadline=time.monotonic()+96
+    deadline=time.monotonic()+91
     for label,box in schedule:
         if time.monotonic()>deadline:break
-        if 0<box[2]-box[0]<=20 and 0<box[3]-box[1]<=20:
+        if 0<box[2]-box[0]<=tile_limit and 0<box[3]-box[1]<=tile_limit:
             time.sleep(max(0,last+6.2-time.monotonic())) # anonymous limit 10 connects per minute
             last=time.monotonic()
             collect(label,box)
@@ -143,15 +155,28 @@ for label,cap,boxes in CORRIDORS:
     selected=balanced(found,lambda f:tuple(math.floor(v*4) for v in f['geometry']['coordinates']),cap)
     coverage[label]=dict(available=len(found),quota=cap,retained=len(selected))
     features.extend(selected)
-if features:
+previous=OUT/'ships-live.geojson'
+last_feed={}
+if previous.exists():
+    try:
+        last_feed=json.loads(previous.read_text())
+    except (ValueError,OSError):
+        pass
+latest={r['portname']:r for r in sorted(last_feed.get('portwatch',[]),key=lambda r:r.get('date') or '') if r.get('portname')}
+chokepoints=('Suez Canal','Bab el-Mandeb Strait','Strait of Hormuz','Cape of Good Hope','Malacca Strait','Panama Canal','Gibraltar Strait','Bosporus Strait')
+if not os.getenv('RSI_OFFLINE'):
     port=fetch("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query"
                "?where=1%3D1&outFields=portname,date,n_total&orderByFields=date%20DESC&resultRecordCount=120&returnGeometry=false&f=json")
-    latest={}
     for row in (f['attributes'] for f in (port or {}).get('features',[])):
-        if row.get('portname') in ('Suez Canal','Bab el-Mandeb Strait','Strait of Hormuz','Cape of Good Hope','Malacca Strait','Panama Canal','Gibraltar Strait','Bosporus Strait'):
-            latest.setdefault(row['portname'],row)
-    write('ships-live',features,mode='live',coverage=coverage,portwatch=list(latest.values()))
-elif not (OUT/'ships-live.geojson').exists():
-    write('ships-live',[],mode='unavailable',coverage=coverage)
-else:
-    print("No fresh positions. Preserving the last snapshot and its timestamp.")
+        name=row.get('portname')
+        if name in chokepoints and row.get('n_total') is not None and (row.get('date') or '')>=(latest.get(name,{}).get('date') or ''):
+            latest[name]=row
+watch=[latest[name] for name in chokepoints if name in latest]
+if features or not last_feed:
+    write('ships-live',features,mode='live' if features else 'unavailable',coverage=coverage,portwatch=watch)
+elif not os.getenv('RSI_OFFLINE') and watch!=last_feed.get('portwatch'):
+    # Independent daily counts must never reset the vessel observation clock.
+    last_feed['portwatch']=watch
+    temp=previous.with_suffix('.tmp')
+    temp.write_text(json.dumps(last_feed,allow_nan=False,separators=(',',':')))
+    temp.replace(previous)

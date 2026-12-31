@@ -98,6 +98,24 @@
       if(!m.hasImage(id))throw new Error('Missing map icon '+id);
     }
     icon('facility',()=>draw('M6 6H58V58H6Z M17 19H47V26H17Z M20 31H26V46H20Z M38 31H44V46H38Z','#233041','#38BDF8',3));
+    function facility(id,runway,naval) {
+      icon(id,()=>{
+        draw('M4 4H60V60H4Z',ink,blue,4);
+        if(runway){
+          g.save();
+          if(naval){g.translate(1,6);g.scale(.5,.8)}
+          draw('M21 13H43V51H21Z M32 16V23 M32 28V36 M32 41V48',null,'#F1F5F9',4);
+          g.restore();
+        }
+        if(naval){
+          if(runway){g.translate(23,5);g.scale(.6,.85)}
+          draw('M32 22A5 5 0 1 1 32 12A5 5 0 1 1 32 22 M32 22V51 M20 28H44 M13 36Q32 64 51 36 M13 43V36H20 M44 36H51V43',null,teal,4);
+        }
+      });
+    }
+    facility('airfield',true,false);
+    facility('naval',false,true);
+    facility('joint',true,true);
     for(const [type,color] of Object.entries({cargo:blue,tanker:amber,other:teal}))
       icon('ship-'+type,()=>draw('M32 3Q49 15 48 30L45 58Q32 63 19 58L16 30Q15 15 32 3Z M22 42H42M25 49H39',color));
     for(const [type,color] of Object.entries({mil:red,econ:'#FACC15',hum:teal}))
@@ -165,7 +183,7 @@
     const t = ts.find(x => x.id === q.get('r')) || ts[0];
     S = {
       r: t.id,
-      dim: read('dim', dims, t.default_dim),
+      dim: read('dim', dims, 'military'),
       bm: read('bm', maps, document.documentElement.dataset.theme === 'light' ? 'harbor_paper' : 'obsidian_dark'),
       l: q.get('l') || '',
       id: /^RSI-\d{4}-\d\d-\d\d-[A-Z0-9]{4}$/.test(q.get('id') || '') ? q.get('id') : '',
@@ -187,7 +205,7 @@
   }
 
   function save() {
-    if (window.RSI_V2?.serializeActiveLayers) {
+    if (window.RSI_V2?.state.manifest) {
       S.l = window.RSI_V2.serializeActiveLayers(S.dim);
     }
     S.at = [lon.toFixed(4), lat.toFixed(4), zoom.toFixed(2), Math.round(pitch)].join(',');
@@ -270,7 +288,7 @@
     const p = S.bm === 'harbor_paper', topo = S.bm === 'topo_terrain';
     bg.style.background = p ? '#dae8ee' : topo ? '#0e2630' : '#071824';
 
-    if (!ok) {
+    if (!ok && (!map || !bg.childNodes.length)) {
       const ground = land.map(o => `<path d="${shape(o.geometry)}" fill-rule="evenodd" fill="${p ? '#fbf9f6' : topo ? '#263a33' : '#162231'}" stroke="${p ? '#afa79e' : '#3d5268'}" stroke-width=".9"/>`).join('');
       let grid = '';
       for (let i = -180; i <= 180; i += 5) {
@@ -287,10 +305,10 @@
         out += `<text class="${n === n.toUpperCase() ? 'country' : 'sea'}" text-anchor="middle" transform="translate(${u.toFixed(1)} ${v.toFixed(1)}) rotate(${n === 'Red Sea' ? 56 : 0})">${n}</text>`;
       }
       marks.innerHTML = out;
-    } else {
+    } else if(ok) {
       // MapLibre WebGL handles 100% of vector rendering cleanly with 3D pitch & collision-free labels
       marks.innerHTML = '';
-      if (window.RSI_V2?.syncWebGLLayers) {
+      if (window.RSI_V2?.state.installedMap===map) {
         window.RSI_V2.syncWebGLLayers(map, S, highlightedHinterlandIso);
         window.RSI59?.sync(map);
         window.Orbital?.sync(map);
@@ -480,8 +498,7 @@
         if (!e.id || m.hasImage(e.id)) return;
         if(e.id.startsWith('rsi-')){
           registerDeckIcons(m);
-          if(!m.hasImage(e.id))throw new Error('Unknown map icon '+e.id);
-          return;
+          if(m.hasImage(e.id))return;
         }
         if (window.RSI_V2?.provideMissingImage && window.RSI_V2.provideMissingImage(m, e.id)) return;
         const c = document.createElement('canvas');
@@ -494,29 +511,35 @@
         m.addImage(e.id, ctx.getImageData(0, 0, 12, 12));
       });
 
-      m.on('style.load', async () => {
-        if (m !== map) return;
+      let pending=0;
+      function settle(){
+        if(pending||m!==map)return;
+        pending=requestAnimationFrame(()=>{
+          pending=0;
+          if(m!==map||!mapReady)return;
+          m.resize();batch();m.triggerRepaint();
+        });
+      }
+      m.on('load',settle);
+      m.on('style.load', () => {
+        if (m !== map || m.getSource('ships')) return;
         m.setProjection({type:'globe'});
         m.setSky({'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]});
         registerDeckIcons(m);
-        if(tab==='overview'&&S.dim==='military')render();
-        await mergeHarborSprites(m);
-        if (window.RSI_V2?.installDeckLayers) {
-          await window.RSI_V2.installDeckLayers(m, S, { ports, land, root, highlightedHinterlandIso });
-        }
-        await RSILive.install(m);
-        if(m!==map) return;
-        mapReady = true;
-        window.Terminal?.install(m);
+        RSILive.install(m);
+        mapReady=true;
         el('map').classList.add('ready');
-        batch();
-      });
-
-      m.on('sourcedata', e => {
-        if (map === m && e.tile && e.tile.state === 'loaded') {
-          el('map').classList.add('ready');
-          batch();
-        }
+        settle();
+        // Paint the canvas and the live symbols before hydrating reference layers.
+        requestAnimationFrame(()=>requestAnimationFrame(async()=>{
+          if(m!==map)return;
+          mergeHarborSprites(m);
+          await RSI_V2.installDeckLayers(m,S,{ports,land,root,highlightedHinterlandIso});
+          if(m!==map)return;
+          RSILive.underlays(m);
+          window.Terminal?.install(m);
+          render();
+        }));
       });
 
       m.on('move', () => {
@@ -553,6 +576,7 @@
       m.on('click', e => {
         if (!mapReady || !window.RSI_V2?.handleMapClick) return;
         if(window.RSIDraw?.click(e.lngLat)) return;
+        if(Corridors.hit(m,e.point,S.dim))return;
         clearInspection();
         if(window.Orbital?.inspect(m,e))return;
         if(window.RSI59?.inspect(m,e.point)) return;
@@ -588,7 +612,7 @@
     if (window.RSI_V2?.renderDimensionOverview) {
       html += window.RSI_V2.renderDimensionOverview({ S, D, ports, cs, root, esc, row, highlightedHinterlandIso, maxObsDate: computeMaxObsDate() });
     }
-    return html;
+    return html+'<button data-view-all>View all in Table →</button>';
   }
 
   function layersTab() {
@@ -608,30 +632,19 @@
   }
 
   function corridorsView() {
-    const c = findC(sel)?.properties;
-    const head = c
-      ? `<div class="spec-card"><div class="eyebrow">${esc(c.corridor_id || c.dimension)}</div><h2>${esc(c.name)}</h2><p>${esc(c.countries_iso.join(' · '))}</p><p>${esc(c.scope || '')}</p><a href="${root}districts/corridors/index.html#${esc(c.slug)}">Open corridor atlas entry ↗</a></div>`
-      : '<p>Select any corridor below or click any pipeline, railway, cable, or highway on the map for its Multi-Modal Corridor Spec Card.</p>';
-    const list = cs.filter(g => g.properties.dimension === S.dim);
-    const other = cs.filter(g => g.properties.dimension !== S.dim);
-    const routes=window.RSI_V2?.state.cache['geo/'+S.dim+'-corridors.geojson']?.features||[];
-    const atlas=routes.length?'<h3>'+cap(S.dim)+' · regional axes</h3><p>Generalized geography only. No active movements inferred.</p><div class="list">'+routes.map(f=>{
-      const coords=f.geometry.coordinates;
-      return row('fly:'+coords[Math.floor(coords.length/2)].join(',')+',4.8',f.properties.name,f.properties.detail);
-    }).join('')+'</div>':'';
-    return (selectedCard||head) + atlas + `<h3>${cap(S.dim)} corridors (${list.length})</h3><div class="list">${list.map(g => row('c:' + g.properties.slug, g.properties.name, g.properties.countries_iso.join(' · '))).join('')}</div>` +
-      (other.length ? `<details><summary>Other dimensions (${other.length})</summary><div class="list">${other.map(g => row('c:' + g.properties.slug, g.properties.name, `${cap(g.properties.dimension)} · ${g.properties.countries_iso.join(' · ')}`)).join('')}</div></details>` : '');
+    return (selectedCard||'<p>Choose a line or entry to inspect its source and extent. Schematic lines indicate geographic context only.</p>')+Corridors.list(S.dim,row);
   }
 
   const toolLabels = ['Sentinel-2 Suez imagery comparator', 'Nine-port benchmark matrix', 'Delayed ADS-B airlift & maritime key', 'Exact-identifier sanctions check', 'Cite or embed this view'];
   function toolsView() {
-    if (!pick) return '<div class="list">' + toolLabels.map((t, i) => row('w:' + (i + 1), t, 'Tool 0' + (i + 1))).join('') + '</div>';
+    const tools={military:[1,3,4,5],economic:[1,2,3,4,5],political:[4,5],sociological:[5]}[S.dim];
+    if (!pick) return '<h3>'+esc(Scope.label())+'</h3><div class="list">' + tools.filter(i=>i!==1||Scope.has('EGY')).map(i=>row('w:'+i,toolLabels[i-1],cap(S.dim))).join('') + '</div>';
     let content = '';
     if (pick === '1') {
       content = `<div class="split"><img alt="Suez tile March 24" src="${web}media/24.jpg"><img alt="Suez tile March 19" src="${web}media/19.jpg"></div><input aria-label="Compare imagery" type="range" id="compare" value="50"><div class="row mono"><span>19 MAR 2021</span><span>24 MAR 2021</span></div><p>Copernicus Sentinel-2 L2A · Tile 36RVU optical before/after verification slider.</p><a href="${root}exhibits/suez/index.html">Open forensic exhibit &amp; SHA-256 hashes ↗</a>`;
     } else if (pick === '2') {
       const calls = { 'PORT-SUEZ': 13, 'PORT-JED': 52, 'PORT-PZU': 32, 'PORT-MSW': 7, 'PORT-JIB': 107, 'PORT-ADE': 36, 'PORT-BBO': 31, 'PORT-MGQ': 21 };
-      content = `<p>Select any port to fly to site-precision level (z8.5+). Berbera and Mogadishu are recorded under unified Somalia (ISO: SOM).</p><div class="list">${ports.map(o => row('p:' + o.id, o.name, `${o.country_iso} · ${calls[o.id] ? calls[o.id] + ' calls (30d)' : 'No PortWatch series'}`)).join('')}</div><p><a href="${root}maritime/index.html">Open full Maritime Monitor ↗</a></p>`;
+      content = `<p>Select any port to fly to site-precision level (z8.5+). Berbera and Mogadishu are recorded under unified Somalia (ISO: SOM).</p><div class="list">${ports.filter(o=>Scope.has(o.country_iso)).map(o => row('p:' + o.id, o.name, `${o.country_iso} · ${calls[o.id] ? calls[o.id] + ' calls (30d)' : 'No PortWatch series'}`)).join('')}</div><p><a href="${root}maritime/index.html">Open full Maritime Monitor ↗</a></p>`;
     } else if (pick === '3') {
       content = `<div class="chart"><p><strong>Solid Teal / Cobalt:</strong> Multi-source verified corridors &amp; PortWatch series.<br><strong>Purple Dashed Arcs:</strong> Delayed aggregate ADS-B heavy airlift corridors (cargo intent not inferred).<br><strong>Amber Hatched Envelopes:</strong> AIS dark-ship &amp; JMIC GNSS interference triggers (corroboration triggers only).</p></div>`;
     } else if (pick === '4') {
@@ -664,6 +677,20 @@
     const tLabel = (ts.find(x => x.id === S.r) || ts[0]).label.split(' & ')[0];
     const titles = { overview: `${tLabel} · ${cap(S.dim)}`, layers: 'Dynamic Layer Dock', actors: 'Actor Intelligence', corridors: 'Corridor Atlas', tools: 'Forensic Tools' };
     el('head').textContent = titles[tab] || titles.overview;
+    const stamp=RSILive.newest();
+    if(!el('updatedBadge'))el('head').insertAdjacentHTML('afterend','<small id="updatedBadge"></small>');
+    const badge=el('updatedBadge');
+    badge.textContent=stamp?'Last updated: '+new Date(stamp).toISOString().slice(0,16).replace('T',' ')+' UTC':'Awaiting snapshot';
+    if(window.Terminal&&window.RSIHistory){
+      const end=Date.parse(RSIHistory.bounds().until);
+      const bins=Array(14).fill(0);
+      for(const r of Terminal.rows()){
+        const i=13-(end-Date.parse(r.utc.slice(0,10)))/86400000;
+        if(i>=0&&i<14&&r.status===Terminal.verified)bins[i]++;
+      }
+      const max=Math.max(1,...bins);
+      badge.insertAdjacentHTML('beforeend',' <svg width="64" height="16" role="img" aria-label="Verified tempo, 14 UTC days"><title>'+bins.join(' · ')+'</title><polyline fill="none" stroke="#2DD4BF" stroke-width="2" points="'+bins.map((n,i)=>[i*4.8,14-n*12/max].join(',')).join(' ')+'"/></svg>');
+    }
     all('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
     all('.dims button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dim === S.dim)));
     el('theater').value = S.r;
@@ -675,6 +702,7 @@
     window.RSI59?.mount(tab);
     pane.scrollTop = prev;
 
+    if(pane.querySelector('[data-view-all]'))pane.querySelector('[data-view-all]').onclick=()=>Terminal.show(3);
     if (el('clearCardBtn')) el('clearCardBtn').onclick = () => { selectedCard = null; render(); };
     if (el('actorFilterInput')) {
       el('actorFilterInput').oninput = e => {
@@ -711,14 +739,17 @@
 
   function clearInspection(){
     window.Orbital?.dismiss();
-    if(['Entity dossier','Share map','Country roster'].includes(el('panelName')?.textContent))window.Terminal?.panel('');
+    window.Corridors?.clear();
+    el('hover').hidden=true;
+    if(!el('drawer')?.hidden&&['Entity dossier','Share map','Country roster'].includes(el('panelName')?.textContent))window.Terminal?.panel('');
     const change=!!selectedCard||!!sel||!!S.id;
     selectedCard=null;sel='';S.id='';
     if(change)render();
   }
   function setDim(v) {
     if (!dims.includes(v)) return;
-    clearInspection();S.actor='';
+    clearInspection();window.Terminal?.show(0);S.actor='';pick='';highlightedHinterlandIso='';
+    if(v!==S.dim)window.RSI_V2?.state.activeBlocs.clear();
     selectedCard = null;
     S.dim = v;
     sel = '';
@@ -740,6 +771,8 @@
     box.close();
     const [t, v] = code.split(':');
     clearInspection();
+    if(t==='region'){el('theater').value=v;el('theater').onchange();return}
+    if(t==='route'){Corridors.select(v,true);return}
     if (t === 'a' && findA(v)) { S.actor = v; tab = 'actors'; toggle(true); }
     else if (t === 'p') {
       const p = ports.find(o => o.id === v);
@@ -751,12 +784,8 @@
       tab = 'overview';
       toggle(true);
     } else if (t === 'c' && findC(v)) {
-      sel = v;
-      const a = findC(v);
-      S.dim = a.properties.dimension;
-      tab = 'corridors';
-      frameGeo(a.geometry);
-      toggle(true);
+      S.dim=findC(v).properties.dimension;
+      Corridors.select('profile-'+v,true);return;
     } else if (t === 'w' && /^[1-5]$/.test(v)) {
       pick = v; tab = 'tools'; toggle(true);
     } else if (t === 'e') {
@@ -779,6 +808,7 @@
   function openSearch() {
     const evs = window.RSI_V2?.getAllEvents?.() || [];
     const items = [
+      ...ts.map(t=>['region:'+t.id,t.label,'Theater preset']),
       ...ports.map(o => ['p:' + o.id, o.name, `${o.country_iso} · Monitored Littoral Port`]),
       ...actors.map(o => ['a:' + o.slug, o.name, `${o.iso} · Actor · ${o.aka || o.slug}`]),
       ...cs.map(g => ['c:' + g.properties.slug, g.properties.name, `Corridor · ${g.properties.dimension} · ${g.properties.countries_iso.join(' ')}`]),
@@ -817,7 +847,9 @@
     selectedCard = null;
     S.r = el('theater').value;
     clearInspection();pitch=0;
-    S.dim = (ts.find(o => o.id === S.r) || ts[0]).default_dim;
+    window.Terminal?.show(0);
+    window.RSI_V2?.state.activeBlocs.clear();
+    highlightedHinterlandIso='';
     S.actor = S.id = pick = sel = '';
     tab = 'overview';
     fit();
@@ -846,10 +878,11 @@
     const n = e.target.closest('[data-go],[data-tab],[data-dim],[data-copy]');
     if (!n) return;
     const d = n.dataset;
-    if (d.go) jump(d.go);
+    if(d.go){window.Terminal?.show(0);jump(d.go);}
     else if (d.tab) {
       if (d.tab === 'tools') pick = '';
       if (d.tab === 'actors') S.actor = '';
+      if(d.tab!==tab)clearInspection();
       tab = d.tab;
       toggle(true);
       render();
@@ -866,7 +899,7 @@
   });
 
   document.addEventListener('keydown', e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') return;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){e.preventDefault();e.stopPropagation();if(!box.open)openSearch();return}
     if (box.open || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('input,select,textarea')) return;
     if (/^[1-4]$/.test(e.key)) setDim(dims[Number(e.key) - 1]);
     else if (!e.shiftKey && e.key.toLowerCase() === 't') { el('theater').selectedIndex = (el('theater').selectedIndex + 1) % el('theater').length; el('theater').onchange(); }
@@ -931,6 +964,9 @@
   if (el('signal')) el('signal').textContent = `WASHINGTON, D.C. · SNAPSHOTS`;
 
   window.RSI_DECK_HOOK = {
+    routeCard(html){
+      selectedCard=html;tab='corridors';toggle(true);render();pane.scrollTop=0;
+    },
     clearInspection,clearEvent:()=>{if(S.id){S.id='';selectedCard=null}},setDim, toggle, esc, jump,
     getState: () => S,
     getMap: () => map,

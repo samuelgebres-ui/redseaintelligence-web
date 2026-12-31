@@ -1,4 +1,24 @@
+import {DurableObject} from 'cloudflare:workers';
 import {assistant} from './assistant.mjs';
+
+// One coordination key per UTC day, shared by both domains and all locations.
+// Only a cumulative reservation is persisted. No prompts or identifying data.
+export class AssistantBudget extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql=ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS budget (id INTEGER PRIMARY KEY, spent INTEGER NOT NULL)');
+  }
+  reserve(cost) {
+    const limit=10000;
+    if(!Number.isSafeInteger(cost)||cost<1||cost>limit)return false;
+    // Single conditional write. Concurrent requests cannot reserve the same balance.
+    return this.sql.exec(
+      'INSERT INTO budget(id,spent) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET spent=spent+excluded.spent WHERE spent+excluded.spent<=? RETURNING spent',
+      cost,limit
+    ).toArray().length===1;
+  }
+}
 // Only fixed public telemetry paths can reach the Git mirror.
 const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signals)\.geojson|(?:weather-marine|rapid-wire|cisa-kev-infra)\.json)|events\/ucdp-43-(?:events\.geojson|rollups\.json))$/;
 export default {fetch:deliver};

@@ -143,13 +143,14 @@ window.RSIHistory=(()=>{
   function install(m){
     if(m.getSource('woredas'))return;
     installed=m;
-    m.addSource('woredas',{type:'geojson',data:'/data/v1/geo/eth-woredas-admin3.geojson',tolerance:0,attribution:'OCHA COD-AB Ethiopia · CC BY-IGO'});
+    m.addSource('woredas',{type:'geojson',data:fc([]),tolerance:0,attribution:'OCHA COD-AB Ethiopia · CC BY-IGO'});
     m.addLayer({id:'woreda-fill',source:'woredas',type:'fill',minzoom:6.5,paint:{'fill-color':'#45988e','fill-opacity':.18}},'relief');
     m.addSource('priority',{type:'geojson',data:fc([]),tolerance:0,attribution:'OCHA COD-AB · CC BY-IGO'});
     m.addLayer({id:'priority-fill',source:'priority',type:'fill',minzoom:6,paint:{'fill-color':'#429D9B','fill-opacity':.18}},'relief');
     function loadPriority(){
       if(m.getZoom()<6||!m.getSource('priority'))return;
       m.off('zoom',loadPriority);
+      m.getSource('woredas').setData('/data/v1/geo/eth-woredas-admin3.geojson');
       m.getSource('priority').setData('/data/v1/geo/priority-subunits.geojson');
     }
     m.on('zoom',loadPriority);
