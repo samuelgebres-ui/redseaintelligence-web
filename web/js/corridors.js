@@ -1,7 +1,7 @@
 'use strict';
 window.Corridors=(()=>{
   const groups={
-    military:['military-corridors'],
+    military:['military-corridors','adsb-arcs'],
     economic:['economic-corridors','hinterland-links','lanes','subsea-cables','oil','gas','regional-rail','arteries','connectors'],
     sociological:['sociological-corridors','sociological-refugees'],
     political:['treaty-arcs']
@@ -37,12 +37,18 @@ window.Corridors=(()=>{
   const esc=v=>RSI_DECK_HOOK.esc(v);
   let selected='',map;
   const title=({properties:p})=>p.name||p.label||p.title||p.cable_name||p.route||p.id||'Regional linkage';
+  const routeId=f=>'adsb-arcs-'+encodeURIComponent(JSON.stringify([title(f),f.properties.date,f.geometry.coordinates])).replace(/'/g,'%27');
   function index(src,fc){
     const group=src.slice(4);
     if(!Object.values(groups).some(g=>g.includes(group)))return;
+    if(group==='adsb-arcs'){
+      const prior=paths.get(selected);
+      if(prior?.group===group&&!fc.features.some(f=>routeId(f)===selected))clear();
+      for(const [key,item] of paths)if(item.group===group)paths.delete(key);
+    }
     fc.features.forEach((f,i)=>{
       if(!/LineString$/.test(f.geometry?.type))return;
-      const id=group+'-'+i;
+      const id=group==='adsb-arcs'?routeId(f):group+'-'+i;
       f.properties.rsiRoute=id;
       paths.set(id,{f,group});
     });
@@ -66,7 +72,8 @@ window.Corridors=(()=>{
       for(const [key,{f,group}] of paths){
         if(group!==g||group==='profile'&&f.properties.dimension!==dim||!relevant(f))continue;
         if(group==='sociological-refugees'&&!RSI_V2.state.showGhostArcs&&!['verified_multi_source','external_dataset'].includes(f.properties.corroboration_status))continue;
-        items.push(row('route:'+key,title(f),key===selected?'Selected · highlighted':f.properties.category||f.properties.status||f.properties.scope||g.replace(/-/g,' ')));
+        if(group==='adsb-arcs'&&!RSI_V2.state.showCaution&&f.properties.corroboration_status!=='verified_multi_source')continue;
+        items.push(row('route:'+key,title(f),key===selected?'Selected · highlighted':f.properties.corroboration_status||f.properties.category||f.properties.status||f.properties.scope||g.replace(/-/g,' ')));
       }
       if(!items.length)continue;
       const label=g==='profile'?'Reference dossiers':g.replace(/-/g,' ');
@@ -99,7 +106,7 @@ window.Corridors=(()=>{
     h.clearInspection();selected=key;draw(f);
     const detail=p.detail||p.scope||p.description||'Reference geometry. Current movements are unknown.';
     const link=p.slug?'<a href="/districts/corridors/#'+esc(p.slug)+'">Open full dossier ↗</a>':'';
-    h.routeCard('<div class="spec-card"><small>'+esc(paths.get(key).group.replace(/-/g,' '))+'</small><h2>'+esc(title(f))+'</h2><p>'+esc(detail)+'</p><small>'+esc([p.date,p.status,p.source].filter(Boolean).join(' · '))+'</small>'+link+'<button data-go="route:'+esc(key)+'">Fit to route</button></div>');
+    h.routeCard('<div class="spec-card"><small>'+esc(paths.get(key).group.replace(/-/g,' '))+'</small><h2>'+esc(title(f))+'</h2><p>'+esc(detail)+'</p><small>'+esc([p.date,p.source_type,p.corroboration_status,p.corroboration_status==='single_source_unverified'?'Attributed OSINT — Treat With Caution':p.status,p.source||p.source_url].filter(Boolean).join(' · '))+'</small>'+link+'<button data-go="route:'+esc(key)+'">Fit to route</button></div>');
     if(fly&&map){
       const b=new maplibregl.LngLatBounds();
       lines(f.geometry).forEach(l=>l.forEach(pt=>b.extend(pt)));

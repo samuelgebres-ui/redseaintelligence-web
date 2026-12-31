@@ -115,7 +115,15 @@ window.Factions=(()=>{
   }
   function feature(f){
     const p=f.properties;
-    if(!p.region_name||!p.actor_code||p.feature_kind==='pocket')return {...f,properties:mark(p)};
+    if(['pocket','operational_pocket','contested_zone'].includes(p.feature_kind)){
+      const forces=[...new Set([...(Array.isArray(p.actor_ids)?p.actor_ids:[]),p.actor_id,p.actor_code]
+        .map(lookup).filter(Boolean))];
+      const contested=p.feature_kind==='contested_zone'||p.contested===true||forces.length>1;
+      if(contested)return {...f,properties:{...p,ink:'#F59E0B',tag:'Contested · '+(forces.map(a=>a.short).join(' / ')||p.actor_label||p.name),faction:forces.map(a=>a.id).join('+')}};
+      if(forces.length)return {...f,properties:mark({...p,actor_id:forces[0].id})};
+      return {...f,properties:mark(p)};
+    }
+    if(!p.region_name||!p.actor_code)return {...f,properties:mark(p)};
     const faction=controller[p.country_iso+':'+p.actor_code];
     if(!faction||p.corroboration_status!=='verified_multi_source')return f;
     const [a,b]=faction.split('+').map(id=>actors.get(id));

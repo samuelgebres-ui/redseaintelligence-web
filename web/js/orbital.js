@@ -31,15 +31,19 @@ window.Orbital=(()=>{
     return res.json();
   };
   const ghost='single_source_unverified',badge='Attributed OSINT — Treat With Caution';
-  let pockets=[],leads=[],geoLeads=[],liveLeads=[],routes=[],revision=0,last='',map,popup;
+  let pockets=[],attributedPins=[],leads=[],geoLeads=[],liveLeads=[],routes=[],revision=0,last='',map,popup;
   const normalizeLead=f=>{
     const p=f.properties||{};
     const headline=p.headline||p.name||p.summary||'Attributed OSINT lead';
     return {...f,properties:{...p,headline,name:p.name||headline,as_of_utc:p.as_of_utc||p.observed_at||p.date,date:p.date||String(p.observed_at||p.as_of_utc||'').slice(0,10),counts_in_totals:false}};
   };
-  const publishLeads=()=>{leads=geoLeads.concat(liveLeads).map(normalizeLead);revision++;T.changed();H.paint()};
+  const publishLeads=()=>{leads=geoLeads.concat(liveLeads,attributedPins).map(normalizeLead);revision++;T.changed();H.paint()};
   for(const [file,assign] of [
-    ['geo/attributed-pockets',f=>pockets=f.filter(x=>x.geometry.type!=='Point')],
+    ['geo/attributed-pockets',f=>{
+      pockets=f.filter(x=>x.geometry.type!=='Point'&&x.properties.corroboration_status===ghost);
+      attributedPins=f.filter(x=>x.geometry.type==='Point'&&x.properties.counts_in_totals===false).map(normalizeLead);
+      publishLeads();
+    }],
     ['corridors/documented-airlift',f=>routes=f]
   ])read('data/v1/'+file+'.geojson').then(d=>{
     assign(d.features);revision++;H.paint();
@@ -53,11 +57,11 @@ window.Orbital=(()=>{
     const text=[p.name,p.actor_id,p.actor_label,p.actor_code,p.actor_tags].join(' ');
     const names=new Set();
     if(p.country_iso==='ETH'){
-      const ids={FANO:'fano-militias',ANRUF:'anurf-arduf',ANURF:'anurf-arduf'};
-      for(const token of text.toUpperCase().match(/\b(?:ENDF|TDF|TPLF|AFNM|FANO|ANRUF|ANURF|OLA|ONLF|(?:AMHARA|OROMIA|AFAR|SOMALI)[ -]REGIONAL[ -]FORCES)\b/g)||[])
+      const ids={FANO:'fano-militias',ANRUF:'anurf-arduf',ANURF:'anurf-arduf',ARDUF:'anurf-arduf',UGUGUMO:'anurf-arduf'};
+      for(const token of text.toUpperCase().match(/\b(?:ENDF|TDF|TPLF|AFNM|FANO|ANRUF|ANURF|ARDUF|UGUGUMO|OLA|ONLF|(?:AMHARA|OROMIA|AFAR|SOMALI)[ -]REGIONAL[ -]FORCES)\b/g)||[])
         names.add(ids[token]||token.toLowerCase().replace(/ /g,'-'));
     }
-    const contested=/\b(contested|disputed|battleground|against|clashes between)\b/i.test(text)||
+    const contested=p.feature_kind==='contested_zone'||/\b(contested|disputed|battleground|against|clashes between)\b/i.test(text)||
       (names.size>1&&![['tdf','tplf'],['afnm','fano-militias']].some(pair=>[...names].every(n=>pair.includes(n))));
     const forces=[...names].map(id=>Factions.actors.get(id));
     const tags=forces.map((a,i)=>a?.short||[...names][i].toUpperCase()).join(' / ');
@@ -112,7 +116,7 @@ window.Orbital=(()=>{
     const dated=({properties:p})=>D.overlaps(p.as_of_utc||p.observed||p.date);
     const allowed=f=>Scope.has(f.properties.country_iso)&&dated(f)&&f.properties.country_iso!=='ERI'&&f.properties.counts_in_totals===false&&
       (!S.activeBlocs.size||S.manifest.blocs.some(b=>S.activeBlocs.has(b.id)&&b.members.includes(f.properties.country_iso)));
-    const points=show&&pins&&S.milFilter==='all'?leads.filter(allowed).map(Factions.feature):[];
+    const points=show&&pins?leads.filter(f=>allowed(f)&&(S.milFilter==='all'||RSILive.subtype(f.properties)===S.milFilter)).map(Factions.feature):[];
     m.getSource('pockets').setData(fc(show&&territorial?pockets.filter(allowed).map(pocket):[]));
     m.getSource('leads').setData(fc(points));
     m.getSource('lead-rings').setData(V.buildPrecisionRingsGeoJSON(fc(points)));
@@ -126,8 +130,9 @@ window.Orbital=(()=>{
           corroboration_status:p.corroboration_status===T.verified&&p.verify_url?T.verified:ghost,secondary_url:p.verify_url}}));
     const arcs=(S.cache['corridors/arcs.geojson']?.features||[]).concat(routes,departures)
       .filter(f=>dated(f)&&!f.properties.is_training_example&&f.properties.public_display!==0)
-      .map(f=>({...f,properties:{corroboration_status:ghost,counts_in_totals:false,...f.properties}}))
+      .map(f=>({...f,properties:{...f.properties,corroboration_status:f.properties.corroboration_status===T.verified?T.verified:ghost,counts_in_totals:false}}))
       .filter(f=>S.showCaution||f.properties.corroboration_status===T.verified);
+    Corridors.index('src-adsb-arcs',fc(arcs));
     m.getSource('src-adsb-arcs').setData(fc(arcs));
   }
   const title=p=>String(p.headline||p.summary||p.name||p.dy||'Reported activity').replace(/Unspecified Violence · CAMEO 190/ig,'Reported violence').replace(/\s*·?\s*CAMEO\s*\d+/ig,'');
@@ -193,7 +198,7 @@ window.Orbital=(()=>{
       };
       T.panel('Country roster',true);return true;
     }
-    const layers=['wire-events','lead-pins','live-signals','lyr-events-verified','lyr-events-ghost','airlift-confirmed','lyr-adsb-arcs','pocket-edge','pocket-fill'];
+    const layers=['wire-events','lead-pins','signal-claims','live-signals','lyr-events-verified','lyr-events-ghost','airlift-confirmed','lyr-adsb-arcs','pocket-edge','pocket-fill'];
     const hits=m.queryRenderedFeatures(e.point,{layers:layers.filter(id=>m.getLayer(id))});
     const hit=hits.find(f=>!f.layer.id.startsWith('pocket'))||hits[0];
     if(!hit||hit.properties.cluster)return false;

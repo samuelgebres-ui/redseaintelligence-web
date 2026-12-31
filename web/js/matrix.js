@@ -94,7 +94,7 @@ window.Matrix=(()=>{
     const latest=new Map();
     const rows=S.cache['geo/military-control.geojson']?.features||[];
     for(const {properties:p} of rows){
-      const iso=p.country_iso, pocket=p.feature_kind==='pocket';
+      const iso=p.country_iso, pocket=['pocket','operational_pocket','contested_zone'].includes(p.feature_kind);
       if(iso==='ERI'||(!pocket&&['ETH','SDN'].includes(iso)))continue;
       if(!p.ink||p.corroboration_status!=='verified_multi_source'||p.counts_in_totals===false)continue;
       const date=p.as_of_utc||p.date;
@@ -125,15 +125,16 @@ window.Matrix=(()=>{
     const p=feature.properties,esc=H.esc;
     if(feature.layer.id.startsWith('pocket-'))return {feature,tooltipHtml:
       '<strong style="color:#F59E0B">Attributed OSINT — Treat With Caution</strong><br>'+esc(p.tag||p.name||p.country_iso)};
+    const reports=new Set(hits.filter(h=>h.properties.feature_kind&&h.properties.tag).map(h=>h.properties.tag));
     const actor=Factions.incumbent(p.country_iso);
     const date=p.as_of_utc||p.date;
     const shift=p.shift_date||p.territorial_shift_utc||(p.territorial_shift===true||p.sub_type==='territorial_shift'?date:null);
     const range=RSIHistory.bounds(),[win,,start]=RSIHistory.key().split('/');
     const period=start?range.since+' – '+range.until:win==='all'?'all-time':win;
     const status=shift&&RSIHistory.overlaps(shift)?'Verified territorial shift · '+shift.slice(0,10):
-      'No territorial shift reported in '+period+' window · Baseline incumbent';
+      (date?'Last confirmed baseline':'Baseline incumbent')+' · No verified shift in '+period+' window';
     return {feature,tooltipHtml:'<strong>'+esc(p.region_name||p.name||p.country_iso)+' · '+
-      esc(p.tag||actor?.short||p.country_iso)+'</strong><br>'+esc(status)+
+      esc(reports.size>1?[...reports].join(' / '):p.tag||actor?.short||p.country_iso)+'</strong><br>'+esc(status)+
       '<br><small>'+esc(date?'Last assessment · '+date.slice(0,10):'Reference only · Local control may differ')+'</small>'};
   }
   return {controls,sync,pick};

@@ -227,13 +227,16 @@ window.RSILive = (() => {
       const cluster=['live-signals','ucdp-backbone'].includes(id);
       m.addSource(id,{type:'geojson',data:empty(),cluster,clusterProperties:cluster?{recency_rank:["max",["get","recency_rank"]],age_days:["min",["get","age_days"]]}:undefined,clusterMaxZoom:5,clusterRadius:32});
       if(cluster)m.addLayer({id,type:'symbol',source:id,minzoom:2,layout:{
-        ...tacticalLayout,'icon-image':id==='ucdp-backbone'?'rsi-ged':['case',['has','point_count'],'rsi-attack-explosion-claim',icon],
+        ...tacticalLayout,'icon-image':id==='ucdp-backbone'?'rsi-ged':['case',['has','point_count'],'rsi-attack-explosion',icon],
         'icon-size':id==='ucdp-backbone'?['interpolate',['linear'],['zoom'],3,size(.5),6,size(.58),9,size(.8)]:tacticalLayout['icon-size'],
         'text-field':['to-string',['coalesce',['get','point_count'],'']],'text-offset':[0,1.2],
         'text-font':['Noto Sans Regular'],'text-size':11
-      },paint:{...tacticalPaint,'icon-opacity':id==='ucdp-backbone'?solid:tacticalPaint['icon-opacity'],
+      },paint:{...tacticalPaint,'icon-opacity':solid,
         'text-color':'#fff','text-halo-color':'#0B0F14','text-halo-width':1.5}});
     }
+    m.addSource('signal-claims',{type:'geojson',data:empty()});
+    m.addLayer({id:'signal-claims',source:'signal-claims',type:'symbol',minzoom:2,
+      layout:{...tacticalLayout,'icon-ignore-placement':true},paint:{'icon-opacity':.45}});
     for(const id of ['uncertainty','trails']) m.addLayer({id,type:'line',source:id,minzoom:id==='trails'?4.5:7.5,paint:{'line-color':id==='trails'?'#64bfee':'#F59E0B','line-dasharray':[3,3],'line-width':1.7}});
     ids.forEach((id,i)=>m.addLayer({id,source:id,minzoom:i===2?2:0,type:'symbol',layout:{
       'icon-image':i===0?['coalesce',['image',['get','sprite']],['image','rsi-ship-other']]:['get','sprite'],'icon-size':['interpolate',['linear'],['zoom'],2.5,.55,8,.95],
@@ -246,7 +249,7 @@ window.RSILive = (() => {
     fills=m.getStyle().layers.filter(l=>l.type==='fill'&&l.id.startsWith('lyr-')).map(l=>l.id);
     for(const id of fills)m.moveLayer(id,'relief');
     tint();
-    for(const id of ['ships','flights','units','live-signals','lyr-events-verified','lyr-events-ghost','lyr-refugee-camps'])m.moveLayer(id);
+    for(const id of ['ships','flights','units','live-signals','lyr-events-verified','lyr-events-ghost','signal-claims','lyr-refugee-camps'])m.moveLayer(id);
     key='';
   }
   function syncTracks(){
@@ -293,7 +296,17 @@ window.RSILive = (() => {
     const active=f=>!window.Terminal||Terminal.accept(f)&&(!window.RSIHistory||RSIHistory.overlaps(f.properties.observed||f.properties.date,f.properties.end));
     const kinetic=window.RSIHistory?.focused()?[]:signals.filter(f=>f.properties.dim==='military'&&f.properties.signal_kind!=='firms_thermal'&&active(f)&&
       (RSI_V2.state.milFilter==='all'||subtype(f.properties)===RSI_V2.state.milFilter));
-    m.getSource('live-signals').setData({type:'FeatureCollection',features:separate(kinetic.map(f=>({...f,properties:{...ranked(f.properties),sub_type:subtype(f.properties),sprite:tactical(f.properties)}})))});
+    // Never recluster confirmed positions with claims when the toggle changes.
+    for(const id of ['live-signals','signal-claims']){
+      const claim=id==='signal-claims';
+      const rows=kinetic.filter(({properties:p})=>claim===(p.corroboration_status!==verified));
+      const features=rows.map(f=>{
+        const p=ranked(f.properties);
+        if(claim)Object.assign(p,{counts_in_totals:false,corroboration_status:'single_source_unverified'});
+        return {...f,properties:{...p,sub_type:subtype(p),sprite:tactical(p)}};
+      });
+      m.getSource(id).setData({type:'FeatureCollection',features:separate(features)});
+    }
     const history=window.RSIHistory;
     // The dated workspace owns the full archive. Keep the latest 600 in live view.
     const recent=S.dim==='military'?regionalHistory(ucdpFc.features,active):[];

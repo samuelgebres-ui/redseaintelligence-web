@@ -583,6 +583,9 @@
     addL({ id: 'lyr-gnss-fill', type: 'fill', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
     addL({ id: 'lyr-gnss-line', type: 'line', source: 'src-gnss-jamming', minzoom: 3.2, paint: { 'line-color': '#F59E0B', 'line-width': 1.6, 'line-dasharray': [5, 3] } });
     for(const verified of [false,true]){
+      addL({id:verified?'airlift-track':'airlift-claim-track',type:'line',source:'src-adsb-arcs',minzoom:2,
+        filter:[verified?'==':'!=',['get','corroboration_status'],'verified_multi_source'],
+        paint:{'line-color':'#0B0F14','line-width':5,'line-opacity':verified?.85:.45}});
       addL({id:verified?'airlift-confirmed':'lyr-adsb-arcs',type:'line',source:'src-adsb-arcs',minzoom:2,
         filter:[verified?'==':'!=',['get','corroboration_status'],'verified_multi_source'],
         paint:{'line-color':verified?'#2DD4BF':'#F59E0B','line-width':2,'line-opacity':verified?.9:.45,
@@ -621,7 +624,7 @@
     });
     for(const kind of ['verified','ghost']){
       addL({id:'lyr-events-'+kind,source:'src-events',type:'symbol',minzoom:2,
-        layout:RSILive.tacticalLayout,paint:RSILive.tacticalPaint});
+        layout:{...RSILive.tacticalLayout,'icon-ignore-placement':kind==='ghost'},paint:RSILive.tacticalPaint});
     }
 
     // --- POLITICAL DIPLOMACY, TREATY ARCS & ZOOM-ADAPTIVE FLAGS ---
@@ -793,10 +796,10 @@
     ['economic', 'nile', ['lyr-nile']],
 
     ['military', 'military-control', ['lyr-military-control-solid', 'lyr-admin1-line','lyr-admin1-labels']],
-    ['military', 'events-kinetic', ['lyr-events-verified','lyr-events-ghost','live-signals','ucdp-backbone','ged-history','strike-claim','strike-verified']],
+    ['military', 'events-kinetic', ['lyr-events-verified','lyr-events-ghost','live-signals','signal-claims','ucdp-backbone','ged-history','strike-claim','strike-verified']],
     ['military', 'precision-rings', ['lyr-precision-rings']],
     ['military', 'orbat-bases', ['lyr-orbat-bases','units','uncertainty']],
-    ['military', 'adsb-arcs', ['lyr-adsb-arcs','airlift-confirmed']],
+    ['military', 'adsb-arcs', ['lyr-adsb-arcs','airlift-confirmed','airlift-track','airlift-claim-track']],
     ['military', 'gnss-jamming', ['lyr-gnss-fill', 'lyr-gnss-line']],
     ['military', 'firms', ['lyr-firms']],
 
@@ -819,7 +822,7 @@
       if(!isLayerVisible(dim,key,S.dim))continue;
       for(const id of ids){
         if(state.controlMode==='sovereign'&&id.includes('control-'))continue;
-        if(!state.showCaution&&['lyr-events-ghost','strike-claim'].includes(id))continue;
+        if(!state.showCaution&&['lyr-events-ghost','strike-claim','signal-claims','lyr-adsb-arcs','airlift-claim-track'].includes(id))continue;
         if(!state.showGhostArcs&&id.includes('flow')&&id.endsWith('-ghost'))continue;
         visible.add(id);
       }
