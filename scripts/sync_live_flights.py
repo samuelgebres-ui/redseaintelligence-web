@@ -123,7 +123,7 @@ def record(a, source, ts, force_mil=False):
         lat = a.get("lat")
         if lon is None or lat is None:
             return
-        if not (-18 <= float(lon) <= 78 and -12 <= float(lat) <= 43):
+        if not (-180 <= float(lon) <= 180 and -90 <= float(lat) <= 90):
             return
         if not (-120 <= time.time() - ts <= 1800):
             return
@@ -151,7 +151,7 @@ def record(a, source, ts, force_mil=False):
         if alt == "ground":
             alt = 0
         f = point(
-            lon, lat,
+            lon, lat, world=True,
             icao24=ident,
             name=call or ident.upper(),
             model=model or "Aircraft",
@@ -189,6 +189,7 @@ REGIONS = {
     'Red Sea': (65,[('Cairo',30.1,31.4),('Jeddah',21.7,39.2),('Aden',12.8,45.0)]),
     'Levant': (48,[('Baghdad',33.26,44.24),('Damascus',33.4,36.5),('Ankara',40.1,32.99)]),
     'Gulf': (48,[('Tehran',35.4,51.15),('Riyadh',24.96,46.7),('Dubai',25.25,55.35)]),
+    'Global sample': (80,[('Singapore',1.36,104),('Tokyo',35.6,140),('Sydney',-34,151),('Mumbai',19,73),('London',51.5,-.5),('Frankfurt',50,8.5),('New York',40.6,-73.8),('Los Angeles',34,-118),('São Paulo',-23,-46),('Cape Town',-34,18.6)]),
     'East': (32,[('Baku',40.47,50.05),('Karachi',24.9,67.1)])
 }
 hubs=[(region,name,y,x) for region,(_,points) in REGIONS.items() for name,y,x in points]
@@ -212,7 +213,12 @@ if not os.getenv('RSI_OFFLINE'):
     # Cool down an unavailable endpoint rather than repeating denied requests.
     failures={'adsb.lol':0,'adsb.one':0}
     deadline=SCRIPT_STARTED+SCRIPT_BUDGET_S
-    for region,name,lat,lon in hubs:
+    cycle=int(time.time()//1200)
+    global_hubs=[h for h in hubs if h[0]=='Global sample']
+    rotating=[h for h in hubs[1:] if h[0]!='Global sample']
+    start=cycle%len(rotating)
+    order=[hubs[0],global_hubs[cycle%len(global_hubs)]]+rotating[start:]+rotating[:start]
+    for region,name,lat,lon in order:
         if ADSB_BLOCK:
             preserve_last_flights('ADS-B upstream '+ADSB_BLOCK)
         if time.monotonic()>=deadline:

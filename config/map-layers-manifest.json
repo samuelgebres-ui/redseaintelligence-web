@@ -48,32 +48,42 @@
     },
     {
       "id": "abraham",
-      "label": "Abraham Accords",
+      "label": "Abraham Accords · Sudan pending",
       "color": "#60A5FA",
       "members": [
         "ISR",
         "ARE",
         "BHR",
-        "MAR",
-        "SDN"
-      ]
+        "MAR"
+      ],
+      "source": "https://www.jpost.com/international/article-730386"
     },
     {
       "id": "hexagon",
-      "label": "Hexagon Alignment",
+      "label": "Hexagon · proposal only",
       "color": "#A78BFA",
       "members": [
-        "EGY",
-        "SAU",
-        "ARE",
-        "JOR",
+        "ISR",
         "GRC",
-        "CYP"
-      ]
+        "CYP",
+        "IND"
+      ],
+      "source": "https://www.iai.it/en/publications/c41/achilles-shield-or-achilles-heel"
     },
     {
-      "id": "mecca_rsc",
-      "label": "Mecca / Red Sea Council",
+      "id": "makkah",
+      "label": "Makkah Joint Defence · signed",
+      "members": [
+        "SAU",
+        "TUR",
+        "PAK"
+      ],
+      "color": "#38BDF8",
+      "source": "https://my.gov.sa/en/news/2835346"
+    },
+    {
+      "id": "red_sea_council",
+      "label": "Red Sea Council · coastal cooperation",
       "color": "#F59E0B",
       "members": [
         "SAU",
@@ -84,7 +94,26 @@
         "YEM",
         "ERI",
         "JOR"
-      ]
+      ],
+      "source": "https://www.spa.gov.sa/2019799"
+    },
+    {
+      "id": "brics",
+      "label": "BRICS · Saudi status disputed",
+      "members": [
+        "BRA",
+        "RUS",
+        "IND",
+        "CHN",
+        "ZAF",
+        "EGY",
+        "ETH",
+        "IDN",
+        "IRN",
+        "ARE"
+      ],
+      "source": "https://brics.br/en/about-the-brics",
+      "color": "#2DD4BF"
     },
     {
       "id": "axis_res",
@@ -104,14 +133,14 @@
       "color": "#14B8A6",
       "members": [
         "DJI",
-        "ERI",
         "ETH",
         "KEN",
         "SOM",
         "SSD",
         "SDN",
         "UGA"
-      ]
+      ],
+      "source": "https://igad.int/igad-regrets-eritreas-decision-to-withdraw-from-the-organisation/"
     },
     {
       "id": "eac",
@@ -542,7 +571,7 @@
       "group": "Air, Naval & EW Telemetry",
       "label": "NASA FIRMS Thermal Watch",
       "color": "#FB923C",
-      "minzoom": 2.0,
+      "minzoom": 5.5,
       "path": "geo/firms.geojson",
       "default_on": false
     },
@@ -572,7 +601,7 @@
       "group": "Diplomacy, Pacts & Governance",
       "label": "Bilateral Treaties, Pacts & Port Leases",
       "color": "#38BDF8",
-      "minzoom": 5.5,
+      "minzoom": 1,
       "path": "geo/treaty-arcs.geojson",
       "default_on": true
     },
@@ -582,7 +611,7 @@
       "group": "Diplomacy, Pacts & Governance",
       "label": "Capitals, Sovereign Flags & Contested Zones",
       "color": "#F38F77",
-      "minzoom": 3.5,
+      "minzoom": 1,
       "path": "geo/political-pins.geojson",
       "default_on": true
     },
@@ -627,6 +656,16 @@
       "default_on": true
     },
     {
+      "id": "economic-corridors",
+      "dim": "economic",
+      "group": "Trade",
+      "label": "Regional & Global Trade Corridors",
+      "color": "#2DD4BF",
+      "minzoom": 2,
+      "path": "geo/economic-corridors.geojson",
+      "default_on": true
+    },
+    {
       "id": "military-corridors",
       "dim": "military",
       "group": "Terrain",
@@ -656,5 +695,101 @@
       "path": "geo/sociological-corridors.geojson",
       "default_on": true
     }
-  ]
+  ],
+  "eritrean_region_11": [
+    "EGY",
+    "SDN",
+    "ERI",
+    "DJI",
+    "SOM",
+    "YEM",
+    "SAU",
+    "ETH",
+    "SSD",
+    "UGA",
+    "KEN"
+  ],
+  "extended_corridor": [
+    "AFG",
+    "ARE",
+    "ARM",
+    "AZE",
+    "BDI",
+    "BEN",
+    "BFA",
+    "BHR",
+    "CAF",
+    "COD",
+    "DZA",
+    "IRN",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KWT",
+    "LBN",
+    "LBY",
+    "MAR",
+    "MLI",
+    "MRT",
+    "NER",
+    "NGA",
+    "OMN",
+    "PAK",
+    "PSE",
+    "QAT",
+    "RWA",
+    "SYR",
+    "TCD",
+    "TGO",
+    "TUN",
+    "TUR",
+    "TZA"
+  ],
+  "scope_tiers": {
+    "AFG": "extended_corridor",
+    "ARE": "extended_corridor",
+    "ARM": "extended_corridor",
+    "AZE": "extended_corridor",
+    "BDI": "extended_corridor",
+    "BEN": "extended_corridor",
+    "BFA": "extended_corridor",
+    "BHR": "extended_corridor",
+    "CAF": "extended_corridor",
+    "COD": "extended_corridor",
+    "DJI": "red_sea_theater_7",
+    "DZA": "extended_corridor",
+    "EGY": "red_sea_theater_7",
+    "ERI": "red_sea_theater_7",
+    "ETH": "eritrean_region_11",
+    "IRN": "extended_corridor",
+    "IRQ": "extended_corridor",
+    "ISR": "extended_corridor",
+    "JOR": "extended_corridor",
+    "KEN": "eritrean_region_11",
+    "KWT": "extended_corridor",
+    "LBN": "extended_corridor",
+    "LBY": "extended_corridor",
+    "MAR": "extended_corridor",
+    "MLI": "extended_corridor",
+    "MRT": "extended_corridor",
+    "NER": "extended_corridor",
+    "NGA": "extended_corridor",
+    "OMN": "extended_corridor",
+    "PAK": "extended_corridor",
+    "PSE": "extended_corridor",
+    "QAT": "extended_corridor",
+    "RWA": "extended_corridor",
+    "SAU": "red_sea_theater_7",
+    "SDN": "red_sea_theater_7",
+    "SOM": "red_sea_theater_7",
+    "SSD": "eritrean_region_11",
+    "SYR": "extended_corridor",
+    "TCD": "extended_corridor",
+    "TGO": "extended_corridor",
+    "TUN": "extended_corridor",
+    "TUR": "extended_corridor",
+    "TZA": "extended_corridor",
+    "UGA": "eritrean_region_11",
+    "YEM": "red_sea_theater_7"
+  }
 }

@@ -12,7 +12,8 @@
       "/data/v1/live/weather-marine.json",
       "/data/v1/live/cisa-kev-infra.json",
       "/data/v1/events/ucdp-43-events.geojson",
-      "/data/v1/events/ucdp-43-rollups.json"
+      "/data/v1/events/ucdp-43-rollups.json",
+      "/api/v1/assistant"
     ]
   },
   "routes": [
@@ -25,5 +26,18 @@
       "custom_domain": true
     }
   ],
-  "main": "live-delivery.mjs"
+  "main": "live-delivery.mjs",
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "ASSISTANT_LIMIT",
+      "namespace_id": "13107",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
 }

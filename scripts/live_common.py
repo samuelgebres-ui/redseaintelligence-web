@@ -21,9 +21,9 @@ def fetch(url,key=None):
         print(url.split('/')[2],type(e).__name__,getattr(e,'code',''))
         return {}
 
-def point(x,y,**props):
+def point(x,y,*,world=False,**props):
     x,y=float(x),float(y)
-    if not (-18<=x<=78 and -12<=y<=43):
+    if not ((-180<=x<=180 and -90<=y<=90) if world else (-18<=x<=78 and -12<=y<=43)):
         return None
     return dict(type='Feature',geometry=dict(type='Point',coordinates=[x,y]),properties=props)
 

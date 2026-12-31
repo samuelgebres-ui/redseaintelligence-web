@@ -25,7 +25,7 @@ window.Factions=(()=>{
     for(const e of data.edges){
       const a=actors.get(e.source),b=actors.get(e.target);
       const hostile=e.rel_type==='kinetic_hostility';
-      if(!a||!b||(!hostile&&(e.rel_type!=='defense_pact_coalition'||e.corroboration_status!=='verified_multi_source')))continue;
+      if(!a||!b||(!hostile&&[a,b].some(x=>x.country_iso==='ERI'))||(!hostile&&(e.rel_type!=='defense_pact_coalition'||e.corroboration_status!=='verified_multi_source')))continue;
       a.links.push({peer:b,hostile});b.links.push({peer:a,hostile});
     }
     const ordered=[...actors.values()].sort((a,b)=>b.links.length-a.links.length||a.id.localeCompare(b.id,'en'));
@@ -58,7 +58,7 @@ window.Factions=(()=>{
     }
     return data;
   }
-  const ready=fetch('/snapshots/actors/constellation-entities-v3.json').then(r=>r.json()).then(build).catch(()=>null);
+  const ready=fetch('/snapshots/actors/constellation-entities-v3.json').then(r=>r.json()).then(d=>window.Roster?Roster.extend(d):d).then(build).catch(()=>null);
   const lookup=x=>typeof x==='string'?actors.get(aliases.get(x.trim().toLowerCase())):undefined;
   function identify(p){
     // Never attribute by country, proximity, or one side of a multi-party event.

@@ -97,6 +97,7 @@
       m.addImage(id,g.getImageData(0,0,64,64),{pixelRatio:2});
       if(!m.hasImage(id))throw new Error('Missing map icon '+id);
     }
+    icon('facility',()=>draw('M6 6H58V58H6Z M17 19H47V26H17Z M20 31H26V46H20Z M38 31H44V46H38Z','#233041','#38BDF8',3));
     for(const [type,color] of Object.entries({cargo:blue,tanker:amber,other:teal}))
       icon('ship-'+type,()=>draw('M32 3Q49 15 48 30L45 58Q32 63 19 58L16 30Q15 15 32 3Z M22 42H42M25 49H39',color));
     for(const [type,color] of Object.entries({mil:red,econ:'#FACC15',hum:teal}))
@@ -360,7 +361,7 @@
       provider = (sat ? 'Esri · Maxar · ' : '') + 'OpenFreeMap · OpenMapTiles · © OpenStreetMap' + (topo ? ' · Terrarium DEM' : '');
 
       // Remove upstream disputed/boundary/unrecognized-country clutter so our verified One-Somalia & Admin-1 boundaries govern
-      style.layers = style.layers.filter(a => a['source-layer'] !== 'boundary' && !/boundary|state|disputed|country/i.test(a.id) && (!sat || a.type === 'symbol'));
+      style.layers = style.layers.filter(a => a['source-layer'] !== 'boundary' && !/boundary|state|disputed|country/i.test(a.id));
 
       // Enforce global text-allow-overlap: false + text-padding: 4 across ALL base symbol layers
       for (const a of style.layers) {
@@ -386,9 +387,9 @@
         style.sources.imagery = {
           type: 'raster',
           tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
-          tileSize: 256,
+          tileSize: 256,maxzoom:17,
         };
-        style.layers.unshift({ id: 'imagery', type: 'raster', source: 'imagery' });
+        style.layers.splice(Math.max(1,style.layers.findIndex(l=>l.type==='symbol')),0,{id:'imagery',type:'raster',source:'imagery'});
       } else {
         for (const a of style.layers) {
           if (a.type === 'background' || (a.type === 'fill' && a['source-layer'] === 'water')) {
@@ -552,6 +553,7 @@
       m.on('click', e => {
         if (!mapReady || !window.RSI_V2?.handleMapClick) return;
         if(window.RSIDraw?.click(e.lngLat)) return;
+        clearInspection();
         if(window.Orbital?.inspect(m,e))return;
         if(window.RSI59?.inspect(m,e.point)) return;
         if(RSILive.inspect(m,e,esc)||window.RSIHistory?.inspect(m,e)) return;
@@ -597,6 +599,7 @@
   }
 
   function actorView() {
+    if(window.Roster&&!S.actor)return Roster.directory(S.dim);
     const a = findA(S.actor);
     if (!a) {
       return `<input type="search" id="actorFilterInput" placeholder="Filter actors by name or ISO…" aria-label="Filter actors"><div class="list" id="actorDirList">${actors.map(x => row('a:' + x.slug, x.name, `${x.iso} · ${x.aka || x.slug}`)).join('')}</div>`;
@@ -616,7 +619,7 @@
       const coords=f.geometry.coordinates;
       return row('fly:'+coords[Math.floor(coords.length/2)].join(',')+',4.8',f.properties.name,f.properties.detail);
     }).join('')+'</div>':'';
-    return head + atlas + `<h3>${cap(S.dim)} corridors (${list.length})</h3><div class="list">${list.map(g => row('c:' + g.properties.slug, g.properties.name, g.properties.countries_iso.join(' · '))).join('')}</div>` +
+    return (selectedCard||head) + atlas + `<h3>${cap(S.dim)} corridors (${list.length})</h3><div class="list">${list.map(g => row('c:' + g.properties.slug, g.properties.name, g.properties.countries_iso.join(' · '))).join('')}</div>` +
       (other.length ? `<details><summary>Other dimensions (${other.length})</summary><div class="list">${other.map(g => row('c:' + g.properties.slug, g.properties.name, `${cap(g.properties.dimension)} · ${g.properties.countries_iso.join(' · ')}`)).join('')}</div></details>` : '');
   }
 
@@ -706,8 +709,16 @@
     resize();
   }
 
+  function clearInspection(){
+    window.Orbital?.dismiss();
+    if(['Entity dossier','Share map','Country roster'].includes(el('panelName')?.textContent))window.Terminal?.panel('');
+    const change=!!selectedCard||!!sel||!!S.id;
+    selectedCard=null;sel='';S.id='';
+    if(change)render();
+  }
   function setDim(v) {
     if (!dims.includes(v)) return;
+    clearInspection();S.actor='';
     selectedCard = null;
     S.dim = v;
     sel = '';
@@ -728,6 +739,7 @@
   function jump(code) {
     box.close();
     const [t, v] = code.split(':');
+    clearInspection();
     if (t === 'a' && findA(v)) { S.actor = v; tab = 'actors'; toggle(true); }
     else if (t === 'p') {
       const p = ports.find(o => o.id === v);
@@ -804,7 +816,7 @@
   el('theater').onchange = () => {
     selectedCard = null;
     S.r = el('theater').value;
-    pitch=0;
+    clearInspection();pitch=0;
     S.dim = (ts.find(o => o.id === S.r) || ts[0]).default_dim;
     S.actor = S.id = pick = sel = '';
     tab = 'overview';
@@ -823,12 +835,12 @@
   if (el('find')) el('find').onclick = openSearch;
   if (el('latest')) el('latest').onclick = showLatestEventsModal;
   el('dismiss').onclick = () => box.close();
-  el('close').onclick = () => { toggle(false); el('open').focus(); };
+  el('close').onclick = () => { clearInspection();toggle(false); el('open').focus(); };
   el('open').onclick = () => { toggle(true); pane.focus(); };
   el('share').onclick = () => { pick = '5'; tab = 'tools'; toggle(true); render(); };
   el('plus').onclick = () => { zoom += 0.75; touched = true; move(true); };
   el('minus').onclick = () => { zoom -= 0.75; touched = true; move(true); };
-  el('reset').onclick = () => { pitch = 0; fit(); move(true); };
+  el('reset').onclick = () => { clearInspection();pitch = 0; fit(); move(true); };
 
   document.addEventListener('click', async e => {
     const n = e.target.closest('[data-go],[data-tab],[data-dim],[data-copy]');
@@ -919,7 +931,7 @@
   if (el('signal')) el('signal').textContent = `WASHINGTON, D.C. · SNAPSHOTS`;
 
   window.RSI_DECK_HOOK = {
-    clearEvent:()=>{if(S.id){S.id='';selectedCard=null}},setDim, toggle, esc, jump,
+    clearInspection,clearEvent:()=>{if(S.id){S.id='';selectedCard=null}},setDim, toggle, esc, jump,
     getState: () => S,
     getMap: () => map,
     flyTo: (x, y, z, p = pitch) => { lon = x; lat = y; zoom = z; pitch = p; touched = true; move(true); },

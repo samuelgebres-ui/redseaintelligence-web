@@ -47,6 +47,18 @@ CORRIDORS = [
     ("Hormuz & Persian Gulf", 155, [(23,49,30,59),(25,47,31,49)]),
     ("Mediterranean & Maghreb", 180, [(31.4,28,36.5,36),(30,18,37,28),(31,8,39,18),(34,-3,38,8)]),
 ]
+# Keep a tile in each core corridor. Cycle through the remainder and a
+# worldwide 10° grid within the two-minute ingestion job.
+cycle=int(time.time()//1200)
+extra=[(name,box) for name,_,boxes in CORRIDORS for box in boxes[1:]]
+fixed=[(name,boxes[0]) for name,_,boxes in CORRIDORS]
+world=[]
+for i in range(3):
+    row,col=divmod((cycle*3+i)%648,36)
+    y,x=row*10-90,col*10-180
+    world.append((y,x,y+10,x+10))
+CORRIDORS.append(('Global sample',120,world))
+schedule=fixed+[(CORRIDORS[-1][0],box) for box in world]+[extra[(cycle+i)%len(extra)] for i in range(6)]
 token = os.getenv("OPENWATERS_AIS_TOKEN") or os.getenv("OPENWATERS_TOKEN") or ""
 records, static = {}, {}
 
@@ -93,7 +105,7 @@ def collect(label, box):
                 hdg=v.get('cog',d.get('Cog'))
             speed=v.get('sog',v.get('speed',d.get('Sog')))
             if d.get('MessageID') not in (None,1,2,3,18,19,27):continue
-            f=point(lon,lat,name='MMSI '+m,mmsi=m,corridor=label,heading_deg=hdg if hdg and 0<=hdg<360 else 0,
+            f=point(lon,lat,world=True,name='MMSI '+m,mmsi=m,corridor=label,heading_deg=hdg if hdg and 0<=hdg<360 else 0,
                     speed=speed if speed is not None and 0<=speed<102.3 else None,
                     observed=utc(ts),source='Open Waters AIS',source_type='technical_telemetry',
                     attribution=v.get('attribution','Open Waters AIS'),license=v.get('license'),
@@ -104,8 +116,10 @@ def collect(label, box):
 
 if not os.getenv('RSI_OFFLINE'):
     last=0
-    for label,cap,boxes in CORRIDORS:
-        for box in boxes:
+    deadline=time.monotonic()+96
+    for label,box in schedule:
+        if time.monotonic()>deadline:break
+        if 0<box[2]-box[0]<=20 and 0<box[3]-box[1]<=20:
             time.sleep(max(0,last+6.2-time.monotonic())) # anonymous limit 10 connects per minute
             last=time.monotonic()
             collect(label,box)
@@ -131,8 +145,12 @@ for label,cap,boxes in CORRIDORS:
     features.extend(selected)
 if features:
     port=fetch("https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query"
-               "?where=1%3D1&outFields=portname,date,n_total&orderByFields=date%20DESC&resultRecordCount=30&returnGeometry=false&f=json")
-    write('ships-live',features,mode='live',coverage=coverage,portwatch=[f['attributes'] for f in port.get('features',[])])
+               "?where=1%3D1&outFields=portname,date,n_total&orderByFields=date%20DESC&resultRecordCount=120&returnGeometry=false&f=json")
+    latest={}
+    for row in (f['attributes'] for f in (port or {}).get('features',[])):
+        if row.get('portname') in ('Suez Canal','Bab el-Mandeb Strait','Strait of Hormuz','Cape of Good Hope','Malacca Strait','Panama Canal','Gibraltar Strait','Bosporus Strait'):
+            latest.setdefault(row['portname'],row)
+    write('ships-live',features,mode='live',coverage=coverage,portwatch=list(latest.values()))
 elif not (OUT/'ships-live.geojson').exists():
     write('ships-live',[],mode='unavailable',coverage=coverage)
 else:

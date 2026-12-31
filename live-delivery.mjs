@@ -1,8 +1,10 @@
+import {assistant} from './assistant.mjs';
 // Only fixed public telemetry paths can reach the Git mirror.
 const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signals)\.geojson|(?:weather-marine|rapid-wire|cisa-kev-infra)\.json)|events\/ucdp-43-(?:events\.geojson|rollups\.json))$/;
-export default {
-  async fetch(request, env, ctx) {
+export default {fetch:deliver};
+async function deliver(request, env, ctx) {
     const {pathname, origin} = new URL(request.url);
+    if(pathname==='/api/v1/assistant')return assistant(request,env,r=>deliver(r,env,ctx));
     const fallback = async (reason='static') => {
       const result=await env.ASSETS.fetch(request);
       if (!allowed.test(pathname)) return result;
@@ -39,5 +41,4 @@ export default {
     } catch (error) {
       return fallback(error.name);
     }
-  }
-};
+}

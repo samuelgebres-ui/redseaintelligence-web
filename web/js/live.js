@@ -36,8 +36,8 @@ window.RSILive = (() => {
         if (!res.ok) continue;
         const obj = await res.json();
         for(const p of obj.items||obj.features?.map(f=>f.properties)||[]){
-          if(!/CAMEO 190/i.test([p.title,p.name,p.headline,p.detail].join(' ')))continue;
-          const title='Reported violence near '+(p.location_name||p.country_iso||'an approximate location');
+          if(!/CAMEO \d+/i.test([p.title,p.name,p.headline,p.detail].join(' ')))continue;
+          const title=/CAMEO 190/i.test(p.name||p.title||p.headline)?'Reported violence near '+(p.location_name||p.country_iso||'an approximate location'):String(p.name||p.title||p.headline||'News report').replace(/ *·? *CAMEO \d+/ig,'');
           p.title=p.name=p.headline=title;
           p.detail='Automated news signal. Location approximate. Actor and weapon unconfirmed.';
           p.counts_in_totals=false;
@@ -120,7 +120,7 @@ window.RSILive = (() => {
     for(const id of ['woreda-fill','priority-fill'])if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',0);
     for (const id of fills) {
       const value=id.includes('hatch')?b*.35:id.includes('defacto')?b*.65:/gnss|dark-zone/.test(id)?b:a;
-      map.setPaintProperty(id,'fill-opacity',/control/.test(id)?.22:value);
+      map.setPaintProperty(id,'fill-opacity',/control|human-terrain/.test(id)?.22:value);
     }
   }
   function dock() {
@@ -134,7 +134,7 @@ window.RSILive = (() => {
   });
   const verified='verified_multi_source';
   // Regional tracks can cross a theater edge while still in the viewport.
-  const trackVisible=f=>!window.Terminal||Terminal.scoped({iso:f.properties.country_iso,status:f.properties.status});
+  const trackVisible=f=>(!window.RSIHistory||RSIHistory.overlaps(String(f.properties.observed).slice(0,10)))&&(!window.Terminal||Terminal.scoped({iso:f.properties.country_iso,status:f.properties.status||'external_dataset'}));
   const reliefFlight=p=>p.category==='sociological'||/UNHAS|^UNO|^WFP|humanitarian|relief/i.test([p.callsign||p.name,p.role].join(' '));
   const flights=()=>data[files[1]]?.features||[];
   const civilFallback=()=>!flights().some(f=>reliefFlight(f.properties)&&trackVisible(f));
@@ -237,7 +237,7 @@ window.RSILive = (() => {
         const claim=p.status==='authenticated_claim_uncorroborated'||p.status==='single_source_unverified';
         const sprite=i===0?(/tanker/i.test(p.hull)?'rsi-ship-tanker':/cargo|bulk|container|pctc/i.test(p.hull)?'rsi-ship-cargo':'rsi-ship-other'):
           i===1?(reliefFlight(p)?'rsi-plane-hum':p.category==='military'?'rsi-plane-mil':'rsi-plane-econ'):
-          'rsi-troop-move'+(claim?'-claim':'');
+          'rsi-facility';
         const props={...(i===2&&window.Factions?Factions.mark(p):p),sprite};
         if(i===1)props.track=p.track??p.heading??p.heading_deg??0;
         else props.heading=p.heading??p.course??p.heading_deg??0;
