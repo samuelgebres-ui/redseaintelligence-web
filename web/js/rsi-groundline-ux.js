@@ -160,23 +160,32 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, adm1Lbl, rds, p45, c45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
+    // Stage 1 (Critical First-Paint Layers): flags, sovereign polygons, extended polygons, verified pockets, corridors, Admin-1 & roads
+    const [reg, ext, flg, mono, dfv, adm1, rds, c45] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/afro-eurasia-monochrome.geojson'),
+      loadJson('data/v1/geo/defacto-verified-pockets.geojson'),
+      loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/roads-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/corridors-45-expanded.geojson'),
+    ]);
+    state.regimes = reg; state.extendedGeo = ext; state.flagsGeo = flg;
+    state.monochromeEconGeo = mono; state.defactoVerifiedGeo = dfv;
+    state.admin1AfroGeo = adm1; state.roadsAfroGeo = rds; state.corridors45Geo = c45;
+    syncLayers();
+
+    // Stage 2 (Deferred Secondary Layers & Actors): loaded right after first paint so 3D globe stays instant
+    const [bases, cp, disp, res, pa, caps, adm1Lbl, p45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
       loadJson('data/v1/geo/orbat-bases.geojson'),
       loadJson('data/v1/geo/maritime-chokepoints.geojson'),
       loadJson('data/v1/geo/disputed-territories.geojson'),
       loadJson('data/v1/geo/natural-resources.geojson'),
       loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
-      loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
-      loadJson('data/v1/geo/afro-eurasia-monochrome.geojson'),
       loadJson('data/v1/geo/afro-eurasia-capitals.geojson'),
-      loadJson('data/v1/geo/defacto-verified-pockets.geojson'),
-      loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
       loadJson('data/v1/geo/admin1-labels-afro-eurasia.geojson'),
-      loadJson('data/v1/geo/roads-afro-eurasia.geojson'),
       loadJson('data/v1/geo/osint-pockets-45.geojson'),
-      loadJson('data/v1/geo/corridors-45-expanded.geojson'),
       loadJson('data/v1/live/kinetic-events-90d.geojson'),
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
@@ -185,13 +194,9 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/econ-actors-afro-eurasia.json'),
       loadJson('data/v1/geo/soc-actors-afro-eurasia.json'),
     ]);
-    state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
-    state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
-    state.portsAirportsGeo = pa; state.flagsGeo = flg;
-    state.monochromeEconGeo = mono; state.capitalsGeo = caps;
-    state.defactoVerifiedGeo = dfv; state.admin1AfroGeo = adm1;
-    state.admin1LabelsGeo = adm1Lbl; state.roadsAfroGeo = rds;
-    state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
+    state.basesGeo = bases; state.chokepointsGeo = cp; state.disputedGeo = disp;
+    state.resourcesGeo = res; state.portsAirportsGeo = pa; state.capitalsGeo = caps;
+    state.admin1LabelsGeo = adm1Lbl; state.pockets45Geo = p45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     state.actors45 = a45; state.econActors = ea; state.socActors = sa;
     syncLayers();
@@ -229,46 +234,88 @@ window.RSIGroundline = (() => {
     };
   };
 
-  const flagLoading = new WeakMap();
+  // Single reusable Mercator Canvas Atlas clipping EVERY Afro-Eurasian country's flag inside its exact sovereign borders
+  let flagAtlasPromise = null;
+  const FLAG_BOUNDS = [[-26, 74], [180, 74], [180, -36], [-26, -36]];
 
-  const loadFlagImage = (m, id, url) => {
-    if (!m || !id || !url || m.hasImage(id)) return;
-    let pending = flagLoading.get(m);
-    if (!pending) { pending = new Set(); flagLoading.set(m, pending); }
-    if (pending.has(id)) return;
-    pending.add(id);
-    const img = new Image();
-    img.width = 48;
-    img.height = 32;
-    img.onload = () => {
-      pending.delete(id);
-      if (m.hasImage(id)) return;
-      try {
-        const c = document.createElement('canvas');
-        c.width = 48;
-        c.height = 32;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, 48, 32);
-        ctx.strokeStyle = 'rgba(11,15,20,0.65)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(0.75, 0.75, 46.5, 30.5);
-        const imgData = ctx.getImageData(0, 0, 48, 32);
-        m.addImage(id, { width: 48, height: 32, data: new Uint8Array(imgData.data.buffer) }, { pixelRatio: 2 });
-        m.triggerRepaint?.();
-      } catch {
-        try { m.addImage(id, img, { pixelRatio: 2 }); m.triggerRepaint?.(); } catch {}
+  const buildAfroFlagAtlas = async () => {
+    const polys = state.monochromeEconGeo?.features || [];
+    const flags = state.flagsGeo?.features || [];
+    if (!polys.length || !flags.length) return null;
+    const codeByIso = new Map();
+    for (const f of flags) {
+      const p = f.properties || {};
+      const iso3 = String(p.iso3 || p.country_iso || '').toUpperCase();
+      const iso2 = String(p.iso2 || '').toLowerCase();
+      if (iso3 && iso2) codeByIso.set(iso3, iso2);
+    }
+    const W = 4096, H = 2560;
+    const LON_MIN = -26, LON_MAX = 180, LAT_MAX = 74, LAT_MIN = -36;
+    const merc = y => Math.asinh(Math.tan(Math.max(-80, Math.min(80, y)) * Math.PI / 180)) * 180 / Math.PI;
+    const mTop = merc(LAT_MAX), mBot = merc(LAT_MIN), mSpan = mTop - mBot;
+    const toX = lon => ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * W;
+    const toY = lat => ((mTop - merc(lat)) / mSpan) * H;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const g = canvas.getContext('2d');
+
+    await Promise.all(polys.map(async feat => {
+      const iso = String(feat.properties?.country_iso || feat.properties?.iso3 || '').toUpperCase();
+      const iso2 = codeByIso.get(iso);
+      if (!iso2) return;
+      const img = new Image();
+      img.src = `/assets/flags/${iso2}.svg`;
+      try { await img.decode(); } catch { return; }
+
+      const geom = feat.geometry;
+      if (!geom) return;
+      const polygons = geom.type === 'Polygon' ? [geom.coordinates] : (geom.type === 'MultiPolygon' ? geom.coordinates : []);
+      const path = new Path2D();
+      // Compute draw bbox from the largest in-bounds polygon (mainland) so overseas islands / antimeridian tails never stretch the flag
+      let bestArea = -1, ml = Infinity, mt = Infinity, mr = -Infinity, mb = -Infinity;
+      for (const rings of polygons) {
+        if (!rings || !rings.length) continue;
+        let rl = Infinity, rt = Infinity, rr = -Infinity, rb = -Infinity, inBounds = false;
+        const outer = rings[0] || [];
+        for (const [lon, lat] of outer) {
+          if (lon < LON_MIN - 2 || lon > LON_MAX + 2 || lat < LAT_MIN - 2 || lat > LAT_MAX + 2) continue;
+          inBounds = true;
+          const x = toX(lon), y = toY(lat);
+          if (x < rl) rl = x; if (x > rr) rr = x;
+          if (y < rt) rt = y; if (y > rb) rb = y;
+        }
+        if (!inBounds) continue;
+        const area = (rr - rl) * (rb - rt);
+        if (area > bestArea) { bestArea = area; ml = rl; mt = rt; mr = rr; mb = rb; }
+        for (const ring of rings) {
+          ring.forEach(([lon, lat], i) => {
+            const x = toX(Math.max(LON_MIN, Math.min(LON_MAX, lon)));
+            const y = toY(Math.max(LAT_MIN, Math.min(LAT_MAX, lat)));
+            if (i) path.lineTo(x, y); else path.moveTo(x, y);
+          });
+          path.closePath();
+        }
       }
-    };
-    img.onerror = () => { pending.delete(id); };
-    img.src = url;
+      if (!(mr > ml && mb > mt)) return;
+      g.save();
+      g.clip(path, 'evenodd');
+      g.drawImage(img, ml, mt, mr - ml, mb - mt);
+      g.restore();
+    }));
+    return canvas;
   };
 
-  const registerSovereignFlags = m => {
-    for (const f of (state.flagsGeo?.features || [])) {
-      const id = f.properties?.flag_id;
-      const url = f.properties?.flag_url || (id?.startsWith('flag-') ? `/assets/flags/${id.slice(5)}.svg` : '');
-      if (id && url) loadFlagImage(m, id, url);
-    }
+  const ensureAfroFlagAtlas = m => {
+    if (!m || m.getSource('rsi-afro-flag-atlas') || !state.monochromeEconGeo?.features?.length || !state.flagsGeo?.features?.length) return;
+    if (!flagAtlasPromise) flagAtlasPromise = buildAfroFlagAtlas();
+    flagAtlasPromise.then(canvas => {
+      if (!canvas || m !== hook.getMap?.() || m.getSource('rsi-afro-flag-atlas')) return;
+      m.addSource('rsi-afro-flag-atlas', { type: 'canvas', canvas, animate: false, coordinates: FLAG_BOUNDS });
+      const beforeId = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
+      m.addLayer({ id: 'lyr-rsi-afro-flag-atlas', type: 'raster', source: 'rsi-afro-flag-atlas', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.34, 'raster-fade-duration': 0 } }, beforeId);
+      syncLayers();
+    });
   };
 
   const extractActorList = (raw, fallbackDim) => {
@@ -477,7 +524,7 @@ window.RSIGroundline = (() => {
       m.addSource('rsi-ports-airports', { type: 'geojson', data: buildPortsAirports() });
       m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: 3.5, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
     }
-    registerSovereignFlags(m);
+    ensureAfroFlagAtlas(m);
     const monoBefore = m.getLayer('lyr-admin1-line') ? 'lyr-admin1-line' : (m.getLayer('lyr-nile') ? 'lyr-nile' : before);
     if (!m.getSource('rsi-monochrome-econ')) {
       m.addSource('rsi-monochrome-econ', { type: 'geojson', data: state.monochromeEconGeo || { type: 'FeatureCollection', features: [] } });
@@ -487,10 +534,6 @@ window.RSIGroundline = (() => {
     if (!m.getSource('rsi-capitals')) {
       m.addSource('rsi-capitals', { type: 'geojson', data: state.capitalsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({ id: 'lyr-rsi-capitals', type: 'symbol', source: 'rsi-capitals', minzoom: 3.2, layout: { 'icon-image': 'rsi-capital', 'icon-size': 0.72, 'text-field': ['get', 'capital_name'], 'text-font': ['Noto Sans Regular'], 'text-size': 9.5, 'text-offset': [0, 1.0], 'text-anchor': 'top', 'icon-allow-overlap': false }, paint: { 'text-color': '#E2E8F0', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.4 } });
-    }
-    if (!m.getSource('rsi-sovereign-flags')) {
-      m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.2, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.2, 0.58, 3.2, 0.88, 6, 1.18], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.94 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-pockets-45')) {
       m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
@@ -504,7 +547,7 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-admin1-afro')) {
       m.addSource('rsi-admin1-afro', { type: 'geojson', data: state.admin1AfroGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 3.0, paint: { 'line-color': '#94A3B8', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.0, 0.6, 5.5, 1.1], 'line-opacity': 0.55 } }, 'lyr-rsi-sovereign-flags');
+      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 3.0, paint: { 'line-color': '#94A3B8', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.0, 0.6, 5.5, 1.1], 'line-opacity': 0.55 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-roads-afro')) {
       m.addSource('rsi-roads-afro', { type: 'geojson', data: state.roadsAfroGeo || { type: 'FeatureCollection', features: [] } });
@@ -515,7 +558,7 @@ window.RSIGroundline = (() => {
           'line-width': ['interpolate', ['linear'], ['zoom'], 3.4, ['case', ['==', ['get', 't'], 'M'], 0.85, 0.45], 6.0, ['case', ['==', ['get', 't'], 'M'], 1.6, 0.95]],
           'line-opacity': ['case', ['==', ['get', 't'], 'M'], 0.62, 0.42],
         },
-      }, 'lyr-rsi-sovereign-flags');
+      }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-admin1-labels')) {
       m.addSource('rsi-admin1-labels', { type: 'geojson', data: state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] } });
@@ -523,7 +566,7 @@ window.RSIGroundline = (() => {
         id: 'lyr-rsi-admin1-labels', type: 'symbol', source: 'rsi-admin1-labels', minzoom: 4.4,
         layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 4.4, 8.5, 6.5, 10.5], 'text-max-width': 8 },
         paint: { 'text-color': '#94A3B8', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.3, 'text-opacity': 0.82 },
-      }, 'lyr-rsi-sovereign-flags');
+      }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-corridors-45')) {
       m.addSource('rsi-corridors-45', { type: 'geojson', data: buildCorridors45(dim) });
@@ -559,14 +602,7 @@ window.RSIGroundline = (() => {
   const bindMapHandlers = m => {
     if (!m || state.boundMap === m) return;
     state.boundMap = m;
-    m.on('style.load', () => { flagLoading.delete(m); ensureLayers(m); syncLayers(); });
-    m.on('styleimagemissing', e => {
-      const id = e?.id;
-      if (typeof id === 'string' && id.startsWith('flag-')) {
-        const code = id.slice(5).replace(/[^a-z0-9_-]/gi, '').toLowerCase();
-        if (code) loadFlagImage(m, id, `/assets/flags/${code}.svg`);
-      }
-    });
+    m.on('style.load', () => { srcSigs.clear(); ensureLayers(m); syncLayers(); });
 
     const showPop = (lngLat, html) => {
       state.popup?.remove();
@@ -801,6 +837,15 @@ window.RSIGroundline = (() => {
     }
   };
 
+  const srcSigs = new Map();
+  const setDataIfChanged = (m, id, sig, dataFn) => {
+    if (srcSigs.get(id) === sig) return;
+    const src = m.getSource(id);
+    if (!src) return;
+    srcSigs.set(id, sig);
+    src.setData(dataFn());
+  };
+
   const syncLayers = () => {
     polishDeckUI();
     const m = hook.getMap?.();
@@ -813,106 +858,111 @@ window.RSIGroundline = (() => {
     // Extended Afro-Eurasia polygons ONLY on Military -> De Facto & Political.
     // On Military -> De Jure (Sovereign), HIDE all operational/extended polygons so zero Balochistan/Punjab/Fano/RSF pockets ever leak!
     const showExtPolys = state.showExtended && ((dim === 'military' && !isSov) || dim === 'political');
-    m.getSource('rsi-ext-control')?.setData(buildExtendedStyled(dim));
+    setDataIfChanged(m, 'rsi-ext-control', `${dim}:${state.colorBy}:${state.activeWarId}:${state.extendedGeo?.features?.length || 0}`, () => buildExtendedStyled(dim));
     const extVis = showExtPolys ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', extVis);
     if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', extVis);
 
-    // Uniform Monochrome Afro-Eurasia polygons on Economic & Trade (fill-opacity 0.82 obsidian-slate above base military fills -> zero bleed / zero black spots)
+    // Uniform Monochrome Afro-Eurasia polygons on Economic & Trade (zero bleed / zero black spots)
     // AND clean sovereign borders on Military -> De Jure (Sovereign)!
-    m.getSource('rsi-monochrome-econ')?.setData(state.monochromeEconGeo || { type: 'FeatureCollection', features: [] });
+    setDataIfChanged(m, 'rsi-monochrome-econ', String(state.monochromeEconGeo?.features?.length || 0), () => state.monochromeEconGeo || { type: 'FeatureCollection', features: [] });
     const monoVis = (dim === 'economic' || (dim === 'military' && isSov)) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-mono-econ-fill')) {
       m.setLayoutProperty('lyr-rsi-mono-econ-fill', 'visibility', monoVis);
       m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-color', '#0F172A');
-      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', dim === 'economic' ? 0.82 : 0.78);
+      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', dim === 'economic' ? 0.82 : 0.72);
     }
     if (m.getLayer('lyr-rsi-mono-econ-line')) {
       m.setLayoutProperty('lyr-rsi-mono-econ-line', 'visibility', monoVis);
       m.setPaintProperty('lyr-rsi-mono-econ-line', 'line-color', dim === 'economic' ? '#334155' : '#38BDF8');
       m.setPaintProperty('lyr-rsi-mono-econ-line', 'line-opacity', dim === 'economic' ? 0.65 : 0.50);
     }
-    m.getSource('rsi-capitals')?.setData(state.capitalsGeo || { type: 'FeatureCollection', features: [] });
+    setDataIfChanged(m, 'rsi-capitals', String(state.capitalsGeo?.features?.length || 0), () => state.capitalsGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-capitals')) m.setLayoutProperty('lyr-rsi-capitals', 'visibility', (dim === 'economic' || dim === 'political') ? 'visible' : 'none');
 
     // Afro-Eurasia Admin-1 sub-district boundaries, Admin-1 labels, and Major/Secondary Roads across ALL 145+ Afro-Eurasian countries
-    m.getSource('rsi-ext-labels')?.setData(buildLabelGeo());
-    m.getSource('rsi-admin1-afro')?.setData(state.admin1AfroGeo || { type: 'FeatureCollection', features: [] });
+    setDataIfChanged(m, 'rsi-ext-labels', String(state.flagsGeo?.features?.length || 0), buildLabelGeo);
+    setDataIfChanged(m, 'rsi-admin1-afro', String(state.admin1AfroGeo?.features?.length || 0), () => state.admin1AfroGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-admin1-afro')) m.setLayoutProperty('lyr-rsi-admin1-afro', 'visibility', 'visible');
-    m.getSource('rsi-admin1-labels')?.setData(state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] });
+    setDataIfChanged(m, 'rsi-admin1-labels', String(state.admin1LabelsGeo?.features?.length || 0), () => state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-admin1-labels')) m.setLayoutProperty('lyr-rsi-admin1-labels', 'visibility', 'visible');
-    m.getSource('rsi-roads-afro')?.setData(state.roadsAfroGeo || { type: 'FeatureCollection', features: [] });
+    setDataIfChanged(m, 'rsi-roads-afro', String(state.roadsAfroGeo?.features?.length || 0), () => state.roadsAfroGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-roads-afro')) m.setLayoutProperty('lyr-rsi-roads-afro', 'visibility', 'visible');
 
     // Military bases ONLY on Military
-    m.getSource('rsi-bases-175')?.setData(buildBasesFiltered());
+    setDataIfChanged(m, 'rsi-bases-175', `${state.showDomBases}:${state.showFgnBases}:${state.basesGeo?.features?.length || 0}`, buildBasesFiltered);
     const baseVis = dim === 'military' && (state.showDomBases || state.showFgnBases) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-bases-175')) m.setLayoutProperty('lyr-rsi-bases-175', 'visibility', baseVis);
 
     // Maritime chokepoints on Economic & Military
+    setDataIfChanged(m, 'rsi-chokepoints', String(state.chokepointsGeo?.features?.length || 0), () => state.chokepointsGeo || { type: 'FeatureCollection', features: [] });
     const cpVis = state.showChokepoints && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-chokepoints')) m.setLayoutProperty('lyr-rsi-chokepoints', 'visibility', cpVis);
 
     // Disputed territories ONLY on Political & Military
+    setDataIfChanged(m, 'rsi-disputed', String(state.disputedGeo?.features?.length || 0), () => state.disputedGeo || { type: 'FeatureCollection', features: [] });
     const dispVis = state.showDisputed && (dim === 'political' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-disputed')) m.setLayoutProperty('lyr-rsi-disputed', 'visibility', dispVis);
 
     // Natural resources & critical minerals ONLY on Economic & Trade
-    m.getSource('rsi-resources')?.setData(buildResourcesFiltered());
+    setDataIfChanged(m, 'rsi-resources', `${state.showResources}:${state.resourceCat}:${state.resourcesGeo?.features?.length || 0}`, buildResourcesFiltered);
     const resVis = dim === 'economic' && state.showResources ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-resources')) m.setLayoutProperty('lyr-rsi-resources', 'visibility', resVis);
 
     // Afro-Eurasia Deepwater/Shallow Ports & Major Airports on Economic & Military
-    m.getSource('rsi-ports-airports')?.setData(buildPortsAirports());
+    setDataIfChanged(m, 'rsi-ports-airports', String(state.portsAirportsGeo?.features?.length || 0), buildPortsAirports);
     const paVis = state.showPortsAirports && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ports-airports')) m.setLayoutProperty('lyr-rsi-ports-airports', 'visibility', paVis);
 
-    // ALL 148 Sovereign Country Flags superimposed across Afro-Eurasia on:
+    // ALL 148 Sovereign Country Flags CLIPPED INSIDE EACH COUNTRY'S POLYGON BORDERS on:
     //   1) Military -> De Jure (Sovereign)
     //   2) Political (ALWAYS ON)
     //   3) Sociological (ALWAYS ON)
     // HIDDEN on Military -> De Facto and Economic & Trade!
-    registerSovereignFlags(m);
-    m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
+    ensureAfroFlagAtlas(m);
     const flagVis = (dim === 'political' || dim === 'sociological' || (dim === 'military' && isSov)) ? 'visible' : 'none';
-    if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
-    if (m.getLayer('lyr-rsi-ext-labels')) {
-      m.setLayoutProperty('lyr-rsi-ext-labels', 'text-offset', flagVis === 'visible' ? [0, 1.35] : [0, 0]);
+    if (m.getLayer('lyr-rsi-afro-flag-atlas')) {
+      m.setLayoutProperty('lyr-rsi-afro-flag-atlas', 'visibility', flagVis);
+      // Hide legacy 45-country country-flags layer so Iran/Saudi Arabia/etc. render ONCE uniformly with all 148 states
+      if (flagVis === 'visible' && m.getLayer('country-flags')) {
+        m.setLayoutProperty('country-flags', 'visibility', 'none');
+      }
     }
 
-    // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto (even before toggling unverified OSINT!)
-    m.getSource('rsi-defacto-verified')?.setData(state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
+    // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto
+    setDataIfChanged(m, 'rsi-defacto-verified', String(state.defactoVerifiedGeo?.features?.length || 0), () => state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
     const dfvVis = dim === 'military' && !isSov ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-defacto-v-fill')) m.setLayoutProperty('lyr-rsi-defacto-v-fill', 'visibility', dfvVis);
     if (m.getLayer('lyr-rsi-defacto-v-line')) m.setLayoutProperty('lyr-rsi-defacto-v-line', 'visibility', dfvVis);
 
-    // 109 Attributed OSINT Operational Pockets across 45-country macro: appears when Military + De Facto + Include Unverified Field Claims ON
-    m.getSource('rsi-pockets-45')?.setData(state.pockets45Geo || { type: 'FeatureCollection', features: [] });
+    // Attributed OSINT Operational Pockets across 45-country macro: appears when Military + De Facto + Include Unverified Field Claims ON
+    setDataIfChanged(m, 'rsi-pockets-45', String(state.pockets45Geo?.features?.length || 0), () => state.pockets45Geo || { type: 'FeatureCollection', features: [] });
     const showPockets = dim === 'military' && !isSov && Boolean(window.RSI_V2?.state?.showCaution);
     const pVis = showPockets ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-pockets-45-fill')) m.setLayoutProperty('lyr-rsi-pockets-45-fill', 'visibility', pVis);
     if (m.getLayer('lyr-rsi-pockets-45-line')) m.setLayoutProperty('lyr-rsi-pockets-45-line', 'visibility', pVis);
 
     // 45-Country Expanded Corridors (strictly dimension-isolated!)
-    m.getSource('rsi-corridors-45')?.setData(buildCorridors45(dim));
+    setDataIfChanged(m, 'rsi-corridors-45', `${dim}:${state.corridors45Geo?.features?.length || 0}`, () => buildCorridors45(dim));
     if (m.getLayer('lyr-rsi-corridors-45')) m.setLayoutProperty('lyr-rsi-corridors-45', 'visibility', state.showCorridors45 ? 'visible' : 'none');
 
     // Time-windowed Kinetic Events (clashes, airstrikes, artillery drops) on Military at z>=4.2
-    m.getSource('rsi-kinetic-90d')?.setData(buildKinetic90d());
+    setDataIfChanged(m, 'rsi-kinetic-90d', `${state.timeBucket}:${Boolean(window.RSI_V2?.state?.showCaution)}:${state.kinetic90dGeo?.features?.length || 0}`, buildKinetic90d);
     const kVis = dim === 'military' && state.showKinetic90d ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-kinetic-90d')) m.setLayoutProperty('lyr-rsi-kinetic-90d', 'visibility', kVis);
 
     // Sociological hubs & corridors ONLY on Sociological
+    setDataIfChanged(m, 'rsi-soc-global', String(state.socGeo?.features?.length || 0), () => state.socGeo || { type: 'FeatureCollection', features: [] });
     const socVis = dim === 'sociological' && state.showSocGlobal ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-soc-corridors')) m.setLayoutProperty('lyr-rsi-soc-corridors', 'visibility', socVis);
     if (m.getLayer('lyr-rsi-soc-hubs')) m.setLayoutProperty('lyr-rsi-soc-hubs', 'visibility', socVis);
 
     // Live classified flights & ships: Military on Military, Commercial on Economic
-    m.getSource('rsi-flights-cls')?.setData(buildFlightsClassified(dim));
+    setDataIfChanged(m, 'rsi-flights-cls', `${dim}:${state.flightClass}:${state.flightsGeo?.features?.length || 0}`, () => buildFlightsClassified(dim));
     const fltVis = state.flightClass !== 'off' && (dim === 'military' || dim === 'economic') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-flights-cls')) m.setLayoutProperty('lyr-rsi-flights-cls', 'visibility', fltVis);
 
-    m.getSource('rsi-ships-cls')?.setData(buildShipsClassified(dim));
+    setDataIfChanged(m, 'rsi-ships-cls', `${dim}:${state.shipClass}:${state.shipsGeo?.features?.length || 0}`, () => buildShipsClassified(dim));
     const shpVis = state.shipClass !== 'off' && (dim === 'military' || dim === 'economic') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ships-cls')) m.setLayoutProperty('lyr-rsi-ships-cls', 'visibility', shpVis);
 
