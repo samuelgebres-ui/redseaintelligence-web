@@ -78,7 +78,7 @@ window.Matrix=(()=>{
     const overlay=active&&(!operational||S.controlMode==='split');
     if(overlay)flags(m);
     const {since,until}=RSIHistory.bounds();
-    const key=[S.revision,S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
+    const key=[S.showCaution,S.revision,S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
     if(key===last)return;
     last=key;
     const show=(id,on)=>m.setLayoutProperty(id,'visibility',on?'visible':'none');
@@ -96,7 +96,7 @@ window.Matrix=(()=>{
     const rows=S.cache['geo/military-control.geojson']?.features||[];
     for(const {properties:p} of rows){
       const iso=p.country_iso, pocket=['pocket','operational_pocket','contested_zone'].includes(p.feature_kind);
-      if(iso==='ERI'||(!pocket&&['ETH','SDN'].includes(iso)))continue;
+      if(iso==='ERI'||(!pocket&&['ETH',...V.coreCountries].includes(iso)))continue;
       if(!p.ink||p.corroboration_status!=='verified_multi_source'||p.counts_in_totals===false)continue;
       const date=p.as_of_utc||p.date;
       if(!date||date.slice(0,10)>until)continue;
@@ -119,13 +119,14 @@ window.Matrix=(()=>{
   }
   function pick(m,pt){
     if(!m.getLayer('incumbent-base')||m.getLayoutProperty('incumbent-base','visibility')!=='visible')return null;
-    const layers=['pocket-fill','pocket-edge','eth-control-fill','lyr-military-control-solid','lyr-control-defacto-fill','incumbent-base'];
+    const layers=['pocket-fill','pocket-edge','core-control-fill','eth-control-fill','lyr-military-control-solid','lyr-control-defacto-fill','incumbent-base'];
     const hits=m.queryRenderedFeatures(pt,{layers:layers.filter(id=>m.getLayer(id))});
     const feature=hits.find(f=>f.layer.id.startsWith('pocket-'))||hits[0];
     if(!feature)return null;
     const p=feature.properties,esc=H.esc;
     if(feature.layer.id.startsWith('pocket-'))return {feature,tooltipHtml:
       '<strong style="color:#F59E0B">Attributed OSINT — Treat With Caution</strong><br>'+esc(p.tag||p.name||p.country_iso)};
+    if(feature.layer.id==='core-control-fill')return {feature,tooltipHtml:V.coreCard(p)};
     if(feature.layer.id==='eth-control-fill')return {feature,tooltipHtml:V.districtCard(p)};
     const reports=new Set(hits.filter(h=>h.properties.feature_kind&&h.properties.tag).map(h=>h.properties.tag));
     const actor=Factions.incumbent(p.country_iso);

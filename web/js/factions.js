@@ -150,11 +150,22 @@ window.Factions=(()=>{
   const label=a=>'<b style="color:'+a.color+'">'+a.glyph+' '+esc(a.short)+'</b> · '+a.kind;
   function legend(m){
     if(key.hidden||!key.open||m!==RSI_DECK_HOOK.getMap())return;
-    const layers=['incumbent-base','pocket-fill','pocket-edge','lead-pins','lyr-military-control-solid','units','lyr-events-verified','lyr-events-ghost','live-signals','strike-claim','strike-verified','lyr-adsb-arcs','airlift-confirmed'];
-    const ids=new Set(m.queryRenderedFeatures({layers:layers.filter(id=>m.getLayer(id))}).map(f=>f.layer.id==='incumbent-base'?incumbent(f.properties.country_iso)?.id:f.properties.faction).filter(Boolean));
+    const layers=['incumbent-base','core-control-fill','pocket-fill','pocket-edge','lead-pins','lyr-military-control-solid','units','lyr-events-verified','lyr-events-ghost','live-signals','strike-claim','strike-verified','lyr-adsb-arcs','airlift-confirmed'];
+    const ids=new Set(),districts=new Map();
+    for(const f of m.queryRenderedFeatures({layers:layers.filter(id=>m.getLayer(id))})){
+      const p=f.properties;
+      if(f.layer.id==='core-control-fill'&&p.actor_code){
+        districts.set(p.actor_code,p);
+      }else if(f.layer.id==='incumbent-base'||f.layer.id==='core-control-fill'){
+        const actor=incumbent(p.country_iso);
+        if(actor)ids.add(actor.id);
+      }else if(p.faction)ids.add(p.faction);
+    }
     for(const id of ids)if(id.includes('+'))for(const part of id.split('+'))ids.add(part);
     const visible=[...ids].map(id=>actors.get(id)).filter(Boolean).sort((a,b)=>a.h-b.h);
-    key.querySelector('div').innerHTML=Object.entries(kinds).map(([kind,[glyph,caption]])=>{
+    const districtKey=districts.size?'<div>Admin-2 assessments</div>'+[...districts.values()].map(p=>
+      '<b title="'+esc(p.actor_label)+'" style="color:'+esc(p.color)+'">■ '+esc(p.actor_code)+'</b>').join('　'):'';
+    key.querySelector('div').innerHTML=districtKey+Object.entries(kinds).map(([kind,[glyph,caption]])=>{
       const group=visible.filter(a=>a.entity_class===kind);
       if(!group.length)return '';
       return '<div>'+caption+'</div>'+group.map(a=>'<b title="'+esc(a.name)+'" style="color:'+a.color+'">'+glyph+' '+esc(a.short)+'</b>').join('　');

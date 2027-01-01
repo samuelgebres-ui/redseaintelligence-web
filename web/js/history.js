@@ -179,9 +179,16 @@ window.RSIHistory=(()=>{
   function inspect(m,e){
     if(m.getLayer('military-corridors')&&m.queryRenderedFeatures(e.point,{layers:['military-corridors']}).length)return false;
     if(!m.getLayer('woreda-fill')||m.queryRenderedFeatures(e.point,{layers:['lyr-refugee-camps','lyr-firms']}).length)return false;
-    const list=m.queryRenderedFeatures(e.point,{layers:['strike-claim','strike-verified','ged-history','priority-fill','woreda-fill','eth-control-fill','lyr-events-verified','lyr-events-ghost'].filter(l=>m.getLayer(l))});
+    const list=m.queryRenderedFeatures(e.point,{layers:['strike-claim','strike-verified','ged-history','priority-fill','core-control-fill','woreda-fill','eth-control-fill','lyr-events-verified','lyr-events-ghost'].filter(l=>m.getLayer(l))});
     const hit=list[0];if(!hit||hit.layer.id.startsWith('lyr-'))return false;
     const p=hit.properties;
+    const core=list.find(f=>f.source==='core-admin2');
+    if(core&&e.originalEvent?.shiftKey)return false;
+    if(core&&(hit.source==='priority'||hit.source==='core-admin2')){
+      $('dt').textContent=core.properties.name+' · District assessment';
+      $('modal').innerHTML=V.coreCard(core.properties);
+      $('dialog').showModal();return true;
+    }
     if(hit.source==='priority'){
       $('dt').textContent=p.name+' · Sub-District Inspector';
       $('modal').innerHTML=`<p>Parent Admin-1 · ${esc(p.parent)}</p><p>Sovereign ISO · ${esc(p.iso)}</p>

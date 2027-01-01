@@ -893,13 +893,86 @@
     }
   }
 
-  // One boundary source serves the existing historical inspector and the dated
-  // control overlay. Never infer control from event points or unverified reports.
+  // District references use existing OCHA geometry. Keep reported influence separate from control.
+  const coreCountries=['SDN','SSD','SOM','YEM'];
+  const coreMaps=new WeakMap();
+  async function installCore(m){
+    m.addSource('core-admin2',{type:'geojson',data:{type:'FeatureCollection',features:[]},
+      tolerance:0,attribution:'OCHA COD-AB · CC BY-IGO · RSI dated assessments'});
+    const layer={source:'core-admin2',layout:{visibility:'none'}};
+    m.addLayer({...layer,id:'core-control-fill',type:'fill',paint:{
+      'fill-color':['coalesce',['get','color'],['get','baselineColor'],'#38BDF8'],
+      'fill-opacity':['case',['==',['get','corroboration_status'],'attributed_osint'],.14,.22],
+      'fill-antialias':false}},'relief');
+    m.addLayer({...layer,id:'core-control-line',type:'line',minzoom:4,paint:{
+      'line-color':['coalesce',['get','color'],'#94A3B8'],
+      'line-opacity':['case',['==',['get','corroboration_status'],'verified_multi_source'],.9,.32],
+      'line-width':['interpolate',['linear'],['zoom'],4,.5,8,1.35]}},'relief');
+    m.addLayer({...layer,id:'core-control-claim',type:'line',
+      filter:['==',['get','corroboration_status'],'attributed_osint'],
+      paint:{'line-color':'#F59E0B','line-dasharray':[4,3],'line-opacity':.45,'line-width':1.6}},'relief');
+    try{
+      const r=await fetch('/data/v1/geo/core-control-admin2.geojson',{credentials:'omit'});
+      if(!r.ok)throw Error();
+      const geo=await r.json();
+      const expected={SDN:188,SSD:78,SOM:91,YEM:335};
+      if(new Set(geo.features.map(f=>f.properties.pcode)).size!==692||
+        coreCountries.some(iso=>geo.features.filter(f=>f.properties.country_iso===iso).length!==expected[iso])||
+        geo.features.length!==692)throw Error();
+      if(m!==RSI_DECK_HOOK.getMap())return;
+      coreMaps.set(m,{geo});
+      state.revision=(state.revision||0)+1;
+      RSI_DECK_HOOK.paint();
+    }catch{
+      if(m===RSI_DECK_HOOK.getMap())RSI_DECK_HOOK.msg('Admin-2 assessments unavailable');
+    }
+  }
+
+  function syncCore(m,show,until){
+    const data=coreMaps.get(m);
+    if(!data)return;
+    const key=until+'|'+state.showCaution;
+    if(show&&data.key!==key){
+      const baseline=new Map(coreCountries.map(iso=>[iso,Factions.incumbent(iso)?.color]));
+      const features=data.geo.features.map(f=>{
+        const p=f.properties;
+        if(p.as_of_utc&&p.as_of_utc.slice(0,10)<=until&&
+          (p.corroboration_status==='verified_multi_source'||
+          (state.showCaution&&p.corroboration_status==='attributed_osint')))return f;
+        const {pcode,name,parent,country_iso,area_km2,administration_note}=p;
+        return {...f,properties:{pcode,name,parent,country_iso,area_km2,administration_note,
+          baselineColor:baseline.get(country_iso)}};
+      });
+      m.getSource('core-admin2').setData({type:'FeatureCollection',features});
+      data.key=key;
+    }
+    for(const id of ['core-control-fill','core-control-line','core-control-claim'])
+      m.setLayoutProperty(id,'visibility',show?'visible':'none');
+  }
+
+  function coreCard(p){
+    const esc=RSI_DECK_HOOK.esc;
+    const header='<strong>'+esc(p.name)+'</strong> · '+esc(p.parent)+' · '+esc(p.country_iso)+
+      '<br>'+Number(p.area_km2).toLocaleString('en-US')+' km² · '+esc(p.pcode);
+    const note=p.administration_note?'<br><small>'+esc(p.administration_note)+'</small>':'';
+    const boundary='<br><small>OCHA COD-AB · District area, not the extent of control.</small>';
+    if(!p.actor_code)return header+'<br>No assessment in this view · Incumbent reference only'+note+boundary;
+    const verified=p.corroboration_status==='verified_multi_source';
+    const badge=verified?'Multi-source · Named locality':'Attributed OSINT — Treat With Caution';
+    const urls=typeof p.source_urls==='string'?JSON.parse(p.source_urls):p.source_urls;
+    const links=urls.filter(url=>url.startsWith('https://')).map((url,i)=>
+      '<a target="_blank" rel="noopener" href="'+esc(url)+'">Source '+(i+1)+' ↗</a>').join(' · ');
+    return header+'<br><strong style="color:'+(verified?'#2DD4BF':'#F59E0B')+'">'+badge+'</strong>'+
+      '<br>'+esc(p.actor_label)+' · '+esc(p.as_of_utc.slice(0,10))+'<br>'+esc(p.assessment_note)+note+
+      '<br><small>'+esc(p.source_type)+' · '+esc(p.assessment_scope)+' · '+esc(p.source)+'</small><br>'+links+boundary;
+  }
+
   const districts=new WeakMap();
   const districtGrade=p=>p&&((p.grade==='A'&&p.corroboration_status==='verified_multi_source')||
     (p.grade==='B'&&p.corroboration_status==='verified_single_source'))&&
     ['controlled','contested'].includes(p.status)&&p.actor_code&&p.color;
   async function installDistricts(m){
+    installCore(m);
     const hidden={visibility:'none'};
     m.addLayer({id:'eth-control-fill',type:'fill',source:'woredas',layout:hidden,
       paint:{'fill-color':['coalesce',['get','color'],Factions.incumbent('ETH')?.color||'#FF805D'],
@@ -932,7 +1005,14 @@
   }
 
   function syncDistricts(m,show,until){
+    syncCore(m,show,until);
     const data=districts.get(m);
+    // Avoid blending the national tint into district actors. Leave the national
+    // fallback in place for any country whose boundary source failed to load.
+    const covered=coreMaps.has(m)?coreCountries.slice():[];
+    if(data)covered.push('ETH');
+    m.setFilter('incumbent-base',show&&covered.length?
+      ['!',['in',['get','country_iso'],['literal',covered]]]:null);
     if(!data)return;
     const {geo,history}=data;
     const day=until<geo.as_of?until:geo.as_of;
@@ -950,8 +1030,6 @@
     }
     for(const id of ['eth-control-fill','eth-control-outline','eth-contested'])
       m.setLayoutProperty(id,'visibility',show?'visible':'none');
-    // Districts supply the reference tint themselves, including unassessed areas.
-    m.setFilter('incumbent-base',show?['!=',['get','country_iso'],'ETH']:null);
   }
 
   function districtCard(p){
@@ -1216,7 +1294,7 @@
       </div>
       ${window.Matrix?.controls()||''}
       <button id="toggleCaution" aria-pressed="${state.showCaution}">Show Unverified / Attributed OSINT (Ghost)</button>
-      <p class="small">${state.controlMode==='sovereign'?(state.showCaution?'Low-signal claims are non-actionable. They cannot alter sovereign recognition.':'International borders and Admin-1 outlines.'):'Ethiopia · Frontlines.et grades A (multiple sources) and B (one independent source). Lighter fills indicate inference. Dashed gold marks contested districts.'}</p>
+      <p class="small">${state.controlMode==='sovereign'?(state.showCaution?'Low-signal claims are non-actionable. They cannot alter sovereign recognition.':'International borders and Admin-1 outlines.'):'Admin-2 · Enable Ghost to see attributed estimates. District boundaries do not trace front lines.<br>Ethiopia · Frontlines.et grades A (multiple sources) and B (one independent source). Lighter fills indicate inference. Dashed gold marks contested districts.'}</p>
       ${state.showCaution?'<p class="small">Attributed OSINT — Treat With Caution · Excluded from verified totals</p>':''}`;
   }
 
@@ -1561,7 +1639,7 @@
     LAYER_BINDINGS, state, acceptLedger, getActiveSet, isLayerVisible,
     installDeckLayers, installDistricts, syncDistricts, districtCard,
     buildPrecisionRingsGeoJSON, geodesicRingCoords, syncWebGLLayers,
-    pickFeature,
+    coreCard, coreCountries, pickFeature,
     handleMapClick,
     provideMissingImage,
     renderSvgFallback,
