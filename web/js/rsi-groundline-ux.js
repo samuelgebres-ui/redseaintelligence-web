@@ -59,6 +59,7 @@ window.RSIGroundline = (() => {
     'rsi-ev-air': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#EF4444" stroke="#F8FAFC" stroke-width="1.6"/><path d="M11 5.5v11M5.5 11h11" stroke="#F8FAFC" stroke-width="1.8"/></svg>',
     'rsi-ev-clash': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 18,10 10,18 2,10" fill="#F97316" stroke="#0B0F14" stroke-width="1.6"/><path d="M7 7l6 6M13 7l-6 6" stroke="#0B0F14" stroke-width="1.8"/></svg>',
     'rsi-ev-art': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#F59E0B" stroke="#0B0F14" stroke-width="1.6"/><circle cx="10" cy="10" r="3" fill="#0B0F14"/></svg>',
+    'rsi-capital': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5" fill="#F8FAFC" stroke="#0B0F14" stroke-width="1.8"/><circle cx="9" cy="9" r="2.2" fill="#AE3929"/></svg>',
   };
 
   const state = {
@@ -88,6 +89,8 @@ window.RSIGroundline = (() => {
     resourcesGeo: null,
     portsAirportsGeo: null,
     flagsGeo: null,
+    monochromeEconGeo: null,
+    capitalsGeo: null,
     defactoVerifiedGeo: null,
     admin1AfroGeo: null,
     pockets45Geo: null,
@@ -143,7 +146,7 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, dfv, adm1, p45, c45, k90, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, p45, c45, k90, soc, flt, shp] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
@@ -152,6 +155,8 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/natural-resources.geojson'),
       loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
       loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/afro-eurasia-monochrome.geojson'),
+      loadJson('data/v1/geo/afro-eurasia-capitals.geojson'),
       loadJson('data/v1/geo/defacto-verified-pockets.geojson'),
       loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
       loadJson('data/v1/geo/osint-pockets-45.geojson'),
@@ -164,6 +169,7 @@ window.RSIGroundline = (() => {
     state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
     state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
     state.portsAirportsGeo = pa; state.flagsGeo = flg;
+    state.monochromeEconGeo = mono; state.capitalsGeo = caps;
     state.defactoVerifiedGeo = dfv; state.admin1AfroGeo = adm1;
     state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
@@ -208,7 +214,11 @@ window.RSIGroundline = (() => {
       const url = f.properties?.flag_url;
       if (!id || !url || m.hasImage(id)) continue;
       const img = new Image();
-      img.onload = () => { if (!m.hasImage(id)) m.addImage(id, img, { pixelRatio: 2 }); };
+      img.onload = () => {
+        if (!m.hasImage(id)) {
+          try { m.addImage(id, img, { pixelRatio: 2 }); m.triggerRepaint?.(); } catch {}
+        }
+      };
       img.src = url;
     }
   };
@@ -346,14 +356,23 @@ window.RSIGroundline = (() => {
       m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: 3.5, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
     }
     registerSovereignFlags(m);
+    if (!m.getSource('rsi-monochrome-econ')) {
+      m.addSource('rsi-monochrome-econ', { type: 'geojson', data: state.monochromeEconGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-mono-econ-fill', type: 'fill', source: 'rsi-monochrome-econ', paint: { 'fill-color': '#1E293B', 'fill-opacity': 0.24 } }, before);
+      m.addLayer({ id: 'lyr-rsi-mono-econ-line', type: 'line', source: 'rsi-monochrome-econ', paint: { 'line-color': '#38BDF8', 'line-width': 0.9, 'line-opacity': 0.36 } }, before);
+    }
+    if (!m.getSource('rsi-capitals')) {
+      m.addSource('rsi-capitals', { type: 'geojson', data: state.capitalsGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-capitals', type: 'symbol', source: 'rsi-capitals', minzoom: 3.2, layout: { 'icon-image': 'rsi-capital', 'icon-size': 0.72, 'text-field': ['get', 'capital_name'], 'text-font': ['Noto Sans Regular'], 'text-size': 9.5, 'text-offset': [0, 1.0], 'text-anchor': 'top', 'icon-allow-overlap': false }, paint: { 'text-color': '#E2E8F0', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.4 } });
+    }
     if (!m.getSource('rsi-sovereign-flags')) {
       m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 2.2, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.2, 0.55, 5, 0.9], 'icon-allow-overlap': false, 'visibility': 'none' }, paint: { 'icon-opacity': 0.88 } }, 'lyr-rsi-ext-labels');
+      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.5, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.5, 0.38, 3.5, 0.62, 6, 0.92], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.90 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-pockets-45')) {
       m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': 0.28 } }, before);
-      m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 1.8, 'line-dasharray': [3, 2], 'line-opacity': 0.85 } }, before);
+      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': 0.36 } }, before);
+      m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 2.2, 'line-dasharray': [3, 2], 'line-opacity': 0.92 } }, before);
     }
     if (!m.getSource('rsi-defacto-verified')) {
       m.addSource('rsi-defacto-verified', { type: 'geojson', data: state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] } });
@@ -525,12 +544,20 @@ window.RSIGroundline = (() => {
     if (!ensureLayers(m)) return;
     const dim = getDim();
 
-    // Extended Afro-Eurasia unique-color polygons on Military, Political, AND Economic & Trade (soft economic tint!)
-    const showExtPolys = state.showExtended && (dim === 'military' || dim === 'political' || dim === 'economic');
+    // Extended Afro-Eurasia polygons ONLY on Military & Political; Economic & Trade gets 100% consistent MONOCHROME polygons across ALL 150 Afro-Eurasian countries!
+    const showExtPolys = state.showExtended && (dim === 'military' || dim === 'political');
     m.getSource('rsi-ext-control')?.setData(buildExtendedStyled(dim));
     const extVis = showExtPolys ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', extVis);
     if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', extVis);
+
+    // Uniform Monochrome Afro-Eurasia polygons + 148 National Capitals on Economic & Trade (zero dark holes, zero military color bleed!)
+    m.getSource('rsi-monochrome-econ')?.setData(state.monochromeEconGeo || { type: 'FeatureCollection', features: [] });
+    const monoVis = dim === 'economic' ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-mono-econ-fill')) m.setLayoutProperty('lyr-rsi-mono-econ-fill', 'visibility', monoVis);
+    if (m.getLayer('lyr-rsi-mono-econ-line')) m.setLayoutProperty('lyr-rsi-mono-econ-line', 'visibility', monoVis);
+    m.getSource('rsi-capitals')?.setData(state.capitalsGeo || { type: 'FeatureCollection', features: [] });
+    if (m.getLayer('lyr-rsi-capitals')) m.setLayoutProperty('lyr-rsi-capitals', 'visibility', (dim === 'economic' || dim === 'political') ? 'visible' : 'none');
 
     // Afro-Eurasia Admin-1 sub-district boundaries across Africa, Europe & Asia (z>=4.0)
     m.getSource('rsi-admin1-afro')?.setData(state.admin1AfroGeo || { type: 'FeatureCollection', features: [] });
@@ -559,11 +586,14 @@ window.RSIGroundline = (() => {
     const paVis = state.showPortsAirports && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ports-airports')) m.setLayoutProperty('lyr-rsi-ports-airports', 'visibility', paVis);
 
-    // 148 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country on Military De Jure, Political, AND Economic & Trade!
+    // ALL 148 Sovereign Country Flags superimposed across Afro-Eurasia on:
+    //   1) Military -> De Jure (Sovereign)
+    //   2) Political (ALWAYS ON)
+    //   3) Sociological (ALWAYS ON)
     registerSovereignFlags(m);
     m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
     const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
-    const flagVis = (dim === 'economic' || (isSov && (dim === 'military' || dim === 'political'))) ? 'visible' : 'none';
+    const flagVis = (dim === 'political' || dim === 'sociological' || (dim === 'military' && isSov)) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
 
     // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto (even before toggling unverified OSINT!)

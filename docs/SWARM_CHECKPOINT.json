@@ -1,0 +1,14 @@
+{
+  "checkpoint_utc": "2027-01-01T12:32:00Z",
+  "branch": "sprint4-groundline-ux",
+  "wave": "wave3_complete_ready_for_user_review",
+  "tasks": {
+    "subagent_1_monochrome_econ_capitals_ports": "done (153 monochrome, 148 capitals, 381 ports/airports)",
+    "subagent_2_45_country_osint_surge": "done (245 pockets across 44/44 non-ERI states)",
+    "subagent_3_defacto_border_audit_admin2_admin3": "done (120 pockets dissolving 1,176 Admin-3/2/1 subunits)",
+    "subagent_4_270_corridors_350_actors": "done (286 corridors, 362 actors)",
+    "subagent_5_dimension_tools_pol_soc_econ": "done (8 executive Command Deck tools)",
+    "coordinator_rebase_sprint2_and_double_audit": "in_progress"
+  },
+  "deploy_hold": "LOCKED — User must inspect http://127.0.0.1:8787/map/ and approve before any git push or live deploy"
+}
