@@ -1,0 +1,4618 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Red Sea Intelligence — Global Multi-Theater Strikes Ledger (Up to 2027-01-01)",
+  "as_of_utc": "2027-01-01T11:16:18Z",
+  "anchor_date": "2027-01-01",
+  "inputs": [
+    "data/v1/frontlines-et/strikes.json",
+    "data/v1/frontlines-et/unverified-reports.json",
+    "data/v1/frontlines-et/events.json",
+    "data/v1/live/live-signals.geojson",
+    "data/v1/live/rapid-wire.json",
+    "data/v1/geo/osint-leads.geojson"
+  ],
+  "buckets": {
+    "24h": 13,
+    "7d": 31,
+    "30d": 43,
+    "90d": 146,
+    "all": 213
+  },
+  "grade_counts": {
+    "A": 38,
+    "B": 47,
+    "C": 128
+  },
+  "verified_in_totals": 85,
+  "theater_counts": {
+    "ASIA_MACRO": 1,
+    "ETH": 192,
+    "LEVANT_GULF": 3,
+    "MAGHREB_LBY": 1,
+    "REG": 2,
+    "SDN": 6,
+    "YEM": 8
+  },
+  "type_counts": {
+    "airstrike": 34,
+    "attack_on_civilians": 1,
+    "battle": 2,
+    "drone_strike": 124,
+    "missile_strike": 10,
+    "shelling": 41,
+    "strike": 1
+  },
+  "strikes": [
+    {
+      "id": "STRIKE-GDELT-1340554551",
+      "date": "2027-01-01",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Tehran, Tehran, Iran",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "AFGHANISTAN",
+        "IRANIAN"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "IRN · Air Drone Strike · CAMEO 195 near Tehran, Tehran, Iran. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.thehindubusinessline.com/news/world/us-seizes-475-million-in-iran-linked-cryptocurrency-funds-to-go-to-attack-victims/article71879007.ece",
+      "lat": 35.75,
+      "lon": 51.5148
+    },
+    {
+      "id": "STRIKE-GDELT-1340548569",
+      "date": "2027-01-01",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Sanaa, Sana', Yemen",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "YEMEN",
+        "YEMEN"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "YEM · Artillery Missile · CAMEO 194 near Sanaa, Sana', Yemen. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.presstv.co.uk/Detail/2027/01/01/784561/yemen-nears-taizs-complete-liberation-as-armed-forces-close-in-on-remaining-neighborhoods",
+      "lat": 15.3547,
+      "lon": 44.2067
+    },
+    {
+      "id": "STRIKE-GDELT-1340543612",
+      "date": "2027-01-01",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Jabal Habashi, Taizz, Yemen",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "VILLAGE"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "YEM · Artillery Missile · CAMEO 194 near Jabal Habashi, Taizz, Yemen. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.khabaragency.net/news257906.html",
+      "lat": 13.4739,
+      "lon": 43.8881
+    },
+    {
+      "id": "STRIKE-GDELT-1340542486",
+      "date": "2027-01-01",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Qaatabah, A? ?ali, Yemen",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "SAUDI"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "YEM · Air Drone Strike · CAMEO 195 near Qaatabah, A? ?ali, Yemen. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.mangalorean.com/saudi-led-coalition-says-houthi-missile-drones-intercepted/",
+      "lat": 13.9143,
+      "lon": 44.6277
+    },
+    {
+      "id": "STRIKE-GDELT-1340536482",
+      "date": "2027-01-01",
+      "country_iso": "AFG",
+      "theater": "ASIA_MACRO",
+      "region": "Kabul, Kabol, Afghanistan",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "PAKISTAN",
+        "AFGHANISTAN"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "AFG · Air Drone Strike · CAMEO 195 near Kabul, Kabol, Afghanistan. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.eurasiareview.com/01012027-with-grudging-acceptance-of-taliban-afghanistans-neighbors-put-pragmatism-first/",
+      "lat": 34.5167,
+      "lon": 69.1833
+    },
+    {
+      "id": "STRIKE-WIRE-edf46e67bd766612",
+      "date": "2026-12-31",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Yemen",
+      "type": "missile_strike",
+      "weapons": [
+        "missile"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Yemen · Saudi Arabia · Missile — Military dispatch (Google News Wire Filter — Reuters (Red Sea & Horn)). Single-source rapid-wire lead.",
+      "source": "Google News Wire Filter — Reuters (Red Sea & Horn)",
+      "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQelY3ekpEWW5ONGNwVEZyalMzcEJRVVJveXhOSXJKZV96VC1aTm82a3cydGdSZ0NJV182SEt0LURKR0haRm9GVzJNeTNqUVV3TkZoYmNiNlNuZm84U01kWFpvdHptUnFSek9qNEd0VTdvaHhBMHRaLUVTeGZJLW5PeWdZRk5GLTZESFAxeDNPemxHTGFlSjhmMVRyTFZRWElPNFQtTVRCUi1LMjhZZHFhd1VMTUZTcnpwcXUxazBZTWFjWVE?oc=5",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "STRIKE-WIRE-8bea8b8d3f09a65d",
+      "date": "2026-12-31",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone · Sudan — Military dispatch (BBC News — Africa). Single-source rapid-wire lead.",
+      "source": "BBC News — Africa",
+      "source_url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "STRIKE-WIRE-3227c2b9e5bd5de5",
+      "date": "2026-12-31",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone · Sudan — Military dispatch (Eye Radio — South Sudan). Single-source rapid-wire lead.",
+      "source": "Eye Radio — South Sudan",
+      "source_url": "https://eyeradio.org/al-jazeera-cameraman-killed-in-drone-attack-on-hotel-in-eastern-sudan/?utm_source=rss&utm_medium=rss&utm_campaign=al-jazeera-cameraman-killed-in-drone-attack-on-hotel-in-eastern-sudan",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "STRIKE-GDELT-1340517459",
+      "date": "2026-12-31",
+      "country_iso": "SAU",
+      "theater": "LEVANT_GULF",
+      "region": "Riyadh, Ar Riya?, Saudi Arabia",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "SAUDI",
+        "RIYADH"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SAU · Artillery Missile · CAMEO 194 near Riyadh, Ar Riya?, Saudi Arabia. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://bdnews24.com/world/wko32mmeso",
+      "lat": 24.6408,
+      "lon": 46.7728
+    },
+    {
+      "id": "STRIKE-GDELT-1340481258",
+      "date": "2026-12-31",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Jabal Habashi, Taizz, Yemen",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "NEIGHBORHOOD"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "YEM · Artillery Missile · CAMEO 194 near Jabal Habashi, Taizz, Yemen. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.arabnews.com/middle-east/yemeni-forces-say-they-repelled-houthi-attack-in-taiz-report-764-strikes-3018423",
+      "lat": 13.4739,
+      "lon": 43.8881
+    },
+    {
+      "id": "STRIKE-GDELT-1340469731",
+      "date": "2026-12-31",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Sanaa, Sana', Yemen",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "NEIGHBOURHOOD",
+        "NEWS AGENCY"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "YEM · Artillery Missile · CAMEO 194 near Sanaa, Sana', Yemen. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://arynews.tv/taiz-authorities-condemn-houthi-missile-attack-that-injured-over-40-civilians",
+      "lat": 15.3547,
+      "lon": 44.2067
+    },
+    {
+      "id": "STRIKE-GDELT-1340463408",
+      "date": "2026-12-31",
+      "country_iso": "QAT",
+      "theater": "LEVANT_GULF",
+      "region": "Doha, Ad Daw?ah, Qatar",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [
+        "SAUDI",
+        "RIYADH"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "QAT · Artillery Missile · CAMEO 194 near Doha, Ad Daw?ah, Qatar. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890",
+      "lat": 25.2867,
+      "lon": 51.5333
+    },
+    {
+      "id": "STRIKE-GDELT-1340445506",
+      "date": "2026-12-31",
+      "country_iso": "MAR",
+      "theater": "MAGHREB_LBY",
+      "region": "Casablanca, Grand Casablanca, Morocco",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "MILITARY",
+        "CASABLANCA"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR · Air Drone Strike · CAMEO 195 near Casablanca, Grand Casablanca, Morocco. Automated single-source GDELT lead.",
+      "source": "GDELT 2.0",
+      "source_url": "https://www.cubaheadlines.com/articles/349749",
+      "lat": 33.59,
+      "lon": -7.61
+    },
+    {
+      "id": "STRIKE-WIRE-a32a09cf7e8dc434",
+      "date": "2026-12-30",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Yemen",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Airstrikes · Yemen · Saudi Arabia — Military dispatch (Google News Wire Filter — AP News (Red Sea & Horn)). Single-source rapid-wire lead.",
+      "source": "Google News Wire Filter — AP News (Red Sea & Horn)",
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "STRIKE-WIRE-720fe22dc6aad2ea",
+      "date": "2026-12-30",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Sudan · Drone · Ethiopia — Military dispatch (Radio Dabanga — Sudan (EN)). Single-source rapid-wire lead.",
+      "source": "Radio Dabanga — Sudan (EN)",
+      "source_url": "https://www.dabangasudan.org/en/all-news/article/drone-attacks-target-gedaref-el-showak-and-khashm-el-girba-as-sites-in-ethiopia-also-struck",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "STRIKE-WIRE-1c06ea1e42ca84bd",
+      "date": "2026-12-30",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Yemen",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Airstrike · Yemen — Military dispatch (Google News Wire Filter — Reuters (Red Sea & Horn)). Single-source rapid-wire lead.",
+      "source": "Google News Wire Filter — Reuters (Red Sea & Horn)",
+      "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEJ5T2c5LVYzLTZQcFNBU09HNTQwQ1JuYUFybi1EdkZTWTlWMDRBd19abjhrbFRTejF2LXRGNTNqWHUyZnZRRWxEZWMxZ2Q4QlpsdjY0TmVFZHJQMlB2Qk8xaEx4WmEyMkRyb0dJWjJHdnVLTGkwcFdnV2ZxMTlFdlQ5MDR0YVd3ZnZjNFBZWjZya2xaX0hEaTMtNFYwNXhKOUZfRmZPVDJCRkMwdDdPTFdOY2gxNjhtZkQw?oc=5",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-d1d97185a826",
+      "date": "2026-12-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "AFNM"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MARCH- AFNM - Atse Zera-Yacob Corps Announces Mark4 V2 drone usage",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 9.4217856,
+      "lon": 39.6274674
+    },
+    {
+      "id": "OSINT-STRIKE-6c5c73d93104",
+      "date": "2026-12-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "ARP-14/26: ENDF Artillery and Ballistics Barrage towards Tekulesh; NE of Kobo",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.1661251,
+      "lon": 39.6208144
+    },
+    {
+      "id": "STRIKE-WIRE-591573fd0c9fd2eb",
+      "date": "2026-12-29",
+      "country_iso": "REG",
+      "theater": "REG",
+      "region": "Multi-Theater",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Airstrike — Military dispatch (Google News Wire Filter — AP News (Red Sea & Horn)). Single-source rapid-wire lead.",
+      "source": "Google News Wire Filter — AP News (Red Sea & Horn)",
+      "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdS1YRTE2MnpacjNFN3JGelpFcGJla29MNHdQeGxiT1BRYUwzcWJHcXY0U3pMR1g1TngyaTdsN01aRDJHUmRsbUdCdjBPSTRkYVhObVhMZS1zZENwZUExQVVydGszT05JQnNOaGkxQS1xQTQ1S3UtQ0FPUnlJOWZsbllyY25HT3ZNUk1senhQSGExME12YW9rXzlaemVzR2dWSEcxUQ?oc=5",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-c21fdc26d59d",
+      "date": "2026-12-29",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "strike",
+      "weapons": [
+        "strike"
+      ],
+      "actors": [
+        "SAF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "DEC-29/26: SAF strikes continue in Kokit and Gendawuha",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.8679866,
+      "lon": 36.2687261
+    },
+    {
+      "id": "FL-STRIKE-6941",
+      "date": "2026-12-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "fano"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving fano (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.7768,
+      "lon": 36.4078
+    },
+    {
+      "id": "FL-STRIKE-6936",
+      "date": "2026-12-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, saf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.8465,
+      "lon": 36.4764
+    },
+    {
+      "id": "STRIKE-WIRE-4a0095544ef7f406",
+      "date": "2026-12-27",
+      "country_iso": "REG",
+      "theater": "REG",
+      "region": "Multi-Theater",
+      "type": "missile_strike",
+      "weapons": [
+        "missile"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Missile — Military dispatch (BBC News — Middle East). Single-source rapid-wire lead.",
+      "source": "BBC News — Middle East",
+      "source_url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6965",
+      "date": "2026-12-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "shelling",
+        "drone",
+        "heavy artillery",
+        "artillery"
+      ],
+      "actors": [
+        "saf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Shelling involving saf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.8465,
+      "lon": 36.4764
+    },
+    {
+      "id": "OSINT-STRIKE-7915a4827373",
+      "date": "2026-12-26",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "SAF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "DEC-25-26/26: Consistent SAF Drone strikes Across the Gendawuha-Kokit-MettEma route",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.8130984,
+      "lon": 36.3301758
+    },
+    {
+      "id": "OSINT-STRIKE-3d9f5da3884b",
+      "date": "2026-12-25",
+      "country_iso": "SDN",
+      "theater": "SDN",
+      "region": "Sudan",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "SAF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "DEC-25/26: SAF Artillery Barrages SE of the Metema- Gallabat Border checkpoint",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.9576697,
+      "lon": 36.1518729
+    },
+    {
+      "id": "OSINT-STRIKE-36ce283ce143",
+      "date": "2026-12-25",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "DEC-25/26: arillery exchanges continue overnight; Similar points about 8 km East of Metemma being subjected to barrages.",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.8989292,
+      "lon": 36.2164627
+    },
+    {
+      "id": "FL-STRIKE-6888",
+      "date": "2026-12-25",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "attack_on_civilians",
+      "weapons": [
+        "artillery",
+        "air strikes"
+      ],
+      "actors": [
+        "saf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 18,
+      "summary": "Attack On Civilians involving saf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.8465,
+      "lon": 36.4764
+    },
+    {
+      "id": "FL-STRIKE-6876",
+      "date": "2026-12-25",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "heavy weapon",
+        "ከባድ መሣሪያ",
+        "drone",
+        "heavy weapons",
+        "heavy weaponry",
+        "ከባድ መሳሪያ"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf, saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.8465,
+      "lon": 36.4764
+    },
+    {
+      "id": "FL-STRIKE-6874",
+      "date": "2026-12-25",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "UCAVs",
+        "Bomb guidance kits",
+        "munition"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, saf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.8465,
+      "lon": 36.4764
+    },
+    {
+      "id": "FL-STRIKE-6866",
+      "date": "2026-12-25",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "battle",
+      "weapons": [
+        "drones",
+        "artillery",
+        "rockets",
+        "land cruisers",
+        "motorcycles",
+        "technicals",
+        "ATVs",
+        "trucks",
+        "air strikes",
+        "heavy artillery"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Battle involving endf, saf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.94,
+      "lon": 36.1665
+    },
+    {
+      "id": "FL-STRIKE-6850",
+      "date": "2026-12-24",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "missile"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 10.81658,
+      "lon": 37.05486
+    },
+    {
+      "id": "FL-STRIKE-6808",
+      "date": "2026-12-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 14,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "FL-STRIKE-6793",
+      "date": "2026-12-16",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "one-way attack drones",
+        "TMID-0014",
+        "OWA drones"
+      ],
+      "actors": [
+        "saf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2133034662322716900",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6841",
+      "date": "2026-12-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2135742433271120074",
+      "lat": 11.56667,
+      "lon": 39.71667
+    },
+    {
+      "id": "FL-STRIKE-6776",
+      "date": "2026-12-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "artillery",
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2132890937215111613",
+      "lat": 14.07914,
+      "lon": 39.59363
+    },
+    {
+      "id": "FL-STRIKE-6745",
+      "date": "2026-12-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 4,
+      "summary": "Drone Strike (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 6.0614,
+      "lon": 38.6113
+    },
+    {
+      "id": "FL-STRIKE-6807",
+      "date": "2026-12-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 14,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "FL-STRIKE-6717",
+      "date": "2026-12-06",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 2,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.1712,
+      "lon": 38.8917
+    },
+    {
+      "id": "FL-STRIKE-6775",
+      "date": "2026-12-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2132890937215111613",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6729",
+      "date": "2026-12-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2130322020944748999",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-a9904d534001",
+      "date": "2026-12-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "DEC-4/26: Drone strikes South of shire",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.027998,
+      "lon": 38.3141336
+    },
+    {
+      "id": "FL-STRIKE-6704",
+      "date": "2026-12-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "edf",
+        "tigray-peace-forces"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, tigray-peace-forces (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6685",
+      "date": "2026-12-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "Su-27",
+        "Akıncı UCAV",
+        "drone"
+      ],
+      "actors": [
+        "afnm",
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving afnm, endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2127828925866782931",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-a28d2f3caac3",
+      "date": "2026-11-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "NOV-29/26: Drone strike in Dawhan",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.4833229,
+      "lon": 39.5720236
+    },
+    {
+      "id": "FL-STRIKE-6671",
+      "date": "2026-11-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "Su-27",
+        "Akıncı UCAV",
+        "drone GCS"
+      ],
+      "actors": [
+        "afnm",
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving afnm, endf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 11.5847,
+      "lon": 37.3802
+    },
+    {
+      "id": "FL-STRIKE-6597",
+      "date": "2026-11-24",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 12.4185,
+      "lon": 39.5639
+    },
+    {
+      "id": "FL-STRIKE-6534",
+      "date": "2026-11-19",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "ammunition",
+        "drone",
+        "ከባድ መሳሪያ",
+        "heavy weapons",
+        "heavy artillery",
+        "airstrikes",
+        "drone strikes",
+        "missiles"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 0,
+      "summary": "Airstrike involving edf, endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-09df51c1c472",
+      "date": "2026-11-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "NOV-17-18/26:Drone strikes in and around Badme and Adi Awala",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.664612,
+      "lon": 37.8530996
+    },
+    {
+      "id": "FL-STRIKE-6529",
+      "date": "2026-11-17",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.53895,
+      "lon": 37.77294
+    },
+    {
+      "id": "FL-STRIKE-6504",
+      "date": "2026-11-16",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "battle",
+      "weapons": [
+        "artillery",
+        "BMs"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Battle involving endf, tdf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "FL-STRIKE-6450",
+      "date": "2026-11-13",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "saf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6425",
+      "date": "2026-11-13",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "BM 30 smerchs",
+        "Artillery",
+        "Drone"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Shelling involving edf, endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6404",
+      "date": "2026-11-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "Loitering Munition"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6374",
+      "date": "2026-11-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2119393121591021960",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-e4fc89852be9",
+      "date": "2026-11-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "NOV-2-3/26: Airstrikes in wuchale",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5111131,
+      "lon": 39.6154163
+    },
+    {
+      "id": "OSINT-STRIKE-b100b18e961e",
+      "date": "2026-11-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "NOV-2/26: Shelling south and southwest of Shiraro as ENDF tries to push from Tekeze side.",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.3365971,
+      "lon": 37.8332234
+    },
+    {
+      "id": "FL-STRIKE-6274",
+      "date": "2026-11-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "shelling"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "FL-STRIKE-6261",
+      "date": "2026-11-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 18,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-7f8718a414e1",
+      "date": "2026-11-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "missile_strike",
+      "weapons": [
+        "artillery",
+        "missile"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "NOV-1/26: Artillery and BM shelling in Wuchale, Ambassel mountains and Tissa Abalima since yesterday; Multiple hits in Wuchale city center.",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5016334,
+      "lon": 39.6160824
+    },
+    {
+      "id": "FL-STRIKE-6250",
+      "date": "2026-11-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "MODAMER blast-fragmentation warheads",
+        "TMID-0013",
+        "TMID-0014",
+        "one-way attack drones"
+      ],
+      "actors": [
+        "saf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2116921475223445894",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6397",
+      "date": "2026-10-31",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 15,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6246",
+      "date": "2026-10-31",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "Artillery",
+        "BM shelling"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 9.5977,
+      "lon": 39.0196
+    },
+    {
+      "id": "OSINT-STRIKE-5758dcad5524",
+      "date": "2026-10-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-30/26: Clashes continue South of Rama along with Drone strikes",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.4024379,
+      "lon": 38.7819428
+    },
+    {
+      "id": "FL-STRIKE-6218",
+      "date": "2026-10-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tigray-peace-forces"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 11,
+      "summary": "Drone Strike involving endf, tigray-peace-forces (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "OSINT-STRIKE-16d848dc7188",
+      "date": "2026-10-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "AFNM"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-29/26: Drone Strikes in Ambassel mountains,Bistima and Jari as AFNM probes continue in werebabo",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.3713841,
+      "lon": 39.6752971
+    },
+    {
+      "id": "FL-STRIKE-6207",
+      "date": "2026-10-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "artillery"
+      ],
+      "actors": [
+        "endf",
+        "fano"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 14,
+      "summary": "Drone Strike involving endf, fano (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6205",
+      "date": "2026-10-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "fano"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 12,
+      "summary": "Drone Strike involving endf, fano (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 10.922,
+      "lon": 39.7838
+    },
+    {
+      "id": "FL-STRIKE-6193",
+      "date": "2026-10-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 12,
+      "summary": "Airstrike involving endf, tdf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "FL-STRIKE-6255",
+      "date": "2026-10-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "saf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": 100,
+      "summary": "Drone Strike involving endf, saf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-6159",
+      "date": "2026-10-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "heavy artillery",
+        "ከባድ መሳሪያ"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 1,
+      "summary": "Shelling (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 3.86992,
+      "lon": 39.2075
+    },
+    {
+      "id": "OSINT-STRIKE-8cb57b36fbe1",
+      "date": "2026-10-23",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-23/26: Drone strikes in Wegdi",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.5865951,
+      "lon": 38.7675765
+    },
+    {
+      "id": "OSINT-STRIKE-457de0958310",
+      "date": "2026-10-23",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-23/26: Drone strikes in Ambassel mountains",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.4419054,
+      "lon": 39.5626853
+    },
+    {
+      "id": "OSINT-STRIKE-2e30d7351ef7",
+      "date": "2026-10-23",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-23/26: Drone strikes in Wurgessa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5448976,
+      "lon": 39.6241089
+    },
+    {
+      "id": "OSINT-STRIKE-e4484f29b039",
+      "date": "2026-10-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-22/26: Airstrikes at Yechilla",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.2851093,
+      "lon": 38.988744
+    },
+    {
+      "id": "OSINT-STRIKE-261d24d53610",
+      "date": "2026-10-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-22/26: Drone strikes North of Abergele (in Finawra area)",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.1054324,
+      "lon": 39.027413
+    },
+    {
+      "id": "FL-STRIKE-6055",
+      "date": "2026-10-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2113407668819996896",
+      "lat": 13.28634,
+      "lon": 38.99591
+    },
+    {
+      "id": "OSINT-STRIKE-916aabc75171",
+      "date": "2026-10-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-21/26: Drone strikes in welesh- Andabet",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.4064492,
+      "lon": 37.964481
+    },
+    {
+      "id": "OSINT-STRIKE-38787669c13b",
+      "date": "2026-10-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-21/26: Drone strike at Abiy Addi",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.5675823,
+      "lon": 38.9967167
+    },
+    {
+      "id": "OSINT-STRIKE-156bd3689737",
+      "date": "2026-10-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-21/26: Drone strrikes at Zana",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.9534393,
+      "lon": 38.4462677
+    },
+    {
+      "id": "FL-STRIKE-6146",
+      "date": "2026-10-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 5,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.0883,
+      "lon": 38.35
+    },
+    {
+      "id": "FL-STRIKE-6037",
+      "date": "2026-10-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 6,
+      "summary": "Drone Strike involving endf (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 8.3303,
+      "lon": 39.3072
+    },
+    {
+      "id": "FL-STRIKE-6019",
+      "date": "2026-10-20",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 4,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://en.apa.az/africa/afp-four-people-killed-in-drone-strike-in-ethiopia-531461",
+      "lat": 13.10269,
+      "lon": 39.02549
+    },
+    {
+      "id": "FL-STRIKE-6003",
+      "date": "2026-10-20",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://borkena.com/south-gondar-reported-drone-attack-on-elementary-school/",
+      "lat": 8.3303,
+      "lon": 39.3072
+    },
+    {
+      "id": "OSINT-STRIKE-82ab9582aa75",
+      "date": "2026-10-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "artillery",
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-18/26: Drone strikes and Artillery Shelling around Simema",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1975323,
+      "lon": 38.3472207
+    },
+    {
+      "id": "OSINT-STRIKE-4f1615c26701",
+      "date": "2026-10-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-17-18/26: Drone strikes in Semema",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.8817706,
+      "lon": 38.6537309
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005939",
+      "date": "2026-10-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified airstrike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://x.com/i/status/2111895011273093337",
+      "lat": 13.6402,
+      "lon": 39.1701
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005937",
+      "date": "2026-10-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified drone strike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 13.9137,
+      "lon": 38.8066
+    },
+    {
+      "id": "FL-STRIKE-5967",
+      "date": "2026-10-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "TMID-0014 drones"
+      ],
+      "actors": [
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://thesudantimes.com/sudan/drone-attacks-target-military-sites-and-dams-in-eastern-sudan/",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-0056e982f9b6",
+      "date": "2026-10-17",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-17.26: Airstrikes in Chila Vicinity and Mountian chains North of Aksum, West of Rama",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.2784824,
+      "lon": 38.5862339
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005924",
+      "date": "2026-10-17",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified airstrike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://x.com/i/status/2111558507916845326",
+      "lat": 14.3098,
+      "lon": 38.5764
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005905",
+      "date": "2026-10-17",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified shelling report in Amhara, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 11.6633,
+      "lon": 39.658
+    },
+    {
+      "id": "OSINT-STRIKE-da19d2ba1c15",
+      "date": "2026-10-15",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-14-15/26: Multiple Drone strikes in Delanta",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5971234,
+      "lon": 39.1853404
+    },
+    {
+      "id": "FL-STRIKE-5844",
+      "date": "2026-10-15",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "ድሮን",
+        "የከባድ መሳሪያዎች",
+        "ከባድ መሳሪያዎች",
+        "drone"
+      ],
+      "actors": [
+        "edf",
+        "endf",
+        "tigray-peace-forces"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf, tigray-peace-forces (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "OSINT-STRIKE-eea45de561cb",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-14/26: Drone strrikes at Zana",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.9397375,
+      "lon": 38.446865
+    },
+    {
+      "id": "OSINT-STRIKE-c2f6d239b6f2",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT13-14/26: Clashes and Artillery shelling in Zana",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.9546161,
+      "lon": 38.4527492
+    },
+    {
+      "id": "OSINT-STRIKE-c0ce1e31e409",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-14/26: Drone strrikes around Tekeze Dam",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.3831158,
+      "lon": 38.7871291
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005815",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified drone strike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "FL-STRIKE-5877",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2111047704792932370",
+      "lat": 13.846,
+      "lon": 38.6367
+    },
+    {
+      "id": "FL-STRIKE-5801",
+      "date": "2026-10-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "air strike"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "OSINT-STRIKE-6d5172da9b72",
+      "date": "2026-10-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-12/26: Drone stikes North of Shiraro",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.3999716,
+      "lon": 37.7604354
+    },
+    {
+      "id": "OSINT-STRIKE-489fd34b25b9",
+      "date": "2026-10-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-12/26: Drone stikes in Adi Hageray",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.4593104,
+      "lon": 37.9816268
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005802",
+      "date": "2026-10-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified drone strike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "FL-STRIKE-6145",
+      "date": "2026-10-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 2,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.0883,
+      "lon": 38.35
+    },
+    {
+      "id": "FL-STRIKE-5717",
+      "date": "2026-10-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drones"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2109653987402174544",
+      "lat": 14.3944,
+      "lon": 38.9487
+    },
+    {
+      "id": "OSINT-STRIKE-7da9aea09091",
+      "date": "2026-10-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-11/26: Drone strikes in Injafat",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.1622178,
+      "lon": 39.2350975
+    },
+    {
+      "id": "OSINT-STRIKE-1c2abbc7ae41",
+      "date": "2026-10-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-11/26: Airstrikes at Rama",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.3742056,
+      "lon": 38.7989238
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005695",
+      "date": "2026-10-11",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified drone strike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.525,
+      "lon": 39.3866
+    },
+    {
+      "id": "OSINT-STRIKE-48aa92e5cee1",
+      "date": "2026-10-10",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-10/26: Drone strikes at Adwa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1614064,
+      "lon": 38.8877663
+    },
+    {
+      "id": "FL-UNV-STRIKE-1005562",
+      "date": "2026-10-10",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Unverified drone strike report in Tigray, Ethiopia (single-source attributed OSINT).",
+      "source": "Frontlines.et (Unverified Queue)",
+      "source_url": "https://x.com/i/status/2109160051688587650",
+      "lat": 14.3598,
+      "lon": 38.7645
+    },
+    {
+      "id": "FL-STRIKE-5558",
+      "date": "2026-10-10",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drones",
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2109160051688587650",
+      "lat": 14.3944,
+      "lon": 38.9487
+    },
+    {
+      "id": "FL-STRIKE-5332",
+      "date": "2026-10-09",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 14.525,
+      "lon": 39.3866
+    },
+    {
+      "id": "FL-STRIKE-5254",
+      "date": "2026-10-09",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.reuters.com/world/africa/ethiopia-says-it-must-defend-itself-against-eritreas-all-out-invasion-2026-10-09/",
+      "lat": 14.2772,
+      "lon": 39.4672
+    },
+    {
+      "id": "FL-STRIKE-5051",
+      "date": "2026-10-09",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 30,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.aljazeera.com/amp/news/2026/10/9/drone-strike-kills-30-people-in-sudans-blue-nile-region",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-a20eea339b77",
+      "date": "2026-10-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-8/26: Artillery shelling towards shiraro",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.3942805,
+      "lon": 37.7392911
+    },
+    {
+      "id": "FL-STRIKE-5616",
+      "date": "2026-10-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": 10.7558,
+      "lon": 38.7725
+    },
+    {
+      "id": "OSINT-STRIKE-bb8700e58e5c",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-7/26: Drone strikes in Shiraro",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.4085345,
+      "lon": 37.7594925
+    },
+    {
+      "id": "OSINT-STRIKE-aed09117852e",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-7/26: Airstrike South ern outskirts of Adigrat",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.2614211,
+      "lon": 39.4780628
+    },
+    {
+      "id": "OSINT-STRIKE-6cf3c30e52f7",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-7/26: Airstrikes south of Adigrat",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.2613911,
+      "lon": 39.4780691
+    },
+    {
+      "id": "OSINT-STRIKE-33010e630368",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-7/26:Clashes and Artillery shelling in Wukro",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.7808093,
+      "lon": 39.6048323
+    },
+    {
+      "id": "FL-STRIKE-4858",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "jets"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://english.alarabiya.net/amp/News/world/2026/10/08/ethiopia-drones-hit-eritrean-troops-in-tigray",
+      "lat": 14.2772,
+      "lon": 39.4672
+    },
+    {
+      "id": "FL-STRIKE-4700",
+      "date": "2026-10-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://apnews.com/article/ethiopia-eritrea-tigray-mekelle-shire-tplf-drones-6d89a0f53f527fb45d21637c5d9a0179",
+      "lat": 14.525,
+      "lon": 39.3866
+    },
+    {
+      "id": "OSINT-STRIKE-2cbc0534ec8b",
+      "date": "2026-10-06",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-5-6/26: ENDF Shelling towards Inda Abrha we Atsbha",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.8549898,
+      "lon": 39.5282739
+    },
+    {
+      "id": "FL-STRIKE-5196",
+      "date": "2026-10-06",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf",
+        "tigray-peace-forces"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf, tigray-peace-forces (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://apnews.com/article/ethiopia-tigray-mekelle-tplf-fighting-drones-eritrea-5892303fce3d95078306354bd2fabaf8",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "OSINT-STRIKE-df2076ef57ad",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-5/26: More Airstrikes in Adwa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1641256,
+      "lon": 38.8858642
+    },
+    {
+      "id": "OSINT-STRIKE-8b1c0ef4ff0c",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-5/26: Drone strike At Harer Meda Airbase",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 8.7254705,
+      "lon": 38.9989984
+    },
+    {
+      "id": "OSINT-STRIKE-39c9a94439c4",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-5/26: Drone strike at werkamba",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.7325854,
+      "lon": 39.0025091
+    },
+    {
+      "id": "FL-STRIKE-5287",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.businessday.co.za/world/africa/2026-10-05-at-least-17-killed-as-ethiopia-tigray-conflict-reignites/",
+      "lat": 13.5731,
+      "lon": 38.137
+    },
+    {
+      "id": "FL-STRIKE-5286",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 8,
+      "summary": "Airstrike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.businessday.co.za/world/africa/2026-10-05-at-least-17-killed-as-ethiopia-tigray-conflict-reignites/",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "FL-STRIKE-5285",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 9,
+      "summary": "Airstrike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.businessday.co.za/world/africa/2026-10-05-at-least-17-killed-as-ethiopia-tigray-conflict-reignites/",
+      "lat": 14.1712,
+      "lon": 38.8917
+    },
+    {
+      "id": "FL-STRIKE-5079",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.aa.com.tr/en/features/explainer-why-renewed-tigray-fighting-is-raising-fears-of-another-ethiopian-war/4079865",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5027",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "edf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.bbc.co.uk/news/articles/ckvgd63rj92lo",
+      "lat": 14.1872,
+      "lon": 39.5631
+    },
+    {
+      "id": "FL-STRIKE-4977",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drones"
+      ],
+      "actors": [
+        "edf",
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://frontlines.et/data/sources.json",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-4948",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "edf",
+        "endf",
+        "tigray-peace-forces"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving edf, endf, tigray-peace-forces (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.afp.com/en/eritrean-troops-deploy-ethiopias-tigray-region",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-4807",
+      "date": "2026-10-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 17,
+      "summary": "Airstrike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.thenationalnews.com/news/mena/2026/10/06/why-has-war-returned-to-ethiopia/",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "OSINT-STRIKE-d5a4f372256f",
+      "date": "2026-10-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-4/26: Airstrikes in Shire",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1035309,
+      "lon": 38.2899184
+    },
+    {
+      "id": "OSINT-STRIKE-69bb9277e251",
+      "date": "2026-10-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-4/26: Multiple Drone strikes in Irob",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.5205658,
+      "lon": 39.5537729
+    },
+    {
+      "id": "OSINT-STRIKE-4f93a4c8e872",
+      "date": "2026-10-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-4/26: Drone strikes around Rama",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.3966074,
+      "lon": 38.7917087
+    },
+    {
+      "id": "OSINT-STRIKE-22de759cf1f7",
+      "date": "2026-10-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-4/26: ENDF Artillery shelling towards IndabaGuna",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.9511275,
+      "lon": 38.1800723
+    },
+    {
+      "id": "FL-STRIKE-5130",
+      "date": "2026-10-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 8,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610060026.html",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "OSINT-STRIKE-f801e091a01b",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-3/26: Airstrike in Pan African Hitel, Adwa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1657549,
+      "lon": 38.8913752
+    },
+    {
+      "id": "OSINT-STRIKE-dad3a5cdc1e5",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-3/26: Airstrikes in Adwa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.1672247,
+      "lon": 38.8971017
+    },
+    {
+      "id": "OSINT-STRIKE-493e98f37886",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-3/26: Airstrike in Shewit Hitel, Adwa",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.163767,
+      "lon": 38.8957999
+    },
+    {
+      "id": "OSINT-STRIKE-4858ac3c373a",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-3/26: Airstrikes in Adigrat",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 14.2587587,
+      "lon": 39.47212
+    },
+    {
+      "id": "FL-STRIKE-5412",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2106734933121151400",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5053",
+      "date": "2026-10-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 11,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610060026.html",
+      "lat": 14.1712,
+      "lon": 38.8917
+    },
+    {
+      "id": "OSINT-STRIKE-4b4bb7edf2f9",
+      "date": "2026-10-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "OCT-2/26: Artillery shelling North of Maychew",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.8433594,
+      "lon": 39.5542017
+    },
+    {
+      "id": "FL-STRIKE-5406",
+      "date": "2026-10-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2106180053583515790",
+      "lat": 8.7661,
+      "lon": 38.9392
+    },
+    {
+      "id": "OSINT-STRIKE-1bb42d078f9b",
+      "date": "2026-10-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "artillery",
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP-28-OCT-1/26: Consistent Air/drone Strikes and Artillery Barrage Across the Bridge into dedebit",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.9206991,
+      "lon": 37.6773135
+    },
+    {
+      "id": "OSINT-STRIKE-84f8f3ffb54e",
+      "date": "2026-09-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP-30/26: Artillery shelling",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.4127947,
+      "lon": 39.5721693
+    },
+    {
+      "id": "OSINT-STRIKE-249f511b9924",
+      "date": "2026-09-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP-29-30/26: Artillery shelling",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.7719176,
+      "lon": 39.5462521
+    },
+    {
+      "id": "FL-STRIKE-5145",
+      "date": "2026-09-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Addis Ababa, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "drones"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Addis Ababa, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610090280.html",
+      "lat": 9.0361,
+      "lon": 38.7557
+    },
+    {
+      "id": "FL-STRIKE-5133",
+      "date": "2026-09-29",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 21,
+      "summary": "Shelling involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.economist.com/middle-east-and-africa/2026/10/08/ethiopia-and-eritrea-are-on-the-brink-of-another-conflict",
+      "lat": 12.7882,
+      "lon": 39.5419
+    },
+    {
+      "id": "OSINT-STRIKE-0928551a7e40",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP-28/26: Kombolcha Airport hit with a drone",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.1096358,
+      "lon": 39.7235547
+    },
+    {
+      "id": "FL-STRIKE-5411",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2106689544871448700",
+      "lat": 14.1712,
+      "lon": 38.8917
+    },
+    {
+      "id": "FL-STRIKE-5270",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.amnesty.org/en/latest/news/2026/10/ethiopia-african-union-must-convene-emergency-session-on-ethiopia-as-new-conflict-expands/",
+      "lat": 13.5042,
+      "lon": 39.4441
+    },
+    {
+      "id": "FL-STRIKE-5269",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.amnesty.org/en/latest/news/2026/10/ethiopia-african-union-must-convene-emergency-session-on-ethiopia-as-new-conflict-expands/",
+      "lat": 14.1231,
+      "lon": 38.7275
+    },
+    {
+      "id": "FL-STRIKE-5121",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Addis Ababa, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Addis Ababa, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.washingtonpost.com/world/2026/10/03/fighting-ethiopia-threatens-inflame-conflicts-horn-africa-beyond/",
+      "lat": 9.0361,
+      "lon": 38.7557
+    },
+    {
+      "id": "FL-STRIKE-5046",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/Amharic/",
+      "lat": 14.1712,
+      "lon": 38.8917
+    },
+    {
+      "id": "FL-STRIKE-4983",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Addis Ababa, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Addis Ababa, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.chathamhouse.org/2026/10/war-has-returned-tigray-time-it-may-not-stay-ethiopia",
+      "lat": 9.0361,
+      "lon": 38.7557
+    },
+    {
+      "id": "FL-STRIKE-4929",
+      "date": "2026-09-28",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/Amharic/",
+      "lat": 14.401,
+      "lon": 37.7871
+    },
+    {
+      "id": "OSINT-STRIKE-d78abffafac5",
+      "date": "2026-09-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP-27/26:ENDF-EAF Drone strike in Mekelle",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 13.5152082,
+      "lon": 39.4782052
+    },
+    {
+      "id": "OSINT-STRIKE-a88d14fef668",
+      "date": "2026-09-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF",
+        "TDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "SEP 25-27/26: Continuos Exchange of shelling (ENDF-from Zoble mountains) vs.(TPLF/TDF-North of Alamata)",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.2421263,
+      "lon": 39.7543373
+    },
+    {
+      "id": "FL-STRIKE-5146",
+      "date": "2026-09-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://standardmedia.co.ke/business/amp/africa/article/2001559255/drones-suspected-in-ethiopia-army-hq-explosion-as-regional-tensions-spike",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5010",
+      "date": "2026-09-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/as-fighting-intensifies-humanitarian-source-estimates-at-least-150000-displaced-in-afar-tigray-tv-hit-by-drone/",
+      "lat": 13.5042,
+      "lon": 39.4441
+    },
+    {
+      "id": "FL-STRIKE-4795",
+      "date": "2026-09-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://news.sky.com/story/opposition-fighters-withdraw-from-capital-of-ethiopias-northern-tigray-region-13594931",
+      "lat": 13.5042,
+      "lon": 39.4441
+    },
+    {
+      "id": "FL-STRIKE-5275",
+      "date": "2026-09-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf",
+        "tigray-peace-forces"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 11,
+      "summary": "Shelling involving endf, tigray-peace-forces (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/Afaanoromoo/lola-alamaataatti-geggeeffameen-siiviloonni-50-ol-ajjeefamuun-gabaafame-phaaphaasiin-adigiraat-gargaarsa-hatattamaa-gaafatan/",
+      "lat": 12.4185,
+      "lon": 39.5639
+    },
+    {
+      "id": "FL-STRIKE-5107",
+      "date": "2026-09-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "long-range missile",
+        "artillery"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 1,
+      "summary": "Drone Strike involving endf (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://apanews.net/ethiopia-rebel-group-claim-federal-air-force-bases-attacked/",
+      "lat": 8.7661,
+      "lon": 38.9392
+    },
+    {
+      "id": "FL-STRIKE-5068",
+      "date": "2026-09-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.africanews.com/2026/10/06/renewed-violence-in-ethiopias-tigray-leaves-dozens-of-children-wounded/",
+      "lat": 12.7882,
+      "lon": 39.5419
+    },
+    {
+      "id": "FL-STRIKE-4831",
+      "date": "2026-09-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 50,
+      "summary": "Shelling involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://borkena.com/ethiopia-over-50-civilians-killed-in-heavy-weapon-attacks-reported-in-alamata-and-surrounding-areas/",
+      "lat": 12.4185,
+      "lon": 39.5639
+    },
+    {
+      "id": "FL-STRIKE-5268",
+      "date": "2026-09-24",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Afar, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving tdf (Afar, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.bbc.com/news/articles/cqevwm09w4xmo",
+      "lat": 12.414,
+      "lon": 39.9511
+    },
+    {
+      "id": "FL-STRIKE-4922",
+      "date": "2026-09-24",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Afar, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Afar, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.bbc.com/amharic/articles/cmvgyy4n5w08o",
+      "lat": 13.3566,
+      "lon": 39.8058
+    },
+    {
+      "id": "FL-STRIKE-5170",
+      "date": "2026-09-23",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf",
+        "fano"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf, fano (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.aljazeera.com/news/2026/9/23/ethiopian-airlines-suspends-flights-to-three-northern-tigray-airports",
+      "lat": 12.0284,
+      "lon": 39.046
+    },
+    {
+      "id": "FL-STRIKE-5077",
+      "date": "2026-09-23",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Amhara, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving endf (Amhara, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/Amharic/",
+      "lat": 12.1516,
+      "lon": 39.6313
+    },
+    {
+      "id": "FL-STRIKE-5177",
+      "date": "2026-09-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Airstrike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://apnews.com/article/ethiopia-airlines-tigray-mekelle-tpfl-100de0f5170aa1071cbb4cf60ac1448a",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5096",
+      "date": "2026-09-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": 14,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.aljazeera.com/news/2026/9/23/can-ethiopias-seven-group-rebel-alliance-challenge-abiy-ahmed",
+      "lat": 12.4185,
+      "lon": 39.5639
+    },
+    {
+      "id": "FL-STRIKE-5083",
+      "date": "2026-09-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf",
+        "tdf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf, tdf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.crisisgroup.org/stm/africa/ethiopia-eritrea/arresting-dangerous-descent-back-war-northern-ethiopia",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5076",
+      "date": "2026-09-22",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://addisstandard.com/Amharic/",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5246",
+      "date": "2026-09-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.bbc.co.uk/news/articles/c6d94wywx0ypo",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5013",
+      "date": "2026-09-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Oromia, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Oromia, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.rfi.fr/en/africa/20261002-ethiopia-s-new-rebel-war-redraws-alliances-across-the-horn-of-africa-tigray",
+      "lat": 8.7661,
+      "lon": 38.9392
+    },
+    {
+      "id": "FL-STRIKE-4836",
+      "date": "2026-09-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://borkena.com/ethiopia-heavy-artillery-shelling-causes-civilian-casualties-as-northern-ethiopia-conflict-enters-seventh-day/",
+      "lat": 12.4185,
+      "lon": 39.5639
+    },
+    {
+      "id": "FL-STRIKE-4835",
+      "date": "2026-09-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 1,
+      "summary": "Shelling (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://borkena.com/ethiopia-heavy-artillery-shelling-causes-civilian-casualties-as-northern-ethiopia-conflict-enters-seventh-day/",
+      "lat": 12.6231,
+      "lon": 39.0365
+    },
+    {
+      "id": "FL-STRIKE-4834",
+      "date": "2026-09-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 6,
+      "summary": "Shelling (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://borkena.com/ethiopia-heavy-artillery-shelling-causes-civilian-casualties-as-northern-ethiopia-conflict-enters-seventh-day/",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5056",
+      "date": "2026-09-20",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610060026.html",
+      "lat": 14.2755,
+      "lon": 38.1414
+    },
+    {
+      "id": "FL-STRIKE-5057",
+      "date": "2026-09-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 3,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610060026.html",
+      "lat": 13.1738,
+      "lon": 39.4601
+    },
+    {
+      "id": "FL-STRIKE-5369",
+      "date": "2026-09-04",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "kamikaze drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.eepa.be/situation-report-saf-retakes-hamrat-al-wiz-in-north-kordofan-ethiopians-among-foreigners-fighting-for-rsf-kenya-shuts-down-small-foreign-owned-businesses/",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5279",
+      "date": "2026-09-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.dw.com/en/ethiopia-tigray-fighting-continues/a-79464569",
+      "lat": 13.5042,
+      "lon": 39.4441
+    },
+    {
+      "id": "FL-STRIKE-4792",
+      "date": "2026-09-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.aa.com.tr/en/features/explainer-why-renewed-tigray-fighting-is-raising-fears-of-another-ethiopian-war/4079865",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-4693",
+      "date": "2026-09-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610090211.html",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-5072",
+      "date": "2026-08-20",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.hrw.org/news/2026/09/25/ethiopia-indiscriminate-airstrike-in-tigray",
+      "lat": 13.47653,
+      "lon": 39.54633
+    },
+    {
+      "id": "FL-STRIKE-5071",
+      "date": "2026-08-20",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Airstrike involving endf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://allafrica.com/stories/202610060026.html",
+      "lat": 13.5042,
+      "lon": 39.4441
+    },
+    {
+      "id": "OSINT-STRIKE-d0afc3e2362d",
+      "date": "2026-04-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-27--30/26: Drone strikes by Sudanese Armed Forced in Asossa outskirts",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.1342294,
+      "lon": 34.5689124
+    },
+    {
+      "id": "OSINT-STRIKE-ac0ea2253c9b",
+      "date": "2026-04-27",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-27/26: drone Strike in Kebele 15 of Kutaber wereda",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.3443123,
+      "lon": 39.3806981
+    },
+    {
+      "id": "OSINT-STRIKE-3cc52a0d5ecb",
+      "date": "2026-04-19",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-19/26: Multiple drone strikes in Talak amba",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.0930601,
+      "lon": 37.886211
+    },
+    {
+      "id": "OSINT-STRIKE-1c969169783b",
+      "date": "2026-04-16",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-16/26: A new round of Airstrikes in Gidda Ayana; East Wollega",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 9.8640327,
+      "lon": 36.5918395
+    },
+    {
+      "id": "OSINT-STRIKE-f903f8625a64",
+      "date": "2026-04-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-14/26: Shelling In Debrezeyt kebele and SW of kuy as ENDF Mbolizes to recapture Ferer Bet and Kuy on the east",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.469214,
+      "lon": 37.8064743
+    },
+    {
+      "id": "OSINT-STRIKE-ec619babbdec",
+      "date": "2026-04-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "Geolocation: Kemele-Teklehaymanot Church Hit with Artillery shelling on APR-14",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.1432444,
+      "lon": 39.595461
+    },
+    {
+      "id": "OSINT-STRIKE-3b154b66ad98",
+      "date": "2026-04-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "airstrike"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-14/26: Multiple Airstrikes Towards NE of Kobo and Tekulesh",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 12.1691681,
+      "lon": 39.5877114
+    },
+    {
+      "id": "OSINT-STRIKE-90af875e28e7",
+      "date": "2026-04-07",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-7/26: Drone Strike reported in Sadie wereda's kernwewari kebele Primary school",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.8803424,
+      "lon": 37.8077236
+    },
+    {
+      "id": "OSINT-STRIKE-c15fb3f01221",
+      "date": "2026-04-03",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-3/26: Drone Strike reported in a Primary school in the outskiets of Iste kebele",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5853405,
+      "lon": 38.0748801
+    },
+    {
+      "id": "OSINT-STRIKE-f93cd5f70e67",
+      "date": "2026-04-02",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "APR-2/26: Multiple jet strikes reported in Wubanch;Abe dengoro woreda",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 9.472183,
+      "lon": 36.804681
+    },
+    {
+      "id": "OSINT-STRIKE-da0e6e13ed2d",
+      "date": "2026-03-30",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "airstrike",
+      "weapons": [
+        "aircraft"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-30/26: Multiple jet strikes reported in Waja; east wollega",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 9.8554806,
+      "lon": 36.5372079
+    },
+    {
+      "id": "OSINT-STRIKE-b8456c449a5e",
+      "date": "2026-03-21",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF",
+        "OLA"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-21/26: Continous ENDF Shelling Campaign towards Dugda wereda countryside Targetting OLA",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 8.1755757,
+      "lon": 39.003821
+    },
+    {
+      "id": "OSINT-STRIKE-19f07e1a01e5",
+      "date": "2026-03-19",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF",
+        "Fano"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-17-19/26: Continous ENDF Shelling Campaign towards Merto village and surrounding moutians Targetting Fano",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.7223328,
+      "lon": 39.5415523
+    },
+    {
+      "id": "OSINT-STRIKE-d751e4bb08f1",
+      "date": "2026-03-18",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "missile_strike",
+      "weapons": [
+        "missile"
+      ],
+      "actors": [
+        "ENDF",
+        "Fano"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-18/26: Intense battle Unfolds North-West of Sirinka;major ENDF OFFENSIVE",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.7671611,
+      "lon": 39.5818587
+    },
+    {
+      "id": "OSINT-STRIKE-be85ca48da05",
+      "date": "2026-03-17",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "ENDF",
+        "Fano"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-17/26: Clashes between Fano and ENDF coalition South-West of Dembecha town",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 10.4508682,
+      "lon": 37.4014023
+    },
+    {
+      "id": "OSINT-STRIKE-d385129d70cf",
+      "date": "2026-03-12",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "MAR-12/26: multiple ENDF Drone Strikes",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.5087434,
+      "lon": 36.470049
+    },
+    {
+      "id": "OSINT-STRIKE-334dfa97768e",
+      "date": "2026-02-26",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "FEB 19-26ENDF MOBILIZING HEAVY ARTILLERY TO THE NORTHERN FRONT",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 8.5478911,
+      "lon": 39.294867
+    },
+    {
+      "id": "OSINT-STRIKE-f6ff5a476705",
+      "date": "2026-02-24",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "ENDF"
+      ],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "FEB-24/26: ENDF Drone strike overnight after the town's capture",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.9387038,
+      "lon": 36.8835444
+    },
+    {
+      "id": "OSINT-STRIKE-6eef3790d0e9",
+      "date": "2026-02-14",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia / Sudan Border",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "C",
+      "counts_in_totals": false,
+      "fatalities_min": null,
+      "summary": "FEB12-14/26 MULTIPLE DRONE STRIKES IN AND AROUND DEBRETABOR",
+      "source": "Attributed OSINT (@EthioMapping)",
+      "source_url": "https://www.google.com/maps/d/viewer?mid=1oj0q2UidTVIs2XagoumCDRZ-1X-NI_o",
+      "lat": 11.8914603,
+      "lon": 38.0216419
+    },
+    {
+      "id": "FL-STRIKE-6186",
+      "date": "2026-02-01",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [
+        "endf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Drone Strike involving endf (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://x.com/i/status/2115618151224201721",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-4872",
+      "date": "2024-11-05",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Ethiopia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone"
+      ],
+      "actors": [],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 40,
+      "summary": "Drone Strike (Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.voanews.com/a/ethiopia-s-escalating-conflicts-leave-civilians-in-crossfire/7889328.html",
+      "lat": null,
+      "lon": null
+    },
+    {
+      "id": "FL-STRIKE-4941",
+      "date": "2022-05-08",
+      "country_iso": "ETH",
+      "theater": "ETH",
+      "region": "Tigray, Ethiopia",
+      "type": "shelling",
+      "weapons": [
+        "artillery"
+      ],
+      "actors": [
+        "edf",
+        "tdf"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Shelling involving edf, tdf (Tigray, Ethiopia).",
+      "source": "Frontlines.et",
+      "source_url": "https://www.bbc.com/amharic/articles/cd10lr30epdo",
+      "lat": 14.3598,
+      "lon": 38.7645
+    }
+  ]
+}

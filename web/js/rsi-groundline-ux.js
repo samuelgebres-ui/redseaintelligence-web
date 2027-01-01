@@ -55,6 +55,9 @@ window.RSIGroundline = (() => {
     'rsi-port-deep': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.6"/><path d="M11 6v10M8 9h6M7 13c1 2.2 7 2.2 8 0" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/></svg>',
     'rsi-port-shallow': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="#0D9488" stroke="#0B0F14" stroke-width="1.5"/><circle cx="10" cy="10" r="2.8" fill="#F8FAFC"/></svg>',
     'rsi-airport': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.4"/><path d="M10 4.5l1.4 4.3 4.1 1.6v1.2l-4.1-.8v2.8l1.4 1v.9L10 14.8l-2.8.7v-.9l1.4-1v-2.8l-4.1.8v-1.2l4.1-1.6z" fill="#F8FAFC"/></svg>',
+    'rsi-ev-air': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#EF4444" stroke="#F8FAFC" stroke-width="1.6"/><path d="M11 5.5v11M5.5 11h11" stroke="#F8FAFC" stroke-width="1.8"/></svg>',
+    'rsi-ev-clash': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 18,10 10,18 2,10" fill="#F97316" stroke="#0B0F14" stroke-width="1.6"/><path d="M7 7l6 6M13 7l-6 6" stroke="#0B0F14" stroke-width="1.8"/></svg>',
+    'rsi-ev-art': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#F59E0B" stroke="#0B0F14" stroke-width="1.6"/><circle cx="10" cy="10" r="3" fill="#0B0F14"/></svg>',
   };
 
   const state = {
@@ -67,7 +70,10 @@ window.RSIGroundline = (() => {
     showResources: true,
     resourceCat: 'all',
     showPortsAirports: true,
+    showCorridors45: true,
+    showKinetic90d: true,
     showSocGlobal: true,
+    timeBucket: '30d',
     flightClass: 'all',       // 'all' | 'commercial' | 'military' | 'off'
     shipClass: 'all',         // 'all' | 'commercial' | 'naval' | 'off'
     nightVision: false,
@@ -81,6 +87,9 @@ window.RSIGroundline = (() => {
     resourcesGeo: null,
     portsAirportsGeo: null,
     flagsGeo: null,
+    pockets45Geo: null,
+    corridors45Geo: null,
+    kinetic90dGeo: null,
     socGeo: null,
     flightsGeo: null,
     shipsGeo: null,
@@ -131,7 +140,7 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, p45, c45, k90, soc, flt, shp] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
@@ -140,6 +149,9 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/natural-resources.geojson'),
       loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
       loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/osint-pockets-45.geojson'),
+      loadJson('data/v1/geo/corridors-45-expanded.geojson'),
+      loadJson('data/v1/live/kinetic-events-90d.geojson'),
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
       loadJson('data/v1/live/ships-live.geojson'),
@@ -147,8 +159,41 @@ window.RSIGroundline = (() => {
     state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
     state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
     state.portsAirportsGeo = pa; state.flagsGeo = flg;
+    state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     syncLayers();
+  };
+
+  const ANCHOR_MS = Date.parse('2027-01-01T23:59:59Z');
+  const BUCKET_DAYS = { '24h': 1, '7d': 7, '30d': 30, '90d': 90, all: 99999 };
+
+  const buildCorridors45 = dim => ({
+    type: 'FeatureCollection',
+    features: (state.corridors45Geo?.features || []).filter(f => {
+      const d = String(f.properties?.dim || f.properties?.dimension || '').toLowerCase();
+      return !d || d === dim;
+    }),
+  });
+
+  const buildKinetic90d = () => {
+    const showCaution = Boolean(window.RSI_V2?.state?.showCaution);
+    const maxDays = BUCKET_DAYS[state.timeBucket] || 30;
+    return {
+      type: 'FeatureCollection',
+      features: (state.kinetic90dGeo?.features || []).filter(f => {
+        const p = f.properties || {};
+        if (!showCaution && p.counts_in_totals === false) return false;
+        if (state.timeBucket !== 'all') {
+          const ms = Date.parse(String(p.date || '').slice(0, 10) + 'T12:00:00Z');
+          if (!Number.isFinite(ms) || (ANCHOR_MS - ms) / 86400000 > maxDays) return false;
+        }
+        return true;
+      }).map(f => {
+        const et = f.properties?.event_type || 'ground_clash';
+        const icon = et === 'airstrike_uav' ? 'rsi-ev-air' : et === 'artillery_missile' ? 'rsi-ev-art' : 'rsi-ev-clash';
+        return { ...f, properties: { ...f.properties, _icon: icon } };
+      }),
+    };
   };
 
   const registerSovereignFlags = m => {
@@ -299,6 +344,19 @@ window.RSIGroundline = (() => {
       m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 2.2, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.2, 0.55, 5, 0.9], 'icon-allow-overlap': false, 'visibility': 'none' }, paint: { 'icon-opacity': 0.88 } }, 'lyr-rsi-ext-labels');
     }
+    if (!m.getSource('rsi-pockets-45')) {
+      m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': 0.28 } }, before);
+      m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 1.8, 'line-dasharray': [3, 2], 'line-opacity': 0.85 } }, before);
+    }
+    if (!m.getSource('rsi-corridors-45')) {
+      m.addSource('rsi-corridors-45', { type: 'geojson', data: buildCorridors45(dim) });
+      m.addLayer({ id: 'lyr-rsi-corridors-45', type: 'line', source: 'rsi-corridors-45', minzoom: 2.8, paint: { 'line-color': ['coalesce', ['get', 'color'], '#38BDF8'], 'line-width': 2.0, 'line-opacity': 0.68, 'line-dasharray': [5, 2] } }, before);
+    }
+    if (!m.getSource('rsi-kinetic-90d')) {
+      m.addSource('rsi-kinetic-90d', { type: 'geojson', data: buildKinetic90d() });
+      m.addLayer({ id: 'lyr-rsi-kinetic-90d', type: 'symbol', source: 'rsi-kinetic-90d', minzoom: 4.2, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.72, 'icon-allow-overlap': false } });
+    }
     if (!m.getSource('rsi-chokepoints')) {
       m.addSource('rsi-chokepoints', { type: 'geojson', data: state.chokepointsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'symbol', source: 'rsi-chokepoints', minzoom: 2.6, layout: { 'icon-image': 'rsi-chokepoint', 'icon-size': 0.85, 'icon-allow-overlap': true } });
@@ -332,10 +390,19 @@ window.RSIGroundline = (() => {
       state.popup = new maplibregl.Popup({ maxWidth: '330px' }).setLngLat(lngLat).setHTML(html).addTo(m);
     };
 
-    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls'];
+    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls', 'lyr-rsi-kinetic-90d'];
     interactive.forEach(lid => {
       m.on('mouseenter', lid, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', lid, () => { m.getCanvas().style.cursor = ''; });
+    });
+
+    m.on('click', 'lyr-rsi-pockets-45-fill', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      showPop(e.lngLat, `<strong>${esc(p.actor_label || p.faction || p.name)} (${esc(p.country_iso)})</strong><p class="small"><span class="k-delta k-warn">Attributed OSINT — Treat With Caution</span><br><b>Zone:</b> ${esc(p.name)} · <b>Counts in Verified Totals:</b> No<br><b>Source:</b> ${esc(p.source || 'OSINT Attribution')}</p>`);
+    });
+    m.on('click', 'lyr-rsi-kinetic-90d', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      showPop(e.lngLat, `<strong>${esc(p.date || '')} · ${esc(String(p.event_type || 'clash').replace(/_/g,' ').toUpperCase())} (${esc(p.country_iso || '')})</strong><p class="small"><b>Grade:</b> ${esc(p.grade || 'C')} · ${p.counts_in_totals ? 'Verified' : 'Unverified Claim'}<br>${esc(String(p.headline || '').slice(0, 180))}<br><b>Source:</b> ${esc(p.source || 'OSINT')}</p>`);
     });
 
     m.on('click', 'lyr-rsi-ports-airports', e => {
@@ -402,6 +469,11 @@ window.RSIGroundline = (() => {
       pane.querySelectorAll('button').forEach(b => {
         if ((b.textContent || '').includes('Include Unverified Field Claims')) b.hidden = isSov;
       });
+      // Add plain-English executive explainer to Sentinel-2 Suez Imagery Comparator if present
+      if (pane.textContent.includes('Sentinel-2') && !pane.querySelector('.rsi-suez-exec')) {
+        const h = [...pane.querySelectorAll('h2,h3,strong,summary')].find(el => (el.textContent || '').includes('Sentinel-2'));
+        if (h) h.insertAdjacentHTML('afterend', '<p class="small rsi-suez-exec"><b>Executive Purpose:</b> Optical satellite before/after comparison verifying real Suez Canal &amp; Red Sea port vessel volume shifts independently of self-reported shipping manifests.</p>');
+      }
     }
   };
 
@@ -444,12 +516,28 @@ window.RSIGroundline = (() => {
     const paVis = state.showPortsAirports && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ports-airports')) m.setLayoutProperty('lyr-rsi-ports-airports', 'visibility', paVis);
 
-    // 82 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country when De Jure (Sovereign) is active
+    // 148 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country when De Jure (Sovereign) is active
     registerSovereignFlags(m);
     m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
     const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
     const flagVis = isSov && (dim === 'military' || dim === 'political') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
+
+    // 109 Attributed OSINT Operational Pockets across 45-country macro: appears when Military + De Facto + Include Unverified Field Claims ON
+    m.getSource('rsi-pockets-45')?.setData(state.pockets45Geo || { type: 'FeatureCollection', features: [] });
+    const showPockets = dim === 'military' && !isSov && Boolean(window.RSI_V2?.state?.showCaution);
+    const pVis = showPockets ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-pockets-45-fill')) m.setLayoutProperty('lyr-rsi-pockets-45-fill', 'visibility', pVis);
+    if (m.getLayer('lyr-rsi-pockets-45-line')) m.setLayoutProperty('lyr-rsi-pockets-45-line', 'visibility', pVis);
+
+    // 45-Country Expanded Corridors (strictly dimension-isolated!)
+    m.getSource('rsi-corridors-45')?.setData(buildCorridors45(dim));
+    if (m.getLayer('lyr-rsi-corridors-45')) m.setLayoutProperty('lyr-rsi-corridors-45', 'visibility', state.showCorridors45 ? 'visible' : 'none');
+
+    // Time-windowed Kinetic Events (clashes, airstrikes, artillery drops) on Military at z>=4.2
+    m.getSource('rsi-kinetic-90d')?.setData(buildKinetic90d());
+    const kVis = dim === 'military' && state.showKinetic90d ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-kinetic-90d')) m.setLayoutProperty('lyr-rsi-kinetic-90d', 'visibility', kVis);
 
     // Sociological hubs & corridors ONLY on Sociological
     const socVis = dim === 'sociological' && state.showSocGlobal ? 'visible' : 'none';
@@ -618,8 +706,18 @@ window.RSIGroundline = (() => {
   const boot = () => {
     mountControls();
     initData();
-    // Re-sync whenever dimension or control mode changes
+    // Re-sync whenever dimension, control mode, or bottom time-scrubber window changes
     document.addEventListener('click', e => {
+      const wBtn = e.target.closest('#windows button');
+      if (wBtn) {
+        const txt = (wBtn.textContent || '').trim().toLowerCase();
+        if (txt === '24h') state.timeBucket = '24h';
+        else if (txt === '7d') state.timeBucket = '7d';
+        else if (txt === '30d') state.timeBucket = '30d';
+        else if (txt === '90d') state.timeBucket = '90d';
+        else if (txt.includes('all')) state.timeBucket = 'all';
+        setTimeout(syncLayers, 80);
+      }
       if (e.target.closest('[data-dim],#pane,.seg-toggle')) setTimeout(syncLayers, 80);
     });
     const pane = $('pane');

@@ -1,6 +1,8 @@
 'use strict';
-/* Red Sea Intelligence — Sprint 5+7 Strikes Ledger, Propaganda Watch, Time-Scrubber Sync & ACLED Directory
- * Respects bottom time-scrubber windows (24h / 7d / 30d / 90d / All) via window.RSIHistory.
+/* Red Sea Intelligence — Expanded Multi-Theater Strikes Ledger, Propaganda Watch & 138-Source ACLED Directory
+ * Reads data/v1/live/global-strikes-90d.json (213 strikes), data/v1/live/global-claims-90d.json (1,369 quarantined claims),
+ * and data/v1/sources/acled-adapted-directory.json (138 vetted sources across 10 theaters).
+ * Supports instant 24h / 7d / 30d / 90d / All-Time window filtering synced with the bottom time-scrubber.
  */
 window.RSIStrikesWatch = (() => {
   const hook = window.RSI_DECK_HOOK;
@@ -8,12 +10,15 @@ window.RSIStrikesWatch = (() => {
   const $ = id => document.getElementById(id);
   const esc = hook.esc || (s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
 
+  const ANCHOR_MS = Date.parse('2027-01-01T23:59:59Z');
+  const BUCKET_DAYS = { '24h': 1, '7d': 7, '30d': 30, '90d': 90, all: 99999 };
+
   const state = {
     tab: 'strikes',     // 'strikes' | 'propaganda' | 'sources'
+    bucket: '30d',      // '24h' | '7d' | '30d' | '90d' | 'all'
     weapon: 'all',
     grade: 'all',
     theater: 'ALL',
-    syncTimeWindow: true,
     strikes: [],
     claims: [],
     acled: null,
@@ -34,29 +39,30 @@ window.RSIStrikesWatch = (() => {
     return tags.length ? tags : ['Unverified claim'];
   };
 
-  const inActiveWindow = dateStr => {
-    if (!state.syncTimeWindow || !window.RSIHistory?.overlaps) return true;
-    return window.RSIHistory.overlaps(dateStr);
+  const inBucket = dateStr => {
+    if (state.bucket === 'all') return true;
+    const ms = Date.parse(String(dateStr || '').slice(0, 10) + 'T12:00:00Z');
+    if (!Number.isFinite(ms)) return false;
+    const diffDays = (ANCHOR_MS - ms) / 86400000;
+    return diffDays >= -1 && diffDays <= BUCKET_DAYS[state.bucket];
   };
 
   const loadAll = async () => {
     const get = async p => { try { const r = await fetch('/' + p, { credentials: 'omit' }); return r.ok ? await r.json() : null; } catch { return null; } };
-    const [st, unv, dir] = await Promise.all([
-      get('data/v1/frontlines-et/strikes.json'),
-      get('data/v1/frontlines-et/unverified-reports.json'),
+    const [st, cl, dir] = await Promise.all([
+      get('data/v1/live/global-strikes-90d.json'),
+      get('data/v1/live/global-claims-90d.json'),
       get('data/v1/sources/acled-adapted-directory.json'),
     ]);
-    state.strikes = Array.isArray(st) ? st : (st?.strikes || st?.items || []);
-    state.claims = Array.isArray(unv) ? unv : (unv?.reports || unv?.items || []);
+    state.strikes = Array.isArray(st) ? st : (st?.items || st?.strikes || []);
+    state.claims = Array.isArray(cl) ? cl : (cl?.items || cl?.claims || []);
     state.acled = dir;
   };
 
   const renderDrawer = node => {
-    const bounds = window.RSIHistory?.bounds?.();
-    const winLabel = bounds?.since && bounds?.until ? `${bounds.since} → ${bounds.until}` : 'All dates';
-    const timeStrikes = state.strikes.filter(s => inActiveWindow(s.date));
-    const timeClaims = state.claims.filter(c => inActiveWindow(c.date));
-    const weapons = [...new Set(state.strikes.flatMap(s => s.weapons || [s.type || 'aerial']))].slice(0, 8);
+    const timeStrikes = state.strikes.filter(s => inBucket(s.date));
+    const timeClaims = state.claims.filter(c => inBucket(c.date));
+    const weapons = [...new Set(timeStrikes.flatMap(s => s.weapons || [s.type || 'aerial']))].slice(0, 8);
     const filteredStrikes = timeStrikes.filter(s => {
       const wOk = state.weapon === 'all' || (s.weapons || []).includes(state.weapon) || s.type === state.weapon;
       const gOk = state.grade === 'all' || String(s.grade || '').toUpperCase() === state.grade;
@@ -64,46 +70,57 @@ window.RSIStrikesWatch = (() => {
     });
     const totalMinFat = filteredStrikes.reduce((acc, s) => acc + (Number(s.fatalities_min) || 0), 0);
 
+    const bucketBar = `
+      <div class="filter-pills">
+        ${[['24h','24H'],['7d','7D'],['30d','30D'],['90d','90D'],['all','ALL-TIME']].map(([k,l]) =>
+          `<button type="button" data-bk="${k}" aria-pressed="${state.bucket === k}">${l}</button>`).join('')}
+      </div>
+    `;
+
     let bodyHtml = '';
     if (state.tab === 'strikes') {
       bodyHtml = `
+        <div class="spec-card">
+          <span class="k-lbl">Verified &amp; Attributed Strikes Ledger (Current to 2027-01-01)</span>
+          <p class="small">Tracks drone strikes, airstrikes, missiles, and maritime attacks across the 45-country macro. Grade A/B = corroborated; Grade C = single-source claim.</p>
+          ${bucketBar}
+        </div>
         <div class="kpi-grid">
-          <div class="kpi-box"><span class="k-lbl">Strikes in Window</span><span class="k-val">${filteredStrikes.length}</span></div>
+          <div class="kpi-box"><span class="k-lbl">Strikes (${state.bucket.toUpperCase()})</span><span class="k-val">${filteredStrikes.length}</span></div>
           <div class="kpi-box"><span class="k-lbl">Lower-Bound Fatalities</span><span class="k-val">${totalMinFat}</span></div>
         </div>
-        <div class="layer-row"><label><input type="checkbox" id="sw-tsync" ${state.syncTimeWindow ? 'checked' : ''}><span>Sync with Time Scrubber (${esc(winLabel)})</span></label></div>
         <div class="filter-pills">
           ${['all','A','B','C'].map(g => `<button type="button" data-g="${g}" aria-pressed="${state.grade === g}">${g === 'all' ? 'All Grades' : 'Grade ' + g}</button>`).join('')}
         </div>
         <div class="filter-pills">
           <button type="button" data-w="all" aria-pressed="${state.weapon === 'all'}">All Platforms</button>
-          ${weapons.map(w => `<button type="button" data-w="${esc(w)}" aria-pressed="${state.weapon === w}">${esc(w.replace(/_/g,' '))}</button>`).join('')}
+          ${weapons.map(w => `<button type="button" data-w="${esc(w)}" aria-pressed="${state.weapon === w}">${esc(String(w).replace(/_/g,' '))}</button>`).join('')}
         </div>
         <div class="list">
-          ${filteredStrikes.slice(0, 35).map(s => `
+          ${filteredStrikes.slice(0, 45).map(s => `
             <div class="spec-card ${s.grade === 'C' ? 'warn' : 'ox'}">
-              <div class="row"><strong>${esc(s.date || 'Undated')} · ${esc((s.type || 'strike').replace(/_/g,' '))}</strong><span class="k-delta ${s.counts_in_totals ? 'k-pos' : 'k-warn'}">Grade ${esc(s.grade || 'C')}</span></div>
+              <div class="row"><strong>${esc(s.date || 'Undated')} · ${esc(s.country_iso || s.theater || 'REG')} · ${esc(String(s.type || 'strike').replace(/_/g,' '))}</strong><span class="k-delta ${s.counts_in_totals ? 'k-pos' : 'k-warn'}">Gr ${esc(s.grade || 'C')}</span></div>
               <p class="small"><b>Platforms:</b> ${esc((s.weapons || []).join(', ') || 'Unspecified')} · <b>Actors:</b> ${esc((s.actors || []).join(', ') || 'Unspecified')}${s.fatalities_min != null ? ` · <b>Min Killed:</b> ${esc(s.fatalities_min)}` : ''}</p>
-              ${s.summary || s.headline ? `<p class="small">${esc(String(s.summary || s.headline).slice(0, 180))}</p>` : ''}
-              ${s.source_url ? `<a class="small" href="${esc(s.source_url)}" target="_blank" rel="noopener">Frontlines.et Source ↗</a>` : ''}
+              ${s.summary ? `<p class="small">${esc(String(s.summary).slice(0, 190))}</p>` : ''}
+              ${s.source_url ? `<a class="small" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source || 'Source')} ↗</a>` : ''}
             </div>
-          `).join('') || '<p class="small">No strike records in this time window. Toggle off Time Scrubber sync or widen to 90d / All.</p>'}
+          `).join('') || '<p class="small">No strike records in this window. Widen to 90D or ALL-TIME.</p>'}
         </div>
       `;
     } else if (state.tab === 'propaganda') {
       bodyHtml = `
         <div class="spec-card warn">
-          <strong>Quarantined Claims — Never Alters Map Control</strong>
-          <p class="small">Single-source combatant statements &amp; unverified leads (<code>counts_in_totals: false</code>). Window: ${esc(winLabel)}.</p>
-          <div class="layer-row"><label><input type="checkbox" id="sw-tsync" ${state.syncTimeWindow ? 'checked' : ''}><span>Sync with Time Scrubber</span></label></div>
+          <strong>Quarantined Claims &amp; Propaganda Watch (Never Alters Map Control)</strong>
+          <p class="small">Single-source combatant statements &amp; unverified field reports (<code>counts_in_totals: false</code>). Tagged neutrally per Berkeley Protocol.</p>
+          ${bucketBar}
         </div>
         <div class="list">
-          ${timeClaims.slice(0, 35).map(c => {
+          ${timeClaims.slice(0, 45).map(c => {
             const text = c.summary || c.headline || c.text || c.title || 'Unverified report';
             const tags = tagRhetoric(text);
             return `
               <div class="spec-card warn">
-                <div class="row"><strong>${esc(c.date || 'Undated')} · ${esc(c.region || c.country_iso || 'Horn')}</strong><span class="k-delta k-warn">Claim Only</span></div>
+                <div class="row"><strong>${esc(c.date || 'Undated')} · ${esc(c.country_iso || c.theater || 'REG')}</strong><span class="k-delta k-warn">Claim Only</span></div>
                 <p class="small">${esc(String(text).slice(0, 200))}</p>
                 <p class="small"><b>Tags:</b> ${tags.map(t => `<span class="l-cnt">${esc(t)}</span>`).join(' ')}</p>
               </div>
@@ -115,20 +132,20 @@ window.RSIStrikesWatch = (() => {
       const theaters = state.acled?.theaters || {};
       const keys = Object.keys(theaters);
       const list = state.theater === 'ALL'
-        ? keys.flatMap(k => (theaters[k].sources || []).map(s => ({ ...s, _iso: k })))
-        : (theaters[state.theater]?.sources || []).map(s => ({ ...s, _iso: state.theater }));
+        ? keys.flatMap(k => (theaters[k].sources || []).map(s => ({ ...s, _th: k })))
+        : (theaters[state.theater]?.sources || []).map(s => ({ ...s, _th: state.theater }));
       bodyHtml = `
         <div class="spec-card">
-          <strong>ACLED-Adapted 7-Tier OSINT Directory</strong>
-          <p class="small">${list.length} indexed outlets &amp; trackers across Yemen, Sudan, Ethiopia, and Somalia (ISO: SOM).</p>
+          <strong>ACLED-Adapted 7-Tier OSINT Source Directory (${list.length} Sources)</strong>
+          <p class="small">Vetted open-source outlets, trackers, UN bodies &amp; monitored combatant feeds across ${keys.length} Afro-Eurasian theaters.</p>
           <div class="filter-pills">
-            ${['ALL', ...keys].map(k => `<button type="button" data-th="${k}" aria-pressed="${state.theater === k}">${k}</button>`).join('')}
+            ${['ALL', ...keys].map(k => `<button type="button" data-th="${k}" aria-pressed="${state.theater === k}">${k.replace(/_/g,' ')}</button>`).join('')}
           </div>
         </div>
         <div class="list">
           ${list.map(s => `
             <div class="spec-card ${s.propaganda_watch ? 'warn' : ''}">
-              <div class="row"><strong>${esc(s.name)}</strong><span class="l-cnt">${esc(s._iso)} · T${esc(s.tier)} · Gr ${esc(s.default_grade)}</span></div>
+              <div class="row"><strong>${esc(s.name)}</strong><span class="l-cnt">${esc(s._th)} · T${esc(s.tier)} · Gr ${esc(s.default_grade)}</span></div>
               <p class="small">${esc(s.focus)} (${esc((s.languages || []).join('/')).toUpperCase()})</p>
             </div>
           `).join('')}
@@ -140,16 +157,16 @@ window.RSIStrikesWatch = (() => {
       <div class="seg-toggle">
         <button type="button" data-sw="strikes" aria-pressed="${state.tab === 'strikes'}">Strikes (${timeStrikes.length})</button>
         <button type="button" data-sw="propaganda" aria-pressed="${state.tab === 'propaganda'}">Claims (${timeClaims.length})</button>
-        <button type="button" data-sw="sources" aria-pressed="${state.tab === 'sources'}">OSINT Sources</button>
+        <button type="button" data-sw="sources" aria-pressed="${state.tab === 'sources'}">OSINT (${Object.values(state.acled?.theaters || {}).reduce((a,t)=>a+(t.sources?.length||0),0)})</button>
       </div>
       ${bodyHtml}
     `;
 
     node.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { state.tab = b.dataset.sw; renderDrawer(node); });
+    node.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => { state.bucket = b.dataset.bk; renderDrawer(node); });
     node.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { state.grade = b.dataset.g; renderDrawer(node); });
     node.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { state.weapon = b.dataset.w; renderDrawer(node); });
     node.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { state.theater = b.dataset.th; renderDrawer(node); });
-    if ($('sw-tsync')) $('sw-tsync').onchange = e => { state.syncTimeWindow = e.target.checked; renderDrawer(node); };
   };
 
   const openWatchDrawer = () => {
@@ -170,7 +187,7 @@ window.RSIStrikesWatch = (() => {
     btn.id = 'sw-watch-btn';
     btn.type = 'button';
     btn.textContent = 'Strikes';
-    btn.title = 'Drone/Air Strikes Ledger, Propaganda Watch & ACLED OSINT Sources';
+    btn.title = '90-Day Multi-Theater Strikes Ledger, Quarantined Claims & 138 OSINT Sources';
     btn.onclick = openWatchDrawer;
     const anchor = $('gl-atlas-btn') || $('alerts');
     if (anchor) anchor.after(btn); else bar.append(btn);
@@ -179,13 +196,19 @@ window.RSIStrikesWatch = (() => {
   const boot = () => {
     mountControls();
     loadAll();
-    const refreshIfOpen = () => {
+    const syncFromBottomBar = e => {
+      const btn = e.target.closest('#windows button');
+      if (!btn) return;
+      const txt = (btn.textContent || '').trim().toLowerCase();
+      if (txt === '24h') state.bucket = '24h';
+      else if (txt === '7d') state.bucket = '7d';
+      else if (txt === '30d') state.bucket = '30d';
+      else if (txt === '90d') state.bucket = '90d';
+      else if (txt.includes('all')) state.bucket = 'all';
       const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
       if (drawer && !drawer.hidden && title?.textContent === 'Strikes & Propaganda Watch') renderDrawer(body);
     };
-    window.addEventListener('rsi:telemetry', refreshIfOpen);
-    document.addEventListener('click', e => { if (e.target.closest('#dates,#windows')) setTimeout(refreshIfOpen, 60); });
-    document.addEventListener('change', e => { if (e.target.closest('#dates')) setTimeout(refreshIfOpen, 60); });
+    document.addEventListener('click', syncFromBottomBar);
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

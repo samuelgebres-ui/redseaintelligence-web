@@ -221,7 +221,8 @@ window.RSIMissileRange = (() => {
 
     node.innerHTML = `
       <div class="spec-card">
-        <div class="row"><span class="k-lbl">Units &amp; Theater Presets</span><span class="l-cnt">${state.systems.length} Systems</span></div>
+        <div class="row"><span class="k-lbl">Executive Range Simulator (How It Works)</span><span class="l-cnt">${state.systems.length} Systems</span></div>
+        <p class="small">Select any missile, drone, artillery, or air-defense system and launch point (or click a 1-click theater preset below) to project its true spherical strike/defense envelope and see every country &amp; maritime chokepoint within reach.</p>
         <div class="seg-toggle">
           ${[['km','km'],['mi','miles'],['nm','nautical mi']].map(([u,l]) => `<button type="button" data-u="${u}" aria-pressed="${state.unit === u}">${l}</button>`).join('')}
         </div>

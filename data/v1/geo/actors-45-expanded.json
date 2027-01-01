@@ -1,0 +1,2821 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Red Sea Intelligence — 45-Country Macro Economic & Military Actors Index",
+  "as_of_utc": "2027-01-01T00:00:00Z",
+  "one_somalia_enforced": true,
+  "counts": {
+    "total_actors": 100,
+    "by_domain": {
+      "economic": 52,
+      "military": 48
+    },
+    "by_category": {
+      "economic_energy_mining_sovereign": 30,
+      "economic_port_maritime": 22,
+      "military_nonstate_coalition": 18,
+      "military_state": 30
+    },
+    "by_region": {
+      "Arabia / Gulf": 18,
+      "Central Asia & Caucasus": 9,
+      "Great Lakes": 8,
+      "Horn 11": 12,
+      "Levant": 10,
+      "North Africa / Maghreb": 10,
+      "Red Sea 7": 17,
+      "Sahel": 8,
+      "West Africa": 8
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "ACT-45-PORT-001",
+      "slug": "dp-world",
+      "name": "DP World",
+      "acronym": "DPW",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "EGY",
+        "SAU",
+        "SOM",
+        "SEN",
+        "DZA",
+        "TZA",
+        "AGO",
+        "PAK",
+        "KAZ"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-03",
+        "COR-45-ECON-04",
+        "COR-45-ECON-07",
+        "COR-45-ECON-11",
+        "COR-45-ECON-15",
+        "COR-45-ECON-20"
+      ],
+      "key_assets": [
+        "Jebel Ali Port",
+        "Port of Berbera (ISO: SOM)",
+        "Ain Sokhna",
+        "Jeddah South Terminal",
+        "Dakar / Ndayane",
+        "Dar es Salaam Terminal"
+      ],
+      "summary": "Dubai-based global port terminal and logistics operator anchoring Gulf, Red Sea, Horn of Africa, and West African maritime trade gateways.",
+      "source": "DP World Annual Report / UNCTAD Maritime Review"
+    },
+    {
+      "actor_id": "ACT-45-PORT-002",
+      "slug": "ad-ports-group",
+      "name": "AD Ports Group",
+      "acronym": "ADPG",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "EGY",
+        "JOR",
+        "PAK",
+        "KAZ",
+        "UZB",
+        "AGO"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-20",
+        "COR-45-ECON-21"
+      ],
+      "key_assets": [
+        "Khalifa Port",
+        "Safaga Terminal",
+        "Aqaba Cruise & Ro-Ro",
+        "Karachi Gateway Terminal",
+        "Caspian Feeder Fleet"
+      ],
+      "summary": "Abu Dhabi sovereign maritime and logistics conglomerate expanding port concessions across the Red Sea, Gulf of Aqaba, Caspian, and Indian Ocean.",
+      "source": "AD Ports Group Disclosures / Lloyd's List"
+    },
+    {
+      "actor_id": "ACT-45-PORT-003",
+      "slug": "hutchison-ports",
+      "name": "Hutchison Ports",
+      "acronym": "HPH",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "EGY",
+        "SAU",
+        "OMN",
+        "IRQ",
+        "PAK",
+        "ARE"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-19"
+      ],
+      "key_assets": [
+        "Alexandria / El Dekheila",
+        "Abu Qir Container Terminal",
+        "Ain Sokhna B100",
+        "Jazan Port",
+        "Basra Terminal",
+        "Sohar"
+      ],
+      "summary": "Global container terminal operator holding major concessions across Egypt's Mediterranean and Red Sea ports, Saudi Arabia, Oman, Iraq, and Pakistan.",
+      "source": "Hutchison Ports Network Directory / Drewry"
+    },
+    {
+      "actor_id": "ACT-45-PORT-004",
+      "slug": "apm-terminals",
+      "name": "APM Terminals",
+      "acronym": "APMT",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "MAR",
+      "operating_countries_iso": [
+        "MAR",
+        "EGY",
+        "NGA",
+        "GHA",
+        "CIV",
+        "LBR",
+        "JOR",
+        "BHR",
+        "OMN"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-03",
+        "COR-45-ECON-04",
+        "COR-45-ECON-05",
+        "COR-45-ECON-07"
+      ],
+      "key_assets": [
+        "Tangier Med TC1/TC4",
+        "Suez Canal Container Terminal (Port Said)",
+        "Tema MPS",
+        "Apapa / Onne",
+        "Aqaba Container Terminal",
+        "Salalah"
+      ],
+      "summary": "Maersk-affiliated global port operator managing flagship transshipment hubs at Tangier Med, East Port Said, Tema, Lagos, Aqaba, and Salalah.",
+      "source": "APM Terminals Global Portfolio / UNCTAD"
+    },
+    {
+      "actor_id": "ACT-45-PORT-005",
+      "slug": "cosco-shipping-ports",
+      "name": "COSCO Shipping Ports",
+      "acronym": "CSP",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "EGY",
+        "TUR",
+        "SAU"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-20",
+        "COR-45-ECON-21"
+      ],
+      "key_assets": [
+        "CSP Abu Dhabi Terminal",
+        "Suez Canal Container Terminal Stake",
+        "Kumport (Istanbul)",
+        "Red Sea Gateway Stake"
+      ],
+      "summary": "Major Chinese maritime terminal operator with strategic stakes across the Persian Gulf, Suez Canal, Red Sea, and Turkish straits.",
+      "source": "COSCO Shipping Ports Annual Filing / Lloyd's List"
+    },
+    {
+      "actor_id": "ACT-45-PORT-006",
+      "slug": "cma-cgm",
+      "name": "CMA CGM Group",
+      "acronym": "CMA CGM",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "shipping_line",
+      "hq_country_iso": "MAR",
+      "operating_countries_iso": [
+        "MAR",
+        "EGY",
+        "LBN",
+        "NGA",
+        "CMR",
+        "CIV",
+        "DJI",
+        "ARE",
+        "SAU"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-06",
+        "COR-45-ECON-07"
+      ],
+      "key_assets": [
+        "Lekki Deep Sea Port Terminal",
+        "Kribi Container Terminal",
+        "Alexandria Tahya Misr",
+        "Beirut Terminal",
+        "Red Sea–Med Services"
+      ],
+      "summary": "Top-tier global container carrier and terminal operator with deep commercial footprints across West Africa, the Maghreb, Egypt, and the Levant.",
+      "source": "CMA CGM Corporate Disclosures / Alphaliner"
+    },
+    {
+      "actor_id": "ACT-45-PORT-007",
+      "slug": "maersk",
+      "name": "A.P. Moller–Maersk",
+      "acronym": "MAERSK",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "shipping_line",
+      "hq_country_iso": "EGY",
+      "operating_countries_iso": [
+        "EGY",
+        "MAR",
+        "SAU",
+        "OMN",
+        "KEN",
+        "NGA",
+        "GHA",
+        "ARE"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-03",
+        "COR-45-ECON-07",
+        "COR-45-ECON-14"
+      ],
+      "key_assets": [
+        "East Port Said Hub",
+        "Tangier Med Hub",
+        "Salalah Hub",
+        "Jeddah Logistics Park",
+        "Mombasa Feeder Network"
+      ],
+      "summary": "Global integrated container shipping and logistics leader heavily exposed to Suez–Red Sea routing, East African feeders, and Maghreb transshipment.",
+      "source": "Maersk Market Advisories / UNCTAD"
+    },
+    {
+      "actor_id": "ACT-45-PORT-008",
+      "slug": "msc-shipping",
+      "name": "Mediterranean Shipping Company (MSC / TiL)",
+      "acronym": "MSC",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "shipping_line",
+      "hq_country_iso": "TGO",
+      "operating_countries_iso": [
+        "TGO",
+        "CIV",
+        "MAR",
+        "SAU",
+        "ARE",
+        "EGY",
+        "KEN",
+        "TZA"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-05",
+        "COR-45-ECON-07"
+      ],
+      "key_assets": [
+        "Lomé Container Terminal (LCT)",
+        "San-Pédro",
+        "King Abdullah Port",
+        "Abu Dhabi Terminal"
+      ],
+      "summary": "World's largest container shipping line by TEU capacity, anchoring West African transshipment at Lomé and major Red Sea/Gulf trade lanes.",
+      "source": "Alphaliner / TiL Terminal Portfolio"
+    },
+    {
+      "actor_id": "ACT-45-PORT-009",
+      "slug": "africa-global-logistics",
+      "name": "Africa Global Logistics (AGL)",
+      "acronym": "AGL",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "CIV",
+      "operating_countries_iso": [
+        "CIV",
+        "GHA",
+        "TGO",
+        "BEN",
+        "NGA",
+        "CMR",
+        "GIN",
+        "SLE",
+        "SEN",
+        "MLI",
+        "BFA"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-04",
+        "COR-45-ECON-05",
+        "COR-45-ECON-06"
+      ],
+      "key_assets": [
+        "Abidjan TC1/TC2",
+        "Kribi Terminal",
+        "Conakry Terminal",
+        "Freetown Terminal",
+        "Sitarail (Abidjan–Ouagadougou)"
+      ],
+      "summary": "MSC-owned pan-African port, rail, and dry-port logistics network operating across more than 40 African countries with core density in West and Central Africa.",
+      "source": "AGL Operations Directory / AfDB Logistics Review"
+    },
+    {
+      "actor_id": "ACT-45-PORT-010",
+      "slug": "china-merchants-port",
+      "name": "China Merchants Port Holdings",
+      "acronym": "CMPort",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_operator",
+      "hq_country_iso": "DJI",
+      "operating_countries_iso": [
+        "DJI",
+        "TGO",
+        "NGA",
+        "MAR",
+        "TUR"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-05",
+        "COR-45-ECON-08"
+      ],
+      "key_assets": [
+        "Port of Djibouti (PDSA / DMP)",
+        "Djibouti International Free Trade Zone",
+        "Lomé Container Terminal",
+        "Tin Can Island (Lagos)"
+      ],
+      "summary": "Major Chinese port developer and minority shareholder in Djibouti's port-free-zone ecosystem and West African transshipment hubs.",
+      "source": "CMPort Annual Report / CSIS Reconnecting Asia"
+    },
+    {
+      "actor_id": "ACT-45-PORT-011",
+      "slug": "suez-canal-authority",
+      "name": "Suez Canal Authority",
+      "acronym": "SCA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "EGY",
+      "operating_countries_iso": [
+        "EGY"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-12"
+      ],
+      "key_assets": [
+        "Suez Canal Waterway",
+        "Suez Canal Economic Zone (SCZone)",
+        "Port Said & Suez Approaches"
+      ],
+      "summary": "Sovereign Egyptian state authority managing navigation, tolls, pilotage, and industrial logistics along the Suez Canal maritime chokepoint.",
+      "source": "Suez Canal Authority Official Bulletins"
+    },
+    {
+      "actor_id": "ACT-45-PORT-012",
+      "slug": "mawani-saudi-ports",
+      "name": "Saudi Ports Authority (Mawani)",
+      "acronym": "MAWANI",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "SAU",
+      "operating_countries_iso": [
+        "SAU"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-18"
+      ],
+      "key_assets": [
+        "Jeddah Islamic Port",
+        "King Abdulaziz Port (Dammam)",
+        "Yanbu Commercial Port",
+        "Jazan Port",
+        "Jubail"
+      ],
+      "summary": "Saudi Arabia's national maritime regulator overseeing nine commercial and industrial ports across both the Red Sea and Persian Gulf coasts.",
+      "source": "Mawani Statistical Yearbook"
+    },
+    {
+      "actor_id": "ACT-45-PORT-013",
+      "slug": "tangier-med-port-authority",
+      "name": "Tangier Med Port Authority",
+      "acronym": "TMPA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "MAR",
+      "operating_countries_iso": [
+        "MAR"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-03",
+        "COR-45-ECON-24"
+      ],
+      "key_assets": [
+        "Tangier Med 1 & 2",
+        "Tangier Med Industrial Platform",
+        "Strait of Gibraltar Ro-Ro Hub"
+      ],
+      "summary": "Moroccan port authority operating the Mediterranean and Africa's highest-volume container transshipment complex on the Strait of Gibraltar.",
+      "source": "Tangier Med Annual Traffic Report"
+    },
+    {
+      "actor_id": "ACT-45-PORT-014",
+      "slug": "dpfza-djibouti",
+      "name": "Djibouti Ports & Free Zones Authority",
+      "acronym": "DPFZA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "DJI",
+      "operating_countries_iso": [
+        "DJI"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-08"
+      ],
+      "key_assets": [
+        "Doraleh Multipurpose Port",
+        "SGTD Container Terminal",
+        "Tadjourah Port",
+        "Goubet Port",
+        "DIFTZ"
+      ],
+      "summary": "Djiboutian sovereign port and free-zone authority coordinating maritime gateways for Ethiopia and Bab el-Mandab transshipment.",
+      "source": "DPFZA Official Reports / World Bank"
+    },
+    {
+      "actor_id": "ACT-45-PORT-015",
+      "slug": "eritrean-ports-authority",
+      "name": "Eritrean Ports Authority (Massawa & Assab)",
+      "acronym": "EPA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "ERI",
+      "operating_countries_iso": [
+        "ERI"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-09",
+        "COR-45-ECON-10"
+      ],
+      "key_assets": [
+        "Port of Massawa",
+        "Port of Assab",
+        "Massawa Free Trade Zone"
+      ],
+      "summary": "Sovereign Eritrean maritime authority administering the Red Sea deepwater ports of Massawa and Assab along Eritrea's 1,200+ km coastline.",
+      "source": "Eritrean Maritime & Regional Port Geography Reference"
+    },
+    {
+      "actor_id": "ACT-45-PORT-016",
+      "slug": "sea-ports-corporation-sudan",
+      "name": "Sea Ports Corporation of Sudan",
+      "acronym": "SPC",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "SDN",
+      "operating_countries_iso": [
+        "SDN"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-ECON-12"
+      ],
+      "key_assets": [
+        "Port Sudan North/South Quays",
+        "Bashayer Marine Terminal",
+        "Suakin Osman Digna Port"
+      ],
+      "summary": "Sudanese state maritime authority managing Port Sudan and Suakin, Sudan's critical wartime commercial and humanitarian sea lifelines.",
+      "source": "UN OCHA Logistics Cluster / Sea Ports Corporation"
+    },
+    {
+      "actor_id": "ACT-45-PORT-017",
+      "slug": "kenya-ports-authority",
+      "name": "Kenya Ports Authority",
+      "acronym": "KPA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "KEN",
+      "operating_countries_iso": [
+        "KEN",
+        "UGA",
+        "SSD",
+        "RWA",
+        "COD"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-13",
+        "COR-45-ECON-14"
+      ],
+      "key_assets": [
+        "Port of Mombasa (Kilindini)",
+        "Lamu Port (LAPSSET)",
+        "Naivasha & Nairobi ICDs"
+      ],
+      "summary": "Kenyan state maritime authority administering Mombasa and Lamu ports, anchoring Northern Corridor and LAPSSET trade into East and Central Africa.",
+      "source": "Kenya Ports Authority Annual Review"
+    },
+    {
+      "actor_id": "ACT-45-PORT-018",
+      "slug": "tanzania-ports-authority",
+      "name": "Tanzania Ports Authority",
+      "acronym": "TPA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "TZA",
+      "operating_countries_iso": [
+        "TZA",
+        "BDI",
+        "RWA",
+        "COD",
+        "UGA",
+        "ZMB"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-ECON-15",
+        "COR-45-ECON-17"
+      ],
+      "key_assets": [
+        "Port of Dar es Salaam",
+        "Port of Tanga",
+        "Port of Mtwara",
+        "Kigoma Lake Port"
+      ],
+      "summary": "Tanzanian state port authority managing Indian Ocean and Lake Tanganyika terminals along the Central Corridor and EACOP export route.",
+      "source": "Tanzania Ports Authority / CCTTFA"
+    },
+    {
+      "actor_id": "ACT-45-PORT-019",
+      "slug": "nigerian-ports-authority",
+      "name": "Nigerian Ports Authority",
+      "acronym": "NPA",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "NGA",
+      "operating_countries_iso": [
+        "NGA"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-02"
+      ],
+      "key_assets": [
+        "Lagos Port Complex (Apapa)",
+        "Tin Can Island",
+        "Lekki Deep Sea Port",
+        "Onne Oil & Gas Port"
+      ],
+      "summary": "Federal Nigerian maritime authority regulating West Africa's largest import-export port cluster across Lagos and the Niger Delta.",
+      "source": "Nigerian Ports Authority Statistical Digest"
+    },
+    {
+      "actor_id": "ACT-45-PORT-020",
+      "slug": "gcpi-iraq-ports",
+      "name": "General Company for Ports of Iraq",
+      "acronym": "GCPI",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "IRQ",
+      "operating_countries_iso": [
+        "IRQ"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-ECON-19"
+      ],
+      "key_assets": [
+        "Al-Faw Grand Port",
+        "Umm Qasr North/South",
+        "Khor Al-Zubair"
+      ],
+      "summary": "Iraqi state port authority overseeing Umm Qasr and the flagship Al-Faw Grand Port anchoring the Iraq Development Road to Turkey.",
+      "source": "Iraq Ministry of Transport / GCPI"
+    },
+    {
+      "actor_id": "ACT-45-PORT-021",
+      "slug": "port-of-baku",
+      "name": "Baku International Sea Trade Port (Alat)",
+      "acronym": "PORT OF BAKU",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "AZE",
+      "operating_countries_iso": [
+        "AZE"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-21",
+        "COR-45-ECON-23"
+      ],
+      "key_assets": [
+        "Alat Deepwater Ferry & Ro-Ro Terminal",
+        "Alat Free Economic Zone"
+      ],
+      "summary": "Western Caspian maritime hub connecting Central Asian rail-ferries to the Middle Corridor (Baku–Tbilisi–Kars) and INSTC.",
+      "source": "Port of Baku / TITR Association"
+    },
+    {
+      "actor_id": "ACT-45-PORT-022",
+      "slug": "aktau-kuryk-ports",
+      "name": "Aktau & Kuryk Maritime Ports",
+      "acronym": "AKTAU/KURYK",
+      "category": "economic_port_maritime",
+      "domain": "economic",
+      "sub_type": "port_authority",
+      "hq_country_iso": "KAZ",
+      "operating_countries_iso": [
+        "KAZ"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-21",
+        "COR-45-ECON-22"
+      ],
+      "key_assets": [
+        "Aktau International Sea Commercial Port",
+        "Kuryk Rail-Ferry Terminal"
+      ],
+      "summary": "Kazakhstan's twin eastern Caspian maritime gateways transferring oil, grain, and containerized freight onto the Trans-Caspian Middle Corridor.",
+      "source": "Kazakhstan Temir Zholy / World Bank TITR"
+    },
+    {
+      "actor_id": "ACT-45-ECON-001",
+      "slug": "saudi-aramco",
+      "name": "Saudi Aramco",
+      "acronym": "ARAMCO",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "SAU",
+      "operating_countries_iso": [
+        "SAU",
+        "ARE",
+        "EGY",
+        "PAK"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-18",
+        "COR-45-ECON-07"
+      ],
+      "key_assets": [
+        "Ghawar Field",
+        "Abqaiq Processing Facility",
+        "Ras Tanura Terminal",
+        "East–West Petroline",
+        "Yanbu Export Complex"
+      ],
+      "summary": "World's largest integrated oil and gas company, operating Saudi Arabia's Persian Gulf production centers and the Red Sea Petroline bypass.",
+      "source": "Saudi Aramco Annual Report / OPEC"
+    },
+    {
+      "actor_id": "ACT-45-ECON-002",
+      "slug": "pif-saudi",
+      "name": "Public Investment Fund (Saudi Arabia)",
+      "acronym": "PIF",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "sovereign_wealth_fund",
+      "hq_country_iso": "SAU",
+      "operating_countries_iso": [
+        "SAU",
+        "EGY",
+        "JOR",
+        "BHR",
+        "OMN",
+        "SDN"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-18",
+        "COR-45-ECON-20",
+        "COR-45-POL-01"
+      ],
+      "key_assets": [
+        "Red Sea Global",
+        "NEOM / Oxagon",
+        "Saudi Egyptian Investment Company",
+        "Ma'aden"
+      ],
+      "summary": "Saudi Arabia's sovereign wealth fund driving Vision 2030 Red Sea logistics, mining, agribusiness, and regional infrastructure investment.",
+      "source": "PIF Annual Report / SWFI"
+    },
+    {
+      "actor_id": "ACT-45-ECON-003",
+      "slug": "adnoc",
+      "name": "Abu Dhabi National Oil Company",
+      "acronym": "ADNOC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "EGY",
+        "AZE",
+        "TKM"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-20",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Ruwais Industrial Complex",
+        "Habshan–Fujairah Pipeline (ADCOP)",
+        "Das Island LNG",
+        "Fujairah Export Terminal"
+      ],
+      "summary": "UAE's flagship state energy company operating the Hormuz-bypassing Fujairah crude pipeline and expanding upstream gas ventures in Egypt and the Caspian.",
+      "source": "ADNOC Corporate Disclosures / IEA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-004",
+      "slug": "adq-mubadala",
+      "name": "ADQ & Mubadala Investment Company",
+      "acronym": "ADQ/MUBADALA",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "sovereign_wealth_fund",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "EGY",
+        "JOR",
+        "TUR",
+        "KEN",
+        "ETH",
+        "MAR"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-20",
+        "COR-45-POL-01"
+      ],
+      "key_assets": [
+        "Ras El-Hekma (Egypt)",
+        "AD Ports Parent",
+        "Masdar Renewables",
+        "Regional Energy & Agri-Logistics"
+      ],
+      "summary": "Abu Dhabi sovereign investment vehicles financing ports, renewable grids, and macro-economic stabilization projects across Egypt, Jordan, Turkey, and Africa.",
+      "source": "Mubadala / ADQ Annual Reports"
+    },
+    {
+      "actor_id": "ACT-45-ECON-005",
+      "slug": "qatarenergy",
+      "name": "QatarEnergy",
+      "acronym": "QE",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "QAT",
+      "operating_countries_iso": [
+        "QAT",
+        "EGY",
+        "LBN",
+        "MAR",
+        "IRQ",
+        "OMN"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "North Field LNG Complex",
+        "Ras Laffan Industrial City",
+        "East Med Exploration Blocks"
+      ],
+      "summary": "State-owned Qatari hydrocarbon giant and one of the world's top LNG exporters, reliant on Strait of Hormuz and Suez–Red Sea LNG transit lanes.",
+      "source": "QatarEnergy Disclosures / GIIGNL"
+    },
+    {
+      "actor_id": "ACT-45-ECON-006",
+      "slug": "qia-qatar",
+      "name": "Qatar Investment Authority",
+      "acronym": "QIA",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "sovereign_wealth_fund",
+      "hq_country_iso": "QAT",
+      "operating_countries_iso": [
+        "QAT",
+        "EGY",
+        "TUR",
+        "RWA",
+        "KAZ",
+        "UZB"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-POL-01",
+        "COR-45-ECON-14"
+      ],
+      "key_assets": [
+        "Bugesera Airport Stake (Rwanda)",
+        "Turkish & Egyptian Sovereign Assets",
+        "Central Asia Energy Ventures"
+      ],
+      "summary": "Qatar's sovereign wealth fund deploying capital across aviation infrastructure in East Africa, Turkish finance, Egypt, and Central Asian energy.",
+      "source": "QIA Disclosures / SWFI"
+    },
+    {
+      "actor_id": "ACT-45-ECON-007",
+      "slug": "kpc-kuwait",
+      "name": "Kuwait Petroleum Corporation",
+      "acronym": "KPC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "KWT",
+      "operating_countries_iso": [
+        "KWT",
+        "OMN",
+        "EGY"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Burgan Field",
+        "Mina Al-Ahmadi",
+        "Al-Zour Refinery",
+        "Duqm Refinery JV (Oman)"
+      ],
+      "summary": "Kuwait's national hydrocarbon holding company supplying crude and ultra-low-sulfur refined fuels across Gulf and Indian Ocean corridors.",
+      "source": "KPC Annual Report / OPEC"
+    },
+    {
+      "actor_id": "ACT-45-ECON-008",
+      "slug": "oq-oman",
+      "name": "OQ (Oman Integrated Energy Group)",
+      "acronym": "OQ",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "OMN",
+      "operating_countries_iso": [
+        "OMN"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-23",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Duqm Refinery & Petrochemicals",
+        "Sohar Refinery",
+        "Salalah LPG",
+        "Oman Gas Network"
+      ],
+      "summary": "Oman's state-owned integrated energy group anchoring Arabian Sea refining, green hydrogen, and Hormuz-bypass energy storage at Duqm and Sohar.",
+      "source": "OQ Annual Sustainability & Operations Report"
+    },
+    {
+      "actor_id": "ACT-45-ECON-009",
+      "slug": "sonatrach",
+      "name": "Sonatrach",
+      "acronym": "SONATRACH",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "DZA",
+      "operating_countries_iso": [
+        "DZA",
+        "TUN",
+        "LBY",
+        "NER",
+        "MLI"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-02",
+        "COR-45-ECON-24"
+      ],
+      "key_assets": [
+        "Hassi R'Mel Gas Field",
+        "Hassi Messaoud Oil Field",
+        "Skikda & Arzew LNG",
+        "TransMed & Medgaz Pipelines"
+      ],
+      "summary": "Africa's largest national oil and gas company, anchoring Algerian hydrocarbon exports across the Maghreb and into Mediterranean energy markets.",
+      "source": "Sonatrach Annual Report / IEA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-010",
+      "slug": "nnpc-limited",
+      "name": "Nigerian National Petroleum Company (NNPC Ltd)",
+      "acronym": "NNPC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "NGA",
+      "operating_countries_iso": [
+        "NGA",
+        "BEN",
+        "TGO",
+        "GHA",
+        "NER"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-02"
+      ],
+      "key_assets": [
+        "Bonny Island NLNG",
+        "Niger Delta Export Terminals",
+        "West African Gas Pipeline (WAGP)",
+        "Ajaokuta–Kaduna–Kano Gas Line"
+      ],
+      "summary": "Nigeria's state-backed energy corporation managing Niger Delta upstream joint ventures, LNG exports, and West African regional gas corridors.",
+      "source": "NNPC Limited Financial Statements / OPEC"
+    },
+    {
+      "actor_id": "ACT-45-ECON-011",
+      "slug": "ocp-group",
+      "name": "OCP Group",
+      "acronym": "OCP",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "mining_operator",
+      "hq_country_iso": "MAR",
+      "operating_countries_iso": [
+        "MAR",
+        "NGA",
+        "GHA",
+        "CIV",
+        "SEN",
+        "ETH",
+        "KEN"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-03",
+        "COR-45-ECON-01"
+      ],
+      "key_assets": [
+        "Khouribga & Benguerir Mines",
+        "Jorf Lasfar Fertilizer Complex",
+        "Safi Port",
+        "OCP Africa Blending Plants"
+      ],
+      "summary": "Moroccan state-owned global leader in phosphate rock and fertilizer production, driving agricultural supply chains across West and East Africa.",
+      "source": "OCP Group Annual Report / World Bank"
+    },
+    {
+      "actor_id": "ACT-45-ECON-012",
+      "slug": "egpc-sumed",
+      "name": "EGPC & Arab Petroleum Pipelines Co. (SUMED)",
+      "acronym": "EGPC/SUMED",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "EGY",
+      "operating_countries_iso": [
+        "EGY"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07"
+      ],
+      "key_assets": [
+        "Ain Sokhna–Sidi Kerir SUMED Pipeline (2.5 mbpd)",
+        "Idku & Damietta LNG",
+        "Western Desert & Gulf of Suez Fields"
+      ],
+      "summary": "Egyptian national oil authority and joint Arab-owned SUMED crude pipeline consortium bypassing Suez Canal draft limits for VLCC tankers.",
+      "source": "EIA Egypt Energy Analysis / SUMED"
+    },
+    {
+      "actor_id": "ACT-45-ECON-013",
+      "slug": "noc-libya",
+      "name": "National Oil Corporation (Libya)",
+      "acronym": "NOC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "LBY",
+      "operating_countries_iso": [
+        "LBY"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-MIL-03"
+      ],
+      "key_assets": [
+        "Sirte Basin Oil Crescent",
+        "Es Sider & Ras Lanuf Terminals",
+        "El Sharara Field",
+        "Mellitah Gas Complex"
+      ],
+      "summary": "Libya's sovereign oil company managing Africa's largest proven crude reserves across contested eastern and western export terminals.",
+      "source": "Libya NOC Bulletins / OPEC"
+    },
+    {
+      "actor_id": "ACT-45-ECON-014",
+      "slug": "somo-iraq",
+      "name": "Iraq State Organization for Marketing of Oil (SOMO)",
+      "acronym": "SOMO",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "IRQ",
+      "operating_countries_iso": [
+        "IRQ",
+        "TUR",
+        "JOR"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-ECON-19"
+      ],
+      "key_assets": [
+        "Basra Oil Terminal (ABOT)",
+        "Khor Al-Amaya",
+        "Kirkuk–Ceyhan Pipeline Corridor"
+      ],
+      "summary": "Iraqi federal oil marketing authority managing OPEC's second-largest crude export portfolio via Persian Gulf offshore terminals and northern pipelines.",
+      "source": "Iraq Ministry of Oil / SOMO Monthly Export Data"
+    },
+    {
+      "actor_id": "ACT-45-ECON-015",
+      "slug": "nioc-iran",
+      "name": "National Iranian Oil Company",
+      "acronym": "NIOC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "IRN",
+      "operating_countries_iso": [
+        "IRN"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-ECON-23",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Kharg Island Oil Terminal",
+        "South Pars Gas Field",
+        "Goreh–Jask Pipeline",
+        "Bandar Abbas"
+      ],
+      "summary": "Iranian state hydrocarbon corporation controlling vast Persian Gulf oil and South Pars gas reserves alongside the Jask Arabian Sea bypass terminal.",
+      "source": "OPEC / EIA Iran Energy Brief"
+    },
+    {
+      "actor_id": "ACT-45-ECON-016",
+      "slug": "socar-azerbaijan",
+      "name": "State Oil Company of Azerbaijan Republic (SOCAR)",
+      "acronym": "SOCAR",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "AZE",
+      "operating_countries_iso": [
+        "AZE",
+        "GEO",
+        "TUR"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-21",
+        "COR-45-ECON-23"
+      ],
+      "key_assets": [
+        "Shah Deniz & ACG Fields",
+        "Baku–Tbilisi–Ceyhan (BTC) Pipeline",
+        "TANAP Gas Corridor",
+        "STAR Refinery (Turkey)"
+      ],
+      "summary": "Azerbaijani state energy champion anchoring Caspian-to-Mediterranean oil and natural gas transit across Georgia and Turkey.",
+      "source": "SOCAR Annual Report / IEA Caucasus Review"
+    },
+    {
+      "actor_id": "ACT-45-ECON-017",
+      "slug": "kazmunaygas",
+      "name": "KazMunayGas",
+      "acronym": "KMG",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "KAZ",
+      "operating_countries_iso": [
+        "KAZ",
+        "AZE",
+        "GEO"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-21",
+        "COR-45-ECON-22"
+      ],
+      "key_assets": [
+        "Tengiz / Kashagan / Karachaganak Stakes",
+        "Aktau Oil Loading Terminal",
+        "KazTransOil Pipeline Network"
+      ],
+      "summary": "Kazakhstan's national oil and gas company diversifying crude exports across the Caspian Sea via Aktau–Baku–Tbilisi–Ceyhan.",
+      "source": "KazMunayGas Annual Report / EIA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-018",
+      "slug": "turkmengaz",
+      "name": "Turkmengaz",
+      "acronym": "TURKMENGAZ",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "TKM",
+      "operating_countries_iso": [
+        "TKM",
+        "UZB",
+        "KAZ",
+        "IRN",
+        "AZE"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-22"
+      ],
+      "key_assets": [
+        "Galkynysh Super-Giant Gas Field",
+        "Central Asia Gas Pipeline Lines A/B/C",
+        "Swap Corridors via Iran"
+      ],
+      "summary": "Turkmenistan's state gas concern managing one of the world's largest natural gas reserves and Central Asia's primary eastbound pipeline supply.",
+      "source": "IEA Natural Gas Market Report"
+    },
+    {
+      "actor_id": "ACT-45-ECON-019",
+      "slug": "uzbekneftegaz",
+      "name": "Uzbekneftegaz",
+      "acronym": "UNG",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "national_oil_company",
+      "hq_country_iso": "UZB",
+      "operating_countries_iso": [
+        "UZB",
+        "KAZ",
+        "TKM"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-ECON-22"
+      ],
+      "key_assets": [
+        "Shurtan & Mubarek Gas Complexes",
+        "Uzbekistan GTL Plant",
+        "Central Asian Transit Grid"
+      ],
+      "summary": "Uzbekistan's state hydrocarbon producer and gas-to-liquids operator sitting at the crossroads of Central Asian energy transit.",
+      "source": "Uzbekneftegaz / ADB Central Asia Energy Review"
+    },
+    {
+      "actor_id": "ACT-45-ECON-020",
+      "slug": "ethiopian-airlines",
+      "name": "Ethiopian Airlines Group",
+      "acronym": "ET",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "ETH",
+      "operating_countries_iso": [
+        "ETH",
+        "KEN",
+        "UGA",
+        "NGA",
+        "TGO",
+        "EGY",
+        "SAU",
+        "ARE",
+        "ZMB"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-08",
+        "COR-45-SOC-01"
+      ],
+      "key_assets": [
+        "Addis Ababa Bole Megahub",
+        "Ethiopian Cargo & Logistics",
+        "ASKY Airlines (Lomé Hub)",
+        "Malawi Airlines"
+      ],
+      "summary": "Africa's largest passenger and air-cargo carrier by fleet and network, connecting Addis Ababa with Lomé, Nairobi, Gulf hubs, and global freight corridors.",
+      "source": "Ethiopian Airlines Group / IATA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-021",
+      "slug": "ethio-djibouti-railway",
+      "name": "Ethio-Djibouti Standard Gauge Railway Share Company",
+      "acronym": "EDR",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "ETH",
+      "operating_countries_iso": [
+        "ETH",
+        "DJI"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-08"
+      ],
+      "key_assets": [
+        "752 km Electrified SGR",
+        "Modjo Dry Port Link",
+        "Indode Freight Terminal",
+        "Nagad–Doraleh Railhead"
+      ],
+      "summary": "Joint Ethiopian-Djiboutian railway operator running the electrified standard-gauge freight and passenger trunk from Addis Ababa to Port of Djibouti.",
+      "source": "EDR Official Reports / World Bank"
+    },
+    {
+      "actor_id": "ACT-45-ECON-022",
+      "slug": "emirates-etihad-cargo",
+      "name": "Emirates SkyCargo & Etihad Cargo",
+      "acronym": "EK/EY",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "SAU",
+        "EGY",
+        "KEN",
+        "NGA",
+        "ETH",
+        "MAR",
+        "PAK"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-20",
+        "COR-45-MIL-06"
+      ],
+      "key_assets": [
+        "Dubai World Central (DWC) Air Cargo Hub",
+        "DXB",
+        "Zayed International Airport (AUH)"
+      ],
+      "summary": "UAE flagship widebody air-freight carriers bridging Afro-Eurasian high-value supply chains, pharmaceuticals, and sea-air intermodal logistics.",
+      "source": "IATA World Air Transport Statistics"
+    },
+    {
+      "actor_id": "ACT-45-ECON-023",
+      "slug": "qatar-airways-cargo",
+      "name": "Qatar Airways Cargo",
+      "acronym": "QR CARGO",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "QAT",
+      "operating_countries_iso": [
+        "QAT",
+        "RWA",
+        "KEN",
+        "NGA",
+        "EGY",
+        "TUR",
+        "PAK"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-ECON-14",
+        "COR-45-ECON-20"
+      ],
+      "key_assets": [
+        "Hamad International Airport (DOH)",
+        "Kigali Africa Cargo Hub Partnership"
+      ],
+      "summary": "World's leading international air-freight carrier operating dedicated African cargo corridors through Doha and Kigali.",
+      "source": "Qatar Airways Group / IATA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-024",
+      "slug": "turkish-airlines-cargo",
+      "name": "Turkish Airlines & Turkish Cargo",
+      "acronym": "TK",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "TUR",
+      "operating_countries_iso": [
+        "TUR",
+        "SOM",
+        "ERI",
+        "ETH",
+        "EGY",
+        "NGA",
+        "KAZ",
+        "UZB",
+        "AZE",
+        "IRQ"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-ECON-21",
+        "COR-45-MIL-07",
+        "COR-45-POL-06"
+      ],
+      "key_assets": [
+        "Istanbul Airport SMARTIST Cargo Hub",
+        "Widest African & Central Asian Route Network"
+      ],
+      "summary": "Flag carrier operating the single widest international network across Africa, the Horn, the Levant, and Central Asia from Istanbul.",
+      "source": "Turkish Airlines Investor Relations / IATA"
+    },
+    {
+      "actor_id": "ACT-45-ECON-025",
+      "slug": "egyptair",
+      "name": "EgyptAir Holding Company",
+      "acronym": "MS",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "EGY",
+      "operating_countries_iso": [
+        "EGY",
+        "SDN",
+        "ERI",
+        "SOM",
+        "KEN",
+        "NGA",
+        "SAU",
+        "ARE"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-07",
+        "COR-45-POL-03"
+      ],
+      "key_assets": [
+        "Cairo International Airport Hub",
+        "EgyptAir Cargo"
+      ],
+      "summary": "Egypt's flag carrier and Nile Valley aviation hub linking North Africa with Red Sea, Horn of Africa, West African, and Gulf capitals.",
+      "source": "EgyptAir / AFRAA Annual Report"
+    },
+    {
+      "actor_id": "ACT-45-ECON-026",
+      "slug": "gecamines",
+      "name": "Gécamines (Générale des Carrières et des Mines)",
+      "acronym": "GECAMINES",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "mining_operator",
+      "hq_country_iso": "COD",
+      "operating_countries_iso": [
+        "COD"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-ECON-16",
+        "COR-45-ECON-15"
+      ],
+      "key_assets": [
+        "Katanga Copper-Cobalt Concessions",
+        "Kolwezi & Lubumbashi JV Equity",
+        "Entreprise Générale du Cobalt (EGC)"
+      ],
+      "summary": "DR Congo's state mining company holding equity stakes across the world's largest cobalt and high-grade copper production belt.",
+      "source": "EITI DRC / USGS Minerals Yearbook"
+    },
+    {
+      "actor_id": "ACT-45-ECON-027",
+      "slug": "cmoc-glencore-katanga",
+      "name": "CMOC (Tenke Fungurume / KFM) & Glencore DRC",
+      "acronym": "CMOC/GLENCORE",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "mining_operator",
+      "hq_country_iso": "COD",
+      "operating_countries_iso": [
+        "COD",
+        "ZMB"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-ECON-16",
+        "COR-45-ECON-15"
+      ],
+      "key_assets": [
+        "Tenke Fungurume Mine",
+        "Kisanfu (KFM)",
+        "Kamoto Copper Company (KCC)",
+        "Mutanda Mine"
+      ],
+      "summary": "Anchor industrial copper and cobalt producers in southern DR Congo driving heavy-haul mineral export demand along the Lobito and Dar es Salaam corridors.",
+      "source": "USGS Cobalt & Copper Summaries / EITI DRC"
+    },
+    {
+      "actor_id": "ACT-45-ECON-028",
+      "slug": "bisha-mining-eritrea",
+      "name": "Bisha Mining Share Company & Eritrean National Mining Corp. (ENAMCO)",
+      "acronym": "ENAMCO/BMSC",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "mining_operator",
+      "hq_country_iso": "ERI",
+      "operating_countries_iso": [
+        "ERI"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-ECON-09"
+      ],
+      "key_assets": [
+        "Bisha Polymetallic Mine (Zinc/Copper/Gold)",
+        "Zara Gold Mine",
+        "Colluli Potash Project",
+        "Massawa Concentrate Export Facility"
+      ],
+      "summary": "Eritrea's state mining enterprise and flagship polymetallic operating joint venture exporting concentrates overland via Keren and Asmara to Port of Massawa.",
+      "source": "USGS Eritrea Minerals Yearbook / Regional Mining Disclosures"
+    },
+    {
+      "actor_id": "ACT-45-ECON-029",
+      "slug": "dangote-group",
+      "name": "Dangote Group",
+      "acronym": "DANGOTE",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "mining_operator",
+      "hq_country_iso": "NGA",
+      "operating_countries_iso": [
+        "NGA",
+        "SEN",
+        "GHA",
+        "CMR",
+        "ETH",
+        "TZA",
+        "ZMB"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-ECON-01",
+        "COR-45-ECON-02"
+      ],
+      "key_assets": [
+        "Dangote Refinery (650,000 bpd, Lekki)",
+        "Lekki Fertilizer Plant",
+        "Pan-African Cement Plants"
+      ],
+      "summary": "West Africa's largest industrial conglomerate, reshaping Gulf of Guinea refined-fuel and fertilizer trade flows from its Lekki petrochemical complex.",
+      "source": "Dangote Industries / IEA Africa Refining Review"
+    },
+    {
+      "actor_id": "ACT-45-ECON-030",
+      "slug": "lobito-atlantic-railway",
+      "name": "Lobito Atlantic Railway Consortium (Trafigura / Mota-Engil / Vecturis)",
+      "acronym": "LAR",
+      "category": "economic_energy_mining_sovereign",
+      "domain": "economic",
+      "sub_type": "aviation_rail_hub",
+      "hq_country_iso": "AGO",
+      "operating_countries_iso": [
+        "AGO",
+        "COD",
+        "ZMB"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-ECON-16"
+      ],
+      "key_assets": [
+        "1,289 km Benguela Railway Concession",
+        "Lobito Mineral Terminal",
+        "Kolwezi–Lobito Copper Freight Service"
+      ],
+      "summary": "30-year concessionaire operating and upgrading the Lobito–Katanga heavy-haul mineral railway backed by US DFC and EU Global Gateway financing.",
+      "source": "Lobito Atlantic Railway / US DFC Disclosures"
+    },
+    {
+      "actor_id": "ACT-45-MIL-001",
+      "slug": "edf-eritrea",
+      "name": "Eritrean Defence Forces",
+      "acronym": "EDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "ERI",
+      "operating_countries_iso": [
+        "ERI"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-02",
+        "COR-45-POL-01",
+        "COR-45-POL-03"
+      ],
+      "key_assets": [
+        "Central Highlands Command",
+        "Massawa & Assab Naval Commands",
+        "Asmara / Sawa Defense Infrastructure"
+      ],
+      "summary": "Sovereign armed forces of the State of Eritrea maintaining full territorial integrity across Eritrea's highlands and 1,200+ km Red Sea littoral.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-002",
+      "slug": "endf-ethiopia",
+      "name": "Ethiopian National Defense Force",
+      "acronym": "ENDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "ETH",
+      "operating_countries_iso": [
+        "ETH",
+        "SOM"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-08",
+        "COR-45-ECON-11"
+      ],
+      "key_assets": [
+        "Bishoftu Air Force Base",
+        "Dire Dawa Eastern Command",
+        "Bahir Dar / Mekelle Regional Commands"
+      ],
+      "summary": "Federal armed forces of Ethiopia conducting internal counter-insurgency operations in Amhara and Oromia and regional stabilization deployments in Somalia.",
+      "source": "IISS Military Balance / AUSSOM Briefings"
+    },
+    {
+      "actor_id": "ACT-45-MIL-003",
+      "slug": "saf-sudan",
+      "name": "Sudanese Armed Forces",
+      "acronym": "SAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "SDN",
+      "operating_countries_iso": [
+        "SDN"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-05",
+        "COR-45-ECON-12"
+      ],
+      "key_assets": [
+        "Port Sudan Red Sea Naval & Air Hub",
+        "Wadi Seidna Airbase",
+        "Atbara / Shendi Garrisons"
+      ],
+      "summary": "Sudan's national military anchored in Port Sudan, the Nile Valley, and eastern Sudan, engaged in nationwide conflict with the Rapid Support Forces.",
+      "source": "UN Security Council Panel of Experts on Sudan / IISS"
+    },
+    {
+      "actor_id": "ACT-45-MIL-004",
+      "slug": "eaf-egypt",
+      "name": "Egyptian Armed Forces",
+      "acronym": "EAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "EGY",
+      "operating_countries_iso": [
+        "EGY",
+        "SOM"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-01",
+        "COR-45-POL-01",
+        "COR-45-POL-03"
+      ],
+      "key_assets": [
+        "Berenice Red Sea Naval/Air Base",
+        "3rd of July Base (Gargoub)",
+        "Suez Canal Zone Defenses",
+        "Southern Fleet"
+      ],
+      "summary": "Largest conventional military in Africa and the Arab world, securing the Suez Canal, Sinai, Western Desert, and Red Sea approaches via Berenice.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-005",
+      "slug": "fad-djibouti",
+      "name": "Djiboutian Armed Forces",
+      "acronym": "FAD",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "DJI",
+      "operating_countries_iso": [
+        "DJI",
+        "SOM"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-02",
+        "COR-45-MIL-06"
+      ],
+      "key_assets": [
+        "Djibouti Coast Guard",
+        "Ambouli Garrison",
+        "AUSSOM Hiiraan Contingent"
+      ],
+      "summary": "National military and coast guard of Djibouti guarding Bab el-Mandab littoral waters and contributing peacekeeping forces to central Somalia.",
+      "source": "IISS Military Balance / AUSSOM"
+    },
+    {
+      "actor_id": "ACT-45-MIL-006",
+      "slug": "sna-somalia",
+      "name": "Somali National Army",
+      "acronym": "SNA",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "SOM",
+      "operating_countries_iso": [
+        "SOM"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-MIL-06",
+        "COR-45-MIL-07",
+        "COR-45-POL-03"
+      ],
+      "key_assets": [
+        "Danab Special Forces (Baledogle)",
+        "Gorgor Battalions (TURKSOM)",
+        "Mogadishu / Lower Shabelle Sectors"
+      ],
+      "summary": "Federal armed forces of Somalia (ISO: SOM) conducting counter-insurgency operations against Al-Shabaab alongside regional Darawish forces and AUSSOM.",
+      "source": "UN Panel of Experts on Somalia / IISS"
+    },
+    {
+      "actor_id": "ACT-45-MIL-007",
+      "slug": "kdf-kenya",
+      "name": "Kenya Defence Forces",
+      "acronym": "KDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "KEN",
+      "operating_countries_iso": [
+        "KEN",
+        "SOM"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-13",
+        "COR-45-ECON-14",
+        "COR-45-POL-04"
+      ],
+      "key_assets": [
+        "Manda Bay Naval/Air Base",
+        "Laikipia Air Base",
+        "Mtongwe Naval Base (Mombasa)",
+        "AUSSOM Sector II (Jubaland)"
+      ],
+      "summary": "East Africa's premier expeditionary military securing the Lamu–Mombasa Indian Ocean littoral and southern Somalia counter-terrorism zones.",
+      "source": "IISS Military Balance / Kenya MoD"
+    },
+    {
+      "actor_id": "ACT-45-MIL-008",
+      "slug": "updf-uganda",
+      "name": "Uganda People's Defence Force",
+      "acronym": "UPDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "UGA",
+      "operating_countries_iso": [
+        "UGA",
+        "SOM",
+        "COD",
+        "SSD"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-MIL-11",
+        "COR-45-POL-04"
+      ],
+      "key_assets": [
+        "Entebbe Air Wing",
+        "Operation Shujaa (Eastern DRC)",
+        "AUSSOM Sector I (Mogadishu / Lower Shabelle)"
+      ],
+      "summary": "Regional expeditionary force conducting joint counter-ADF operations in eastern DR Congo and anchoring AUSSOM security in southern Somalia.",
+      "source": "IISS Military Balance / UN Group of Experts"
+    },
+    {
+      "actor_id": "ACT-45-MIL-009",
+      "slug": "rdf-rwanda",
+      "name": "Rwanda Defence Force",
+      "acronym": "RDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "RWA",
+      "operating_countries_iso": [
+        "RWA",
+        "CAF",
+        "MOZ"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-MIL-11",
+        "COR-45-POL-04"
+      ],
+      "key_assets": [
+        "Kigali Command",
+        "Rubavu Western Border Sector",
+        "CAR Bilateral Security Contingent"
+      ],
+      "summary": "Highly mobile Great Lakes military deploying bilateral stabilization contingents in CAR and Mozambique while maintaining fortified Kivu border postures.",
+      "source": "IISS Military Balance / UN Reports"
+    },
+    {
+      "actor_id": "ACT-45-MIL-010",
+      "slug": "fardc-drc",
+      "name": "Armed Forces of the Democratic Republic of the Congo",
+      "acronym": "FARDC",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "COD",
+      "operating_countries_iso": [
+        "COD"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-MIL-11",
+        "COR-45-ECON-16"
+      ],
+      "key_assets": [
+        "34th Military Region (North Kivu)",
+        "Kamina Base (Katanga)",
+        "Kisangani Logistics Hub"
+      ],
+      "summary": "National armed forces of DR Congo contesting M23/AFC, ADF, and CODECO across the eastern Kivu and Ituri mineral borderlands.",
+      "source": "UN Group of Experts on the DRC / IISS"
+    },
+    {
+      "actor_id": "ACT-45-MIL-011",
+      "slug": "tpdf-tanzania",
+      "name": "Tanzania People's Defence Force",
+      "acronym": "TPDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "TZA",
+      "operating_countries_iso": [
+        "TZA",
+        "COD"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-MIL-11",
+        "COR-45-POL-04"
+      ],
+      "key_assets": [
+        "Dar es Salaam Naval Command",
+        "Kigoma Western Sector",
+        "SAMIDRC / FIB Peacekeeping Contingents"
+      ],
+      "summary": "Tanzanian national military anchoring Indian Ocean coastal security and contributing core SADC peacekeeping formations in eastern DR Congo.",
+      "source": "IISS Military Balance / SADC"
+    },
+    {
+      "actor_id": "ACT-45-MIL-012",
+      "slug": "ant-chad",
+      "name": "Chadian National Army",
+      "acronym": "ANT",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "TCD",
+      "operating_countries_iso": [
+        "TCD",
+        "NGA",
+        "NER",
+        "CMR"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-03",
+        "COR-45-MIL-04",
+        "COR-45-MIL-10",
+        "COR-45-SOC-02"
+      ],
+      "key_assets": [
+        "N'Djamena Airbase",
+        "Abéché & Amdjarass Eastern Garrisons",
+        "Faya-Largeau Desert Command",
+        "Lake Chad Sector"
+      ],
+      "summary": "Battle-hardened Sahelian desert military guarding Chad's Libyan, Sudanese, and Lake Chad borders and anchoring MNJTF operations.",
+      "source": "IISS Military Balance / LCBC"
+    },
+    {
+      "actor_id": "ACT-45-MIL-013",
+      "slug": "afn-nigeria",
+      "name": "Armed Forces of Nigeria",
+      "acronym": "AFN",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "NGA",
+      "operating_countries_iso": [
+        "NGA",
+        "TCD",
+        "NER",
+        "CMR"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-MIL-10",
+        "COR-45-ECON-01"
+      ],
+      "key_assets": [
+        "Operation Hadin Kai (Maiduguri)",
+        "Western Naval Command (Lagos)",
+        "Kainji & Makurdi Air Bases"
+      ],
+      "summary": "West Africa's largest military, conducting counter-insurgency in the Lake Chad basin, anti-banditry in the northwest, and Gulf of Guinea maritime security.",
+      "source": "IISS Military Balance / Nigerian Defence HQ"
+    },
+    {
+      "actor_id": "ACT-45-MIL-014",
+      "slug": "fama-mali",
+      "name": "Malian Armed Forces",
+      "acronym": "FAMa",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "MLI",
+      "operating_countries_iso": [
+        "MLI",
+        "BFA",
+        "NER"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-09",
+        "COR-45-POL-02"
+      ],
+      "key_assets": [
+        "Bamako / Kati HQ",
+        "Gao & Sévaré Airfields",
+        "Kidal Garrison"
+      ],
+      "summary": "National military of Mali operating within the Alliance of Sahel States (AES) joint force across central and northern Mali.",
+      "source": "IISS Military Balance / AES Communiqués"
+    },
+    {
+      "actor_id": "ACT-45-MIL-015",
+      "slug": "fan-burkina-faso",
+      "name": "Burkina Faso Armed Forces",
+      "acronym": "FAN-BFA",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "BFA",
+      "operating_countries_iso": [
+        "BFA",
+        "MLI",
+        "NER"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-09",
+        "COR-45-POL-02"
+      ],
+      "key_assets": [
+        "Ouagadougou Air Base 511",
+        "Bobo-Dioulasso & Kaya Garrisons",
+        "AES Joint Force"
+      ],
+      "summary": "Burkinabè armed forces conducting nationwide counter-insurgency operations alongside VDP auxiliaries within the AES confederation.",
+      "source": "IISS Military Balance / UNOWAS"
+    },
+    {
+      "actor_id": "ACT-45-MIL-016",
+      "slug": "fan-niger",
+      "name": "Niger Armed Forces",
+      "acronym": "FAN-NER",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "NER",
+      "operating_countries_iso": [
+        "NER",
+        "MLI",
+        "BFA"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-09",
+        "COR-45-MIL-10",
+        "COR-45-POL-02"
+      ],
+      "key_assets": [
+        "Niamey Air Base 101",
+        "Agadez Air Base 201",
+        "Diffa & Tillabéri Sectors"
+      ],
+      "summary": "Nigerien national military securing the Tillabéri tri-border theater, the Agadez Saharan crossroads, and the Diffa Lake Chad border.",
+      "source": "IISS Military Balance / AES"
+    },
+    {
+      "actor_id": "ACT-45-MIL-017",
+      "slug": "far-morocco",
+      "name": "Royal Moroccan Armed Forces",
+      "acronym": "FAR",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "MAR",
+      "operating_countries_iso": [
+        "MAR",
+        "CAF",
+        "COD"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-03"
+      ],
+      "key_assets": [
+        "Ksar Sghir Naval Base (Strait of Gibraltar)",
+        "Ben Guerir & Kenitra Air Bases",
+        "Southern Zone Command"
+      ],
+      "summary": "Modernized Maghreb military securing Morocco's Atlantic–Gibraltar maritime approaches and contributing major UN peacekeeping contingents in CAR and DRC.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-018",
+      "slug": "anp-algeria",
+      "name": "Algerian People's National Army",
+      "acronym": "ANP",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "DZA",
+      "operating_countries_iso": [
+        "DZA"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-02",
+        "COR-45-ECON-24"
+      ],
+      "key_assets": [
+        "Mers El-Kébir Naval Base",
+        "Tamanrasset 6th Military Region",
+        "Tindouf & Ouargla Air/Armor Commands"
+      ],
+      "summary": "North Africa's heavily equipped standing military maintaining extensive Saharan border defense and Mediterranean naval submarine capabilities.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-019",
+      "slug": "tun-armed-forces",
+      "name": "Tunisian Armed Forces",
+      "acronym": "TAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "TUN",
+      "operating_countries_iso": [
+        "TUN"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-ECON-24",
+        "COR-45-SOC-03"
+      ],
+      "key_assets": [
+        "Bizerte Naval Base",
+        "Sidi Ahmed Air Base",
+        "Southern Border Buffer Zone (Libya Border)"
+      ],
+      "summary": "Professional Maghreb military securing the Strait of Sicily approaches, western border mountains, and the Libyan frontier.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-020",
+      "slug": "rsaf-saudi",
+      "name": "Royal Saudi Armed Forces",
+      "acronym": "RSAF/RSLF/RSNF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "SAU",
+      "operating_countries_iso": [
+        "SAU",
+        "YEM",
+        "BHR"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-MIL-01",
+        "COR-45-MIL-06",
+        "COR-45-MIL-08",
+        "COR-45-ECON-18"
+      ],
+      "key_assets": [
+        "King Faisal Naval Base (Jeddah)",
+        "King Abdulaziz Naval Base (Jubail)",
+        "Prince Sultan & Khamis Mushait Air Bases"
+      ],
+      "summary": "Saudi Arabia's joint armed forces defending Persian Gulf energy infrastructure, Red Sea maritime approaches, and integrated ballistic-missile defense shields.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-021",
+      "slug": "uaeaf-uae",
+      "name": "United Arab Emirates Armed Forces",
+      "acronym": "UAEAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "ARE",
+      "operating_countries_iso": [
+        "ARE",
+        "YEM",
+        "SOM"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-MIL-06",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Al-Dhafra Air Base",
+        "Al-Minhad Logistics Hub",
+        "Fujairah Naval Facility",
+        "Gulf of Aden Maritime Posture"
+      ],
+      "summary": "High-readiness Gulf military with advanced airlift, integrated air defense, and maritime expeditionary reach across the Arabian Sea and Horn of Africa.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-022",
+      "slug": "saf-oman",
+      "name": "Sultan's Armed Forces of Oman",
+      "acronym": "SAF-OMN",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "OMN",
+      "operating_countries_iso": [
+        "OMN"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "Said bin Sultan Naval Base (Wudam)",
+        "Musandam Strait Monitoring",
+        "Duqm Joint Logistics Support Base",
+        "Thumrait Air Base"
+      ],
+      "summary": "Omani national armed forces safeguarding the southern shore of the Strait of Hormuz, the Dhofar border, and Arabian Sea maritime approaches.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-023",
+      "slug": "jaf-jordan",
+      "name": "Jordan Armed Forces",
+      "acronym": "JAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "JOR",
+      "operating_countries_iso": [
+        "JOR"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-POL-05",
+        "COR-45-ECON-20"
+      ],
+      "key_assets": [
+        "Muwaffaq Salti Air Base",
+        "Aqaba Naval Base",
+        "Northern Border Security Command"
+      ],
+      "summary": "Jordan's professional armed forces securing the Syrian-Iraqi borderlands, Gulf of Aqaba approaches, and regional air-defense coordination.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-024",
+      "slug": "idf-israel",
+      "name": "Israel Defense Forces",
+      "acronym": "IDF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "ISR",
+      "operating_countries_iso": [
+        "ISR",
+        "PSE",
+        "LBN",
+        "SYR"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-MIL-12",
+        "COR-45-ECON-20"
+      ],
+      "key_assets": [
+        "Haifa & Eilat Naval Bases",
+        "Nevatim & Ramon Air Bases",
+        "Multi-Tier Air Defense (Arrow / David's Sling)"
+      ],
+      "summary": "Israeli armed forces operating multi-front Levant security postures, long-range strike aviation, and Gulf of Aqaba/Red Sea naval defense.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-025",
+      "slug": "tsk-turkey",
+      "name": "Turkish Armed Forces",
+      "acronym": "TSK",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "TUR",
+      "operating_countries_iso": [
+        "TUR",
+        "SYR",
+        "IRQ",
+        "LBY",
+        "SOM",
+        "QAT",
+        "AZE"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-MIL-07",
+        "COR-45-POL-05",
+        "COR-45-POL-06"
+      ],
+      "key_assets": [
+        "Camp TURKSOM (Mogadishu)",
+        "Al-Watiya Airbase Presence (Libya)",
+        "Tariq bin Ziyad Base (Qatar)",
+        "Incirlik / Aksaz"
+      ],
+      "summary": "NATO's second-largest standing military with forward training, drone, and naval footprints spanning Syria, Iraq, Libya, Qatar, Azerbaijan, and Somalia.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-026",
+      "slug": "isf-iraq",
+      "name": "Iraqi Security Forces",
+      "acronym": "ISF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "IRQ",
+      "operating_countries_iso": [
+        "IRQ"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-MIL-12",
+        "COR-45-POL-05",
+        "COR-45-ECON-19"
+      ],
+      "key_assets": [
+        "Balad & Al-Asad Air Bases",
+        "Umm Qasr Naval Base",
+        "Counter-Terrorism Service (CTS)"
+      ],
+      "summary": "Federal Iraqi military and counter-terrorism forces securing Mesopotamia, the Syrian border, and Persian Gulf maritime approaches.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-027",
+      "slug": "iran-armed-forces-irgc",
+      "name": "Armed Forces of the Islamic Republic of Iran (Artesh & IRGC)",
+      "acronym": "IRGC/ARTESH",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "IRN",
+      "operating_countries_iso": [
+        "IRN",
+        "IRQ",
+        "SYR"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-MIL-08",
+        "COR-45-MIL-12"
+      ],
+      "key_assets": [
+        "Bandar Abbas & Jask Naval Hubs",
+        "Qeshm / Abu Musa Strait Posture",
+        "IRGC Aerospace Missile Force"
+      ],
+      "summary": "Iran's dual conventional (Artesh) and ideological-expeditionary (IRGC) military structure projecting missile, drone, and asymmetric naval power across Hormuz and the Levant.",
+      "source": "IISS Military Balance / DIA Iran Military Power"
+    },
+    {
+      "actor_id": "ACT-45-MIL-028",
+      "slug": "kaz-armed-forces",
+      "name": "Armed Forces of the Republic of Kazakhstan",
+      "acronym": "AFK",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "KAZ",
+      "operating_countries_iso": [
+        "KAZ"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-POL-06",
+        "COR-45-ECON-21"
+      ],
+      "key_assets": [
+        "Aktau Caspian Naval Base",
+        "Regional Command West/South",
+        "Air Defense Forces"
+      ],
+      "summary": "Central Asia's largest territorial defense force guarding Kazakhstan's Caspian energy infrastructure and transcontinental transit corridors.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-029",
+      "slug": "uzb-armed-forces",
+      "name": "Armed Forces of the Republic of Uzbekistan",
+      "acronym": "AFU-UZB",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "UZB",
+      "operating_countries_iso": [
+        "UZB"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-POL-06",
+        "COR-45-ECON-22"
+      ],
+      "key_assets": [
+        "Termez Southern Operational Command",
+        "Karshi-Khanabad Air Base",
+        "Fergana Valley Security Sector"
+      ],
+      "summary": "Central Asia's most populous military, securing the Amu Darya border with Afghanistan and regional transport junctions across the Fergana and Zarafshan valleys.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-MIL-030",
+      "slug": "aze-armed-forces",
+      "name": "Azerbaijani Armed Forces",
+      "acronym": "AZAF",
+      "category": "military_state",
+      "domain": "military",
+      "sub_type": "state_military",
+      "hq_country_iso": "AZE",
+      "operating_countries_iso": [
+        "AZE"
+      ],
+      "region": "Central Asia & Caucasus",
+      "corridor_ids": [
+        "COR-45-POL-06",
+        "COR-45-ECON-21"
+      ],
+      "key_assets": [
+        "Baku Caspian Naval Command",
+        "Ganja & Nakhchivan Garrisons",
+        "Unmanned Strike & Air Defense Units"
+      ],
+      "summary": "Modernized South Caucasus military closely integrated with Turkish defense doctrine and safeguarding the Caspian-to-Anatolia Middle Corridor.",
+      "source": "IISS Military Balance"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-001",
+      "slug": "rsf-sudan",
+      "name": "Rapid Support Forces",
+      "acronym": "RSF",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "SDN",
+      "operating_countries_iso": [
+        "SDN"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-04"
+      ],
+      "key_assets": [
+        "Darfur Operational Bases (Nyala / El Geneina)",
+        "Kordofan Mobile Columns",
+        "Desert Border Supply Routes"
+      ],
+      "summary": "Sudanese paramilitary force engaged in high-intensity war against SAF across Darfur, Kordofan, and central Sudan.",
+      "source": "UN Security Council Panel of Experts on Sudan (Res. 1591)"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-002",
+      "slug": "ansar-allah-houthi",
+      "name": "Ansar Allah (Houthi Movement)",
+      "acronym": "HOUTHI",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "YEM",
+      "operating_countries_iso": [
+        "YEM"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-01",
+        "COR-45-MIL-02"
+      ],
+      "key_assets": [
+        "Sana'a & Saada Highlands",
+        "Al-Hudaydah & Salif Red Sea Coast",
+        "Anti-Ship Ballistic Missile / UAV / USV Batteries"
+      ],
+      "summary": "De facto authority over northern highland Yemen and the Red Sea Tihama coast, executing anti-ship missile, drone, and USV interdiction near Bab el-Mandab.",
+      "source": "UN Panel of Experts on Yemen / UKMTO"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-003",
+      "slug": "stc-yemen",
+      "name": "Southern Transitional Council",
+      "acronym": "STC",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "subnational_force",
+      "hq_country_iso": "YEM",
+      "operating_countries_iso": [
+        "YEM"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-02"
+      ],
+      "key_assets": [
+        "Aden Coastal Belt",
+        "Socotra Archipelago",
+        "Southern Giants Brigades"
+      ],
+      "summary": "Southern Yemeni political-military movement holding Aden, coastal Shabwah/Lahij approaches, and Gulf of Aden littoral positions.",
+      "source": "UN Panel of Experts on Yemen / IISS"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-004",
+      "slug": "al-shabaab",
+      "name": "Al-Shabaab (Harakat al-Shabaab al-Mujahideen)",
+      "acronym": "AS",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "SOM",
+      "operating_countries_iso": [
+        "SOM",
+        "KEN"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-MIL-06"
+      ],
+      "key_assets": [
+        "Juba River Valley (Jilib)",
+        "Rural South-Central Somalia Taxation Network"
+      ],
+      "summary": "Al-Qaeda-affiliated insurgent organization controlling rural pockets in south-central Somalia (ISO: SOM) and staging cross-border attacks into northeastern Kenya.",
+      "source": "UN Security Council Panel of Experts on Somalia"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-005",
+      "slug": "m23-afc",
+      "name": "M23 / Alliance Fleuve Congo (AFC)",
+      "acronym": "M23/AFC",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "COD",
+      "operating_countries_iso": [
+        "COD"
+      ],
+      "region": "Great Lakes",
+      "corridor_ids": [
+        "COR-45-MIL-11",
+        "COR-45-SOC-06"
+      ],
+      "key_assets": [
+        "North Kivu Operational Zones (Rutshuru / Masisi / Goma Axis)",
+        "Rubaya Mining Basin"
+      ],
+      "summary": "Heavily armed insurgent coalition operating across North and South Kivu in eastern DR Congo, disrupting Great Lakes trade and humanitarian corridors.",
+      "source": "UN Group of Experts on the DRC"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-006",
+      "slug": "fano-afnm",
+      "name": "Fano / Amhara Fano National Movement",
+      "acronym": "AFNM/FANO",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "ETH",
+      "operating_countries_iso": [
+        "ETH"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-08"
+      ],
+      "key_assets": [
+        "Gojjam / Gondar / Wollo / Shewa Decentralized Commands"
+      ],
+      "summary": "Decentralized Amhara regional insurgency contesting federal ENDF control across rural highways and highland districts in northern Ethiopia.",
+      "source": "UN OCHA Ethiopia / Regional Security Briefings"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-007",
+      "slug": "ola-oromia",
+      "name": "Oromo Liberation Army",
+      "acronym": "OLA",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "ETH",
+      "operating_countries_iso": [
+        "ETH"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-ECON-13"
+      ],
+      "key_assets": [
+        "Western Wollega & Southern Guji/Borana Rural Pockets"
+      ],
+      "summary": "Oromia-based armed insurgent movement operating in western and southern Ethiopia along rural approaches toward the Kenyan border.",
+      "source": "UN OCHA Ethiopia / Regional Security Briefings"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-008",
+      "slug": "jnim-sahel",
+      "name": "Jama'at Nusrat al-Islam wal-Muslimin",
+      "acronym": "JNIM",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "MLI",
+      "operating_countries_iso": [
+        "MLI",
+        "BFA",
+        "NER",
+        "BEN",
+        "TGO"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-09",
+        "COR-45-ECON-05"
+      ],
+      "key_assets": [
+        "Central Mali / Macina",
+        "Eastern Burkina Faso",
+        "Northern Benin/Togo Borderland Spillover"
+      ],
+      "summary": "Al-Qaeda-aligned Sahelian coalition contesting rural territory and overland trade arteries across Mali, Burkina Faso, western Niger, and littoral borderlands.",
+      "source": "UN Security Council Monitoring Team / UNOWAS"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-009",
+      "slug": "issp-sahel",
+      "name": "Islamic State Sahel Province",
+      "acronym": "ISSP",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "NER",
+      "operating_countries_iso": [
+        "NER",
+        "MLI",
+        "BFA"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-09"
+      ],
+      "key_assets": [
+        "Ménaka–Tillabéri Tri-Border Steppe",
+        "Northern Burkina Faso Sahel Region"
+      ],
+      "summary": "ISIS affiliate entrenched in the Mali–Niger–Burkina Faso tri-border zone, clashing with both AES national forces and JNIM.",
+      "source": "UN Security Council ISIL/Al-Qaida Monitoring Team"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-010",
+      "slug": "iswap-lake-chad",
+      "name": "Islamic State West Africa Province",
+      "acronym": "ISWAP",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "NGA",
+      "operating_countries_iso": [
+        "NGA",
+        "NER",
+        "TCD",
+        "CMR"
+      ],
+      "region": "West Africa",
+      "corridor_ids": [
+        "COR-45-MIL-10"
+      ],
+      "key_assets": [
+        "Lake Chad Islands & Marshes",
+        "Northern Borno / Diffa Borderland"
+      ],
+      "summary": "ISIS-affiliated insurgent network entrenched in the Lake Chad islands, targeting regional garrisons and commercial fishing/trade routes.",
+      "source": "UN Security Council Monitoring Team / LCBC"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-011",
+      "slug": "lna-haftar",
+      "name": "Libyan National Army (Eastern Command)",
+      "acronym": "LNA",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "subnational_force",
+      "hq_country_iso": "LBY",
+      "operating_countries_iso": [
+        "LBY"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-MIL-03",
+        "COR-45-MIL-04"
+      ],
+      "key_assets": [
+        "Benghazi / Al-Rajma HQ",
+        "Al-Jufra & Brak al-Shati Airbases",
+        "Kufra & Oil Crescent Terminals"
+      ],
+      "summary": "Eastern and southern Libyan military coalition controlling Cyrenaica, the Oil Crescent, and Fezzan desert gateways toward Chad and Sudan.",
+      "source": "UN Panel of Experts on Libya"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-012",
+      "slug": "gnu-forces-libya",
+      "name": "Government of National Unity (GNU) Aligned Forces",
+      "acronym": "GNU-LBY",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "subnational_force",
+      "hq_country_iso": "LBY",
+      "operating_countries_iso": [
+        "LBY"
+      ],
+      "region": "North Africa / Maghreb",
+      "corridor_ids": [
+        "COR-45-SOC-03"
+      ],
+      "key_assets": [
+        "Tripoli / Mitiga Sector",
+        "Misrata Joint Force",
+        "Al-Watiya Airbase"
+      ],
+      "summary": "Tripoli- and Misrata-aligned western Libyan security formations holding the northwestern Mediterranean coast and capital institutions.",
+      "source": "UNSMIL / UN Panel of Experts on Libya"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-013",
+      "slug": "africa-corps",
+      "name": "Africa Corps (Russian MoD Expeditionary Force)",
+      "acronym": "AFRICA CORPS",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "expeditionary_force",
+      "hq_country_iso": "LBY",
+      "operating_countries_iso": [
+        "LBY",
+        "MLI",
+        "BFA",
+        "NER",
+        "CAF"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-03",
+        "COR-45-MIL-09"
+      ],
+      "key_assets": [
+        "Al-Jufra / Al-Khadim Staging (Libya)",
+        "Bamako / Niamey / Ouagadougou Contingents",
+        "Bangui Advisory Hub"
+      ],
+      "summary": "Russian Ministry of Defense expeditionary force succeeding Wagner Group logistics across eastern Libya, the AES Sahel belt, and CAR.",
+      "source": "CSIS / RUSI / UN Panel of Experts Reports"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-014",
+      "slug": "cmf-ctf153",
+      "name": "Combined Maritime Forces (CMF / CTF-153 & CTF-151)",
+      "acronym": "CMF/CTF-153",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "multinational_coalition",
+      "hq_country_iso": "BHR",
+      "operating_countries_iso": [
+        "BHR",
+        "SAU",
+        "ARE",
+        "OMN",
+        "EGY",
+        "DJI",
+        "JOR",
+        "PAK"
+      ],
+      "region": "Arabia / Gulf",
+      "corridor_ids": [
+        "COR-45-MIL-01",
+        "COR-45-MIL-08"
+      ],
+      "key_assets": [
+        "NSA Bahrain HQ",
+        "Red Sea & Bab el-Mandab Patrol Sector (CTF-153)",
+        "Gulf of Aden Counter-Piracy (CTF-151)"
+      ],
+      "summary": "40+ nation multinational naval partnership headquartered in Bahrain securing the Persian Gulf, Strait of Hormuz, Gulf of Aden, and Red Sea.",
+      "source": "Combined Maritime Forces Official Releases"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-015",
+      "slug": "eunavfor-aspides",
+      "name": "EUNAVFOR Operation Aspides",
+      "acronym": "ASPIDES",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "multinational_coalition",
+      "hq_country_iso": "DJI",
+      "operating_countries_iso": [
+        "DJI",
+        "YEM",
+        "SOM",
+        "EGY",
+        "SAU"
+      ],
+      "region": "Red Sea 7",
+      "corridor_ids": [
+        "COR-45-MIL-01"
+      ],
+      "key_assets": [
+        "Red Sea & Bab el-Mandab Frigate Escorts",
+        "Djibouti Logistics Support Hub"
+      ],
+      "summary": "European Union defensive maritime security operation providing close-in air-defense escort for merchant vessels transiting the southern Red Sea and Bab el-Mandab.",
+      "source": "EEAS / EUNAVFOR Aspides Official Communiqués"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-016",
+      "slug": "aussom-somalia",
+      "name": "African Union Support and Stabilization Mission in Somalia (AUSSOM)",
+      "acronym": "AUSSOM",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "multinational_coalition",
+      "hq_country_iso": "SOM",
+      "operating_countries_iso": [
+        "SOM",
+        "UGA",
+        "KEN",
+        "ETH",
+        "DJI",
+        "EGY"
+      ],
+      "region": "Horn 11",
+      "corridor_ids": [
+        "COR-45-MIL-06"
+      ],
+      "key_assets": [
+        "Mogadishu Halane Base",
+        "Sectors I–V Forward Operating Bases (ISO: SOM)"
+      ],
+      "summary": "African Union peace-support mission succeeding ATMIS in Somalia (ISO: SOM) to secure main supply routes and population centers alongside the SNA.",
+      "source": "African Union Peace and Security Council / UNSC"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-017",
+      "slug": "mnjtf-lake-chad",
+      "name": "Multinational Joint Task Force (MNJTF)",
+      "acronym": "MNJTF",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "multinational_coalition",
+      "hq_country_iso": "TCD",
+      "operating_countries_iso": [
+        "TCD",
+        "NGA",
+        "NER",
+        "CMR",
+        "BEN"
+      ],
+      "region": "Sahel",
+      "corridor_ids": [
+        "COR-45-MIL-10"
+      ],
+      "key_assets": [
+        "N'Djamena Force HQ",
+        "Sectors 1–4 (Mora, Baga Sola, Baga, Diffa)"
+      ],
+      "summary": "Lake Chad Basin Commission joint military coalition coordinating cross-border counter-insurgency and stabilization operations against ISWAP and Boko Haram.",
+      "source": "Lake Chad Basin Commission (LCBC) / AU"
+    },
+    {
+      "actor_id": "ACT-45-NSAG-018",
+      "slug": "hezbollah-lebanon",
+      "name": "Hezbollah",
+      "acronym": "HEZBOLLAH",
+      "category": "military_nonstate_coalition",
+      "domain": "military",
+      "sub_type": "insurgent_rebel",
+      "hq_country_iso": "LBN",
+      "operating_countries_iso": [
+        "LBN",
+        "SYR"
+      ],
+      "region": "Levant",
+      "corridor_ids": [
+        "COR-45-MIL-12"
+      ],
+      "key_assets": [
+        "Southern Lebanon & Bekaa Valley Infrastructure",
+        "Levantine Rocket & Anti-Armor Network"
+      ],
+      "summary": "Lebanese Shi'a political-military organization operating in southern Lebanon and the Bekaa Valley along the broader Levant–Zagros security corridor.",
+      "source": "UNIFIL / UNSC Resolution 1701 Reports"
+    }
+  ]
+}

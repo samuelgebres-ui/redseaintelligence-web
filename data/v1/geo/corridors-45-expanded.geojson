@@ -1,0 +1,3066 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "schema_version": "1.0.0",
+    "title": "Red Sea Intelligence — 45-Country Macro Strategic Corridors",
+    "as_of_utc": "2027-01-01T00:00:00Z",
+    "one_somalia_enforced": true,
+    "total_corridors": 48,
+    "counts_by_dimension": {
+      "economic": 24,
+      "military": 12,
+      "political": 6,
+      "sociological": 6
+    },
+    "counts_by_region": {
+      "Arabia / Gulf": 4,
+      "Central Asia & Caucasus": 4,
+      "Great Lakes": 6,
+      "Horn 11": 6,
+      "Levant": 5,
+      "North Africa / Maghreb": 4,
+      "Red Sea 7": 9,
+      "Sahel": 6,
+      "West Africa": 4
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-01",
+        "name": "Lagos–Abidjan Coastal Highway Corridor",
+        "dimension": "economic",
+        "sub_type": "coastal_highway",
+        "region": "West Africa",
+        "countries_iso": [
+          "NGA",
+          "BEN",
+          "TGO",
+          "GHA",
+          "CIV"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Lagos / Lekki",
+          "Cotonou",
+          "Lomé",
+          "Accra / Tema",
+          "Takoradi",
+          "Abidjan"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-019",
+          "ACT-45-PORT-004",
+          "ACT-45-PORT-008",
+          "ACT-45-PORT-009"
+        ],
+        "detail": "1,028 km ECOWAS flagship Gulf of Guinea trade spine linking five coastal capitals and West Africa's busiest deepwater container ports.",
+        "source": "ECOWAS / African Development Bank (AfDB) Corridor Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            3.96,
+            6.425
+          ],
+          [
+            3.38,
+            6.524
+          ],
+          [
+            2.426,
+            6.348
+          ],
+          [
+            1.28,
+            6.135
+          ],
+          [
+            -0.004,
+            5.622
+          ],
+          [
+            -1.735,
+            4.885
+          ],
+          [
+            -4.015,
+            5.28
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-02",
+        "name": "Trans-Saharan Highway (Algiers–Lagos)",
+        "dimension": "economic",
+        "sub_type": "transcontinental_highway",
+        "region": "North Africa / Maghreb",
+        "countries_iso": [
+          "DZA",
+          "NER",
+          "NGA"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Algiers",
+          "Ghardaïa",
+          "Tamanrasset",
+          "Assamaka",
+          "Agadez",
+          "Zinder",
+          "Kano",
+          "Abuja",
+          "Lagos"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-009",
+          "ACT-45-ECON-010",
+          "ACT-45-ECON-029"
+        ],
+        "detail": "4,500 km north-south Maghreb-to-Gulf of Guinea overland corridor connecting Mediterranean ports in Algeria with Nigeria's commercial heartland via Niger.",
+        "source": "UNECA / Trans-Saharan Road Liaison Committee (TRLC)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            3.07,
+            36.77
+          ],
+          [
+            3.673,
+            32.491
+          ],
+          [
+            5.523,
+            22.785
+          ],
+          [
+            5.78,
+            19.44
+          ],
+          [
+            7.991,
+            16.973
+          ],
+          [
+            8.988,
+            13.805
+          ],
+          [
+            8.517,
+            12.002
+          ],
+          [
+            7.495,
+            9.058
+          ],
+          [
+            3.38,
+            6.524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-03",
+        "name": "Tangier Med–West Africa Atlantic Corridor",
+        "dimension": "economic",
+        "sub_type": "maritime_overland_corridor",
+        "region": "North Africa / Maghreb",
+        "countries_iso": [
+          "MAR",
+          "MRT",
+          "SEN"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Tangier Med",
+          "Casablanca",
+          "Agadir",
+          "Dakhla",
+          "Nouadhibou",
+          "Nouakchott",
+          "Dakar / Ndayane"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-013",
+          "ACT-45-PORT-004",
+          "ACT-45-PORT-001",
+          "ACT-45-ECON-011"
+        ],
+        "detail": "Maghreb-to-West Africa Atlantic trade and transshipment corridor linking Africa's largest container port at Tangier Med to Mauritanian and Senegalese Atlantic gateways.",
+        "source": "Tangier Med Port Authority / World Bank Logistics Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.502,
+            35.88
+          ],
+          [
+            -7.605,
+            33.606
+          ],
+          [
+            -9.598,
+            30.428
+          ],
+          [
+            -15.933,
+            23.685
+          ],
+          [
+            -17.048,
+            20.9
+          ],
+          [
+            -16.03,
+            17.992
+          ],
+          [
+            -17.425,
+            14.68
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-04",
+        "name": "Dakar–Bamako–Abidjan Sahel Rail-Road Triangle",
+        "dimension": "economic",
+        "sub_type": "rail_road_corridor",
+        "region": "West Africa",
+        "countries_iso": [
+          "SEN",
+          "MLI",
+          "BFA",
+          "CIV"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Dakar",
+          "Kayes",
+          "Bamako",
+          "Sikasso",
+          "Bobo-Dioulasso",
+          "Abidjan"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-001",
+          "ACT-45-PORT-009",
+          "ACT-45-PORT-004"
+        ],
+        "detail": "Primary landlocked-Sahel commercial lifeline linking Mali and western Burkina Faso to deepwater Atlantic ports at Dakar and Abidjan.",
+        "source": "World Bank / UEMOA Regional Transport Program",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -17.425,
+            14.68
+          ],
+          [
+            -11.44,
+            14.447
+          ],
+          [
+            -8.002,
+            12.639
+          ],
+          [
+            -5.666,
+            11.318
+          ],
+          [
+            -4.298,
+            11.177
+          ],
+          [
+            -4.015,
+            5.28
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-05",
+        "name": "Lomé / Tema – Ouagadougou – Niamey Sahel Transit Spine",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "West Africa",
+        "countries_iso": [
+          "TGO",
+          "GHA",
+          "BFA",
+          "NER"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Lomé",
+          "Kara",
+          "Cinkassé",
+          "Ouagadougou",
+          "Niamey"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-008",
+          "ACT-45-PORT-010",
+          "ACT-45-PORT-004"
+        ],
+        "detail": "Critical Gulf of Guinea-to-Central Sahel freight transit artery feeding landlocked Burkina Faso and Niger from deepwater container hubs at Lomé and Tema.",
+        "source": "AfDB / Borderless Alliance West Africa Corridor Monitor",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1.28,
+            6.135
+          ],
+          [
+            1.186,
+            9.551
+          ],
+          [
+            0.04,
+            11.1
+          ],
+          [
+            -1.52,
+            12.371
+          ],
+          [
+            2.11,
+            13.512
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-06",
+        "name": "Kribi / Douala – N'Djamena Central African Corridor",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "Sahel",
+        "countries_iso": [
+          "CMR",
+          "TCD",
+          "CAF"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Kribi Deep Sea Port",
+          "Douala",
+          "Yaoundé",
+          "Ngaoundéré",
+          "Moundou",
+          "N'Djamena"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-006",
+          "ACT-45-PORT-009"
+        ],
+        "detail": "Primary maritime-to-hinterland freight artery serving Chad and northern Central African Republic from Cameroon's Atlantic ports.",
+        "source": "CEMAC / World Bank Central Africa Transport Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            9.898,
+            2.718
+          ],
+          [
+            9.685,
+            4.055
+          ],
+          [
+            11.517,
+            3.848
+          ],
+          [
+            13.584,
+            7.317
+          ],
+          [
+            16.083,
+            8.567
+          ],
+          [
+            15.056,
+            12.135
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-07",
+        "name": "Suez–SUMED–Red Sea Maritime Trunk",
+        "dimension": "economic",
+        "sub_type": "maritime_trunk",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "EGY",
+          "SDN",
+          "ERI",
+          "SAU",
+          "YEM",
+          "DJI"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Port Said",
+          "Ain Sokhna / SUMED",
+          "Jeddah",
+          "Port Sudan",
+          "Massawa",
+          "Bab el-Mandab",
+          "Aden / Djibouti"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-011",
+          "ACT-45-PORT-012",
+          "ACT-45-PORT-007",
+          "ACT-45-ECON-012"
+        ],
+        "detail": "Global east-west maritime trade and hydrocarbon artery linking the Mediterranean via the Suez Canal and SUMED pipeline through the Red Sea and Bab el-Mandab.",
+        "source": "Suez Canal Authority / UNCTAD Maritime Review",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.35,
+            31.245
+          ],
+          [
+            32.368,
+            29.66
+          ],
+          [
+            34.2,
+            27.5
+          ],
+          [
+            38.1,
+            21.5
+          ],
+          [
+            39.9,
+            17.5
+          ],
+          [
+            42.1,
+            14.3
+          ],
+          [
+            43.33,
+            12.6
+          ],
+          [
+            45.0,
+            12.3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-08",
+        "name": "Addis Ababa–Djibouti Standard Gauge Railway (SGR)",
+        "dimension": "economic",
+        "sub_type": "rail_corridor",
+        "region": "Horn 11",
+        "countries_iso": [
+          "ETH",
+          "DJI"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Addis Ababa (Sebeta)",
+          "Adama",
+          "Awash",
+          "Dire Dawa",
+          "Nagad",
+          "Port of Djibouti / Doraleh"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-021",
+          "ACT-45-PORT-014",
+          "ACT-45-PORT-010"
+        ],
+        "detail": "752 km electrified standard-gauge rail and highway spine carrying the overwhelming majority of Ethiopia's maritime import-export trade through Djibouti.",
+        "source": "Ethio-Djibouti Railway (EDR) / World Bank Horn of Africa Gateway",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            38.62,
+            8.91
+          ],
+          [
+            39.27,
+            8.54
+          ],
+          [
+            40.17,
+            8.99
+          ],
+          [
+            41.86,
+            9.59
+          ],
+          [
+            42.98,
+            11.16
+          ],
+          [
+            43.095,
+            11.599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-09",
+        "name": "Massawa–Asmara–Keren–Teseney–Kassala Corridor",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "ERI",
+          "SDN"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Port of Massawa",
+          "Ghinda",
+          "Asmara",
+          "Keren",
+          "Agordat",
+          "Barentu",
+          "Teseney",
+          "Kassala"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-015",
+          "ACT-45-ECON-028"
+        ],
+        "detail": "Eritrea's primary east-west sovereign highway spine linking the central Red Sea deepwater Port of Massawa across the highlands and western lowlands to Kassala in eastern Sudan.",
+        "source": "IGAD Regional Infrastructure Master Plan / AfDB Horn Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.475,
+            15.61
+          ],
+          [
+            39.108,
+            15.442
+          ],
+          [
+            38.925,
+            15.338
+          ],
+          [
+            38.451,
+            15.778
+          ],
+          [
+            37.883,
+            15.548
+          ],
+          [
+            37.59,
+            15.106
+          ],
+          [
+            36.658,
+            15.11
+          ],
+          [
+            36.4,
+            15.451
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-10",
+        "name": "Assab–Bure–Awash–Addis Ababa Corridor",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "ERI",
+          "ETH"
+        ],
+        "status": "planned_expanding",
+        "key_nodes": [
+          "Port of Assab",
+          "Bure",
+          "Mille",
+          "Awash",
+          "Addis Ababa"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-015"
+        ],
+        "detail": "Strategic southern Red Sea overland corridor linking Eritrea's deepwater Port of Assab near Bab el-Mandab through the Afar lowlands toward central Ethiopia.",
+        "source": "UNECA / Horn of Africa Regional Transport Geography",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            42.739,
+            13.009
+          ],
+          [
+            42.26,
+            12.66
+          ],
+          [
+            40.76,
+            11.41
+          ],
+          [
+            40.17,
+            8.99
+          ],
+          [
+            38.758,
+            9.005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-11",
+        "name": "Berbera–Tog Wajaale–Jigjiga–Addis Trade Corridor",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "Horn 11",
+        "countries_iso": [
+          "SOM",
+          "ETH"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Port of Berbera",
+          "Hargeisa",
+          "Tog Wajaale",
+          "Jigjiga",
+          "Dire Dawa"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-001"
+        ],
+        "detail": "Upgraded 240+ km highway and free-zone corridor linking the DP World-operated Port of Berbera (ISO: SOM) with eastern Ethiopia's Somali Region and Dire Dawa.",
+        "source": "DP World / UK FCDO-AfDB Berbera Corridor Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            45.009,
+            10.439
+          ],
+          [
+            44.065,
+            9.56
+          ],
+          [
+            43.34,
+            9.605
+          ],
+          [
+            42.796,
+            9.35
+          ],
+          [
+            41.86,
+            9.59
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-12",
+        "name": "Port Sudan–Atbara–Khartoum–Nile Valley Trunk",
+        "dimension": "economic",
+        "sub_type": "overland_transit",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "SDN",
+          "EGY"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Port Sudan",
+          "Haiya",
+          "Atbara",
+          "Khartoum",
+          "Dongola",
+          "Wadi Halfa",
+          "Aswan"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-016",
+          "ACT-45-PORT-011"
+        ],
+        "detail": "Sudan's primary Red Sea-to-Nile commercial highway and rail axis connecting Port Sudan with Atbara, the Nile Valley, and southern Egypt via Wadi Halfa.",
+        "source": "World Bank / UN OCHA Sudan Logistics Cluster Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            37.226,
+            19.615
+          ],
+          [
+            36.36,
+            18.33
+          ],
+          [
+            33.98,
+            17.7
+          ],
+          [
+            32.559,
+            15.501
+          ],
+          [
+            30.475,
+            19.169
+          ],
+          [
+            31.37,
+            21.8
+          ],
+          [
+            32.899,
+            24.089
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-13",
+        "name": "LAPSSET Corridor (Lamu–Isiolo–Moyale–South Sudan)",
+        "dimension": "economic",
+        "sub_type": "multimodal_corridor",
+        "region": "Horn 11",
+        "countries_iso": [
+          "KEN",
+          "ETH",
+          "SSD"
+        ],
+        "status": "under_construction",
+        "key_nodes": [
+          "Lamu Port",
+          "Garissa",
+          "Isiolo",
+          "Marsabit",
+          "Moyale",
+          "Lokichar",
+          "Juba"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-017"
+        ],
+        "detail": "Kenya-led regional multimodal port, highway, and pipeline corridor linking the deepwater Lamu Port to southern Ethiopia (Moyale) and South Sudan (Juba).",
+        "source": "LAPSSET Corridor Development Authority / AfDB",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            40.925,
+            -2.23
+          ],
+          [
+            39.646,
+            -0.453
+          ],
+          [
+            37.582,
+            0.354
+          ],
+          [
+            37.99,
+            2.334
+          ],
+          [
+            39.056,
+            3.527
+          ],
+          [
+            35.6,
+            2.38
+          ],
+          [
+            31.582,
+            4.859
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-14",
+        "name": "Northern Corridor (Mombasa–Nairobi–Kampala–Kigali–Goma)",
+        "dimension": "economic",
+        "sub_type": "rail_road_corridor",
+        "region": "Horn 11",
+        "countries_iso": [
+          "KEN",
+          "UGA",
+          "RWA",
+          "COD"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Port of Mombasa",
+          "Nairobi",
+          "Eldoret",
+          "Malaba",
+          "Kampala",
+          "Kigali",
+          "Goma"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-017",
+          "ACT-45-PORT-007"
+        ],
+        "detail": "East Africa's premier multimodal SGR and highway trade artery connecting Mombasa to Kenya's interior, Uganda, Rwanda, South Sudan, and eastern DR Congo.",
+        "source": "Northern Corridor Transit and Transport Coordination Authority (NCTTCA)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.65,
+            -4.054
+          ],
+          [
+            36.822,
+            -1.292
+          ],
+          [
+            35.27,
+            0.514
+          ],
+          [
+            34.28,
+            0.635
+          ],
+          [
+            32.582,
+            0.347
+          ],
+          [
+            30.062,
+            -1.944
+          ],
+          [
+            29.228,
+            -1.658
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-15",
+        "name": "Central Corridor (Dar es Salaam–Dodoma–Kigoma–Bujumbura)",
+        "dimension": "economic",
+        "sub_type": "rail_road_corridor",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "TZA",
+          "BDI",
+          "RWA",
+          "COD"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Port of Dar es Salaam",
+          "Morogoro",
+          "Dodoma",
+          "Tabora",
+          "Kigoma",
+          "Bujumbura"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-018",
+          "ACT-45-PORT-001"
+        ],
+        "detail": "Tanzania's Indian Ocean-to-Lake Tanganyika SGR and highway trade corridor serving Burundi, Rwanda, and eastern DR Congo.",
+        "source": "Central Corridor Transit Transport Facilitation Agency (CCTTFA)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            39.295,
+            -6.826
+          ],
+          [
+            37.66,
+            -6.823
+          ],
+          [
+            35.752,
+            -6.163
+          ],
+          [
+            32.827,
+            -5.016
+          ],
+          [
+            29.627,
+            -4.877
+          ],
+          [
+            29.364,
+            -3.382
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-16",
+        "name": "Lobito–Katanga–Copperbelt Mineral Rail Corridor",
+        "dimension": "economic",
+        "sub_type": "mineral_rail_corridor",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "AGO",
+          "COD",
+          "ZMB"
+        ],
+        "status": "under_construction",
+        "key_nodes": [
+          "Port of Lobito",
+          "Huambo",
+          "Luena",
+          "Dilolo",
+          "Kolwezi",
+          "Lubumbashi",
+          "Ndola"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-030",
+          "ACT-45-ECON-026",
+          "ACT-45-ECON-027"
+        ],
+        "detail": "1,300+ km Benguela-Katanga heavy-haul rail corridor linking DR Congo's cobalt-copper belt and Zambia's Copperbelt directly to Angola's Atlantic Port of Lobito.",
+        "source": "Lobito Corridor Transit Transport Facilitation Agency / EU-US PGII",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            13.548,
+            -12.35
+          ],
+          [
+            15.739,
+            -12.776
+          ],
+          [
+            19.906,
+            -11.783
+          ],
+          [
+            22.46,
+            -10.69
+          ],
+          [
+            25.473,
+            -10.715
+          ],
+          [
+            27.479,
+            -11.66
+          ],
+          [
+            28.636,
+            -12.958
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-17",
+        "name": "EACOP East African Crude Oil Pipeline Corridor",
+        "dimension": "economic",
+        "sub_type": "energy_pipeline",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "UGA",
+          "TZA"
+        ],
+        "status": "under_construction",
+        "key_nodes": [
+          "Hoima / Kabaale",
+          "Masaka",
+          "Bukoba",
+          "Biharamulo",
+          "Singida",
+          "Tanga Port"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-018"
+        ],
+        "detail": "1,443 km heated crude oil export pipeline route running from Uganda's Lake Albert oilfields across western and central Tanzania to the Indian Ocean terminal at Tanga.",
+        "source": "EACOP / Petroleum Authority of Uganda (PAU)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            31.12,
+            1.43
+          ],
+          [
+            31.734,
+            -0.334
+          ],
+          [
+            31.812,
+            -1.331
+          ],
+          [
+            31.309,
+            -2.632
+          ],
+          [
+            34.742,
+            -4.816
+          ],
+          [
+            39.112,
+            -5.068
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-18",
+        "name": "Saudi East–West Petroline & Landbridge (Dammam–Riyadh–Yanbu/Jeddah)",
+        "dimension": "economic",
+        "sub_type": "energy_pipeline",
+        "region": "Arabia / Gulf",
+        "countries_iso": [
+          "SAU"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Ras Tanura / Abqaiq",
+          "Dammam",
+          "Riyadh",
+          "Yanbu",
+          "Jeddah Islamic Port"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-001",
+          "ACT-45-PORT-012",
+          "ACT-45-ECON-002"
+        ],
+        "detail": "1,200 km trans-peninsular crude oil bypass pipeline (5+ mbpd capacity) and rail-freight landbridge linking Saudi Persian Gulf fields to Red Sea export terminals at Yanbu and Jeddah.",
+        "source": "Saudi Aramco / EIA World Oil Transit Chokepoints",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            50.16,
+            26.645
+          ],
+          [
+            49.67,
+            25.93
+          ],
+          [
+            46.675,
+            24.714
+          ],
+          [
+            42.5,
+            24.4
+          ],
+          [
+            38.055,
+            24.085
+          ],
+          [
+            39.152,
+            21.482
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-19",
+        "name": "Iraq Development Road (Al-Faw–Basra–Baghdad–Mosul–Turkey)",
+        "dimension": "economic",
+        "sub_type": "rail_road_corridor",
+        "region": "Levant",
+        "countries_iso": [
+          "IRQ",
+          "TUR"
+        ],
+        "status": "under_construction",
+        "key_nodes": [
+          "Al-Faw Grand Port",
+          "Basra",
+          "Nasiriyah",
+          "Baghdad",
+          "Mosul",
+          "Fishkhabour / Ovaköy",
+          "Gaziantep"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-020",
+          "ACT-45-ECON-014"
+        ],
+        "detail": "1,200 km twin rail-and-motorway corridor linking Iraq's Al-Faw Grand Port on the Persian Gulf through Mesopotamia to the Turkish border at Ovaköy.",
+        "source": "Iraq Ministry of Transport / Quadripartite Development Road Framework",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            48.47,
+            29.97
+          ],
+          [
+            47.78,
+            30.508
+          ],
+          [
+            46.257,
+            31.044
+          ],
+          [
+            44.366,
+            33.315
+          ],
+          [
+            43.13,
+            36.34
+          ],
+          [
+            42.36,
+            37.09
+          ],
+          [
+            37.383,
+            37.066
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-20",
+        "name": "IMEC Arabian–Levantine Land-Sea Segment (UAE–Saudi–Jordan–Haifa)",
+        "dimension": "economic",
+        "sub_type": "multimodal_corridor",
+        "region": "Arabia / Gulf",
+        "countries_iso": [
+          "ARE",
+          "SAU",
+          "JOR",
+          "ISR"
+        ],
+        "status": "planned_expanding",
+        "key_nodes": [
+          "Fujairah / Jebel Ali",
+          "Al-Ghuwaifat",
+          "Haradh",
+          "Riyadh",
+          "Al-Haditha",
+          "Amman",
+          "Haifa"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-001",
+          "ACT-45-PORT-002",
+          "ACT-45-ECON-002"
+        ],
+        "detail": "Arabian Peninsula-to-Eastern Mediterranean rail, power, and data interconnect segment of the India-Middle East-Europe Economic Corridor (IMEC) across UAE, Saudi Arabia, Jordan, and Haifa.",
+        "source": "IMEC Memorandum of Understanding / G20 Infrastructure Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            56.35,
+            25.12
+          ],
+          [
+            55.06,
+            25.01
+          ],
+          [
+            51.6,
+            24.13
+          ],
+          [
+            49.07,
+            24.15
+          ],
+          [
+            46.675,
+            24.714
+          ],
+          [
+            37.16,
+            31.46
+          ],
+          [
+            35.93,
+            31.95
+          ],
+          [
+            34.989,
+            32.819
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-21",
+        "name": "Middle Corridor (Trans-Caspian: Aktau–Baku–Tbilisi–Kars)",
+        "dimension": "economic",
+        "sub_type": "multimodal_corridor",
+        "region": "Central Asia & Caucasus",
+        "countries_iso": [
+          "KAZ",
+          "AZE",
+          "GEO",
+          "TUR"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Aktau / Kuryk",
+          "Baku / Alat",
+          "Ganja",
+          "Tbilisi",
+          "Kars",
+          "Erzurum"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-021",
+          "ACT-45-PORT-022",
+          "ACT-45-ECON-016",
+          "ACT-45-ECON-017"
+        ],
+        "detail": "Trans-Caspian International Transport Route (TITR) linking Kazakh Caspian ports across the Caspian Sea to Azerbaijan, Georgia, and Turkey's rail network.",
+        "source": "TITR Association / World Bank Middle Corridor Assessment",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            51.16,
+            43.65
+          ],
+          [
+            49.87,
+            40.37
+          ],
+          [
+            46.36,
+            40.683
+          ],
+          [
+            44.793,
+            41.715
+          ],
+          [
+            43.097,
+            40.601
+          ],
+          [
+            41.277,
+            39.904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-22",
+        "name": "Central Asia–Caspian Gas & Rail Trunk (Turkmenistan–Uzbekistan–Kazakhstan)",
+        "dimension": "economic",
+        "sub_type": "energy_pipeline",
+        "region": "Central Asia & Caucasus",
+        "countries_iso": [
+          "TKM",
+          "UZB",
+          "KAZ"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Galkynysh / Mary",
+          "Bukhara",
+          "Tashkent",
+          "Shymkent",
+          "Almaty",
+          "Khorgos Gateway"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-018",
+          "ACT-45-ECON-019",
+          "ACT-45-ECON-017"
+        ],
+        "detail": "Core Central Asian multi-line natural gas pipeline and transcontinental freight rail trunk running from Turkmenistan's Amu Darya fields across Uzbekistan and southern Kazakhstan to the eastern border gateway.",
+        "source": "IEA Central Asia Gas & Transit Infrastructure Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            62.4,
+            37.25
+          ],
+          [
+            64.42,
+            39.775
+          ],
+          [
+            69.24,
+            41.299
+          ],
+          [
+            69.59,
+            42.341
+          ],
+          [
+            76.889,
+            43.238
+          ],
+          [
+            80.4,
+            44.16
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-23",
+        "name": "INSTC Caspian–Iran–Gulf Transit Axis (Baku–Astara–Tehran–Bandar Abbas)",
+        "dimension": "economic",
+        "sub_type": "rail_road_corridor",
+        "region": "Central Asia & Caucasus",
+        "countries_iso": [
+          "AZE",
+          "IRN",
+          "OMN"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Baku",
+          "Astara",
+          "Rasht",
+          "Tehran",
+          "Isfahan",
+          "Bandar Abbas",
+          "Strait of Hormuz"
+        ],
+        "key_operators": [
+          "ACT-45-PORT-021",
+          "ACT-45-ECON-015",
+          "ACT-45-ECON-008"
+        ],
+        "detail": "Western Caspian-to-Persian Gulf branch of the International North-South Transport Corridor linking Azerbaijan through Iran's rail-road network to Bandar Abbas and the Strait of Hormuz.",
+        "source": "UNESCAP / INSTC Corridor Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            49.87,
+            40.37
+          ],
+          [
+            48.875,
+            38.456
+          ],
+          [
+            49.583,
+            37.281
+          ],
+          [
+            51.389,
+            35.689
+          ],
+          [
+            51.666,
+            32.654
+          ],
+          [
+            56.28,
+            27.183
+          ],
+          [
+            56.5,
+            26.25
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-ECON-24",
+        "name": "Trans-Maghreb Gas & Trade Spine (Hassi R'Mel–Tunis / Tangier)",
+        "dimension": "economic",
+        "sub_type": "energy_pipeline",
+        "region": "North Africa / Maghreb",
+        "countries_iso": [
+          "DZA",
+          "TUN",
+          "MAR"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Hassi R'Mel",
+          "Skikda",
+          "Tunis / Cap Bon",
+          "Oran / Beni Saf",
+          "Tangier Med"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-009",
+          "ACT-45-PORT-013"
+        ],
+        "detail": "North African hydrocarbon and Mediterranean coastal trade trunk centered on Algeria's Hassi R'Mel gas hub, linking eastern export terminals in Skikda and Tunisia with western Maghreb infrastructure.",
+        "source": "IEA North Africa Energy Security & Pipeline Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.502,
+            35.88
+          ],
+          [
+            -0.65,
+            35.71
+          ],
+          [
+            3.27,
+            32.92
+          ],
+          [
+            6.912,
+            36.885
+          ],
+          [
+            10.285,
+            36.805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-01",
+        "name": "Red Sea & Bab el-Mandab Maritime Escort Corridor",
+        "dimension": "military",
+        "sub_type": "maritime_escort",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "EGY",
+          "SDN",
+          "ERI",
+          "SAU",
+          "YEM",
+          "DJI",
+          "SOM"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Suez Approaches",
+          "Central Red Sea",
+          "Hanish / Zubair Sector",
+          "Bab el-Mandab",
+          "Gulf of Aden IRTC"
+        ],
+        "key_operators": [
+          "ACT-45-NSAG-014",
+          "ACT-45-NSAG-015",
+          "ACT-45-MIL-004",
+          "ACT-45-MIL-020"
+        ],
+        "detail": "Multinational naval escort, air-defense, and Internationally Recommended Transit Corridor (IRTC) safeguarding merchant shipping through the southern Red Sea and Gulf of Aden.",
+        "source": "UKMTO / Combined Maritime Forces (CTF-153) / EUNAVFOR Aspides",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.6,
+            29.8
+          ],
+          [
+            35.5,
+            25.0
+          ],
+          [
+            38.7,
+            20.5
+          ],
+          [
+            41.2,
+            16.0
+          ],
+          [
+            42.65,
+            13.7
+          ],
+          [
+            43.33,
+            12.6
+          ],
+          [
+            46.5,
+            12.2
+          ],
+          [
+            51.0,
+            13.0
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-02",
+        "name": "Bab el-Mandab Coastal Deterrence & Littoral Surveillance Belt",
+        "dimension": "military",
+        "sub_type": "coastal_deterrence",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "ERI",
+          "DJI",
+          "YEM",
+          "SOM"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Assab",
+          "Perim / Mayyun Axis",
+          "Obock / Djibouti",
+          "Mocha",
+          "Aden"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-001",
+          "ACT-45-MIL-005",
+          "ACT-45-NSAG-002",
+          "ACT-45-NSAG-003"
+        ],
+        "detail": "Chokepoint coastal radar, maritime domain awareness, and littoral force posture zone straddling both shores of the 29 km Bab el-Mandab strait.",
+        "source": "IISS Military Balance / Maritime Security Centre Horn of Africa",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            42.739,
+            13.009
+          ],
+          [
+            43.41,
+            12.65
+          ],
+          [
+            43.159,
+            11.547
+          ],
+          [
+            43.25,
+            13.32
+          ],
+          [
+            44.98,
+            12.785
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-03",
+        "name": "Libya–Sahel–CAR Cross-Saharan Logistics Arc",
+        "dimension": "military",
+        "sub_type": "airlift_overland_logistics",
+        "region": "North Africa / Maghreb",
+        "countries_iso": [
+          "LBY",
+          "TCD",
+          "NER",
+          "MLI",
+          "CAF"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Benghazi / Al-Khadim",
+          "Al-Jufra",
+          "Sabha",
+          "Kufra",
+          "Faya-Largeau",
+          "Bangui"
+        ],
+        "key_operators": [
+          "ACT-45-NSAG-011",
+          "ACT-45-NSAG-013",
+          "ACT-45-MIL-012"
+        ],
+        "detail": "Trans-Saharan airbridge and desert convoy staging network connecting eastern/southern Libyan airbases with Sahelian and Central African expeditionary theaters.",
+        "source": "UN Panel of Experts on Libya / CSIS Transnational Threats Project",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            20.055,
+            32.115
+          ],
+          [
+            16.0,
+            29.19
+          ],
+          [
+            14.428,
+            27.038
+          ],
+          [
+            23.31,
+            24.18
+          ],
+          [
+            19.104,
+            17.926
+          ],
+          [
+            18.555,
+            4.395
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-04",
+        "name": "Darfur–Eastern Chad–Kufra Supply Corridor",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "Sahel",
+        "countries_iso": [
+          "SDN",
+          "TCD",
+          "LBY"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Kufra",
+          "Amdjarass",
+          "Abéché",
+          "El Geneina",
+          "Nyala",
+          "El Fasher"
+        ],
+        "key_operators": [
+          "ACT-45-NSAG-001",
+          "ACT-45-NSAG-011",
+          "ACT-45-MIL-012"
+        ],
+        "detail": "Desert borderland logistics and air-resupply arc linking southeastern Libya and eastern Chad with Darfur's major urban and operational nodes.",
+        "source": "UN Security Council Panel of Experts on Sudan (Res. 1591)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.31,
+            24.18
+          ],
+          [
+            22.84,
+            16.07
+          ],
+          [
+            20.832,
+            13.829
+          ],
+          [
+            22.44,
+            13.452
+          ],
+          [
+            24.88,
+            12.05
+          ],
+          [
+            25.35,
+            13.628
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-05",
+        "name": "Port Sudan–Atbara–Shendi–Omdurman SAF Strategic Spine",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "SDN"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Port Sudan",
+          "Haiya",
+          "Atbara",
+          "Shendi",
+          "Wadi Seidna / Omdurman"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-003"
+        ],
+        "detail": "Primary Sudanese Armed Forces (SAF) rear-to-front logistical and reinforcement spine linking the Red Sea wartime administrative capital to River Nile and Khartoum State.",
+        "source": "UN Security Council / Sudan Conflict Observatory Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            37.226,
+            19.615
+          ],
+          [
+            36.36,
+            18.33
+          ],
+          [
+            33.98,
+            17.7
+          ],
+          [
+            33.434,
+            16.691
+          ],
+          [
+            32.49,
+            15.82
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-06",
+        "name": "Gulf–Horn Strategic Airlift Arc",
+        "dimension": "military",
+        "sub_type": "airlift_arc",
+        "region": "Arabia / Gulf",
+        "countries_iso": [
+          "ARE",
+          "SAU",
+          "OMN",
+          "DJI",
+          "SOM"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Abu Dhabi / Al-Dhafra",
+          "Riyadh",
+          "Salalah",
+          "Bosaso",
+          "Berbera",
+          "Djibouti–Ambouli",
+          "Mogadishu"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-021",
+          "ACT-45-MIL-020",
+          "ACT-45-MIL-005",
+          "ACT-45-MIL-006"
+        ],
+        "detail": "Cross-Arabian Sea and Gulf of Aden strategic military airlift, ISR, and logistical support corridor linking Gulf airbases with Horn of Africa hubs.",
+        "source": "IISS / Regional Aviation & Defense Logistics Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.547,
+            24.248
+          ],
+          [
+            54.091,
+            17.039
+          ],
+          [
+            49.15,
+            11.276
+          ],
+          [
+            45.009,
+            10.439
+          ],
+          [
+            43.159,
+            11.547
+          ],
+          [
+            45.305,
+            2.014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-07",
+        "name": "Anatolia–Levant–Horn Turkish Airlift & Support Arc",
+        "dimension": "military",
+        "sub_type": "airlift_arc",
+        "region": "Levant",
+        "countries_iso": [
+          "TUR",
+          "EGY",
+          "SOM"
+        ],
+        "status": "operational",
+        "key_nodes": [
+          "Konya / Incirlik",
+          "Eastern Mediterranean Airspace",
+          "Red Sea International Corridor",
+          "Mogadishu (TURKSOM)"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-025",
+          "ACT-45-MIL-006",
+          "ACT-45-ECON-024"
+        ],
+        "detail": "Long-range Turkish defense logistics, training, and maritime-security support arc connecting Anatolian airbases with Camp TURKSOM in Mogadishu (ISO: SOM).",
+        "source": "Turkish Ministry of National Defense / IISS Regional Briefing",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.426,
+            37.002
+          ],
+          [
+            33.5,
+            32.5
+          ],
+          [
+            34.5,
+            27.0
+          ],
+          [
+            39.0,
+            19.5
+          ],
+          [
+            43.3,
+            12.6
+          ],
+          [
+            45.305,
+            2.014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-08",
+        "name": "Persian Gulf–Strait of Hormuz–Oman Sea Naval Deterrence Axis",
+        "dimension": "military",
+        "sub_type": "maritime_escort",
+        "region": "Arabia / Gulf",
+        "countries_iso": [
+          "BHR",
+          "QAT",
+          "ARE",
+          "OMN",
+          "SAU",
+          "IRN"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "NSA Bahrain (Manama)",
+          "Strait of Hormuz",
+          "Fujairah",
+          "Duqm",
+          "Arabian Sea"
+        ],
+        "key_operators": [
+          "ACT-45-NSAG-014",
+          "ACT-45-MIL-022",
+          "ACT-45-MIL-021",
+          "ACT-45-MIL-027"
+        ],
+        "detail": "Primary Gulf naval patrol, mine-countermeasure, and energy-chokepoint deterrence corridor connecting Manama through the Strait of Hormuz to Oman's deepwater port at Duqm.",
+        "source": "Combined Maritime Forces / UKMTO Arabian Gulf Reference",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            50.6,
+            26.21
+          ],
+          [
+            53.2,
+            25.8
+          ],
+          [
+            56.35,
+            26.4
+          ],
+          [
+            56.5,
+            25.12
+          ],
+          [
+            59.3,
+            22.8
+          ],
+          [
+            57.7,
+            19.67
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-09",
+        "name": "Liptako-Gourma Tri-Border Counter-Insurgency & AES Axis",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "Sahel",
+        "countries_iso": [
+          "MLI",
+          "BFA",
+          "NER"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Bamako",
+          "Mopti",
+          "Gao",
+          "Ménaka",
+          "Tillabéri",
+          "Niamey",
+          "Ouagadougou"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-014",
+          "ACT-45-MIL-015",
+          "ACT-45-MIL-016",
+          "ACT-45-NSAG-008",
+          "ACT-45-NSAG-009"
+        ],
+        "detail": "Central Sahel joint-force theater and contested logistics belt spanning the Mali–Burkina Faso–Niger tri-border zone.",
+        "source": "Alliance of Sahel States (AES) / UNOWAS Security Reports",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -8.002,
+            12.639
+          ],
+          [
+            -4.196,
+            14.494
+          ],
+          [
+            -0.044,
+            16.266
+          ],
+          [
+            2.4,
+            15.918
+          ],
+          [
+            1.454,
+            14.207
+          ],
+          [
+            2.11,
+            13.512
+          ],
+          [
+            -1.52,
+            12.371
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-10",
+        "name": "Lake Chad Basin MNJTF Joint Operations Corridor",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "West Africa",
+        "countries_iso": [
+          "NGA",
+          "NER",
+          "TCD",
+          "CMR"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Maiduguri",
+          "Monguno",
+          "Baga",
+          "Diffa",
+          "N'Djamena",
+          "Maroua"
+        ],
+        "key_operators": [
+          "ACT-45-NSAG-017",
+          "ACT-45-MIL-013",
+          "ACT-45-MIL-012",
+          "ACT-45-NSAG-010"
+        ],
+        "detail": "Cross-border counter-insurgency and amphibious-basin stabilization corridor coordinated by the Multinational Joint Task Force around Lake Chad.",
+        "source": "Lake Chad Basin Commission (LCBC) / MNJTF Briefings",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            13.151,
+            11.831
+          ],
+          [
+            13.612,
+            12.671
+          ],
+          [
+            13.856,
+            13.119
+          ],
+          [
+            12.611,
+            13.315
+          ],
+          [
+            15.056,
+            12.135
+          ],
+          [
+            14.316,
+            10.591
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-11",
+        "name": "Great Lakes–Eastern DRC Force Projection Corridor",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "UGA",
+          "RWA",
+          "BDI",
+          "COD",
+          "TZA"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Entebbe / Kampala",
+          "Beni",
+          "Goma",
+          "Bukavu",
+          "Uvira",
+          "Bujumbura"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-010",
+          "ACT-45-MIL-008",
+          "ACT-45-MIL-009",
+          "ACT-45-NSAG-005"
+        ],
+        "detail": "Albertine Rift and Lake Kivu security and regional force-projection corridor linking Uganda, Rwanda, Burundi, and eastern DR Congo's North and South Kivu fronts.",
+        "source": "UN Group of Experts on the DRC / SADC-EAC Regional Briefings",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.444,
+            0.042
+          ],
+          [
+            29.473,
+            0.491
+          ],
+          [
+            29.228,
+            -1.658
+          ],
+          [
+            28.861,
+            -2.508
+          ],
+          [
+            29.146,
+            -3.395
+          ],
+          [
+            29.364,
+            -3.382
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-MIL-12",
+        "name": "Levant–Mesopotamia–Zagros Regional Security Corridor",
+        "dimension": "military",
+        "sub_type": "logistics_arc",
+        "region": "Levant",
+        "countries_iso": [
+          "IRN",
+          "IRQ",
+          "SYR",
+          "LBN"
+        ],
+        "status": "active_contested",
+        "key_nodes": [
+          "Kermanshah",
+          "Baghdad / Al-Anbar",
+          "Al-Qaim",
+          "Deir ez-Zor",
+          "Damascus",
+          "Bekaa Valley"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-027",
+          "ACT-45-MIL-026",
+          "ACT-45-NSAG-018",
+          "ACT-45-MIL-024"
+        ],
+        "detail": "East-west overland security, air-defense, and contested transit corridor stretching from western Iran through central Iraq and the Euphrates valley to Syria and Lebanon.",
+        "source": "IISS Strategic Dossier / UN Security Council Regional Reports",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            47.065,
+            34.314
+          ],
+          [
+            44.366,
+            33.315
+          ],
+          [
+            41.07,
+            34.39
+          ],
+          [
+            40.141,
+            35.336
+          ],
+          [
+            36.292,
+            33.514
+          ],
+          [
+            35.97,
+            33.85
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-01",
+        "name": "Horn–Gulf Sovereign Cooperation Axis",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "SAU",
+          "ARE",
+          "EGY",
+          "ERI",
+          "ETH"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Abu Dhabi",
+          "Riyadh",
+          "Jeddah",
+          "Asmara",
+          "Cairo"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-002",
+          "ACT-45-ECON-004",
+          "ACT-45-MIL-001",
+          "ACT-45-MIL-004"
+        ],
+        "detail": "High-level diplomatic, sovereign-investment, and Red Sea Council coordination corridor linking Gulf capitals with Egypt, Eritrea, and the Horn of Africa.",
+        "source": "Council of Arab and African Coastal States of the Red Sea and Gulf of Aden",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            54.377,
+            24.454
+          ],
+          [
+            46.675,
+            24.714
+          ],
+          [
+            39.198,
+            21.486
+          ],
+          [
+            38.925,
+            15.338
+          ],
+          [
+            31.236,
+            30.044
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-02",
+        "name": "Alliance of Sahel States (AES) Confederation Axis",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Sahel",
+        "countries_iso": [
+          "MLI",
+          "BFA",
+          "NER"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Bamako",
+          "Ouagadougou",
+          "Niamey"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-014",
+          "ACT-45-MIL-015",
+          "ACT-45-MIL-016"
+        ],
+        "detail": "Political-security confederation corridor linking the capitals of Mali, Burkina Faso, and Niger under the Liptako-Gourma Charter and AES mutual-defense framework.",
+        "source": "Alliance of Sahel States (AES) Official Communiqués / AU Peace & Security",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -8.002,
+            12.639
+          ],
+          [
+            -1.52,
+            12.371
+          ],
+          [
+            2.11,
+            13.512
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-03",
+        "name": "Cairo–Asmara–Mogadishu Tripartite Cooperation Axis",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Horn 11",
+        "countries_iso": [
+          "EGY",
+          "ERI",
+          "SOM"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Cairo",
+          "Asmara",
+          "Mogadishu"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-004",
+          "ACT-45-MIL-001",
+          "ACT-45-MIL-006"
+        ],
+        "detail": "Tripartite sovereignty, maritime-security, and regional-stability diplomatic axis formalized among Egypt, Eritrea, and the Federal Republic of Somalia (ISO: SOM).",
+        "source": "Joint Tripartite Summit Communiqués (Asmara / Cairo)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            31.236,
+            30.044
+          ],
+          [
+            38.925,
+            15.338
+          ],
+          [
+            45.318,
+            2.047
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-04",
+        "name": "EAC–Great Lakes Regional Integration & Mediation Axis",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "KEN",
+          "UGA",
+          "TZA",
+          "RWA",
+          "COD"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Nairobi",
+          "Arusha",
+          "Kampala",
+          "Kigali",
+          "Goma"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-007",
+          "ACT-45-MIL-008",
+          "ACT-45-MIL-009",
+          "ACT-45-MIL-011"
+        ],
+        "detail": "East African Community diplomatic, customs-union, and Luanda/Nairobi peace-process coordination corridor spanning Kenya, Tanzania, Uganda, Rwanda, and DR Congo.",
+        "source": "East African Community (EAC) Secretariat / AU Mediation Reports",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            36.822,
+            -1.292
+          ],
+          [
+            36.683,
+            -3.387
+          ],
+          [
+            32.582,
+            0.347
+          ],
+          [
+            30.062,
+            -1.944
+          ],
+          [
+            29.228,
+            -1.658
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-05",
+        "name": "Levant–Anatolia Diplomatic & Border Governance Axis",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Levant",
+        "countries_iso": [
+          "TUR",
+          "SYR",
+          "JOR",
+          "IRQ"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Ankara",
+          "Gaziantep",
+          "Damascus",
+          "Amman",
+          "Baghdad"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-025",
+          "ACT-45-MIL-023",
+          "ACT-45-MIL-026"
+        ],
+        "detail": "Regional border-management, water-sharing, and post-conflict reconstruction diplomatic axis connecting Turkey, Syria, Jordan, and Iraq.",
+        "source": "Arab League / UN ESCWA Regional Governance Briefings",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.859,
+            39.933
+          ],
+          [
+            37.383,
+            37.066
+          ],
+          [
+            36.292,
+            33.514
+          ],
+          [
+            35.93,
+            31.95
+          ],
+          [
+            44.366,
+            33.315
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-POL-06",
+        "name": "Organization of Turkic States (OTS) Trans-Caspian Political Corridor",
+        "dimension": "political",
+        "sub_type": "diplomatic_axis",
+        "region": "Central Asia & Caucasus",
+        "countries_iso": [
+          "TUR",
+          "AZE",
+          "KAZ",
+          "UZB",
+          "KGZ"
+        ],
+        "status": "diplomatic_active",
+        "key_nodes": [
+          "Ankara",
+          "Baku",
+          "Aktau",
+          "Tashkent",
+          "Bishkek"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-025",
+          "ACT-45-MIL-030",
+          "ACT-45-MIL-028",
+          "ACT-45-MIL-029"
+        ],
+        "detail": "Multilateral trade, customs-harmonization, and strategic-connectivity political corridor linking Turkey across the South Caucasus and Caspian Sea to Central Asia.",
+        "source": "Organization of Turkic States (OTS) Secretariat",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.859,
+            39.933
+          ],
+          [
+            49.87,
+            40.37
+          ],
+          [
+            51.16,
+            43.65
+          ],
+          [
+            69.24,
+            41.299
+          ],
+          [
+            74.569,
+            42.875
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-01",
+        "name": "Horn–Gulf Eastern Mixed-Migration & Remittance Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Horn 11",
+        "countries_iso": [
+          "ETH",
+          "SOM",
+          "DJI",
+          "YEM",
+          "SAU"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "Addis Ababa",
+          "Dire Dawa",
+          "Obock",
+          "Bosaso",
+          "Aden / Mocha",
+          "Riyadh"
+        ],
+        "key_operators": [
+          "ACT-45-ECON-020"
+        ],
+        "detail": "Major Horn-to-Arabian Peninsula labor migration, diaspora remittance, and IOM-monitored mixed-movement corridor crossing the Bab el-Mandab and Gulf of Aden.",
+        "source": "IOM Regional Migrant Response Plan (Horn of Africa–Yemen)",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            38.758,
+            9.005
+          ],
+          [
+            41.86,
+            9.59
+          ],
+          [
+            43.29,
+            11.963
+          ],
+          [
+            43.5,
+            13.0
+          ],
+          [
+            44.98,
+            12.785
+          ],
+          [
+            46.675,
+            24.714
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-02",
+        "name": "Darfur–Eastern Chad Emergency Refugee & Humanitarian Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Sahel",
+        "countries_iso": [
+          "SDN",
+          "TCD"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "El Fasher",
+          "Nyala",
+          "El Geneina",
+          "Adré",
+          "Abéché",
+          "N'Djamena"
+        ],
+        "key_operators": [
+          "ACT-45-MIL-012"
+        ],
+        "detail": "Primary UNHCR/WFP cross-border humanitarian aid and refugee-reception corridor serving displaced populations moving between Darfur and eastern Chad's Ouaddaï province.",
+        "source": "UNHCR / OCHA Sudan–Chad Regional Refugee Response Plan",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.35,
+            13.628
+          ],
+          [
+            24.88,
+            12.05
+          ],
+          [
+            22.44,
+            13.452
+          ],
+          [
+            22.19,
+            13.467
+          ],
+          [
+            20.832,
+            13.829
+          ],
+          [
+            15.056,
+            12.135
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-03",
+        "name": "Sahel–Maghreb–Central Mediterranean Migration & Pastoralist Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Sahel",
+        "countries_iso": [
+          "MLI",
+          "NER",
+          "DZA",
+          "LBY",
+          "TUN"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "Gao",
+          "Agadez",
+          "Assamaka / Dirkou",
+          "Sabha",
+          "Tripoli / Sfax"
+        ],
+        "key_operators": [],
+        "detail": "Historic trans-Saharan pastoralist, trade, and IOM-tracked mixed-migration corridor running from the Niger Bend and Agadez northward through Fezzan and southern Tunisia.",
+        "source": "IOM Displacement Tracking Matrix (DTM) West & North Africa",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -0.044,
+            16.266
+          ],
+          [
+            7.991,
+            16.973
+          ],
+          [
+            12.89,
+            18.99
+          ],
+          [
+            14.428,
+            27.038
+          ],
+          [
+            13.195,
+            32.9
+          ],
+          [
+            10.76,
+            34.74
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-04",
+        "name": "Levant–Anatolia Refugee Hosting & Cross-Border Aid Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Levant",
+        "countries_iso": [
+          "JOR",
+          "LBN",
+          "SYR",
+          "TUR"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "Amman",
+          "Damascus",
+          "Homs",
+          "Aleppo",
+          "Bab al-Hawa",
+          "Gaziantep"
+        ],
+        "key_operators": [],
+        "detail": "Major Levantine refugee-hosting, civilian-return, and UN cross-border humanitarian delivery axis linking Jordan, Lebanon, Syria, and southern Turkey.",
+        "source": "UNHCR Syria Regional Refugee & Resilience Plan (3RP) / OCHA",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            35.93,
+            31.95
+          ],
+          [
+            36.292,
+            33.514
+          ],
+          [
+            36.716,
+            34.732
+          ],
+          [
+            37.161,
+            36.202
+          ],
+          [
+            36.69,
+            36.21
+          ],
+          [
+            37.383,
+            37.066
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-05",
+        "name": "Sudan–Egypt–South Sudan Nile Valley Displacement Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Red Sea 7",
+        "countries_iso": [
+          "SSD",
+          "SDN",
+          "EGY"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "Renk",
+          "Kosti",
+          "Atbara",
+          "Wadi Halfa / Argeen",
+          "Aswan",
+          "Cairo"
+        ],
+        "key_operators": [],
+        "detail": "North-south Nile Valley civilian displacement and humanitarian transit axis carrying returnees and refugees between Sudan, South Sudan (Renk), and Egypt (Argeen/Qustul).",
+        "source": "UNHCR / IOM Regional Sudan Situation Dashboard",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.783,
+            11.75
+          ],
+          [
+            32.663,
+            13.163
+          ],
+          [
+            33.98,
+            17.7
+          ],
+          [
+            31.2,
+            22.0
+          ],
+          [
+            32.899,
+            24.089
+          ],
+          [
+            31.236,
+            30.044
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "corridor_id": "COR-45-SOC-06",
+        "name": "Great Lakes Cross-Border Displacement & Diaspora Corridor",
+        "dimension": "sociological",
+        "sub_type": "humanitarian_migration",
+        "region": "Great Lakes",
+        "countries_iso": [
+          "COD",
+          "RWA",
+          "UGA",
+          "BDI",
+          "TZA"
+        ],
+        "status": "humanitarian_active",
+        "key_nodes": [
+          "Goma",
+          "Bukavu",
+          "Kigali",
+          "Kampala",
+          "Kigoma"
+        ],
+        "key_operators": [],
+        "detail": "Great Lakes IDP and refugee reception corridor connecting eastern DR Congo's Kivu provinces with host communities in Uganda, Rwanda, Burundi, and western Tanzania.",
+        "source": "UNHCR Great Lakes Regional Situation Report",
+        "kind": "strategic_corridor_45",
+        "counts_in_totals": false,
+        "as_of_utc": "2027-01-01T00:00:00Z"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            29.228,
+            -1.658
+          ],
+          [
+            28.861,
+            -2.508
+          ],
+          [
+            30.062,
+            -1.944
+          ],
+          [
+            32.582,
+            0.347
+          ],
+          [
+            29.627,
+            -4.877
+          ]
+        ]
+      }
+    }
+  ]
+}
