@@ -156,8 +156,10 @@ window.RSIStrikesWatch = (() => {
     const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
     if (!drawer || !body || !title) return;
     if (!drawer.hidden && title.textContent === 'Strikes & Propaganda Watch') { drawer.hidden = true; return; }
+    drawer.style.cssText = '';
     title.textContent = 'Strikes & Propaganda Watch';
     drawer.hidden = false;
+    drawer.scrollTop = 0;
     renderDrawer(body);
   };
 
