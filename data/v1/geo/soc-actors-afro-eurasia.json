@@ -1,0 +1,3386 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Red Sea Intelligence — Afro-Eurasia & Europe Sociological, Humanitarian, Migration & Civil-Protection Actors Index",
+  "as_of_utc": "2027-01-01T00:00:00Z",
+  "one_somalia_enforced": true,
+  "opsec_standard": "berkeley_protocol_coarse_regional_zero_pii",
+  "counts": {
+    "total_actors": 172,
+    "by_category": {
+      "early_warning_monitoring": 16,
+      "international_humanitarian_ngo": 35,
+      "national_regional_humanitarian_ngo": 16,
+      "red_cross_red_crescent": 67,
+      "regional_civil_protection": 20,
+      "un_humanitarian_agency": 18
+    },
+    "by_region": {
+      "Central Africa": 7,
+      "Central Asia": 7,
+      "Europe": 44,
+      "Global / Afro-Eurasia": 36,
+      "Horn / Red Sea": 21,
+      "MENA": 18,
+      "South Asia": 11,
+      "Southern Africa": 13,
+      "West Africa": 15
+    }
+  },
+  "actors": [
+    {
+      "actor_id": "SOC-ACT-001",
+      "slug": "unhcr",
+      "name": "Office of the United Nations High Commissioner for Refugees",
+      "acronym": "UNHCR",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Refugee protection, asylum, statelessness reduction, and displacement coordination.",
+      "source": "UNHCR",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-002",
+      "slug": "iom",
+      "name": "International Organization for Migration",
+      "acronym": "IOM",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Migration governance, Displacement Tracking Matrix (DTM), assisted voluntary return, and camp management.",
+      "source": "IOM",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-003",
+      "slug": "wfp",
+      "name": "World Food Programme",
+      "acronym": "WFP",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency food assistance, UNHAS humanitarian air service, and global logistics cluster lead.",
+      "source": "WFP",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-004",
+      "slug": "un-ocha",
+      "name": "United Nations Office for the Coordination of Humanitarian Affairs",
+      "acronym": "UN OCHA",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Inter-agency humanitarian response coordination, CERF pooled funds, and Humanitarian Response Plans.",
+      "source": "UN OCHA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-005",
+      "slug": "unicef",
+      "name": "United Nations Children's Fund",
+      "acronym": "UNICEF",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Child protection, emergency nutrition, WASH cluster lead, and education in emergencies.",
+      "source": "UNICEF",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-006",
+      "slug": "who",
+      "name": "World Health Organization",
+      "acronym": "WHO",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Global health cluster lead, outbreak surveillance, and emergency trauma/medical supply chains.",
+      "source": "WHO",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-007",
+      "slug": "fao",
+      "name": "Food and Agriculture Organization of the United Nations",
+      "acronym": "FAO",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "Agricultural livelihoods protection, locust early warning, and food-security cluster co-lead.",
+      "source": "FAO",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-008",
+      "slug": "undp",
+      "name": "United Nations Development Programme",
+      "acronym": "UNDP",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Early recovery, community stabilization, resilience, and disaster-risk governance.",
+      "source": "UNDP",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-009",
+      "slug": "unfpa",
+      "name": "United Nations Population Fund",
+      "acronym": "UNFPA",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency maternal health, reproductive healthcare, and gender-based violence response.",
+      "source": "UNFPA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-010",
+      "slug": "unrwa",
+      "name": "United Nations Relief and Works Agency for Palestine Refugees in the Near East",
+      "acronym": "UNRWA",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "JOR",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Humanitarian relief, healthcare, and education for registered Palestine refugees across the Levant.",
+      "source": "UNRWA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-011",
+      "slug": "un-habitat",
+      "name": "United Nations Human Settlements Programme",
+      "acronym": "UN-Habitat",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Urban displacement planning, informal settlement upgrading, and post-crisis shelter recovery.",
+      "source": "UN-Habitat",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-012",
+      "slug": "undrr",
+      "name": "United Nations Office for Disaster Risk Reduction",
+      "acronym": "UNDRR",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Sendai Framework implementation and multi-hazard early-warning system coordination.",
+      "source": "UNDRR",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-013",
+      "slug": "ohchr",
+      "name": "Office of the United Nations High Commissioner for Human Rights",
+      "acronym": "OHCHR",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Civilian protection monitoring, international humanitarian law reporting, and human rights advocacy.",
+      "source": "OHCHR",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-014",
+      "slug": "ilo",
+      "name": "International Labour Organization",
+      "acronym": "ILO",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "West Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Labor migration governance, migrant worker protections, and livelihood recovery.",
+      "source": "ILO",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-015",
+      "slug": "unesco",
+      "name": "United Nations Educational, Scientific and Cultural Organization",
+      "acronym": "UNESCO",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Education continuity in crisis settings and cultural heritage protection during conflict.",
+      "source": "UNESCO",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-016",
+      "slug": "ifad",
+      "name": "International Fund for Agricultural Development",
+      "acronym": "IFAD",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "Rural smallholder resilience, climate adaptation, and food-systems financing.",
+      "source": "IFAD",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-017",
+      "slug": "unmas",
+      "name": "United Nations Mine Action Service",
+      "acronym": "UNMAS",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Explosive ordnance clearance, risk education, and safe humanitarian corridor access.",
+      "source": "UNMAS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-018",
+      "slug": "unosat",
+      "name": "United Nations Satellite Centre (UNITAR)",
+      "acronym": "UNOSAT",
+      "category": "un_humanitarian_agency",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Rapid satellite flood, shelter-damage, and displacement mapping for UN humanitarian operations.",
+      "source": "UNOSAT",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-019",
+      "slug": "icrc",
+      "name": "International Committee of the Red Cross",
+      "acronym": "ICRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Neutral humanitarian protection, Geneva Conventions mandate, family reunification, and conflict medical aid.",
+      "source": "ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-020",
+      "slug": "ifrc",
+      "name": "International Federation of Red Cross and Red Crescent Societies",
+      "acronym": "IFRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Global federation of 191 National Red Cross and Red Crescent Societies coordinating disaster response.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-021",
+      "slug": "rcse",
+      "name": "Red Cross Society of Eritrea",
+      "acronym": "RCSE",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "ERI",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "National ambulance, blood-donor, disaster-preparedness, and rural community health society in Eritrea.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-022",
+      "slug": "ercs",
+      "name": "Ethiopian Red Cross Society",
+      "acronym": "ERCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "ETH",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Emergency ambulance, drought relief, and conflict-displacement assistance across Ethiopia.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-023",
+      "slug": "srcs-som",
+      "name": "Somali Red Crescent Society",
+      "acronym": "SRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SOM",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Nationwide primary health clinics, nutrition, and family-links services across Somalia.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-024",
+      "slug": "rcsd",
+      "name": "Red Crescent Society of Djibouti",
+      "acronym": "RCSD",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "DJI",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Migrant humanitarian assistance, first aid, and drought response across Djibouti.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-025",
+      "slug": "srcs-sdn",
+      "name": "Sudanese Red Crescent Society",
+      "acronym": "SRCS-SDN",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SDN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Frontline emergency evacuation, medical aid, and displacement relief across Sudan.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-026",
+      "slug": "ssrc",
+      "name": "South Sudan Red Cross",
+      "acronym": "SSRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SSD",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Flood response, returnee reception at Renk, and community health across South Sudan.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-027",
+      "slug": "krcs",
+      "name": "Kenya Red Cross Society",
+      "acronym": "KRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Disaster management, drought relief, and refugee-hosting support across Kenya.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-028",
+      "slug": "urcs-uga",
+      "name": "Uganda Red Cross Society",
+      "acronym": "URCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "UGA",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Refugee settlement emergency health, WASH, and outbreak response across Uganda.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-029",
+      "slug": "nrcs-nga",
+      "name": "Nigerian Red Cross Society",
+      "acronym": "NRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "NGA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Northeast conflict relief, flood response, and community health across Nigeria.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-030",
+      "slug": "crn-ner",
+      "name": "Red Cross Society of Niger",
+      "acronym": "CRN",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "NER",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Sahel displacement relief, migrant assistance in Agadez, and nutrition support in Niger.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-031",
+      "slug": "crm-mli",
+      "name": "Mali Red Cross",
+      "acronym": "CRM",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "MLI",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "First aid, food-security relief, and IDP protection across Mali.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-032",
+      "slug": "crbf",
+      "name": "Burkinabe Red Cross Society",
+      "acronym": "CRBF",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "BFA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Emergency shelter, WASH, and IDP assistance across Burkina Faso.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-033",
+      "slug": "crsn",
+      "name": "Senegalese Red Cross Society",
+      "acronym": "CRSN",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "SEN",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Coastal migrant assistance, flood response, and community health across Senegal.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-034",
+      "slug": "crm-mrt",
+      "name": "Mauritanian Red Crescent",
+      "acronym": "CRM-MRT",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "MRT",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Refugee support near Mbera, coastal migrant reception, and drought relief in Mauritania.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-035",
+      "slug": "grcs-gha",
+      "name": "Ghana Red Cross Society",
+      "acronym": "GRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "GHA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Northern border refugee assistance, flood preparedness, and first aid in Ghana.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-036",
+      "slug": "crci",
+      "name": "Red Cross Society of Côte d'Ivoire",
+      "acronym": "CRCI",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "CIV",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Northern border refugee reception, community health, and disaster response in Côte d'Ivoire.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-037",
+      "slug": "slrcs-sle",
+      "name": "Sierra Leone Red Cross Society",
+      "acronym": "SLRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "SLE",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Disaster risk reduction, epidemic preparedness, and community health in Sierra Leone.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-038",
+      "slug": "lnrcs",
+      "name": "Liberian National Red Cross Society",
+      "acronym": "LNRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "LBR",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Disaster preparedness, WASH, and rural community resilience across Liberia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-039",
+      "slug": "crrdc",
+      "name": "Red Cross of the Democratic Republic of the Congo",
+      "acronym": "CRRDC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "COD",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Conflict displacement relief, safe burials, and epidemic response across the DRC.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-040",
+      "slug": "crcm",
+      "name": "Cameroon Red Cross Society",
+      "acronym": "CRCM",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "CMR",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Far North and East Cameroon displacement relief, WASH, and emergency health.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-041",
+      "slug": "crt-tcd",
+      "name": "Red Cross of Chad",
+      "acronym": "CRT",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "TCD",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Eastern border Sudanese refugee assistance, flood relief, and community health in Chad.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-042",
+      "slug": "crca",
+      "name": "Central African Red Cross Society",
+      "acronym": "CRCA",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "CAF",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Emergency first aid, family tracing, and IDP support across the Central African Republic.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-043",
+      "slug": "crb-bdi",
+      "name": "Burundi Red Cross",
+      "acronym": "CRB",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "BDI",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Lake Tanganyika flood response, returnee support, and community health in Burundi.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-044",
+      "slug": "rrc-rwa",
+      "name": "Rwandan Red Cross",
+      "acronym": "RRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "RWA",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Disaster preparedness, refugee support, and community resilience across Rwanda.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-045",
+      "slug": "crc-cog",
+      "name": "Congolese Red Cross",
+      "acronym": "CRC-COG",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Africa",
+      "hq_country_iso": "COG",
+      "operating_regions": [
+        "Central Africa"
+      ],
+      "mandate": "Riverine flood response and Likouala refugee assistance in the Republic of Congo.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-046",
+      "slug": "sarcs",
+      "name": "South African Red Cross Society",
+      "acronym": "SARCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "ZAF",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Disaster relief, migrant humanitarian support, and community health across South Africa.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-047",
+      "slug": "cvm-moz",
+      "name": "Mozambique Red Cross Society",
+      "acronym": "CVM",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MOZ",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Cyclone response in Sofala and conflict-displacement relief in Cabo Delgado.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-048",
+      "slug": "mrcs-mwi",
+      "name": "Malawi Red Cross Society",
+      "acronym": "MRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MWI",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "El Niño drought relief, flood response, and cholera prevention across Malawi.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-049",
+      "slug": "zrcs-zmb",
+      "name": "Zambia Red Cross Society",
+      "acronym": "ZRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "ZMB",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Drought food-security response, refugee assistance, and cholera relief in Zambia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-050",
+      "slug": "zrcs-zwe",
+      "name": "Zimbabwe Red Cross Society",
+      "acronym": "ZRCS-ZWE",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "ZWE",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "El Niño drought relief, cash assistance, and community health across Zimbabwe.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-051",
+      "slug": "crm-mdg",
+      "name": "Malagasy Red Cross Society",
+      "acronym": "CRM-MDG",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MDG",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Grand Sud drought relief, cyclone preparedness, and nutrition support in Madagascar.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-052",
+      "slug": "cva-ago",
+      "name": "Angola Red Cross",
+      "acronym": "CVA",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "AGO",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Southern Angola drought relief, flood response, and community health.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-053",
+      "slug": "nrcs-nam",
+      "name": "Namibia Red Cross Society",
+      "acronym": "NRCS-NAM",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "NAM",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Drought relief, WASH, and rural food-security assistance across Namibia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-054",
+      "slug": "erc-egy",
+      "name": "Egyptian Red Crescent",
+      "acronym": "ERC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "EGY",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Cross-border humanitarian logistics, Sudanese refugee reception, and emergency medical aid.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-055",
+      "slug": "yrcs",
+      "name": "Yemen Red Crescent Society",
+      "acronym": "YRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "YEM",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Nationwide emergency ambulance, IDP relief, and medical services across Yemen.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-056",
+      "slug": "srca",
+      "name": "Saudi Red Crescent Authority",
+      "acronym": "SRCA",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "SAU",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Emergency medical services, mass-gathering response, and regional humanitarian aid.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-057",
+      "slug": "erc-are",
+      "name": "Emirates Red Crescent",
+      "acronym": "ERC-ARE",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "ARE",
+      "operating_regions": [
+        "MENA",
+        "Horn / Red Sea",
+        "South Asia"
+      ],
+      "mandate": "International humanitarian relief, shelter, and food-aid deployments across Afro-Eurasia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-058",
+      "slug": "turk-kizilay",
+      "name": "Turkish Red Crescent (Türk Kızılay)",
+      "acronym": "KIZILAY",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "TUR",
+      "operating_regions": [
+        "MENA",
+        "Europe",
+        "Horn / Red Sea"
+      ],
+      "mandate": "Large-scale refugee cash assistance, earthquake relief, and cross-border humanitarian aid.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-059",
+      "slug": "jnrcs",
+      "name": "Jordan National Red Crescent Society",
+      "acronym": "JNRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "JOR",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Refugee healthcare, cash assistance, and emergency relief across Jordan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-060",
+      "slug": "lrc-lbn",
+      "name": "Lebanese Red Cross",
+      "acronym": "LRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "LBN",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Primary national emergency medical services, blood transfusion, and disaster relief in Lebanon.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-061",
+      "slug": "sarc",
+      "name": "Syrian Arab Red Crescent",
+      "acronym": "SARC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "SYR",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Nationwide humanitarian convoys, emergency medical care, and IDP assistance across Syria.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-062",
+      "slug": "prcs-pse",
+      "name": "Palestine Red Crescent Society",
+      "acronym": "PRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "PSE",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Emergency ambulance, hospital care, and humanitarian relief in Gaza and the West Bank.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-063",
+      "slug": "lrc-lby",
+      "name": "Libyan Red Crescent",
+      "acronym": "LRC-LBY",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "LBY",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Coastal search-and-rescue support, migrant medical aid, and disaster response in Libya.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-064",
+      "slug": "crt-tun",
+      "name": "Tunisian Red Crescent",
+      "acronym": "CRT-TUN",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "TUN",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Coastal migrant reception, first aid, and humanitarian protection in Tunisia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-065",
+      "slug": "ircs-irn",
+      "name": "Iranian Red Crescent Society",
+      "acronym": "IRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "IRN",
+      "operating_regions": [
+        "MENA",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "Seismic search-and-rescue, emergency relief, and Afghan refugee healthcare support in Iran.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-066",
+      "slug": "rcsk-kaz",
+      "name": "Red Crescent Society of Kazakhstan",
+      "acronym": "RCSK",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "KAZ",
+      "operating_regions": [
+        "Central Asia"
+      ],
+      "mandate": "Flood emergency response, migrant assistance, and disaster preparedness in Kazakhstan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-067",
+      "slug": "rcsu-uzb",
+      "name": "Red Crescent Society of Uzbekistan",
+      "acronym": "RCSU",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "UZB",
+      "operating_regions": [
+        "Central Asia"
+      ],
+      "mandate": "Disaster preparedness, first aid, and community health across Uzbekistan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-068",
+      "slug": "rcst-tjk",
+      "name": "Red Crescent Society of Tajikistan",
+      "acronym": "RCST",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "TJK",
+      "operating_regions": [
+        "Central Asia"
+      ],
+      "mandate": "Mountain disaster response, Afghan refugee assistance, and community resilience in Tajikistan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-069",
+      "slug": "rcsk-kgz",
+      "name": "Red Crescent Society of Kyrgyzstan",
+      "acronym": "RCSK-KGZ",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "KGZ",
+      "operating_regions": [
+        "Central Asia"
+      ],
+      "mandate": "Emergency preparedness, landslide/flood relief, and migrant family support in Kyrgyzstan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-070",
+      "slug": "arcs-arm",
+      "name": "Armenian Red Cross Society",
+      "acronym": "ARCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "ARM",
+      "operating_regions": [
+        "Central Asia",
+        "Europe"
+      ],
+      "mandate": "Displaced-population cash, shelter, and psychosocial assistance across Armenia.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-071",
+      "slug": "grcs-geo",
+      "name": "Red Cross Society of Georgia",
+      "acronym": "GRCS-GEO",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "GEO",
+      "operating_regions": [
+        "Central Asia",
+        "Europe"
+      ],
+      "mandate": "IDP and Ukrainian refugee assistance, disaster response, and social care in Georgia.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-072",
+      "slug": "arcs-afg",
+      "name": "Afghan Red Crescent Society",
+      "acronym": "ARCS-AFG",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "AFG",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Mobile health teams, earthquake relief, and returnee assistance across Afghanistan.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-073",
+      "slug": "prcs-pak",
+      "name": "Pakistan Red Crescent Society",
+      "acronym": "PRCS-PAK",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "PAK",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Monsoon flood response, emergency ambulance, and refugee health across Pakistan.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-074",
+      "slug": "ircs-ind",
+      "name": "Indian Red Cross Society",
+      "acronym": "IRCS-IND",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "IND",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Cyclone and flood disaster relief, blood banks, and emergency health across India.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-075",
+      "slug": "bdrcs",
+      "name": "Bangladesh Red Crescent Society",
+      "acronym": "BDRCS",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "BGD",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Cyclone Preparedness Programme, monsoon flood relief, and Cox's Bazar refugee support.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-076",
+      "slug": "nrcs-npl",
+      "name": "Nepal Red Cross Society",
+      "acronym": "NRCS-NPL",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "NPL",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Earthquake and landslide relief, blood services, and disaster risk reduction across Nepal.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-077",
+      "slug": "slrcs-lka",
+      "name": "Sri Lanka Red Cross Society",
+      "acronym": "SLRCS-LKA",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "LKA",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Flood and landslide relief, first aid, and household resilience across Sri Lanka.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-078",
+      "slug": "urcs-ukr",
+      "name": "Ukrainian Red Cross Society",
+      "acronym": "URCS-UKR",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "UKR",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "Frontline civilian evacuation, shelter, winterization, and emergency medical aid across Ukraine.",
+      "source": "IFRC / ICRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-079",
+      "slug": "pck-pol",
+      "name": "Polish Red Cross",
+      "acronym": "PCK",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "POL",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "Border reception, cash assistance, and integration support for Ukrainian refugees in Poland.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-080",
+      "slug": "drk-deu",
+      "name": "German Red Cross (Deutsches Rotes Kreuz)",
+      "acronym": "DRK",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DEU",
+      "operating_regions": [
+        "Europe",
+        "Horn / Red Sea",
+        "MENA"
+      ],
+      "mandate": "Domestic civil protection, refugee reception, and international humanitarian deployments.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-081",
+      "slug": "cri-ita",
+      "name": "Italian Red Cross (Croce Rossa Italiana)",
+      "acronym": "CRI",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Europe",
+        "MENA"
+      ],
+      "mandate": "Central Mediterranean reception at Lampedusa, civil protection, and emergency medical aid.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-082",
+      "slug": "hrc-grc",
+      "name": "Hellenic Red Cross",
+      "acronym": "HRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GRC",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "Aegean island migrant reception, wildfire response, and social welfare across Greece.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-083",
+      "slug": "cruz-roja-esp",
+      "name": "Spanish Red Cross (Cruz Roja Española)",
+      "acronym": "CRE",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ESP",
+      "operating_regions": [
+        "Europe",
+        "West Africa"
+      ],
+      "mandate": "Canary Islands maritime arrival reception, asylum support, and civil protection in Spain.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-084",
+      "slug": "crf-fra",
+      "name": "French Red Cross (Croix-Rouge française)",
+      "acronym": "CRF",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Europe",
+        "West Africa",
+        "Central Africa"
+      ],
+      "mandate": "Asylum reception, emergency social aid, and West/Central Africa humanitarian missions.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-085",
+      "slug": "brc-gbr",
+      "name": "British Red Cross",
+      "acronym": "BRC",
+      "category": "red_cross_red_crescent",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Europe",
+        "Horn / Red Sea",
+        "MENA"
+      ],
+      "mandate": "UK refugee support, domestic crisis response, and international disaster relief.",
+      "source": "IFRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-086",
+      "slug": "msf",
+      "name": "Médecins Sans Frontières",
+      "acronym": "MSF",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Independent emergency medical care, trauma surgery, malnutrition treatment, and Mediterranean SAR.",
+      "source": "MSF",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-087",
+      "slug": "nrc",
+      "name": "Norwegian Refugee Council",
+      "acronym": "NRC",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "NOR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Shelter, ICLA legal assistance, camp management, and education for displaced populations.",
+      "source": "NRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-088",
+      "slug": "irc",
+      "name": "International Rescue Committee",
+      "acronym": "IRC",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency health, protection, economic recovery, and refugee resettlement programs.",
+      "source": "IRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-089",
+      "slug": "drc",
+      "name": "Danish Refugee Council",
+      "acronym": "DRC",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DNK",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Displacement protection, humanitarian mine action, and mixed-migration response.",
+      "source": "DRC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-090",
+      "slug": "save-the-children",
+      "name": "Save the Children International",
+      "acronym": "SCI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Child protection, emergency education, health, and nutrition in humanitarian crises.",
+      "source": "Save the Children",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-091",
+      "slug": "care",
+      "name": "CARE International",
+      "acronym": "CARE",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency food security, WASH, shelter, and women-led humanitarian response.",
+      "source": "CARE",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-092",
+      "slug": "mercy-corps",
+      "name": "Mercy Corps",
+      "acronym": "MC",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Cash-transfer relief, water systems, agricultural resilience, and conflict-affected livelihoods.",
+      "source": "Mercy Corps",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-093",
+      "slug": "oxfam",
+      "name": "Oxfam International",
+      "acronym": "OXFAM",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency WASH, cash-for-food security, and climate-resilience humanitarian programming.",
+      "source": "Oxfam",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-094",
+      "slug": "acf",
+      "name": "Action Against Hunger (Action contre la Faim)",
+      "acronym": "ACF",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Severe acute malnutrition treatment, WASH, and food-security surveillance.",
+      "source": "ACF",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-095",
+      "slug": "crs",
+      "name": "Catholic Relief Services",
+      "acronym": "CRS",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency food assistance, shelter, agricultural recovery, and peacebuilding.",
+      "source": "CRS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-096",
+      "slug": "world-vision",
+      "name": "World Vision International",
+      "acronym": "WVI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Child-focused emergency food distributions, WASH, and drought resilience.",
+      "source": "World Vision",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-097",
+      "slug": "plan-international",
+      "name": "Plan International",
+      "acronym": "PLAN",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Education in emergencies, child protection, and adolescent resilience in displacement zones.",
+      "source": "Plan International",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-098",
+      "slug": "concern-worldwide",
+      "name": "Concern Worldwide",
+      "acronym": "CONCERN",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "IRL",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Extreme-poverty nutrition, emergency cash transfers, and climate-shock recovery.",
+      "source": "Concern Worldwide",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-099",
+      "slug": "goal-global",
+      "name": "GOAL Global",
+      "acronym": "GOAL",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "IRL",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa",
+        "MENA"
+      ],
+      "mandate": "Emergency health, nutrition, and resilient livelihoods across Horn, Sahel, and Levant.",
+      "source": "GOAL",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-100",
+      "slug": "tearfund",
+      "name": "Tearfund",
+      "acronym": "TEARFUND",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Local-partner disaster relief, WASH, and food-security recovery.",
+      "source": "Tearfund",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-101",
+      "slug": "islamic-relief",
+      "name": "Islamic Relief Worldwide",
+      "acronym": "IRW",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency food aid, seasonal water/shelter relief, and orphan/family protection.",
+      "source": "Islamic Relief",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-102",
+      "slug": "muslim-hands",
+      "name": "Muslim Hands",
+      "acronym": "MH",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Emergency food, water-well infrastructure, and medical relief across Africa and Asia.",
+      "source": "Muslim Hands",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-103",
+      "slug": "acted",
+      "name": "ACTED",
+      "acronym": "ACTED",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Camp coordination (CCCM), emergency shelter, cash aid, and Central/South Asia relief.",
+      "source": "ACTED",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-104",
+      "slug": "pui",
+      "name": "Première Urgence Internationale",
+      "acronym": "PUI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Integrated primary healthcare, nutrition, and shelter in high-access-constraint crises.",
+      "source": "PUI",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-105",
+      "slug": "solidarites",
+      "name": "Solidarités International",
+      "acronym": "SI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency WASH, shelter, and food security for conflict- and flood-displaced populations.",
+      "source": "Solidarités International",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-106",
+      "slug": "alima",
+      "name": "The Alliance for International Medical Action",
+      "acronym": "ALIMA",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "SEN",
+      "operating_regions": [
+        "West Africa",
+        "Central Africa",
+        "Horn / Red Sea"
+      ],
+      "mandate": "African-anchored emergency medical, pediatric nutrition, and viral-hemorrhagic outbreak response.",
+      "source": "ALIMA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-107",
+      "slug": "mdm",
+      "name": "Médecins du Monde",
+      "acronym": "MdM",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency healthcare, migrant clinics, and mental-health support across crises.",
+      "source": "MdM",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-108",
+      "slug": "imc",
+      "name": "International Medical Corps",
+      "acronym": "IMC",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency medical relief, trauma care, and health-worker training in conflict zones.",
+      "source": "IMC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-109",
+      "slug": "relief-international",
+      "name": "Relief International",
+      "acronym": "RI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Health, nutrition, WASH, and livelihoods in protracted conflict settings.",
+      "source": "Relief International",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-110",
+      "slug": "samaritans-purse",
+      "name": "Samaritan's Purse",
+      "acronym": "SP",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency field hospitals, airlift relief, and WASH deployments.",
+      "source": "Samaritan's Purse",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-111",
+      "slug": "lwf",
+      "name": "Lutheran World Federation",
+      "acronym": "LWF",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Long-term refugee camp management (Kakuma, Dadaab, Bidibidi) and livelihoods.",
+      "source": "LWF",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-112",
+      "slug": "jrs",
+      "name": "Jesuit Refugee Service",
+      "acronym": "JRS",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Refugee education, psychosocial accompaniment, and urban asylum advocacy.",
+      "source": "JRS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-113",
+      "slug": "caritas",
+      "name": "Caritas Internationalis",
+      "acronym": "CARITAS",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "VAT",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Confederation of 160+ national Caritas humanitarian relief and social-protection agencies.",
+      "source": "Caritas",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-114",
+      "slug": "malteser",
+      "name": "Malteser International",
+      "acronym": "MALTESER",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DEU",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Emergency medical aid, WASH, and disaster-risk reduction across Africa, Asia, and Ukraine.",
+      "source": "Malteser International",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-115",
+      "slug": "welthungerhilfe",
+      "name": "Welthungerhilfe",
+      "acronym": "WHH",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DEU",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "Emergency food security, drought resilience, and rural WASH across Afro-Eurasia.",
+      "source": "Welthungerhilfe",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-116",
+      "slug": "intersos",
+      "name": "INTERSOS",
+      "acronym": "INTERSOS",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Frontline protection, shelter, and emergency healthcare in Sahel, Horn, Yemen, and Europe.",
+      "source": "INTERSOS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-117",
+      "slug": "emergency-ngo",
+      "name": "EMERGENCY",
+      "acronym": "EMERGENCY",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Free surgical, cardiac, and pediatric hospital networks in Sudan, Sierra Leone, Uganda, Iraq, and Afghanistan.",
+      "source": "EMERGENCY",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-118",
+      "slug": "humanity-inclusion",
+      "name": "Humanity & Inclusion (Handicap International)",
+      "acronym": "HI",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Physical rehabilitation, inclusive humanitarian action, and mine clearance.",
+      "source": "HI",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-119",
+      "slug": "halo-trust",
+      "name": "The HALO Trust",
+      "acronym": "HALO",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Humanitarian landmine and unexploded ordnance clearance enabling safe civilian return.",
+      "source": "HALO Trust",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-120",
+      "slug": "mag",
+      "name": "Mines Advisory Group",
+      "acronym": "MAG",
+      "category": "international_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "GBR",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Humanitarian demining, risk education, and safe community land release.",
+      "source": "MAG",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-121",
+      "slug": "fews-net",
+      "name": "Famine Early Warning Systems Network",
+      "acronym": "FEWS NET",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Independent agro-climatology, market-price, and acute food-insecurity early warning.",
+      "source": "FEWS NET",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-122",
+      "slug": "ipc-gsu",
+      "name": "Integrated Food Security Phase Classification Global Support Unit",
+      "acronym": "IPC",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "ITA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia"
+      ],
+      "mandate": "Standardized multi-partner acute food-insecurity (Phase 1–5) and malnutrition classification.",
+      "source": "IPC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-123",
+      "slug": "acled",
+      "name": "Armed Conflict Location & Event Data",
+      "acronym": "ACLED",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Disaggregated real-time conflict, political violence, and protest event data monitoring.",
+      "source": "ACLED",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-124",
+      "slug": "idmc",
+      "name": "Internal Displacement Monitoring Centre",
+      "acronym": "IDMC",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Authoritative global data and analysis on conflict- and disaster-induced internal displacement.",
+      "source": "IDMC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-125",
+      "slug": "acaps",
+      "name": "Assessment Capacities Project",
+      "acronym": "ACAPS",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Independent humanitarian needs analysis, access constraints scoring, and crisis risk monitoring.",
+      "source": "ACAPS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-126",
+      "slug": "reach-initiative",
+      "name": "REACH Initiative (IMPACT Initiatives)",
+      "acronym": "REACH",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Multi-sector humanitarian needs assessments, GIS mapping, and area-based displacement analysis.",
+      "source": "REACH",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-127",
+      "slug": "iom-dtm",
+      "name": "IOM Displacement Tracking Matrix",
+      "acronym": "IOM DTM",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Baseline mobility tracking, flow monitoring registries, and IDP/returnee site assessments.",
+      "source": "IOM DTM",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-128",
+      "slug": "icpac",
+      "name": "IGAD Climate Prediction and Applications Centre",
+      "acronym": "ICPAC",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Regional seasonal rainfall forecasting, drought watches, and East Africa Hazards Watch.",
+      "source": "IGAD ICPAC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-129",
+      "slug": "agrhymet",
+      "name": "AGRHYMET Regional Centre (CILSS)",
+      "acronym": "AGRHYMET",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "NER",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Sahel and West Africa agro-hydro-meteorological monitoring and crop-yield early warning.",
+      "source": "CILSS / AGRHYMET",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-130",
+      "slug": "cadre-harmonise",
+      "name": "Cadre Harmonisé (CILSS / ECOWAS / FAO)",
+      "acronym": "CH",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "BFA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Regional IPC-compatible acute food and nutrition insecurity classification across 17 West African states.",
+      "source": "CILSS / FAO",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-131",
+      "slug": "sadc-csc",
+      "name": "SADC Climate Services Centre",
+      "acronym": "SADC-CSC",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "BWA",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Southern African seasonal climate outlook, El Niño drought advisories, and cyclone monitoring.",
+      "source": "SADC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-132",
+      "slug": "reliefweb",
+      "name": "ReliefWeb (UN OCHA)",
+      "acronym": "ReliefWeb",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "USA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Global humanitarian situation reports, crisis maps, and disaster alerts portal.",
+      "source": "UN OCHA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-133",
+      "slug": "hdx",
+      "name": "Humanitarian Data Exchange (UN OCHA Centre for Humanitarian Data)",
+      "acronym": "HDX",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "NLD",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Open platform for standardized humanitarian baseline, displacement, and food-security datasets.",
+      "source": "UN OCHA HDX",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-134",
+      "slug": "mmc",
+      "name": "Mixed Migration Centre (Danish Refugee Council)",
+      "acronym": "MMC",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Primary 4Mi survey data and research on mixed-migration routes, protection risks, and drivers.",
+      "source": "MMC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-135",
+      "slug": "missing-migrants",
+      "name": "IOM Missing Migrants Project",
+      "acronym": "MMP",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DEU",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Global incident tracking of migrant fatalities and disappearances along land and maritime corridors.",
+      "source": "IOM",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-136",
+      "slug": "insecurity-insight",
+      "name": "Insecurity Insight",
+      "acronym": "II",
+      "category": "early_warning_monitoring",
+      "domain": "sociological",
+      "region": "Global / Afro-Eurasia",
+      "hq_country_iso": "CHE",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "MENA",
+        "South Asia",
+        "Europe"
+      ],
+      "mandate": "Data monitoring on attacks against healthcare, aid workers, schools, and food systems.",
+      "source": "Insecurity Insight",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-137",
+      "slug": "dg-echo",
+      "name": "European Civil Protection and Humanitarian Aid Operations",
+      "acronym": "DG ECHO",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "BEL",
+      "operating_regions": [
+        "Europe",
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "EU Civil Protection Mechanism (UCPM), Emergency Response Coordination Centre, and humanitarian funding.",
+      "source": "European Commission",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-138",
+      "slug": "euaa",
+      "name": "European Union Agency for Asylum",
+      "acronym": "EUAA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "MLT",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "EU asylum operational support, country-of-origin guidance, and reception capacity monitoring.",
+      "source": "EUAA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-139",
+      "slug": "frontex",
+      "name": "European Border and Coast Guard Agency",
+      "acronym": "Frontex",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "POL",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "EU external border situational awareness, maritime search-and-rescue coordination, and migratory route monitoring.",
+      "source": "Frontex",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-140",
+      "slug": "auha",
+      "name": "African Union Humanitarian Agency",
+      "acronym": "AUHA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "UGA",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Central Africa",
+        "Southern Africa"
+      ],
+      "mandate": "Continental African Union humanitarian coordination, early response, and Kampala Convention support.",
+      "source": "African Union",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-141",
+      "slug": "igad-idoc",
+      "name": "IGAD Disaster Operations Centre",
+      "acronym": "IDOC",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "24/7 Horn of Africa multi-hazard disaster situation room and cross-border response coordination.",
+      "source": "IGAD",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-142",
+      "slug": "ecowas-dhsa",
+      "name": "ECOWAS Directorate of Humanitarian and Social Affairs",
+      "acronym": "ECOWAS-DHSA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "NGA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "West African regional disaster response, humanitarian depot logistics, and social protection.",
+      "source": "ECOWAS",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-143",
+      "slug": "sadc-shoc",
+      "name": "SADC Humanitarian and Emergency Operations Centre",
+      "acronym": "SHOC",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MOZ",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "Nacala-based Southern African regional disaster monitoring, cyclone preparedness, and relief staging.",
+      "source": "SADC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-144",
+      "slug": "nema-nga",
+      "name": "National Emergency Management Agency (Nigeria)",
+      "acronym": "NEMA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "West Africa",
+      "hq_country_iso": "NGA",
+      "operating_regions": [
+        "West Africa"
+      ],
+      "mandate": "Federal disaster management, flood relief, and IDP camp coordination across Nigeria.",
+      "source": "NEMA Nigeria",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-145",
+      "slug": "edrmc",
+      "name": "Ethiopian Disaster Risk Management Commission",
+      "acronym": "EDRMC",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "ETH",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "National drought, flood, and conflict-displacement relief coordination across Ethiopia.",
+      "source": "EDRMC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-146",
+      "slug": "sodma",
+      "name": "Somali Disaster Management Agency",
+      "acronym": "SoDMA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SOM",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Federal emergency operations, drought and flood response, and humanitarian corridor coordination in Somalia.",
+      "source": "SoDMA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-147",
+      "slug": "ndma-ken",
+      "name": "National Disaster Management Authority (Kenya)",
+      "acronym": "NDMA-KEN",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Arid and semi-arid lands (ASAL) drought early warning and contingency response in Kenya.",
+      "source": "NDMA Kenya",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-148",
+      "slug": "ingd-moz",
+      "name": "National Institute for Disaster Risk Management and Reduction (Mozambique)",
+      "acronym": "INGD",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MOZ",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "National cyclone evacuation, flood response, and IDP coordination across Mozambique.",
+      "source": "INGD",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-149",
+      "slug": "dodma-mwi",
+      "name": "Department of Disaster Management Affairs (Malawi)",
+      "acronym": "DoDMA",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "MWI",
+      "operating_regions": [
+        "Southern Africa"
+      ],
+      "mandate": "National drought food-insecurity and cyclone-flood response coordination in Malawi.",
+      "source": "DoDMA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-150",
+      "slug": "ndma-pak",
+      "name": "National Disaster Management Authority (Pakistan)",
+      "acronym": "NDMA-PAK",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "PAK",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "National monsoon flood, earthquake, and glacial-lake outburst disaster coordination in Pakistan.",
+      "source": "NDMA Pakistan",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-151",
+      "slug": "ndma-ind",
+      "name": "National Disaster Management Authority (India)",
+      "acronym": "NDMA-IND",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "IND",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "National disaster preparedness, cyclone early warning, and NDRF response coordination in India.",
+      "source": "NDMA India",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-152",
+      "slug": "afad-tur",
+      "name": "Disaster and Emergency Management Presidency (Turkey)",
+      "acronym": "AFAD",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "TUR",
+      "operating_regions": [
+        "MENA",
+        "Europe"
+      ],
+      "mandate": "Seismic emergency response, refugee camp administration, and cross-border humanitarian coordination.",
+      "source": "AFAD",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-153",
+      "slug": "ksrelief",
+      "name": "King Salman Humanitarian Aid and Relief Centre",
+      "acronym": "KSrelief",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "SAU",
+      "operating_regions": [
+        "MENA",
+        "Horn / Red Sea",
+        "West Africa",
+        "South Asia"
+      ],
+      "mandate": "International food-security, medical, and mine-action (Masam) humanitarian relief programs.",
+      "source": "KSrelief",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-154",
+      "slug": "qatar-charity",
+      "name": "Qatar Charity",
+      "acronym": "QC",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "QAT",
+      "operating_regions": [
+        "MENA",
+        "Horn / Red Sea",
+        "West Africa",
+        "South Asia"
+      ],
+      "mandate": "Emergency shelter, food aid, WASH, and refugee-hosting community support across Afro-Eurasia.",
+      "source": "Qatar Charity",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-155",
+      "slug": "sesu-ukr",
+      "name": "State Emergency Service of Ukraine",
+      "acronym": "SESU",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "UKR",
+      "operating_regions": [
+        "Europe"
+      ],
+      "mandate": "Wartime urban search-and-rescue, humanitarian demining, and civilian evacuation across Ukraine.",
+      "source": "SESU",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-156",
+      "slug": "cesdrr",
+      "name": "Center for Emergency Situations and Disaster Risk Reduction",
+      "acronym": "CESDRR",
+      "category": "regional_civil_protection",
+      "domain": "sociological",
+      "region": "Central Asia",
+      "hq_country_iso": "KAZ",
+      "operating_regions": [
+        "Central Asia"
+      ],
+      "mandate": "Almaty-based inter-governmental Central Asian disaster risk reduction and cross-border emergency hub.",
+      "source": "CESDRR",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-157",
+      "slug": "brac",
+      "name": "BRAC",
+      "acronym": "BRAC",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "BGD",
+      "operating_regions": [
+        "South Asia",
+        "Horn / Red Sea",
+        "West Africa"
+      ],
+      "mandate": "Large-scale Cox's Bazar refugee response, flood resilience, and community health across Asia and Africa.",
+      "source": "BRAC",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-158",
+      "slug": "edhi-foundation",
+      "name": "Edhi Foundation",
+      "acronym": "EDHI",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "PAK",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Nationwide volunteer ambulance network, emergency shelters, and disaster relief across Pakistan.",
+      "source": "Edhi Foundation",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-159",
+      "slug": "seeds-india",
+      "name": "Sustainable Environment and Ecological Development Society",
+      "acronym": "SEEDS",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "South Asia",
+      "hq_country_iso": "IND",
+      "operating_regions": [
+        "South Asia"
+      ],
+      "mandate": "Community-based cyclone/flood shelter reconstruction and climate-resilience programming in South Asia.",
+      "source": "SEEDS India",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-160",
+      "slug": "gift-of-the-givers",
+      "name": "Gift of the Givers Foundation",
+      "acronym": "GOTG",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Southern Africa",
+      "hq_country_iso": "ZAF",
+      "operating_regions": [
+        "Southern Africa",
+        "Horn / Red Sea",
+        "MENA"
+      ],
+      "mandate": "Africa's largest disaster-response NGO delivering emergency medical, water, and food relief.",
+      "source": "Gift of the Givers",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-161",
+      "slug": "amref-health-africa",
+      "name": "Amref Health Africa",
+      "acronym": "AMREF",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "KEN",
+      "operating_regions": [
+        "Horn / Red Sea",
+        "West Africa",
+        "Southern Africa"
+      ],
+      "mandate": "African-led primary healthcare, flying doctors medical evacuation, and epidemic resilience.",
+      "source": "Amref Health Africa",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-162",
+      "slug": "shaqodoon",
+      "name": "Shaqodoon Organization",
+      "acronym": "SHAQODOON",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SOM",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Community feedback hotlines, drought-resilience livelihoods, and youth displacement support in Somalia.",
+      "source": "Shaqodoon",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-163",
+      "slug": "owda",
+      "name": "Organization for Welfare and Development in Action",
+      "acronym": "OWDA",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "ETH",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Pastoralist WASH, drought food-security, and refugee-hosting community aid in Somali Region, Ethiopia.",
+      "source": "OWDA",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-164",
+      "slug": "rest-eth",
+      "name": "Relief Society of Tigray",
+      "acronym": "REST",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "ETH",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Large-scale food-assistance distribution, watershed rehabilitation, and recovery in northern Ethiopia.",
+      "source": "REST",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-165",
+      "slug": "sudan-err",
+      "name": "Sudan Emergency Response Rooms (Mutual Aid Network)",
+      "acronym": "ERR",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Horn / Red Sea",
+      "hq_country_iso": "SDN",
+      "operating_regions": [
+        "Horn / Red Sea"
+      ],
+      "mandate": "Community-led mutual aid kitchens, medical evacuations, and emergency relief across Sudan.",
+      "source": "UN OCHA / ReliefWeb",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-166",
+      "slug": "white-helmets",
+      "name": "Syria Civil Defence (White Helmets)",
+      "acronym": "SCD",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "SYR",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Volunteer urban search-and-rescue, emergency medical transport, and UXO risk education in Syria.",
+      "source": "UN OCHA / ReliefWeb",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-167",
+      "slug": "amel-association",
+      "name": "Amel Association International",
+      "acronym": "AMEL",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "MENA",
+      "hq_country_iso": "LBN",
+      "operating_regions": [
+        "MENA"
+      ],
+      "mandate": "Mobile medical units, refugee primary healthcare, and protection centers across Lebanon.",
+      "source": "Amel Association",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-168",
+      "slug": "sos-mediterranee",
+      "name": "SOS Méditerranée",
+      "acronym": "SOS-MED",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "FRA",
+      "operating_regions": [
+        "Europe",
+        "MENA"
+      ],
+      "mandate": "European civil maritime search-and-rescue organization operating in the Central Mediterranean.",
+      "source": "SOS Méditerranée",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-169",
+      "slug": "sea-watch",
+      "name": "Sea-Watch",
+      "acronym": "SEA-WATCH",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "DEU",
+      "operating_regions": [
+        "Europe",
+        "MENA"
+      ],
+      "mandate": "Civil maritime rescue and airborne distress monitoring in the Central Mediterranean.",
+      "source": "Sea-Watch",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-170",
+      "slug": "open-arms",
+      "name": "Proactiva Open Arms",
+      "acronym": "OPEN-ARMS",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "ESP",
+      "operating_regions": [
+        "Europe",
+        "MENA"
+      ],
+      "mandate": "Maritime search-and-rescue and humanitarian protection in the Central and Western Mediterranean.",
+      "source": "Open Arms",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-171",
+      "slug": "pah-pol",
+      "name": "Polish Humanitarian Action (Polska Akcja Humanitarna)",
+      "acronym": "PAH",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "POL",
+      "operating_regions": [
+        "Europe",
+        "Horn / Red Sea",
+        "MENA"
+      ],
+      "mandate": "Emergency WASH, shelter, and food aid across Ukraine, Poland, Somalia, South Sudan, and Yemen.",
+      "source": "PAH",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    },
+    {
+      "actor_id": "SOC-ACT-172",
+      "slug": "people-in-need",
+      "name": "People in Need (Člověk v tísni)",
+      "acronym": "PIN",
+      "category": "national_regional_humanitarian_ngo",
+      "domain": "sociological",
+      "region": "Europe",
+      "hq_country_iso": "CZE",
+      "operating_regions": [
+        "Europe",
+        "Horn / Red Sea",
+        "Central Africa",
+        "MENA",
+        "Central Asia",
+        "South Asia"
+      ],
+      "mandate": "Central European humanitarian NGO delivering shelter, winterization, and livelihoods across Afro-Eurasia.",
+      "source": "People in Need",
+      "corroboration_status": "verified_multi_source",
+      "shelter_opsec": "coarse_regional_centroid"
+    }
+  ]
+}

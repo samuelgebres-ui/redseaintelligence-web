@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """
 Deterministic Builder: Lean Afro-Eurasia Admin-1 Sub-District Boundaries.
-Combines real Admin-1 geometries across Afro-Eurasia from:
+Combines all real Afro-Eurasian Admin-1 geometries available on disk:
   1. ../Red Sea Intelligence Website/data/v1/geo/admin1-substate-horn.geojson (43 countries, 920 units)
-  2. ../Red Sea Intelligence Website/data/prefetch/geo/ne_50m_admin_1_states_provinces.geojson
+  2. scripts/geo/admin1-substate-horn.west.geojson (Natural Earth 1:10m: BEN, TGO — 2 countries, 17 units)
+  3. ../Red Sea Intelligence Website/data/prefetch/geo/ne_50m_admin_1_states_provinces.geojson
      (Afro-Eurasia countries not already present: CHN, IDN, IND, RUS, ZAF — 5 countries, 194 units)
 
 Output: data/v1/geo/admin1-afro-eurasia.geojson (< 3.5 MB, 3-decimal coordinates,
-        properties: name, country_iso, admin1_code).
+        0 duplicate geometries, properties: name, country_iso, admin1_code).
 """
+import hashlib
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PREFETCH_ROOT = ROOT.parent / "Red Sea Intelligence Website"
 ADMIN1_HORN = PREFETCH_ROOT / "data/v1/geo/admin1-substate-horn.geojson"
+ADMIN1_WEST = ROOT / "scripts/geo/admin1-substate-horn.west.geojson"
 NE_ADM1 = PREFETCH_ROOT / "data/prefetch/geo/ne_50m_admin_1_states_provinces.geojson"
 OUT = ROOT / "data/v1/geo/admin1-afro-eurasia.geojson"
 
@@ -53,10 +56,37 @@ def clean_geom(geom, ndigits=3):
     return geom
 
 
+def geom_digest(geom):
+    """Canonical SHA-256 digest of a cleaned geometry for exact-duplicate rejection."""
+    return hashlib.sha256(json.dumps(geom, separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def main():
     features = []
     seen_isos = set()
+    seen_geoms = set()
     counts = {}
+    duplicates_skipped = 0
+
+    def add_feature(iso, name, code, raw_geom):
+        nonlocal duplicates_skipped
+        cleaned = clean_geom(raw_geom, 3)
+        digest = geom_digest(cleaned)
+        if digest in seen_geoms:
+            duplicates_skipped += 1
+            return False
+        seen_geoms.add(digest)
+        features.append({
+            "type": "Feature",
+            "properties": {
+                "name": name,
+                "country_iso": iso,
+                "admin1_code": code,
+            },
+            "geometry": cleaned,
+        })
+        counts[iso] = counts.get(iso, 0) + 1
+        return True
 
     # 1. Horn / MENA / Sahel / Central-East Africa / South-West Asia Admin-1 (43 countries)
     adm1 = json.loads(ADMIN1_HORN.read_text(encoding="utf-8"))
@@ -68,20 +98,28 @@ def main():
         code = (p.get("admin1_code") or p.get("code") or "").strip()
         if not geom or not iso or not name:
             continue
-        features.append({
-            "type": "Feature",
-            "properties": {
-                "name": name,
-                "country_iso": iso,
-                "admin1_code": code,
-            },
-            "geometry": clean_geom(geom, 3),
-        })
-        seen_isos.add(iso)
-        counts[iso] = counts.get(iso, 0) + 1
+        if add_feature(iso, name, code, geom):
+            seen_isos.add(iso)
 
-    # 2. Afro-Eurasia Admin-1 from Natural Earth 50m (CHN, IDN, IND, RUS, ZAF)
+    # 2. West Africa Natural Earth 1:10m Admin-1 supplement (BEN, TGO — 2 countries)
+    if ADMIN1_WEST.exists():
+        west = json.loads(ADMIN1_WEST.read_text(encoding="utf-8"))
+        west_added = set()
+        for f in west.get("features", []):
+            p = f.get("properties", {})
+            geom = f.get("geometry")
+            iso = (p.get("country_iso") or "").strip()
+            name = (p.get("name") or "").strip()
+            code = (p.get("admin1_code") or p.get("code") or "").strip()
+            if not geom or not iso or not name or iso in seen_isos:
+                continue
+            if add_feature(iso, name, code, geom):
+                west_added.add(iso)
+        seen_isos.update(west_added)
+
+    # 3. Afro-Eurasia Admin-1 from Natural Earth 50m (CHN, IDN, IND, RUS, ZAF — 5 countries)
     ne1 = json.loads(NE_ADM1.read_text(encoding="utf-8"))
+    ne_added = set()
     for f in ne1.get("features", []):
         p = f.get("properties", {})
         geom = f.get("geometry")
@@ -92,16 +130,9 @@ def main():
         code = (p.get("iso_3166_2") or p.get("adm1_code") or p.get("code_hasc") or "").strip()
         if not name:
             continue
-        features.append({
-            "type": "Feature",
-            "properties": {
-                "name": name,
-                "country_iso": iso,
-                "admin1_code": code,
-            },
-            "geometry": clean_geom(geom, 3),
-        })
-        counts[iso] = counts.get(iso, 0) + 1
+        if add_feature(iso, name, code, geom):
+            ne_added.add(iso)
+    seen_isos.update(ne_added)
 
     fc = {"type": "FeatureCollection", "features": features}
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +141,11 @@ def main():
     size_bytes = OUT.stat().st_size
     size_mb = size_bytes / (1024.0 * 1024.0)
     assert size_bytes < MAX_SIZE_BYTES, f"Output exceeds 3.5 MB limit: {size_mb:.2f} MB"
-    print(f"Wrote {len(features)} Admin-1 polygons across {len(counts)} countries ({size_mb:.2f} MB / {size_bytes:,} bytes) -> {OUT}")
+    assert len(seen_geoms) == len(features), "Duplicate geometry invariant violated"
+    print(
+        f"Wrote {len(features)} Admin-1 polygons across {len(counts)} countries "
+        f"({size_mb:.2f} MB / {size_bytes:,} bytes, {duplicates_skipped} duplicates skipped) -> {OUT}"
+    )
 
 
 if __name__ == "__main__":

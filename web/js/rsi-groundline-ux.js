@@ -99,8 +99,20 @@ window.RSIGroundline = (() => {
     socGeo: null,
     flightsGeo: null,
     shipsGeo: null,
+    actors45: null,
+    econActors: null,
+    socActors: null,
+    actorSearch: '',
+    corridorSearch: '',
     boundMap: null,
     popup: null,
+  };
+
+  const DIM_LABELS = {
+    military: 'Military',
+    economic: 'Economic & Trade',
+    political: 'Political',
+    sociological: 'Sociological',
   };
 
   const MIL_CALLSIGN_RX = /^(RCH|CNV|RRR|IAM|CTM|GAF|NAF|EAF|TUAF|FORTE|LAGR|NCHO|NATO|UAEAF|QAF|BAF|RFF|PLF|ROF|HUF|SVK|MMF|SPAR|SAM|EXEC|PAT|DUKE|JAKE|HOMER|SNTRY|EVAC|PACK|GOLD|CLEAN|BLUE|TIGER|VIPER|HAWK|REAPER|DRONE)/i;
@@ -146,7 +158,7 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, p45, c45, k90, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, p45, c45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
@@ -165,6 +177,9 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
       loadJson('data/v1/live/ships-live.geojson'),
+      loadJson('data/v1/geo/actors-45-expanded.json'),
+      loadJson('data/v1/geo/econ-actors-afro-eurasia.json'),
+      loadJson('data/v1/geo/soc-actors-afro-eurasia.json'),
     ]);
     state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
     state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
@@ -173,6 +188,7 @@ window.RSIGroundline = (() => {
     state.defactoVerifiedGeo = dfv; state.admin1AfroGeo = adm1;
     state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
+    state.actors45 = a45; state.econActors = ea; state.socActors = sa;
     syncLayers();
   };
 
@@ -208,19 +224,105 @@ window.RSIGroundline = (() => {
     };
   };
 
+  const flagLoading = new WeakMap();
+
+  const loadFlagImage = (m, id, url) => {
+    if (!m || !id || !url || m.hasImage(id)) return;
+    let pending = flagLoading.get(m);
+    if (!pending) { pending = new Set(); flagLoading.set(m, pending); }
+    if (pending.has(id)) return;
+    pending.add(id);
+    const img = new Image();
+    img.width = 48;
+    img.height = 32;
+    img.onload = () => {
+      pending.delete(id);
+      if (m.hasImage(id)) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 48;
+        c.height = 32;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 48, 32);
+        ctx.strokeStyle = 'rgba(11,15,20,0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(0.75, 0.75, 46.5, 30.5);
+        m.addImage(id, ctx.getImageData(0, 0, 48, 32), { pixelRatio: 2 });
+        m.triggerRepaint?.();
+      } catch {
+        try { m.addImage(id, img, { pixelRatio: 2 }); m.triggerRepaint?.(); } catch {}
+      }
+    };
+    img.onerror = () => { pending.delete(id); };
+    img.src = url;
+  };
+
   const registerSovereignFlags = m => {
     for (const f of (state.flagsGeo?.features || [])) {
       const id = f.properties?.flag_id;
-      const url = f.properties?.flag_url;
-      if (!id || !url || m.hasImage(id)) continue;
-      const img = new Image();
-      img.onload = () => {
-        if (!m.hasImage(id)) {
-          try { m.addImage(id, img, { pixelRatio: 2 }); m.triggerRepaint?.(); } catch {}
-        }
-      };
-      img.src = url;
+      const url = f.properties?.flag_url || (id?.startsWith('flag-') ? `/assets/flags/${id.slice(5)}.svg` : '');
+      if (id && url) loadFlagImage(m, id, url);
     }
+  };
+
+  const extractActorList = (raw, fallbackDim) => {
+    if (!raw) return [];
+    const arr = Array.isArray(raw)
+      ? raw
+      : Array.isArray(raw.actors) ? raw.actors
+      : Array.isArray(raw.items) ? raw.items
+      : Array.isArray(raw.data) ? raw.data
+      : Array.isArray(raw.features) ? raw.features.map(f => f?.properties || {})
+      : [];
+    return arr.filter(Boolean).map(a => ({
+      id: String(a.actor_id || a.id || a.slug || a.name || ''),
+      name: String(a.name || a.label || a.title || ''),
+      acronym: String(a.acronym || a.short_name || ''),
+      dim: String(a.domain || a.dim || a.dimension || fallbackDim || '').toLowerCase(),
+      category: String(a.category || a.sector || a.sub_type || a.type || ''),
+      region: String(a.region || a.theater || ''),
+      hq: String(a.hq_country_iso || a.country_iso || a.iso || ''),
+      countries: Array.isArray(a.operating_countries_iso) ? a.operating_countries_iso : (Array.isArray(a.countries_iso) ? a.countries_iso : []),
+      summary: String(a.summary || a.description || a.note || a.role || ''),
+      source: String(a.source || ''),
+    })).filter(a => a.name);
+  };
+
+  const getExpandedActorsForDim = dim => {
+    const combined = [
+      ...extractActorList(state.actors45, '').filter(a => !a.dim || a.dim === dim),
+      ...(dim === 'economic' ? extractActorList(state.econActors, 'economic') : []),
+      ...(dim === 'sociological' ? extractActorList(state.socActors, 'sociological') : []),
+    ];
+    const seen = new Set();
+    const out = [];
+    for (const a of combined) {
+      const key = (a.name || a.id).toLowerCase().trim();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push(a);
+    }
+    out.sort((x, y) => x.name.localeCompare(y.name));
+    return out;
+  };
+
+  const featureBounds = feat => {
+    const coords = [];
+    const walk = c => {
+      if (!Array.isArray(c)) return;
+      if (typeof c[0] === 'number' && typeof c[1] === 'number') coords.push(c);
+      else c.forEach(walk);
+    };
+    walk(feat?.geometry?.coordinates);
+    if (!coords.length) return null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const [x, y] of coords) {
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+    return { bounds: [[minX, minY], [maxX, maxY]], mid: coords[Math.floor(coords.length / 2)] };
   };
 
   const buildPortsAirports = () => ({
@@ -356,10 +458,11 @@ window.RSIGroundline = (() => {
       m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: 3.5, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
     }
     registerSovereignFlags(m);
+    const monoBefore = m.getLayer('lyr-admin1-line') ? 'lyr-admin1-line' : (m.getLayer('lyr-nile') ? 'lyr-nile' : before);
     if (!m.getSource('rsi-monochrome-econ')) {
       m.addSource('rsi-monochrome-econ', { type: 'geojson', data: state.monochromeEconGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-mono-econ-fill', type: 'fill', source: 'rsi-monochrome-econ', paint: { 'fill-color': '#1E293B', 'fill-opacity': 0.24 } }, before);
-      m.addLayer({ id: 'lyr-rsi-mono-econ-line', type: 'line', source: 'rsi-monochrome-econ', paint: { 'line-color': '#38BDF8', 'line-width': 0.9, 'line-opacity': 0.36 } }, before);
+      m.addLayer({ id: 'lyr-rsi-mono-econ-fill', type: 'fill', source: 'rsi-monochrome-econ', paint: { 'fill-color': '#0F172A', 'fill-opacity': 0.82 } }, monoBefore);
+      m.addLayer({ id: 'lyr-rsi-mono-econ-line', type: 'line', source: 'rsi-monochrome-econ', paint: { 'line-color': '#334155', 'line-width': 0.9, 'line-opacity': 0.65 } }, monoBefore);
     }
     if (!m.getSource('rsi-capitals')) {
       m.addSource('rsi-capitals', { type: 'geojson', data: state.capitalsGeo || { type: 'FeatureCollection', features: [] } });
@@ -367,7 +470,7 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-sovereign-flags')) {
       m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.5, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.5, 0.38, 3.5, 0.62, 6, 0.92], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.90 } }, 'lyr-rsi-ext-labels');
+      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.5, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.5, 0.65, 3.5, 0.85, 6, 1.15], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.92 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-pockets-45')) {
       m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
@@ -417,14 +520,21 @@ window.RSIGroundline = (() => {
   const bindMapHandlers = m => {
     if (!m || state.boundMap === m) return;
     state.boundMap = m;
-    m.on('style.load', () => { ensureLayers(m); syncLayers(); });
+    m.on('style.load', () => { flagLoading.delete(m); ensureLayers(m); syncLayers(); });
+    m.on('styleimagemissing', e => {
+      const id = e?.id;
+      if (typeof id === 'string' && id.startsWith('flag-')) {
+        const code = id.slice(5).replace(/[^a-z0-9_-]/gi, '').toLowerCase();
+        if (code) loadFlagImage(m, id, `/assets/flags/${code}.svg`);
+      }
+    });
 
     const showPop = (lngLat, html) => {
       state.popup?.remove();
       state.popup = new maplibregl.Popup({ maxWidth: '330px' }).setLngLat(lngLat).setHTML(html).addTo(m);
     };
 
-    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls', 'lyr-rsi-kinetic-90d'];
+    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls', 'lyr-rsi-kinetic-90d', 'lyr-rsi-corridors-45'];
     interactive.forEach(lid => {
       m.on('mouseenter', lid, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', lid, () => { m.getCanvas().style.cursor = ''; });
@@ -484,6 +594,10 @@ window.RSIGroundline = (() => {
       if (iso && c) state.selectedIso = iso;
       showPop(e.lngLat, `<strong>${esc(p.name)} (${esc(iso)})</strong><p class="small"><b>Control:</b> ${esc(p.actor_label)}<br><b>Area:</b> ${Number(p.area_km2 || 0).toLocaleString()} km² · <b>Status:</b> ${esc(p.corroboration_status)}<br><b>Source:</b> ${esc(p.source)}</p>${c ? `<p class="small"><b>Ruling Party:</b> ${esc(c.ruling_party)} · <b>Leader:</b> ${esc(c.leader)}</p>` : ''}`);
     });
+    m.on('click', 'lyr-rsi-corridors-45', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      showPop(e.lngLat, `<strong>${esc(p.name || 'Corridor')}</strong><p class="small"><b>Dimension:</b> ${esc(DIM_LABELS[String(p.dim || p.dimension || '').toLowerCase()] || p.dim || 'Regional')} · <b>Region:</b> ${esc(p.region || 'Afro-Eurasia')}${p.status ? ` · <b>Status:</b> ${esc(p.status)}` : ''}</p>${p.detail ? `<p class="small">${esc(p.detail)}</p>` : ''}${p.source ? `<p class="small"><b>Source:</b> ${esc(p.source)}</p>` : ''}`);
+    });
   };
 
   // Enforce strict dimension isolation + clean top bar + remove confusing Split button + plain-English OSINT toggle
@@ -533,6 +647,118 @@ window.RSIGroundline = (() => {
         wrap.querySelector('#rsi-open-weapons-tool').onclick = () => window.RSIMissileRange?.open?.();
         wrap.querySelector('#rsi-open-strikes-tool').onclick = () => window.RSIStrikesWatch?.open?.();
       }
+
+      // Inject Expanded Afro-Eurasia Actors searchable card into Command Deck Actors tab
+      const actorsTabActive = document.querySelector('#inspector [data-tab="actors"]')?.getAttribute('aria-pressed') === 'true';
+      const isActorDetail = Boolean(pane.querySelector('[data-tab="actors"]'));
+      const existingActorCard = pane.querySelector('#rsi-expanded-actors-card');
+      if (actorsTabActive && !isActorDetail) {
+        const actorsList = getExpandedActorsForDim(dim);
+        const sig = `${dim}:${actorsList.length}`;
+        if (!existingActorCard || existingActorCard.dataset.sig !== sig) {
+          existingActorCard?.remove();
+          if (actorsList.length) {
+            const card = document.createElement('div');
+            card.id = 'rsi-expanded-actors-card';
+            card.className = 'spec-card';
+            card.dataset.sig = sig;
+            card.innerHTML = `
+              <div class="row"><span class="k-lbl">Afro-Eurasia ${esc(DIM_LABELS[dim] || dim)} Actors</span><span class="l-cnt">${actorsList.length}</span></div>
+              <input type="search" id="rsi-exp-actor-q" placeholder="Filter ${actorsList.length} ${esc((DIM_LABELS[dim] || dim).toLowerCase())} actors, ISO, or region…" value="${esc(state.actorSearch)}" aria-label="Filter expanded actors">
+              <div class="list" id="rsi-exp-actor-list" style="max-height:240px;overflow-y:auto;margin-top:6px"></div>
+            `;
+            pane.prepend(card);
+            const listEl = card.querySelector('#rsi-exp-actor-list');
+            const renderActorRows = q => {
+              const needle = String(q || '').trim().toLowerCase();
+              const hits = needle
+                ? actorsList.filter(a => `${a.name} ${a.acronym} ${a.hq} ${a.region} ${a.category} ${a.countries.join(' ')} ${a.summary}`.toLowerCase().includes(needle))
+                : actorsList;
+              const shown = hits.slice(0, 40);
+              listEl.innerHTML = shown.map(a => `
+                <div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.16)">
+                  <div class="row"><strong>${esc(a.name)}${a.acronym ? ` <span class="small">(${esc(a.acronym)})</span>` : ''}</strong><span class="l-cnt">${esc(a.hq || a.region || dim.toUpperCase())}</span></div>
+                  <p class="small" style="margin:2px 0 0">${esc(a.category.replace(/_/g, ' '))}${a.region ? ` · ${esc(a.region)}` : ''}${a.summary ? `<br>${esc(a.summary.slice(0, 140))}${a.summary.length > 140 ? '…' : ''}` : ''}</p>
+                </div>
+              `).join('') + (hits.length > shown.length ? `<p class="small" style="margin:6px 0 0">Showing ${shown.length} of ${hits.length} matching actors — refine search to narrow.</p>` : (!hits.length ? '<p class="small">No expanded actors match this filter.</p>' : ''));
+            };
+            renderActorRows(state.actorSearch);
+            card.querySelector('#rsi-exp-actor-q').addEventListener('input', e => {
+              state.actorSearch = e.target.value;
+              renderActorRows(state.actorSearch);
+            });
+          }
+        }
+      } else if (existingActorCard) {
+        existingActorCard.remove();
+      }
+
+      // Inject Expanded Afro-Eurasia Corridors summary card with clickable fitBounds into Command Deck Corridors tab
+      const corridorsTabActive = document.querySelector('#inspector [data-tab="corridors"]')?.getAttribute('aria-pressed') === 'true';
+      const existingCorrCard = pane.querySelector('#rsi-expanded-corridors-card');
+      if (corridorsTabActive) {
+        const corrs = buildCorridors45(dim).features;
+        const sig = `${dim}:${corrs.length}`;
+        if (!existingCorrCard || existingCorrCard.dataset.sig !== sig) {
+          existingCorrCard?.remove();
+          if (corrs.length) {
+            const card = document.createElement('div');
+            card.id = 'rsi-expanded-corridors-card';
+            card.className = 'spec-card';
+            card.dataset.sig = sig;
+            card.innerHTML = `
+              <div class="row"><span class="k-lbl">Afro-Eurasia ${esc(DIM_LABELS[dim] || dim)} Corridors</span><span class="l-cnt">${corrs.length}</span></div>
+              <input type="search" id="rsi-exp-corr-q" placeholder="Filter ${corrs.length} ${esc((DIM_LABELS[dim] || dim).toLowerCase())} corridors (click to frame)…" value="${esc(state.corridorSearch)}" aria-label="Filter expanded corridors">
+              <div class="list" id="rsi-exp-corr-list" style="max-height:250px;overflow-y:auto;margin-top:6px"></div>
+            `;
+            pane.prepend(card);
+            const listEl = card.querySelector('#rsi-exp-corr-list');
+            const renderCorrRows = q => {
+              const needle = String(q || '').trim().toLowerCase();
+              const hits = needle
+                ? corrs.filter(f => {
+                    const p = f.properties || {};
+                    return `${p.name || ''} ${p.region || ''} ${p.status || ''} ${(p.countries_iso || []).join(' ')} ${p.detail || ''}`.toLowerCase().includes(needle);
+                  })
+                : corrs;
+              const shown = hits.slice(0, 40);
+              listEl.innerHTML = shown.map((f, idx) => {
+                const p = f.properties || {};
+                const cid = p.corridor_id || String(idx);
+                const isos = Array.isArray(p.countries_iso) ? p.countries_iso.slice(0, 4).join(', ') : '';
+                return `<button type="button" data-exp-cid="${esc(cid)}" style="text-align:left;width:100%;display:block;margin:0 0 4px;padding:6px 8px">
+                  <div class="row"><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${esc(p.color || '#38BDF8')};margin-right:6px"></span><strong>${esc(p.name || cid)}</strong></span><span class="l-cnt">${esc(p.region || '')}</span></div>
+                  <div class="small" style="margin-top:2px">${esc(isos)}${p.status ? ` · ${esc(p.status)}` : ''}</div>
+                </button>`;
+              }).join('') + (hits.length > shown.length ? `<p class="small" style="margin:6px 0 0">Showing ${shown.length} of ${hits.length} corridors — refine filter.</p>` : (!hits.length ? '<p class="small">No corridors match this filter.</p>' : ''));
+              listEl.querySelectorAll('[data-exp-cid]').forEach(btn => {
+                btn.onclick = () => {
+                  const cid = btn.dataset.expCid;
+                  const feat = corrs.find((f, i) => (f.properties?.corridor_id || String(i)) === cid);
+                  const m = hook.getMap?.();
+                  const fb = featureBounds(feat);
+                  if (m && fb) {
+                    m.fitBounds(fb.bounds, { padding: 70, maxZoom: 6.5, duration: 900 });
+                    const p = feat.properties || {};
+                    state.popup?.remove();
+                    state.popup = new maplibregl.Popup({ maxWidth: '330px' })
+                      .setLngLat(fb.mid)
+                      .setHTML(`<strong>${esc(p.name || cid)}</strong><p class="small"><b>Dimension:</b> ${esc(DIM_LABELS[dim] || dim)} · <b>Region:</b> ${esc(p.region || 'Afro-Eurasia')}${p.status ? ` · <b>Status:</b> ${esc(p.status)}` : ''}</p>${p.detail ? `<p class="small">${esc(p.detail)}</p>` : ''}${p.source ? `<p class="small"><b>Source:</b> ${esc(p.source)}</p>` : ''}`)
+                      .addTo(m);
+                  }
+                };
+              });
+            };
+            renderCorrRows(state.corridorSearch);
+            card.querySelector('#rsi-exp-corr-q').addEventListener('input', e => {
+              state.corridorSearch = e.target.value;
+              renderCorrRows(state.corridorSearch);
+            });
+          }
+        }
+      } else if (existingCorrCard) {
+        existingCorrCard.remove();
+      }
     }
   };
 
@@ -543,19 +769,30 @@ window.RSIGroundline = (() => {
     bindMapHandlers(m);
     if (!ensureLayers(m)) return;
     const dim = getDim();
+    const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
 
-    // Extended Afro-Eurasia polygons ONLY on Military & Political; Economic & Trade gets 100% consistent MONOCHROME polygons across ALL 150 Afro-Eurasian countries!
-    const showExtPolys = state.showExtended && (dim === 'military' || dim === 'political');
+    // Extended Afro-Eurasia polygons ONLY on Military -> De Facto & Political.
+    // On Military -> De Jure (Sovereign), HIDE all operational/extended polygons so zero Balochistan/Punjab/Fano/RSF pockets ever leak!
+    const showExtPolys = state.showExtended && ((dim === 'military' && !isSov) || dim === 'political');
     m.getSource('rsi-ext-control')?.setData(buildExtendedStyled(dim));
     const extVis = showExtPolys ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', extVis);
     if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', extVis);
 
-    // Uniform Monochrome Afro-Eurasia polygons + 148 National Capitals on Economic & Trade (zero dark holes, zero military color bleed!)
+    // Uniform Monochrome Afro-Eurasia polygons on Economic & Trade (fill-opacity 0.82 obsidian-slate above base military fills -> zero bleed / zero black spots)
+    // AND clean sovereign borders on Military -> De Jure (Sovereign)!
     m.getSource('rsi-monochrome-econ')?.setData(state.monochromeEconGeo || { type: 'FeatureCollection', features: [] });
-    const monoVis = dim === 'economic' ? 'visible' : 'none';
-    if (m.getLayer('lyr-rsi-mono-econ-fill')) m.setLayoutProperty('lyr-rsi-mono-econ-fill', 'visibility', monoVis);
-    if (m.getLayer('lyr-rsi-mono-econ-line')) m.setLayoutProperty('lyr-rsi-mono-econ-line', 'visibility', monoVis);
+    const monoVis = (dim === 'economic' || (dim === 'military' && isSov)) ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-mono-econ-fill')) {
+      m.setLayoutProperty('lyr-rsi-mono-econ-fill', 'visibility', monoVis);
+      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-color', '#0F172A');
+      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', dim === 'economic' ? 0.82 : 0.78);
+    }
+    if (m.getLayer('lyr-rsi-mono-econ-line')) {
+      m.setLayoutProperty('lyr-rsi-mono-econ-line', 'visibility', monoVis);
+      m.setPaintProperty('lyr-rsi-mono-econ-line', 'line-color', dim === 'economic' ? '#334155' : '#38BDF8');
+      m.setPaintProperty('lyr-rsi-mono-econ-line', 'line-opacity', dim === 'economic' ? 0.65 : 0.50);
+    }
     m.getSource('rsi-capitals')?.setData(state.capitalsGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-capitals')) m.setLayoutProperty('lyr-rsi-capitals', 'visibility', (dim === 'economic' || dim === 'political') ? 'visible' : 'none');
 
@@ -590,9 +827,9 @@ window.RSIGroundline = (() => {
     //   1) Military -> De Jure (Sovereign)
     //   2) Political (ALWAYS ON)
     //   3) Sociological (ALWAYS ON)
+    // HIDDEN on Military -> De Facto and Economic & Trade!
     registerSovereignFlags(m);
     m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
-    const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
     const flagVis = (dim === 'political' || dim === 'sociological' || (dim === 'military' && isSov)) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
 
@@ -634,10 +871,6 @@ window.RSIGroundline = (() => {
 
     const mapEl = $('map');
     if (mapEl) mapEl.style.filter = state.nightVision ? 'sepia(100%) hue-rotate(75deg) saturate(260%) contrast(1.12) brightness(0.9)' : '';
-    if (window.RSI_V2?.state) {
-      if (state.colorBy === 'sovereign') window.RSI_V2.state.controlMode = 'sovereign';
-      else if (state.colorBy === 'defacto') window.RSI_V2.state.controlMode = 'defacto';
-    }
   };
 
   const renderDrawer = node => {
@@ -741,7 +974,14 @@ window.RSIGroundline = (() => {
       const m = hook.getMap?.();
       if (preset && m) m.flyTo({ center: preset[1], zoom: preset[2], duration: 900 });
     });
-    node.querySelectorAll('[data-cb]').forEach(b => b.onclick = () => { state.colorBy = b.dataset.cb; syncLayers(); hook.paint?.(); renderDrawer(node); });
+    node.querySelectorAll('[data-cb]').forEach(b => b.onclick = () => {
+      state.colorBy = b.dataset.cb;
+      if (window.RSI_V2?.state) {
+        if (state.colorBy === 'sovereign') window.RSI_V2.state.controlMode = 'sovereign';
+        else if (state.colorBy === 'defacto') window.RSI_V2.state.controlMode = 'defacto';
+      }
+      syncLayers(); hook.paint?.(); renderDrawer(node);
+    });
     node.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { state.resourceCat = b.dataset.rc; state.showResources = true; syncLayers(); renderDrawer(node); });
     node.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { state.flightClass = b.dataset.fc; syncLayers(); renderDrawer(node); });
     node.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { state.shipClass = b.dataset.sc; syncLayers(); renderDrawer(node); });
@@ -797,7 +1037,15 @@ window.RSIGroundline = (() => {
         else if (txt.includes('all')) state.timeBucket = 'all';
         setTimeout(syncLayers, 80);
       }
-      if (e.target.closest('[data-dim],#pane,.seg-toggle')) setTimeout(syncLayers, 80);
+      if (e.target.closest('[data-dim],[data-tab],#pane,.seg-toggle')) {
+        setTimeout(() => {
+          const cm = window.RSI_V2?.state?.controlMode;
+          if (e.target.closest('#pane') && (cm === 'sovereign' || cm === 'defacto') && (state.colorBy === 'sovereign' || state.colorBy === 'defacto')) {
+            state.colorBy = cm;
+          }
+          syncLayers();
+        }, 80);
+      }
     });
     const pane = $('pane');
     if (pane) new MutationObserver(polishDeckUI).observe(pane, { childList: true, subtree: true });

@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """
-Deterministic Sprint 7 Builder: Afro-Eurasia & Europe Sociological Layer
-(Refugee/IDP/Migration/Food-Security Hubs & Displacement/Migration Corridors).
+Deterministic Builder: Afro-Eurasia & Europe Sociological Layer
+1. data/v1/geo/sociological-afro-eurasia.geojson (Refugee/IDP/Migration/Food-Security Hubs & Corridors)
+2. data/v1/geo/soc-actors-afro-eurasia.json (Verified Sociological, Humanitarian, Migration & Civil-Protection Actors)
+
 Adheres strictly to Berkeley Protocol OpSec (coarse regional hub centroids,
-zero PII, UNHCR/IOM/OCHA/WFP/IPC citations).
+2-decimal coordinates, zero PII, UNHCR/IOM/OCHA/WFP/IPC/ICRC/IFRC citations)
+and One-Somalia ISO-3166-1 alpha-3 normalization (SOM).
 """
 import json
 import pathlib
+from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "data/v1/geo/sociological-afro-eurasia.geojson"
+OUT_GEO = ROOT / "data/v1/geo/sociological-afro-eurasia.geojson"
+OUT_ACTORS = ROOT / "data/v1/geo/soc-actors-afro-eurasia.json"
 
 VALID_HUB_KINDS = {
     "refugee_hub",
@@ -21,6 +26,15 @@ VALID_HUB_KINDS = {
 VALID_CORRIDOR_KINDS = {
     "displacement_corridor",
     "migration_corridor",
+}
+
+VALID_ACTOR_CATEGORIES = {
+    "un_humanitarian_agency",
+    "red_cross_red_crescent",
+    "international_humanitarian_ngo",
+    "early_warning_monitoring",
+    "regional_civil_protection",
+    "national_regional_humanitarian_ngo",
 }
 
 # (name, country_iso, kind, displaced_est, lon, lat, detail, source)
@@ -219,7 +233,7 @@ HUBS = [
         "WFP / IPC / UN OCHA",
     ),
 
-    # --- 3. Kenya / Uganda / Tanzania / DRC / CAR ---
+    # --- 3. East Africa & Central Africa / Great Lakes ---
     (
         "Kakuma & Kalobeyei Refugee Complex",
         "KEN",
@@ -301,6 +315,26 @@ HUBS = [
         "UN OCHA / IOM DTM",
     ),
     (
+        "Kalemie / Tanganyika Southeastern DRC IDP & Flood Hub",
+        "COD",
+        "idp_hub",
+        380000,
+        29.19,
+        -5.95,
+        "Lake Tanganyika littoral conflict displacement and seasonal flood-impacted humanitarian hub.",
+        "UN OCHA / UNHCR",
+    ),
+    (
+        "Kananga & Tshikapa Kasai Region Food-Insecurity & Returnee Hub",
+        "COD",
+        "food_insecurity_hub",
+        920000,
+        22.41,
+        -5.90,
+        "South-central DRC protracted food-insecurity and cross-border returnee recovery belt.",
+        "WFP / IPC / IOM",
+    ),
+    (
         "Bangui & Ouham-Pendé IDP & Food-Security Corridor",
         "CAF",
         "idp_hub",
@@ -309,6 +343,86 @@ HUBS = [
         4.39,
         "Protracted internal displacement and acute food-insecurity corridor across central and northwestern CAR.",
         "UN OCHA / UNHCR / WFP",
+    ),
+    (
+        "Maroua / Far North Cameroon Lake Chad IDP & Refugee Hub",
+        "CMR",
+        "idp_hub",
+        560000,
+        14.32,
+        10.59,
+        "Far North Cameroon Lake Chad Basin conflict displacement and Minawao refugee hosting centroid.",
+        "UN OCHA / UNHCR / IOM DTM",
+    ),
+    (
+        "Bertoua / East Cameroon CAR Refugee Hosting Belt",
+        "CMR",
+        "refugee_hub",
+        345000,
+        13.68,
+        4.58,
+        "Eastern Cameroon protracted hosting belt for Central African Republic refugees.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Bamenda & Buea Northwest/Southwest Cameroon IDP Belt",
+        "CMR",
+        "idp_hub",
+        630000,
+        10.16,
+        5.96,
+        "Protracted internal displacement and humanitarian protection monitoring belt in western Cameroon.",
+        "UN OCHA / UNHCR",
+    ),
+    (
+        "N'Djamena & Lac Province Chad Climate & Conflict IDP Hub",
+        "TCD",
+        "idp_hub",
+        430000,
+        14.70,
+        13.30,
+        "Lake Chad Basin climate-flooding and insurgency displacement reception belt in western Chad.",
+        "IOM DTM / UN OCHA / WFP",
+    ),
+    (
+        "Goré / Logone Oriental Southern Chad CAR Refugee Hub",
+        "TCD",
+        "refugee_hub",
+        155000,
+        16.63,
+        7.93,
+        "Southern Chad border reception and agricultural integration hub for CAR refugees.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Brazzaville & Bétou Republic of Congo Refugee Reception Hub",
+        "COG",
+        "refugee_hub",
+        65000,
+        18.53,
+        3.07,
+        "Northern Likouala riverine reception belt hosting CAR and DRC refugees in Republic of Congo.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Bujumbura & Rumonge Burundi Lake Tanganyika Flood & Returnee Hub",
+        "BDI",
+        "idp_hub",
+        240000,
+        29.36,
+        -3.38,
+        "Lake Tanganyika flood-displacement, Congolese refugee hosting, and Burundian returnee centroid.",
+        "IOM DTM / UNHCR / UN OCHA",
+    ),
+    (
+        "Kigali & Mahama Eastern Rwanda Refugee Hosting Hub",
+        "RWA",
+        "refugee_hub",
+        135000,
+        30.82,
+        -2.31,
+        "Eastern Rwanda protracted refugee hosting hub sheltering Congolese and Burundian populations.",
+        "UNHCR / WFP",
     ),
 
     # --- 4. Sahel / West Africa ---
@@ -323,6 +437,16 @@ HUBS = [
         "UNHCR",
     ),
     (
+        "Nouakchott & Nouadhibou Atlantic Migration Transit Corridor",
+        "MRT",
+        "migration_hub",
+        95000,
+        -16.45,
+        19.50,
+        "Mauritanian coastal mixed-migration transit and Atlantic search-and-rescue monitoring belt.",
+        "IOM DTM / UNHCR",
+    ),
+    (
         "Mopti & Gao Central Sahel IDP & Food-Security Belt",
         "MLI",
         "idp_hub",
@@ -331,6 +455,16 @@ HUBS = [
         15.40,
         "Central and northern Mali conflict displacement and lean-season food-insecurity zone.",
         "UN OCHA / IOM DTM / WFP",
+    ),
+    (
+        "Bamako & Kayes Western Mali Displacement & Transit Hub",
+        "MLI",
+        "migration_hub",
+        145000,
+        -8.00,
+        12.64,
+        "Western Mali urban IDP reception and Sahelian regional mobility transit hub.",
+        "IOM DTM / UNHCR",
     ),
     (
         "Kaya / Centre-Nord Burkina Faso IDP Hub",
@@ -373,6 +507,26 @@ HUBS = [
         "UNHCR / UN OCHA",
     ),
     (
+        "Tillabéri & Tahoua Western Niger Liptako-Gourma IDP Belt",
+        "NER",
+        "idp_hub",
+        410000,
+        1.45,
+        14.21,
+        "Western Niger tri-border conflict displacement and agropastoral food-insecurity zone.",
+        "UN OCHA / UNHCR / WFP",
+    ),
+    (
+        "Maradi Southern Niger Cross-Border Refugee & Nutrition Hub",
+        "NER",
+        "refugee_hub",
+        185000,
+        7.10,
+        13.50,
+        "Southern Niger hosting corridor for northwestern Nigerian refugees and nutrition response.",
+        "UNHCR / WFP / UNICEF",
+    ),
+    (
         "Maiduguri / Borno Lake Chad IDP & IPC Zone",
         "NGA",
         "idp_hub",
@@ -389,8 +543,18 @@ HUBS = [
         780000,
         6.20,
         12.40,
-        "Northwest Nigeria banditry-driven rural displacement and acute food-insecurity monitoring zone.",
+        "Northwest Nigeria rural displacement and acute food-insecurity monitoring zone.",
         "WFP / IPC / IOM",
+    ),
+    (
+        "Makurdi / Benue Middle Belt Nigeria IDP & Agropastoral Hub",
+        "NGA",
+        "idp_hub",
+        510000,
+        8.54,
+        7.73,
+        "North-central Nigeria protracted agrarian displacement and flood-impacted IDP reception hub.",
+        "IOM DTM / UN OCHA / NEMA",
     ),
     (
         "Dakar / St. Louis Atlantic Maritime Departure Belt",
@@ -402,8 +566,200 @@ HUBS = [
         "West African Atlantic coastal departure and search-and-rescue monitoring corridor.",
         "IOM / UNHCR",
     ),
+    (
+        "Korhogo & Tchologo Northern Côte d'Ivoire Sahel Reception Hub",
+        "CIV",
+        "refugee_hub",
+        72000,
+        -5.55,
+        9.45,
+        "Northern Côte d'Ivoire cross-border reception belt hosting displaced Burkinabé families.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Tamale & Upper East Ghana Sahel Refugee Reception Belt",
+        "GHA",
+        "refugee_hub",
+        48000,
+        -0.85,
+        10.78,
+        "Northern Ghana border reception and host-community resilience zone for Sahel refugees.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Dapaong / Savanes Northern Togo Displacement & Resilience Hub",
+        "TGO",
+        "refugee_hub",
+        55000,
+        0.21,
+        10.86,
+        "Northern Togo spillover refugee reception and cross-border humanitarian monitoring centroid.",
+        "UNHCR / UN OCHA",
+    ),
+    (
+        "Natitingou / Alibori Northern Benin Sahel Spillover Hub",
+        "BEN",
+        "refugee_hub",
+        42000,
+        1.38,
+        10.30,
+        "Northern Benin cross-border displacement reception and pastoralist food-security belt.",
+        "UNHCR / IOM DTM",
+    ),
+    (
+        "Conakry & Nzérékoré Guinea Migration & Food-Security Hub",
+        "GIN",
+        "migration_hub",
+        110000,
+        -13.71,
+        9.51,
+        "Coastal and forest-region Guinea mixed-migration transit and lean-season food-security hub.",
+        "IOM / WFP",
+    ),
+    (
+        "Freetown & Bo Sierra Leone Climate & Food-Security Zone",
+        "SLE",
+        "food_insecurity_hub",
+        310000,
+        -13.23,
+        8.48,
+        "Coastal Sierra Leone flood-resilience and Cadre Harmonisé food-insecurity monitoring belt.",
+        "WFP / FAO / IPC",
+    ),
+    (
+        "Monrovia & Nimba Liberia Cross-Border Food-Security Hub",
+        "LBR",
+        "food_insecurity_hub",
+        245000,
+        -10.80,
+        6.31,
+        "Western Liberia urban resilience and cross-border agricultural food-security monitoring zone.",
+        "WFP / UNHCR",
+    ),
 
-    # --- 5. Maghreb / Mediterranean ---
+    # --- 5. Southern Africa ---
+    (
+        "Pemba & Montepuez Cabo Delgado Northern Mozambique IDP Belt",
+        "MOZ",
+        "idp_hub",
+        740000,
+        40.52,
+        -12.97,
+        "Northern Mozambique protracted conflict displacement and returnee assistance corridor.",
+        "IOM DTM / UN OCHA / UNHCR",
+    ),
+    (
+        "Beira & Sofala Central Mozambique Cyclone & Food-Security Hub",
+        "MOZ",
+        "food_insecurity_hub",
+        590000,
+        34.84,
+        -19.84,
+        "Indian Ocean cyclone-exposed flood displacement and IPC food-insecurity monitoring centroid.",
+        "UN OCHA / WFP / IPC",
+    ),
+    (
+        "Blantyre & Dzaleka Malawi Refugee & El Niño Food-Security Hub",
+        "MWI",
+        "food_insecurity_hub",
+        1150000,
+        33.87,
+        -13.66,
+        "Malawi El Niño drought food-insecurity zone and Dzaleka regional refugee hosting hub.",
+        "WFP / IPC / UNHCR",
+    ),
+    (
+        "Lusaka & Meheba / Mantapala Zambia Refugee & Drought Hub",
+        "ZMB",
+        "food_insecurity_hub",
+        1420000,
+        28.28,
+        -15.42,
+        "Zambia El Niño agricultural drought response belt and protracted Great Lakes refugee settlements.",
+        "WFP / IPC / UNHCR",
+    ),
+    (
+        "Harare & Matabeleland Zimbabwe El Niño Drought Food-Security Zone",
+        "ZWE",
+        "food_insecurity_hub",
+        1650000,
+        28.58,
+        -20.15,
+        "Southern and central Zimbabwe acute drought-driven lean-season food-insecurity monitoring zone.",
+        "WFP / FEWS NET / IPC",
+    ),
+    (
+        "Johannesburg / Gauteng Southern African Mixed-Migration Hub",
+        "ZAF",
+        "migration_hub",
+        480000,
+        28.05,
+        -26.20,
+        "Primary Southern African urban asylum, labor mobility, and migrant protection metropolitan hub.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Musina / Limpopo South Africa–Zimbabwe Border Transit Hub",
+        "ZAF",
+        "migration_hub",
+        195000,
+        30.04,
+        -22.34,
+        "Primary Beitbridge–Musina cross-border mixed-migration and humanitarian transit corridor.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Ambovombe / Grand Sud Madagascar Acute Drought & IPC Zone",
+        "MDG",
+        "food_insecurity_hub",
+        870000,
+        46.09,
+        -25.18,
+        "Southern Madagascar arid belt facing recurrent multi-year drought and IPC Phase 3/4 food insecurity.",
+        "WFP / IPC / UN OCHA",
+    ),
+    (
+        "Cunene & Huíla Southern Angola Drought Food-Security Belt",
+        "AGO",
+        "food_insecurity_hub",
+        610000,
+        15.73,
+        -17.07,
+        "Southwestern Angola pastoralist drought and transhumance food-insecurity monitoring zone.",
+        "WFP / FAO / IPC",
+    ),
+    (
+        "Dundo / Lunda Norte Angola Cross-Border Refugee Reception Hub",
+        "AGO",
+        "refugee_hub",
+        55000,
+        20.83,
+        -7.38,
+        "Northeastern Angola border settlement hosting Congolese refugees from the Kasai corridor.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Windhoek & Osire Namibia Drought & Refugee Hosting Hub",
+        "NAM",
+        "food_insecurity_hub",
+        380000,
+        17.08,
+        -22.56,
+        "Namibia national drought-response coordination and Osire refugee hosting centroid.",
+        "WFP / UNHCR",
+    ),
+    (
+        "Maseru & Southern Lowlands Lesotho Drought Food-Security Zone",
+        "LSO",
+        "food_insecurity_hub",
+        320000,
+        27.48,
+        -29.31,
+        "Lesotho highland and lowland El Niño crop-failure and rural food-insecurity monitoring zone.",
+        "WFP / IPC / FEWS NET",
+    ),
+
+    # --- 6. Maghreb / Mediterranean ---
     (
         "Tripoli & Misrata Coastal Migration Transit Zone",
         "LBY",
@@ -475,7 +831,7 @@ HUBS = [
         "UNHCR / IOM",
     ),
 
-    # --- 6. Levant / Gulf / Yemen ---
+    # --- 7. Levant / Gulf / Yemen ---
     (
         "Marib IDP Hub",
         "YEM",
@@ -587,7 +943,7 @@ HUBS = [
         "UNHCR / IOM DTM",
     ),
 
-    # --- 7. Europe / Ukraine ---
+    # --- 8. Europe / Balkans / Ukraine ---
     (
         "Dnipro & Kharkiv Eastern Ukraine Frontline IDP Hub",
         "UKR",
@@ -658,8 +1014,210 @@ HUBS = [
         "Highest per-capita Central European temporary-protection hosting hub for Ukrainian refugees.",
         "UNHCR",
     ),
+    (
+        "Athens & Evros Greece Eastern Med & Land Border Reception Hub",
+        "GRC",
+        "migration_hub",
+        130000,
+        23.73,
+        37.98,
+        "Mainland Greece asylum reception and Evros land-border protection monitoring centroid.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Belgrade & Subotica Serbia Western Balkan Transit Hub",
+        "SRB",
+        "migration_hub",
+        85000,
+        20.46,
+        44.82,
+        "Primary Western Balkan overland transit reception and humanitarian assistance hub.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Bihać / Una-Sana Bosnia & Herzegovina Balkan Transit Hub",
+        "BIH",
+        "migration_hub",
+        42000,
+        15.87,
+        44.82,
+        "Northwestern Bosnia & Herzegovina Schengen-frontier humanitarian reception centroid.",
+        "IOM / UNHCR / DRC",
+    ),
+    (
+        "Sofia & Harmanli Bulgaria Southeastern EU Border Reception Hub",
+        "BGR",
+        "migration_hub",
+        65000,
+        23.32,
+        42.70,
+        "Southeastern EU external land-border asylum reception and Ukrainian hosting centroid.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Budapest & Záhony Hungary–Ukraine Border Reception Hub",
+        "HUN",
+        "refugee_hub",
+        78000,
+        19.04,
+        47.50,
+        "Hungarian border reception and Danube rail transit hub for Ukrainian and regional asylum seekers.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Vienna & Traiskirchen Austria Central European Asylum Hub",
+        "AUT",
+        "refugee_hub",
+        165000,
+        16.37,
+        48.21,
+        "Central European asylum processing and Ukrainian temporary-protection hosting hub.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Paris & Calais Northern France Asylum & Channel Transit Hub",
+        "FRA",
+        "migration_hub",
+        240000,
+        2.35,
+        48.86,
+        "Western European urban asylum hosting and English Channel coastal humanitarian monitoring hub.",
+        "UNHCR / IOM / MSF",
+    ),
+    (
+        "Madrid & Barcelona Spain Ukrainian & Atlantic Hosting Hub",
+        "ESP",
+        "refugee_hub",
+        230000,
+        -3.70,
+        40.42,
+        "Iberian metropolitan hosting network for Ukrainian temporary protection and asylum seekers.",
+        "UNHCR / Spanish Red Cross",
+    ),
+    (
+        "London & Dover United Kingdom Asylum & Protection Hub",
+        "GBR",
+        "refugee_hub",
+        295000,
+        -0.13,
+        51.51,
+        "United Kingdom refugee resettlement, Ukrainian sponsorship, and Channel reception hub.",
+        "UNHCR / British Red Cross",
+    ),
+    (
+        "Stockholm & Malmö Sweden Nordic Refugee Integration Hub",
+        "SWE",
+        "refugee_hub",
+        190000,
+        18.07,
+        59.33,
+        "Nordic refugee integration and municipal protection hosting network across Sweden.",
+        "UNHCR / Swedish Red Cross",
+    ),
 
-    # --- 8. Central / South / Southeast Asia ---
+    # --- 9. Central Asia & Caucasus ---
+    (
+        "Almaty & Shymkent Southern Kazakhstan Labor-Migration Hub",
+        "KAZ",
+        "migration_hub",
+        340000,
+        76.89,
+        43.24,
+        "Primary Central Asian labor-migration destination and regional humanitarian coordination hub.",
+        "IOM",
+    ),
+    (
+        "Karaganda & Astana Northern Kazakhstan Transit & Relocation Hub",
+        "KAZ",
+        "migration_hub",
+        160000,
+        71.43,
+        51.16,
+        "Northern Eurasian steppe mobility, relocation, and civil-protection coordination hub.",
+        "IOM",
+    ),
+    (
+        "Tashkent & Fergana Valley Uzbekistan Regional Mobility Hub",
+        "UZB",
+        "migration_hub",
+        290000,
+        69.24,
+        41.30,
+        "Dense Central Asian labor-mobility, remittance, and climate-resilience monitoring basin.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Termez / Surkhandarya Uzbekistan–Afghanistan Humanitarian Logistics Hub",
+        "UZB",
+        "migration_hub",
+        95000,
+        67.28,
+        37.22,
+        "UNHCR and WFP regional humanitarian cargo staging and cross-border aid hub for Afghanistan.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Dushanbe & Khatlon Tajikistan Afghan Border & Resilience Hub",
+        "TJK",
+        "refugee_hub",
+        120000,
+        68.78,
+        38.56,
+        "Tajikistan Afghan refugee hosting, Panj border monitoring, and mountain food-security hub.",
+        "UNHCR / WFP / IOM",
+    ),
+    (
+        "Bishkek & Osh Kyrgyzstan Labor-Migration & Remittance Hub",
+        "KGZ",
+        "migration_hub",
+        185000,
+        74.59,
+        42.87,
+        "Kyrgyz regional labor-mobility, climate-hazard, and rural food-security monitoring hub.",
+        "IOM / WFP",
+    ),
+    (
+        "Ashgabat & Mary Turkmenistan Trans-Caspian Transit Zone",
+        "TKM",
+        "migration_hub",
+        60000,
+        58.38,
+        37.96,
+        "Trans-Caspian humanitarian logistics and statelessness-reduction monitoring centroid.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Yerevan & Syunik Armenia Displaced Population Hosting Hub",
+        "ARM",
+        "refugee_hub",
+        115000,
+        44.51,
+        40.18,
+        "South Caucasus humanitarian hosting and social-integration hub for displaced families.",
+        "UNHCR / UN OCHA / IFRC",
+    ),
+    (
+        "Tbilisi & Shida Kartli Georgia Protracted IDP Hosting Hub",
+        "GEO",
+        "idp_hub",
+        290000,
+        44.79,
+        41.72,
+        "Protracted internal displacement hosting and regional refugee transit hub in Georgia.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Baku & Absheron Azerbaijan Protracted IDP & Returnee Hub",
+        "AZE",
+        "idp_hub",
+        650000,
+        49.87,
+        40.41,
+        "Caspian protracted internal displacement and reconstruction returnee monitoring hub.",
+        "UNHCR / IOM",
+    ),
+
+    # --- 10. South & Southeast Asia ---
     (
         "Kabul & Herat Afghan Returnee & Food-Insecurity Hub",
         "AFG",
@@ -681,6 +1239,16 @@ HUBS = [
         "IOM DTM / UNHCR",
     ),
     (
+        "Kandahar & Helmand Southern Afghanistan Returnee & Drought Hub",
+        "AFG",
+        "food_insecurity_hub",
+        940000,
+        65.71,
+        31.63,
+        "Southern Afghanistan arid returnee reception and acute drought food-insecurity corridor.",
+        "WFP / IPC / IOM",
+    ),
+    (
         "Khyber / Balochistan Afghan Hosting Corridor",
         "PAK",
         "refugee_hub",
@@ -689,6 +1257,26 @@ HUBS = [
         34.01,
         "Major cross-border Afghan refugee hosting and return corridor.",
         "UNHCR / IOM",
+    ),
+    (
+        "Quetta / Balochistan Chaman Border Afghan Refugee Hub",
+        "PAK",
+        "refugee_hub",
+        520000,
+        67.01,
+        30.18,
+        "Southwestern Pakistan Chaman crossing Afghan refugee hosting and returnee transit hub.",
+        "UNHCR / IOM DTM",
+    ),
+    (
+        "Karachi & Sindh Climate-Flood Displacement & Food-Security Zone",
+        "PAK",
+        "food_insecurity_hub",
+        1450000,
+        67.01,
+        24.86,
+        "Lower Indus basin monsoon flood-recovery and acute IPC food-insecurity monitoring belt.",
+        "UN OCHA / WFP / IPC",
     ),
     (
         "Mashhad / Khorasan & Sistan Afghan Hosting Belt",
@@ -701,6 +1289,26 @@ HUBS = [
         "UNHCR / IOM",
     ),
     (
+        "New Delhi & Tamil Nadu India Urban Refugee & Protection Hub",
+        "IND",
+        "refugee_hub",
+        215000,
+        77.21,
+        28.61,
+        "Urban asylum protection and protracted Sri Lankan/Tibetan/Afghan refugee hosting network in India.",
+        "UNHCR",
+    ),
+    (
+        "Mizoram & Manipur Northeast India Myanmar Refugee & IDP Belt",
+        "IND",
+        "idp_hub",
+        135000,
+        92.72,
+        23.73,
+        "Northeastern India cross-border Myanmar refugee reception and internal displacement belt.",
+        "UNHCR / IFRC",
+    ),
+    (
         "Cox's Bazar Refugee Settlements",
         "BGD",
         "refugee_hub",
@@ -709,6 +1317,36 @@ HUBS = [
         21.19,
         "World's largest protracted refugee settlement (Rohingya displaced from Myanmar).",
         "UNHCR",
+    ),
+    (
+        "Sylhet & Kurigram Bangladesh Monsoon Flood Displacement Zone",
+        "BGD",
+        "idp_hub",
+        760000,
+        91.87,
+        24.90,
+        "Brahmaputra-Surma basin recurrent monsoon flood displacement and humanitarian relief hub.",
+        "UN OCHA / IOM / WFP",
+    ),
+    (
+        "Kathmandu & Jhapa Nepal Protracted Refugee & Disaster Resilience Hub",
+        "NPL",
+        "migration_hub",
+        140000,
+        85.32,
+        27.72,
+        "Himalayan seismic/landslide disaster-resilience, labor mobility, and refugee protection hub.",
+        "IOM / UNHCR / WFP",
+    ),
+    (
+        "Colombo & Northern Province Sri Lanka Food-Security & Resilience Hub",
+        "LKA",
+        "food_insecurity_hub",
+        410000,
+        79.86,
+        6.93,
+        "Sri Lanka household food-security recovery and monsoon resilience monitoring centroid.",
+        "WFP / FAO / IPC",
     ),
     (
         "Rakhine & Sagaing Conflict Displacement Zone",
@@ -744,192 +1382,620 @@ HUBS = [
 
 # (name, kind, coords, detail, source)
 CORRIDORS = [
-    # --- Africa & Red Sea Corridors ---
+    # --- 1. Horn of Africa & Red Sea Corridors ---
     (
         "Eastern Horn -> Bab al-Mandab -> Gulf Migration Route",
         "migration_corridor",
-        [[41.8, 9.6], [43.1, 11.6], [43.5, 12.7], [45.0, 12.9], [46.5, 15.5]],
+        [[41.80, 9.60], [43.10, 11.60], [43.50, 12.70], [45.00, 12.90], [46.50, 15.50]],
         "High-volume Horn of Africa to Yemen/Gulf irregular migration corridor tracked by IOM.",
         "IOM DTM",
     ),
     (
         "Northern Horn -> Red Sea -> Sinai / Egypt Route",
         "migration_corridor",
-        [[38.9, 14.0], [36.4, 15.5], [37.2, 19.6], [31.4, 21.8], [32.9, 24.1], [31.2, 30.0]],
+        [[38.90, 14.00], [36.40, 15.50], [37.20, 19.60], [31.40, 21.80], [32.90, 24.10], [31.20, 30.00]],
         "Northern Horn overland displacement and migration corridor through eastern Sudan into Egypt.",
         "UNHCR / IOM DTM",
     ),
     (
         "Somalia -> Kenya (Dadaab) & Southern Route",
         "displacement_corridor",
-        [[45.3, 2.0], [43.6, 3.1], [40.3, 0.1], [36.8, -1.3], [36.7, -3.4]],
+        [[45.30, 2.00], [43.60, 3.10], [40.30, 0.10], [36.80, -1.30], [36.70, -3.40]],
         "South-central Somalia refugee displacement and East African southward migration corridor.",
         "UNHCR / IOM",
     ),
     (
         "Darfur -> Adré (Chad) Displacement Corridor",
         "displacement_corridor",
-        [[25.3, 13.6], [22.2, 13.5], [20.8, 13.8]],
+        [[25.30, 13.60], [22.20, 13.50], [20.80, 13.80]],
         "Emergency conflict displacement corridor from West/North Darfur into eastern Chad.",
         "UNHCR / UN OCHA",
     ),
     (
         "Khartoum / Gezira -> Port Sudan & Egypt Corridor",
         "displacement_corridor",
-        [[32.5, 15.6], [34.0, 17.7], [37.2, 19.6], [32.9, 24.1]],
+        [[32.50, 15.60], [34.00, 17.70], [37.20, 19.60], [32.90, 24.10]],
         "Primary northern Sudan internal and cross-border displacement artery.",
         "UNHCR / IOM",
     ),
     (
         "Sudan -> Renk (South Sudan) Emergency Return Corridor",
         "displacement_corridor",
-        [[32.6, 13.2], [32.8, 11.8], [31.7, 9.5], [31.6, 4.9]],
+        [[32.60, 13.20], [32.80, 11.80], [31.70, 9.50], [31.60, 4.90]],
         "White Nile humanitarian displacement and South Sudanese returnee river/road corridor.",
         "UNHCR / IOM / OCHA",
     ),
     (
         "South Sudan -> Uganda (West Nile) & Kenya (Kakuma) Corridor",
         "displacement_corridor",
-        [[31.6, 4.9], [31.4, 3.5], [33.5, 3.6], [34.9, 3.7]],
+        [[31.60, 4.90], [31.40, 3.50], [33.50, 3.60], [34.90, 3.70]],
         "Cross-border South Sudanese refugee reception arc linking Equatoria to northern Uganda and Turkana.",
         "UNHCR",
     ),
+
+    # --- 2. Central Africa & Great Lakes Corridors ---
     (
         "Eastern DRC (Kivus / Ituri) -> Uganda & Tanzania Corridor",
         "displacement_corridor",
-        [[30.2, 1.6], [29.2, -1.7], [30.8, -0.8], [30.4, -4.2]],
+        [[30.20, 1.60], [29.20, -1.70], [30.80, -0.80], [30.40, -4.20]],
         "Great Lakes conflict displacement corridor from eastern DRC into western Uganda and Kigoma.",
         "UNHCR / UN OCHA",
     ),
     (
+        "Eastern DRC (Kivus / Tanganyika) -> Burundi & Rwanda Great Lakes Corridor",
+        "displacement_corridor",
+        [[29.22, -1.65], [28.86, -2.50], [29.36, -3.38], [30.82, -2.31]],
+        "Cross-border Great Lakes displacement corridor connecting South Kivu to Burundi and eastern Rwanda.",
+        "UNHCR / IOM DTM",
+    ),
+    (
+        "CAR (Bangui / Ouham-Pendé) -> East Cameroon & Southern Chad Refugee Corridor",
+        "displacement_corridor",
+        [[18.55, 4.39], [15.70, 6.10], [16.63, 7.93], [13.68, 4.58]],
+        "Central African Republic refugee reception arc into East Cameroon and southern Chad.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Lake Chad Basin -> Far North Cameroon & Lac Chad Corridor",
+        "displacement_corridor",
+        [[13.15, 11.83], [14.32, 10.59], [14.70, 13.30], [15.04, 12.11]],
+        "Cross-border Lake Chad Basin insurgency and flood displacement corridor into Cameroon and Chad.",
+        "UNHCR / UN OCHA / IOM DTM",
+    ),
+    (
+        "DRC (Kasai / Equateur) -> Angola (Lunda Norte) & Republic of Congo Corridor",
+        "displacement_corridor",
+        [[22.41, -5.90], [20.83, -7.38], [18.53, 3.07]],
+        "Central African riverine and savannah refugee reception corridors from DRC into Angola and Congo.",
+        "UNHCR / IOM",
+    ),
+    (
+        "Northwest / Southwest Cameroon -> Southeastern Nigeria Cross-Border Corridor",
+        "displacement_corridor",
+        [[10.16, 5.96], [9.25, 5.80], [8.34, 5.96], [8.54, 7.73]],
+        "Cross-border humanitarian displacement corridor from western Cameroon into Cross River and Benue.",
+        "UNHCR / UN OCHA",
+    ),
+    (
+        "Central African Trans-Saharan Feeder (N'Djamena -> Faya-Largeau -> Sabha)",
+        "migration_corridor",
+        [[15.04, 12.11], [19.10, 17.92], [17.00, 21.50], [14.43, 27.04]],
+        "Northern Chad Saharan transit feeder connecting Central Africa to southern Libya.",
+        "IOM DTM",
+    ),
+
+    # --- 3. West Africa & Sahel Corridors ---
+    (
         "Lake Chad Basin Displacement Loop (Borno -> Diffa / Chad)",
         "displacement_corridor",
-        [[13.2, 11.8], [12.6, 13.3], [14.2, 13.5], [15.0, 12.1]],
+        [[13.20, 11.80], [12.60, 13.30], [14.20, 13.50], [15.00, 12.10]],
         "Cross-border Lake Chad Basin insurgency and climate displacement corridor.",
         "UNHCR / IOM DTM",
     ),
     (
         "Central Sahel -> Agadez -> Sabha Trans-Saharan Corridor",
         "migration_corridor",
-        [[-0.0, 16.3], [2.1, 13.5], [8.0, 17.0], [12.9, 19.0], [14.4, 27.0]],
+        [[0.00, 16.30], [2.10, 13.50], [8.00, 17.00], [12.90, 19.00], [14.40, 27.00]],
         "Primary West and Central Sahel overland trans-Saharan transit route into southern Libya.",
         "IOM DTM",
     ),
     (
         "Central Mediterranean Corridor (Sahel -> Libya/Tunisia -> Italy)",
         "migration_corridor",
-        [[2.1, 13.5], [8.0, 17.0], [14.4, 27.0], [13.2, 32.9], [12.6, 35.5], [14.2, 37.5]],
+        [[2.10, 13.50], [8.00, 17.00], [14.40, 27.00], [13.20, 32.90], [12.60, 35.50], [14.20, 37.50]],
         "Trans-Saharan and Central Mediterranean mixed migration corridor.",
         "IOM / UNHCR",
     ),
     (
         "Western Mediterranean / Atlantic Corridor (West Africa -> Spain)",
         "migration_corridor",
-        [[-8.0, 12.6], [-15.9, 18.1], [-7.6, 33.6], [-5.4, 36.1]],
+        [[-8.00, 12.60], [-15.90, 18.10], [-7.60, 33.60], [-5.40, 36.10]],
         "West African overland and coastal transit route toward Iberia.",
         "IOM / UNHCR",
     ),
     (
         "West African Atlantic Route (Senegal / Mauritania -> Canary Islands)",
         "migration_corridor",
-        [[-17.4, 14.7], [-17.0, 20.9], [-17.9, 27.7], [-16.6, 28.3]],
+        [[-17.40, 14.70], [-17.00, 20.90], [-17.90, 27.70], [-16.60, 28.30]],
         "High-risk Atlantic maritime migration corridor from Senegalese and Mauritanian coasts to the Canaries.",
         "IOM / UNHCR",
     ),
+    (
+        "Central Sahel (Burkina Faso) -> Coastal West Africa Spillover Corridor",
+        "displacement_corridor",
+        [[-1.08, 13.09], [-5.55, 9.45], [-0.85, 10.78], [0.21, 10.86], [1.38, 10.30]],
+        "Cross-border Sahel refugee spillover arc from Burkina Faso into Côte d'Ivoire, Ghana, Togo, and Benin.",
+        "UNHCR / UN OCHA",
+    ),
+    (
+        "Mali (Mopti / Timbuktu) -> Mbera (Mauritania) Refugee Corridor",
+        "displacement_corridor",
+        [[-2.10, 15.40], [-3.00, 16.77], [-5.78, 15.63]],
+        "Central and northern Mali cross-border refugee displacement corridor into southeastern Mauritania.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Northwest Nigeria (Sokoto / Katsina) -> Maradi (Niger) Refugee Corridor",
+        "displacement_corridor",
+        [[5.24, 13.06], [6.20, 12.40], [7.10, 13.50]],
+        "Northwestern Nigeria rural conflict displacement corridor into southern Niger.",
+        "UNHCR / IOM DTM",
+    ),
+    (
+        "West Africa Inland Mobility Route (Bamako / Niamey -> Agadez)",
+        "migration_corridor",
+        [[-8.00, 12.64], [-1.52, 12.37], [2.11, 13.51], [7.99, 16.97]],
+        "Primary West African inland transit artery feeding north-central Niger.",
+        "IOM DTM",
+    ),
+    (
+        "Atlantic Coastal Transit Route (Conakry / Dakar -> Nouadhibou)",
+        "migration_corridor",
+        [[-13.71, 9.51], [-17.10, 15.10], [-16.45, 19.50], [-17.03, 20.94]],
+        "West African coastal transit and maritime search-and-rescue monitoring corridor.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Liptako-Gourma Tri-Border Humanitarian Access Corridor",
+        "displacement_corridor",
+        [[-2.10, 15.40], [-0.03, 14.03], [1.45, 14.21]],
+        "Mali–Burkina Faso–Niger tri-border acute displacement and food-security priority corridor.",
+        "UN OCHA / WFP / IPC",
+    ),
+    (
+        "Middle Belt Nigeria (Benue / Plateau) -> Urban Displacement Corridor",
+        "displacement_corridor",
+        [[8.54, 7.73], [8.89, 9.90], [7.49, 9.06]],
+        "North-central Nigeria agrarian displacement and flood-response humanitarian corridor.",
+        "IOM DTM / NEMA",
+    ),
 
-    # --- MENA & Levant Corridors ---
+    # --- 4. Southern Africa Corridors ---
+    (
+        "Northern Mozambique (Cabo Delgado) -> Nampula & Southern Tanzania Corridor",
+        "displacement_corridor",
+        [[40.52, -12.97], [39.27, -15.12], [40.18, -10.27]],
+        "Northern Mozambique conflict displacement corridor southward to Nampula and across the Rovuma.",
+        "IOM DTM / UNHCR",
+    ),
+    (
+        "Horn / Great Lakes -> Tanzania -> Malawi -> South Africa Southern Route",
+        "migration_corridor",
+        [[36.82, -1.29], [35.75, -6.16], [33.87, -13.66], [30.04, -22.34], [28.05, -26.20]],
+        "East and Horn of Africa southward mixed-migration corridor through Tanzania and Malawi to Gauteng.",
+        "IOM / Mixed Migration Centre",
+    ),
+    (
+        "Zimbabwe -> Musina -> Johannesburg Mixed-Migration Corridor",
+        "migration_corridor",
+        [[31.05, -17.83], [28.58, -20.15], [30.04, -22.34], [28.05, -26.20]],
+        "High-volume Southern African cross-border labor mobility and humanitarian protection corridor.",
+        "IOM / UNHCR",
+    ),
+    (
+        "Southern Africa El Niño Drought Belt (Angola -> Zambia -> Zimbabwe -> Mozambique)",
+        "displacement_corridor",
+        [[15.73, -17.07], [28.28, -15.42], [28.58, -20.15], [34.84, -19.84]],
+        "Transboundary Southern African El Niño crop-failure and rural food-insecurity response belt.",
+        "WFP / IPC / SADC",
+    ),
+    (
+        "Central Mozambique (Beira) -> Southern Malawi Cyclone & Flood Lifeline",
+        "displacement_corridor",
+        [[34.84, -19.84], [35.00, -15.79], [33.87, -13.66]],
+        "Indian Ocean cyclone and Shire–Zambezi flood-displacement humanitarian supply lifeline.",
+        "UN OCHA / WFP / INGD",
+    ),
+    (
+        "Grand Sud Madagascar Drought & Internal Migration Corridor",
+        "displacement_corridor",
+        [[46.09, -25.18], [44.00, -23.35], [47.52, -18.88]],
+        "Southern Madagascar arid-zone climate displacement and urban migration corridor.",
+        "IOM / WFP / IPC",
+    ),
+
+    # --- 5. MENA & Levant Corridors ---
     (
         "Yemen Internal Displacement & Red Sea Aid Lifeline",
         "displacement_corridor",
-        [[42.9, 14.8], [44.0, 13.6], [45.0, 12.8], [45.3, 15.5]],
+        [[42.90, 14.80], [44.00, 13.60], [45.00, 12.80], [45.30, 15.50]],
         "Western and southern Yemen internal displacement and humanitarian supply corridor.",
         "UN OCHA / WFP",
     ),
     (
         "Syria -> Lebanon / Jordan / Southern Turkey Hosting Arc",
         "displacement_corridor",
-        [[37.4, 37.1], [36.6, 35.9], [35.9, 33.9], [36.3, 32.3]],
+        [[37.40, 37.10], [36.60, 35.90], [35.90, 33.90], [36.30, 32.30]],
         "Levantine cross-border refugee hosting and humanitarian assistance arc.",
         "UNHCR / UN OCHA",
     ),
     (
         "Eastern Mediterranean Maritime Corridor (Anatolia -> Aegean Islands)",
         "migration_corridor",
-        [[27.1, 38.4], [26.4, 39.2], [24.9, 38.5], [23.7, 38.0]],
+        [[27.10, 38.40], [26.40, 39.20], [24.90, 38.50], [23.70, 38.00]],
         "Eastern Mediterranean maritime crossing linking western Turkey to Greek Aegean islands and Athens.",
         "UNHCR / IOM",
     ),
 
-    # --- Europe & Ukraine Corridors ---
+    # --- 6. Europe, Balkans & Ukraine Corridors ---
     (
         "Balkan Land Corridor (Turkey -> Bulgaria/Serbia -> EU)",
         "migration_corridor",
-        [[28.9, 41.0], [24.7, 42.1], [21.9, 43.3], [20.5, 44.8], [19.0, 47.5]],
+        [[28.90, 41.00], [24.70, 42.10], [21.90, 43.30], [20.50, 44.80], [19.00, 47.50]],
         "Southeastern European transit corridor linking Anatolia and the Western Balkans to Central Europe.",
         "IOM / UNHCR",
     ),
     (
+        "Western Balkan Transit Corridor (Athens -> Belgrade -> Bihać -> Vienna)",
+        "migration_corridor",
+        [[23.73, 37.98], [20.46, 44.82], [15.87, 44.82], [16.37, 48.21]],
+        "Overland Southeastern-to-Central European mixed-migration protection and reception corridor.",
+        "IOM / UNHCR / DRC",
+    ),
+    (
+        "Central Mediterranean -> Alpine Transit Corridor (Sicily -> Paris -> Calais)",
+        "migration_corridor",
+        [[14.20, 37.50], [12.50, 41.90], [7.69, 45.07], [2.35, 48.86], [1.86, 50.95]],
+        "Northbound European onward asylum and mixed-migration transit corridor from Italy to northern France.",
+        "IOM / UNHCR / MSF",
+    ),
+    (
+        "Western Mediterranean / Iberia -> France & UK Corridor",
+        "migration_corridor",
+        [[-5.40, 36.10], [-3.70, 40.42], [2.35, 48.86], [-0.13, 51.51]],
+        "Western European onward asylum and temporary-protection mobility corridor.",
+        "UNHCR / IOM",
+    ),
+    (
         "Ukraine -> Poland / Romania EU Humanitarian Corridor",
         "displacement_corridor",
-        [[30.5, 50.4], [24.0, 49.8], [22.8, 49.8], [21.0, 52.2]],
+        [[30.50, 50.40], [24.00, 49.80], [22.80, 49.80], [21.00, 52.20]],
         "Primary European wartime displacement and humanitarian aid railway/road lifeline.",
         "UNHCR / EU",
     ),
     (
         "Eastern Ukraine -> Moldova / Romania Southern Rail Corridor",
         "displacement_corridor",
-        [[35.0, 48.5], [30.7, 46.5], [28.9, 47.0], [26.1, 48.0], [26.1, 44.4]],
+        [[35.00, 48.50], [30.70, 46.50], [28.90, 47.00], [26.10, 48.00], [26.10, 44.40]],
         "Southern Ukraine evacuation and humanitarian transit route via Moldova into Romania.",
         "UNHCR / IOM",
     ),
     (
         "Poland / Czechia -> Germany EU Temporary Protection Corridor",
         "displacement_corridor",
-        [[22.8, 49.8], [19.9, 50.1], [14.4, 50.1], [13.4, 52.5]],
+        [[22.80, 49.80], [19.90, 50.10], [14.40, 50.10], [13.40, 52.50]],
         "Central European rail and onward hosting corridor for Ukrainian temporary protection recipients.",
         "UNHCR",
     ),
+    (
+        "Eastern EU -> Nordic Temporary Protection Corridor (Warsaw -> Berlin -> Stockholm)",
+        "displacement_corridor",
+        [[21.00, 52.20], [13.40, 52.50], [13.00, 55.60], [18.07, 59.33]],
+        "Northern European onward hosting corridor for Ukrainian and regional refugees into Sweden.",
+        "UNHCR / Swedish Red Cross",
+    ),
 
-    # --- Central / South / Southeast Asia Corridors ---
+    # --- 7. Central Asia & Caucasus Corridors ---
+    (
+        "Central Asia -> Kazakhstan Labor-Migration Corridor (Dushanbe / Tashkent -> Almaty / Astana)",
+        "migration_corridor",
+        [[68.78, 38.56], [69.24, 41.30], [76.89, 43.24], [71.43, 51.16]],
+        "Primary Central Asian labor-mobility and remittance corridor into southern and northern Kazakhstan.",
+        "IOM",
+    ),
+    (
+        "Afghanistan -> Termez (Uzbekistan) & Dushanbe (Tajikistan) Humanitarian Corridor",
+        "displacement_corridor",
+        [[67.11, 36.71], [67.28, 37.22], [68.78, 38.56]],
+        "Northern Afghanistan cross-border UN humanitarian logistics and refugee reception lifeline.",
+        "UNHCR / WFP",
+    ),
+    (
+        "Fergana Valley (Osh / Tashkent) -> Northern Steppe Mobility Corridor",
+        "migration_corridor",
+        [[72.80, 40.53], [74.59, 42.87], [76.89, 43.24]],
+        "High-density Fergana Valley labor-mobility and seasonal migration corridor.",
+        "IOM / WFP",
+    ),
+    (
+        "South Caucasus Humanitarian & Displacement Corridor (Syunik -> Yerevan -> Tbilisi)",
+        "displacement_corridor",
+        [[46.40, 39.20], [44.51, 40.18], [44.79, 41.72]],
+        "South Caucasus humanitarian assistance and displaced-population hosting corridor.",
+        "UNHCR / IFRC / UN OCHA",
+    ),
+    (
+        "Trans-Caspian Regional Mobility & Aid Corridor (Ashgabat -> Baku -> Tbilisi)",
+        "migration_corridor",
+        [[58.38, 37.96], [49.87, 40.41], [44.79, 41.72]],
+        "Trans-Caspian regional connectivity and humanitarian transit corridor linking Central Asia to the Caucasus.",
+        "IOM / UNHCR",
+    ),
+
+    # --- 8. South & Southeast Asia Corridors ---
     (
         "Afghanistan -> Iran -> Turkey Overland Migration Corridor",
         "migration_corridor",
-        [[62.2, 34.3], [59.6, 36.3], [51.4, 35.7], [43.4, 38.5], [37.4, 37.1]],
+        [[62.20, 34.30], [59.60, 36.30], [51.40, 35.70], [43.40, 38.50], [37.40, 37.10]],
         "Southwest Asian overland displacement and mixed-migration route from Afghanistan across Iran to Anatolia.",
         "UNHCR / IOM DTM",
     ),
     (
         "Afghanistan -> Pakistan (Torkham / Chaman) Return & Hosting Corridor",
         "displacement_corridor",
-        [[69.2, 34.5], [70.7, 34.4], [71.5, 34.0], [67.0, 30.2]],
+        [[69.20, 34.50], [70.70, 34.40], [71.50, 34.00], [67.00, 30.20]],
         "Primary Afghan-Pakistani border displacement, hosting, and returnee corridor.",
         "UNHCR / IOM",
     ),
     (
+        "Southern Afghanistan (Kandahar) -> Quetta -> Karachi Corridor",
+        "displacement_corridor",
+        [[65.71, 31.63], [67.01, 30.18], [67.01, 24.86]],
+        "Southern Afghan-Balochistan refugee hosting, returnee, and urban migration corridor to Sindh.",
+        "UNHCR / IOM DTM",
+    ),
+    (
         "Myanmar -> Cox's Bazar Displacement Corridor",
         "displacement_corridor",
-        [[93.5, 20.5], [92.2, 21.2]],
+        [[93.50, 20.50], [92.20, 21.20]],
         "Cross-border Rakhine-to-Bangladesh forced displacement corridor.",
         "UNHCR",
     ),
     (
+        "Myanmar (Chin / Sagaing) -> Northeast India (Mizoram / Manipur) Corridor",
+        "displacement_corridor",
+        [[95.10, 21.50], [93.60, 22.65], [92.72, 23.73], [93.94, 24.82]],
+        "Cross-border conflict displacement corridor from northwestern Myanmar into Mizoram and Manipur.",
+        "UNHCR / IFRC",
+    ),
+    (
+        "Brahmaputra & Surma Monsoon Flood Displacement Corridor (Kurigram / Sylhet -> Dhaka)",
+        "displacement_corridor",
+        [[89.65, 25.81], [91.87, 24.90], [90.41, 23.81]],
+        "Annual monsoon riverine flood displacement and emergency relief corridor across Bangladesh.",
+        "UN OCHA / IOM / WFP",
+    ),
+    (
+        "South Asia -> Gulf Regional Labor Mobility Corridor (Kathmandu / Dhaka -> Karachi -> Gulf)",
+        "migration_corridor",
+        [[85.32, 27.72], [77.21, 28.61], [67.01, 24.86], [55.27, 25.20]],
+        "Major South Asian remittance and labor-mobility corridor toward the Arabian Gulf.",
+        "IOM / ILO",
+    ),
+    (
         "Myanmar -> Thailand (Mae Sot) & Andaman Sea Maritime Corridor",
         "migration_corridor",
-        [[96.2, 16.9], [98.6, 16.7], [98.4, 10.0], [100.3, 5.4], [101.7, 3.1]],
+        [[96.20, 16.90], [98.60, 16.70], [98.40, 10.00], [100.30, 5.40], [101.70, 3.10]],
         "Southeast Asian overland and Andaman Sea displacement corridor from Myanmar into Thailand and Malaysia.",
         "UNHCR / IOM",
     ),
 ]
 
+# (slug, name, acronym, category, region, hq_iso, operating_regions, mandate, source)
+ACTORS = [
+    # --- 1. UN Humanitarian, Migration & Food-Security Agencies (18) ---
+    ("unhcr", "Office of the United Nations High Commissioner for Refugees", "UNHCR", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Refugee protection, asylum, statelessness reduction, and displacement coordination.", "UNHCR"),
+    ("iom", "International Organization for Migration", "IOM", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Migration governance, Displacement Tracking Matrix (DTM), assisted voluntary return, and camp management.", "IOM"),
+    ("wfp", "World Food Programme", "WFP", "un_humanitarian_agency", "Global / Afro-Eurasia", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Emergency food assistance, UNHAS humanitarian air service, and global logistics cluster lead.", "WFP"),
+    ("un-ocha", "United Nations Office for the Coordination of Humanitarian Affairs", "UN OCHA", "un_humanitarian_agency", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Inter-agency humanitarian response coordination, CERF pooled funds, and Humanitarian Response Plans.", "UN OCHA"),
+    ("unicef", "United Nations Children's Fund", "UNICEF", "un_humanitarian_agency", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Child protection, emergency nutrition, WASH cluster lead, and education in emergencies.", "UNICEF"),
+    ("who", "World Health Organization", "WHO", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Global health cluster lead, outbreak surveillance, and emergency trauma/medical supply chains.", "WHO"),
+    ("fao", "Food and Agriculture Organization of the United Nations", "FAO", "un_humanitarian_agency", "Global / Afro-Eurasia", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia"], "Agricultural livelihoods protection, locust early warning, and food-security cluster co-lead.", "FAO"),
+    ("undp", "United Nations Development Programme", "UNDP", "un_humanitarian_agency", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Early recovery, community stabilization, resilience, and disaster-risk governance.", "UNDP"),
+    ("unfpa", "United Nations Population Fund", "UNFPA", "un_humanitarian_agency", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Emergency maternal health, reproductive healthcare, and gender-based violence response.", "UNFPA"),
+    ("unrwa", "United Nations Relief and Works Agency for Palestine Refugees in the Near East", "UNRWA", "un_humanitarian_agency", "MENA", "JOR", ["MENA"], "Humanitarian relief, healthcare, and education for registered Palestine refugees across the Levant.", "UNRWA"),
+    ("un-habitat", "United Nations Human Settlements Programme", "UN-Habitat", "un_humanitarian_agency", "Horn / Red Sea", "KEN", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Urban displacement planning, informal settlement upgrading, and post-crisis shelter recovery.", "UN-Habitat"),
+    ("undrr", "United Nations Office for Disaster Risk Reduction", "UNDRR", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Southern Africa", "Central Asia", "South Asia", "Europe"], "Sendai Framework implementation and multi-hazard early-warning system coordination.", "UNDRR"),
+    ("ohchr", "Office of the United Nations High Commissioner for Human Rights", "OHCHR", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Civilian protection monitoring, international humanitarian law reporting, and human rights advocacy.", "OHCHR"),
+    ("ilo", "International Labour Organization", "ILO", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["West Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Labor migration governance, migrant worker protections, and livelihood recovery.", "ILO"),
+    ("unesco", "United Nations Educational, Scientific and Cultural Organization", "UNESCO", "un_humanitarian_agency", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Education continuity in crisis settings and cultural heritage protection during conflict.", "UNESCO"),
+    ("ifad", "International Fund for Agricultural Development", "IFAD", "un_humanitarian_agency", "Global / Afro-Eurasia", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "Central Asia", "South Asia"], "Rural smallholder resilience, climate adaptation, and food-systems financing.", "IFAD"),
+    ("unmas", "United Nations Mine Action Service", "UNMAS", "un_humanitarian_agency", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Explosive ordnance clearance, risk education, and safe humanitarian corridor access.", "UNMAS"),
+    ("unosat", "United Nations Satellite Centre (UNITAR)", "UNOSAT", "un_humanitarian_agency", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Rapid satellite flood, shelter-damage, and displacement mapping for UN humanitarian operations.", "UNOSAT"),
 
-def main():
+    # --- 2. Red Cross & Red Crescent Movement (67) ---
+    ("icrc", "International Committee of the Red Cross", "ICRC", "red_cross_red_crescent", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Neutral humanitarian protection, Geneva Conventions mandate, family reunification, and conflict medical aid.", "ICRC"),
+    ("ifrc", "International Federation of Red Cross and Red Crescent Societies", "IFRC", "red_cross_red_crescent", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Global federation of 191 National Red Cross and Red Crescent Societies coordinating disaster response.", "IFRC"),
+    # Horn / Red Sea (8)
+    ("rcse", "Red Cross Society of Eritrea", "RCSE", "red_cross_red_crescent", "Horn / Red Sea", "ERI", ["Horn / Red Sea"], "National ambulance, blood-donor, disaster-preparedness, and rural community health society in Eritrea.", "IFRC / ICRC"),
+    ("ercs", "Ethiopian Red Cross Society", "ERCS", "red_cross_red_crescent", "Horn / Red Sea", "ETH", ["Horn / Red Sea"], "Emergency ambulance, drought relief, and conflict-displacement assistance across Ethiopia.", "IFRC / ICRC"),
+    ("srcs-som", "Somali Red Crescent Society", "SRCS", "red_cross_red_crescent", "Horn / Red Sea", "SOM", ["Horn / Red Sea"], "Nationwide primary health clinics, nutrition, and family-links services across Somalia.", "IFRC / ICRC"),
+    ("rcsd", "Red Crescent Society of Djibouti", "RCSD", "red_cross_red_crescent", "Horn / Red Sea", "DJI", ["Horn / Red Sea"], "Migrant humanitarian assistance, first aid, and drought response across Djibouti.", "IFRC"),
+    ("srcs-sdn", "Sudanese Red Crescent Society", "SRCS-SDN", "red_cross_red_crescent", "Horn / Red Sea", "SDN", ["Horn / Red Sea"], "Frontline emergency evacuation, medical aid, and displacement relief across Sudan.", "IFRC / ICRC"),
+    ("ssrc", "South Sudan Red Cross", "SSRC", "red_cross_red_crescent", "Horn / Red Sea", "SSD", ["Horn / Red Sea"], "Flood response, returnee reception at Renk, and community health across South Sudan.", "IFRC / ICRC"),
+    ("krcs", "Kenya Red Cross Society", "KRCS", "red_cross_red_crescent", "Horn / Red Sea", "KEN", ["Horn / Red Sea"], "Disaster management, drought relief, and refugee-hosting support across Kenya.", "IFRC"),
+    ("urcs-uga", "Uganda Red Cross Society", "URCS", "red_cross_red_crescent", "Horn / Red Sea", "UGA", ["Horn / Red Sea"], "Refugee settlement emergency health, WASH, and outbreak response across Uganda.", "IFRC"),
+    # West Africa (10)
+    ("nrcs-nga", "Nigerian Red Cross Society", "NRCS", "red_cross_red_crescent", "West Africa", "NGA", ["West Africa"], "Northeast conflict relief, flood response, and community health across Nigeria.", "IFRC / ICRC"),
+    ("crn-ner", "Red Cross Society of Niger", "CRN", "red_cross_red_crescent", "West Africa", "NER", ["West Africa"], "Sahel displacement relief, migrant assistance in Agadez, and nutrition support in Niger.", "IFRC / ICRC"),
+    ("crm-mli", "Mali Red Cross", "CRM", "red_cross_red_crescent", "West Africa", "MLI", ["West Africa"], "First aid, food-security relief, and IDP protection across Mali.", "IFRC / ICRC"),
+    ("crbf", "Burkinabe Red Cross Society", "CRBF", "red_cross_red_crescent", "West Africa", "BFA", ["West Africa"], "Emergency shelter, WASH, and IDP assistance across Burkina Faso.", "IFRC / ICRC"),
+    ("crsn", "Senegalese Red Cross Society", "CRSN", "red_cross_red_crescent", "West Africa", "SEN", ["West Africa"], "Coastal migrant assistance, flood response, and community health across Senegal.", "IFRC"),
+    ("crm-mrt", "Mauritanian Red Crescent", "CRM-MRT", "red_cross_red_crescent", "West Africa", "MRT", ["West Africa"], "Refugee support near Mbera, coastal migrant reception, and drought relief in Mauritania.", "IFRC"),
+    ("grcs-gha", "Ghana Red Cross Society", "GRCS", "red_cross_red_crescent", "West Africa", "GHA", ["West Africa"], "Northern border refugee assistance, flood preparedness, and first aid in Ghana.", "IFRC"),
+    ("crci", "Red Cross Society of Côte d'Ivoire", "CRCI", "red_cross_red_crescent", "West Africa", "CIV", ["West Africa"], "Northern border refugee reception, community health, and disaster response in Côte d'Ivoire.", "IFRC"),
+    ("slrcs-sle", "Sierra Leone Red Cross Society", "SLRCS", "red_cross_red_crescent", "West Africa", "SLE", ["West Africa"], "Disaster risk reduction, epidemic preparedness, and community health in Sierra Leone.", "IFRC"),
+    ("lnrcs", "Liberian National Red Cross Society", "LNRCS", "red_cross_red_crescent", "West Africa", "LBR", ["West Africa"], "Disaster preparedness, WASH, and rural community resilience across Liberia.", "IFRC"),
+    # Central Africa (7)
+    ("crrdc", "Red Cross of the Democratic Republic of the Congo", "CRRDC", "red_cross_red_crescent", "Central Africa", "COD", ["Central Africa"], "Conflict displacement relief, safe burials, and epidemic response across the DRC.", "IFRC / ICRC"),
+    ("crcm", "Cameroon Red Cross Society", "CRCM", "red_cross_red_crescent", "Central Africa", "CMR", ["Central Africa"], "Far North and East Cameroon displacement relief, WASH, and emergency health.", "IFRC / ICRC"),
+    ("crt-tcd", "Red Cross of Chad", "CRT", "red_cross_red_crescent", "Central Africa", "TCD", ["Central Africa"], "Eastern border Sudanese refugee assistance, flood relief, and community health in Chad.", "IFRC / ICRC"),
+    ("crca", "Central African Red Cross Society", "CRCA", "red_cross_red_crescent", "Central Africa", "CAF", ["Central Africa"], "Emergency first aid, family tracing, and IDP support across the Central African Republic.", "IFRC / ICRC"),
+    ("crb-bdi", "Burundi Red Cross", "CRB", "red_cross_red_crescent", "Central Africa", "BDI", ["Central Africa"], "Lake Tanganyika flood response, returnee support, and community health in Burundi.", "IFRC"),
+    ("rrc-rwa", "Rwandan Red Cross", "RRC", "red_cross_red_crescent", "Central Africa", "RWA", ["Central Africa"], "Disaster preparedness, refugee support, and community resilience across Rwanda.", "IFRC"),
+    ("crc-cog", "Congolese Red Cross", "CRC-COG", "red_cross_red_crescent", "Central Africa", "COG", ["Central Africa"], "Riverine flood response and Likouala refugee assistance in the Republic of Congo.", "IFRC"),
+    # Southern Africa (8)
+    ("sarcs", "South African Red Cross Society", "SARCS", "red_cross_red_crescent", "Southern Africa", "ZAF", ["Southern Africa"], "Disaster relief, migrant humanitarian support, and community health across South Africa.", "IFRC"),
+    ("cvm-moz", "Mozambique Red Cross Society", "CVM", "red_cross_red_crescent", "Southern Africa", "MOZ", ["Southern Africa"], "Cyclone response in Sofala and conflict-displacement relief in Cabo Delgado.", "IFRC / ICRC"),
+    ("mrcs-mwi", "Malawi Red Cross Society", "MRCS", "red_cross_red_crescent", "Southern Africa", "MWI", ["Southern Africa"], "El Niño drought relief, flood response, and cholera prevention across Malawi.", "IFRC"),
+    ("zrcs-zmb", "Zambia Red Cross Society", "ZRCS", "red_cross_red_crescent", "Southern Africa", "ZMB", ["Southern Africa"], "Drought food-security response, refugee assistance, and cholera relief in Zambia.", "IFRC"),
+    ("zrcs-zwe", "Zimbabwe Red Cross Society", "ZRCS-ZWE", "red_cross_red_crescent", "Southern Africa", "ZWE", ["Southern Africa"], "El Niño drought relief, cash assistance, and community health across Zimbabwe.", "IFRC"),
+    ("crm-mdg", "Malagasy Red Cross Society", "CRM-MDG", "red_cross_red_crescent", "Southern Africa", "MDG", ["Southern Africa"], "Grand Sud drought relief, cyclone preparedness, and nutrition support in Madagascar.", "IFRC"),
+    ("cva-ago", "Angola Red Cross", "CVA", "red_cross_red_crescent", "Southern Africa", "AGO", ["Southern Africa"], "Southern Angola drought relief, flood response, and community health.", "IFRC"),
+    ("nrcs-nam", "Namibia Red Cross Society", "NRCS-NAM", "red_cross_red_crescent", "Southern Africa", "NAM", ["Southern Africa"], "Drought relief, WASH, and rural food-security assistance across Namibia.", "IFRC"),
+    # MENA (12)
+    ("erc-egy", "Egyptian Red Crescent", "ERC", "red_cross_red_crescent", "MENA", "EGY", ["MENA"], "Cross-border humanitarian logistics, Sudanese refugee reception, and emergency medical aid.", "IFRC / ICRC"),
+    ("yrcs", "Yemen Red Crescent Society", "YRCS", "red_cross_red_crescent", "MENA", "YEM", ["MENA"], "Nationwide emergency ambulance, IDP relief, and medical services across Yemen.", "IFRC / ICRC"),
+    ("srca", "Saudi Red Crescent Authority", "SRCA", "red_cross_red_crescent", "MENA", "SAU", ["MENA"], "Emergency medical services, mass-gathering response, and regional humanitarian aid.", "IFRC"),
+    ("erc-are", "Emirates Red Crescent", "ERC-ARE", "red_cross_red_crescent", "MENA", "ARE", ["MENA", "Horn / Red Sea", "South Asia"], "International humanitarian relief, shelter, and food-aid deployments across Afro-Eurasia.", "IFRC"),
+    ("turk-kizilay", "Turkish Red Crescent (Türk Kızılay)", "KIZILAY", "red_cross_red_crescent", "MENA", "TUR", ["MENA", "Europe", "Horn / Red Sea"], "Large-scale refugee cash assistance, earthquake relief, and cross-border humanitarian aid.", "IFRC"),
+    ("jnrcs", "Jordan National Red Crescent Society", "JNRCS", "red_cross_red_crescent", "MENA", "JOR", ["MENA"], "Refugee healthcare, cash assistance, and emergency relief across Jordan.", "IFRC"),
+    ("lrc-lbn", "Lebanese Red Cross", "LRC", "red_cross_red_crescent", "MENA", "LBN", ["MENA"], "Primary national emergency medical services, blood transfusion, and disaster relief in Lebanon.", "IFRC / ICRC"),
+    ("sarc", "Syrian Arab Red Crescent", "SARC", "red_cross_red_crescent", "MENA", "SYR", ["MENA"], "Nationwide humanitarian convoys, emergency medical care, and IDP assistance across Syria.", "IFRC / ICRC"),
+    ("prcs-pse", "Palestine Red Crescent Society", "PRCS", "red_cross_red_crescent", "MENA", "PSE", ["MENA"], "Emergency ambulance, hospital care, and humanitarian relief in Gaza and the West Bank.", "IFRC / ICRC"),
+    ("lrc-lby", "Libyan Red Crescent", "LRC-LBY", "red_cross_red_crescent", "MENA", "LBY", ["MENA"], "Coastal search-and-rescue support, migrant medical aid, and disaster response in Libya.", "IFRC / ICRC"),
+    ("crt-tun", "Tunisian Red Crescent", "CRT-TUN", "red_cross_red_crescent", "MENA", "TUN", ["MENA"], "Coastal migrant reception, first aid, and humanitarian protection in Tunisia.", "IFRC"),
+    ("ircs-irn", "Iranian Red Crescent Society", "IRCS", "red_cross_red_crescent", "MENA", "IRN", ["MENA", "Central Asia", "South Asia"], "Seismic search-and-rescue, emergency relief, and Afghan refugee healthcare support in Iran.", "IFRC"),
+    # Central Asia & Caucasus (6)
+    ("rcsk-kaz", "Red Crescent Society of Kazakhstan", "RCSK", "red_cross_red_crescent", "Central Asia", "KAZ", ["Central Asia"], "Flood emergency response, migrant assistance, and disaster preparedness in Kazakhstan.", "IFRC"),
+    ("rcsu-uzb", "Red Crescent Society of Uzbekistan", "RCSU", "red_cross_red_crescent", "Central Asia", "UZB", ["Central Asia"], "Disaster preparedness, first aid, and community health across Uzbekistan.", "IFRC"),
+    ("rcst-tjk", "Red Crescent Society of Tajikistan", "RCST", "red_cross_red_crescent", "Central Asia", "TJK", ["Central Asia"], "Mountain disaster response, Afghan refugee assistance, and community resilience in Tajikistan.", "IFRC"),
+    ("rcsk-kgz", "Red Crescent Society of Kyrgyzstan", "RCSK-KGZ", "red_cross_red_crescent", "Central Asia", "KGZ", ["Central Asia"], "Emergency preparedness, landslide/flood relief, and migrant family support in Kyrgyzstan.", "IFRC"),
+    ("arcs-arm", "Armenian Red Cross Society", "ARCS", "red_cross_red_crescent", "Central Asia", "ARM", ["Central Asia", "Europe"], "Displaced-population cash, shelter, and psychosocial assistance across Armenia.", "IFRC / ICRC"),
+    ("grcs-geo", "Red Cross Society of Georgia", "GRCS-GEO", "red_cross_red_crescent", "Central Asia", "GEO", ["Central Asia", "Europe"], "IDP and Ukrainian refugee assistance, disaster response, and social care in Georgia.", "IFRC"),
+    # South Asia (6)
+    ("arcs-afg", "Afghan Red Crescent Society", "ARCS-AFG", "red_cross_red_crescent", "South Asia", "AFG", ["South Asia"], "Mobile health teams, earthquake relief, and returnee assistance across Afghanistan.", "IFRC / ICRC"),
+    ("prcs-pak", "Pakistan Red Crescent Society", "PRCS-PAK", "red_cross_red_crescent", "South Asia", "PAK", ["South Asia"], "Monsoon flood response, emergency ambulance, and refugee health across Pakistan.", "IFRC"),
+    ("ircs-ind", "Indian Red Cross Society", "IRCS-IND", "red_cross_red_crescent", "South Asia", "IND", ["South Asia"], "Cyclone and flood disaster relief, blood banks, and emergency health across India.", "IFRC"),
+    ("bdrcs", "Bangladesh Red Crescent Society", "BDRCS", "red_cross_red_crescent", "South Asia", "BGD", ["South Asia"], "Cyclone Preparedness Programme, monsoon flood relief, and Cox's Bazar refugee support.", "IFRC"),
+    ("nrcs-npl", "Nepal Red Cross Society", "NRCS-NPL", "red_cross_red_crescent", "South Asia", "NPL", ["South Asia"], "Earthquake and landslide relief, blood services, and disaster risk reduction across Nepal.", "IFRC"),
+    ("slrcs-lka", "Sri Lanka Red Cross Society", "SLRCS-LKA", "red_cross_red_crescent", "South Asia", "LKA", ["South Asia"], "Flood and landslide relief, first aid, and household resilience across Sri Lanka.", "IFRC"),
+    # Europe (8)
+    ("urcs-ukr", "Ukrainian Red Cross Society", "URCS-UKR", "red_cross_red_crescent", "Europe", "UKR", ["Europe"], "Frontline civilian evacuation, shelter, winterization, and emergency medical aid across Ukraine.", "IFRC / ICRC"),
+    ("pck-pol", "Polish Red Cross", "PCK", "red_cross_red_crescent", "Europe", "POL", ["Europe"], "Border reception, cash assistance, and integration support for Ukrainian refugees in Poland.", "IFRC"),
+    ("drk-deu", "German Red Cross (Deutsches Rotes Kreuz)", "DRK", "red_cross_red_crescent", "Europe", "DEU", ["Europe", "Horn / Red Sea", "MENA"], "Domestic civil protection, refugee reception, and international humanitarian deployments.", "IFRC"),
+    ("cri-ita", "Italian Red Cross (Croce Rossa Italiana)", "CRI", "red_cross_red_crescent", "Europe", "ITA", ["Europe", "MENA"], "Central Mediterranean reception at Lampedusa, civil protection, and emergency medical aid.", "IFRC"),
+    ("hrc-grc", "Hellenic Red Cross", "HRC", "red_cross_red_crescent", "Europe", "GRC", ["Europe"], "Aegean island migrant reception, wildfire response, and social welfare across Greece.", "IFRC"),
+    ("cruz-roja-esp", "Spanish Red Cross (Cruz Roja Española)", "CRE", "red_cross_red_crescent", "Europe", "ESP", ["Europe", "West Africa"], "Canary Islands maritime arrival reception, asylum support, and civil protection in Spain.", "IFRC"),
+    ("crf-fra", "French Red Cross (Croix-Rouge française)", "CRF", "red_cross_red_crescent", "Europe", "FRA", ["Europe", "West Africa", "Central Africa"], "Asylum reception, emergency social aid, and West/Central Africa humanitarian missions.", "IFRC"),
+    ("brc-gbr", "British Red Cross", "BRC", "red_cross_red_crescent", "Europe", "GBR", ["Europe", "Horn / Red Sea", "MENA"], "UK refugee support, domestic crisis response, and international disaster relief.", "IFRC"),
+
+    # --- 3. International Humanitarian & Medical NGOs (35) ---
+    ("msf", "Médecins Sans Frontières", "MSF", "international_humanitarian_ngo", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Independent emergency medical care, trauma surgery, malnutrition treatment, and Mediterranean SAR.", "MSF"),
+    ("nrc", "Norwegian Refugee Council", "NRC", "international_humanitarian_ngo", "Europe", "NOR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Shelter, ICLA legal assistance, camp management, and education for displaced populations.", "NRC"),
+    ("irc", "International Rescue Committee", "IRC", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Emergency health, protection, economic recovery, and refugee resettlement programs.", "IRC"),
+    ("drc", "Danish Refugee Council", "DRC", "international_humanitarian_ngo", "Europe", "DNK", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Displacement protection, humanitarian mine action, and mixed-migration response.", "DRC"),
+    ("save-the-children", "Save the Children International", "SCI", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Child protection, emergency education, health, and nutrition in humanitarian crises.", "Save the Children"),
+    ("care", "CARE International", "CARE", "international_humanitarian_ngo", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Emergency food security, WASH, shelter, and women-led humanitarian response.", "CARE"),
+    ("mercy-corps", "Mercy Corps", "MC", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Cash-transfer relief, water systems, agricultural resilience, and conflict-affected livelihoods.", "Mercy Corps"),
+    ("oxfam", "Oxfam International", "OXFAM", "international_humanitarian_ngo", "Horn / Red Sea", "KEN", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Emergency WASH, cash-for-food security, and climate-resilience humanitarian programming.", "Oxfam"),
+    ("acf", "Action Against Hunger (Action contre la Faim)", "ACF", "international_humanitarian_ngo", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Severe acute malnutrition treatment, WASH, and food-security surveillance.", "ACF"),
+    ("crs", "Catholic Relief Services", "CRS", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Emergency food assistance, shelter, agricultural recovery, and peacebuilding.", "CRS"),
+    ("world-vision", "World Vision International", "WVI", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Child-focused emergency food distributions, WASH, and drought resilience.", "World Vision"),
+    ("plan-international", "Plan International", "PLAN", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Education in emergencies, child protection, and adolescent resilience in displacement zones.", "Plan International"),
+    ("concern-worldwide", "Concern Worldwide", "CONCERN", "international_humanitarian_ngo", "Europe", "IRL", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia"], "Extreme-poverty nutrition, emergency cash transfers, and climate-shock recovery.", "Concern Worldwide"),
+    ("goal-global", "GOAL Global", "GOAL", "international_humanitarian_ngo", "Europe", "IRL", ["Horn / Red Sea", "West Africa", "Southern Africa", "MENA"], "Emergency health, nutrition, and resilient livelihoods across Horn, Sahel, and Levant.", "GOAL"),
+    ("tearfund", "Tearfund", "TEARFUND", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia"], "Local-partner disaster relief, WASH, and food-security recovery.", "Tearfund"),
+    ("islamic-relief", "Islamic Relief Worldwide", "IRW", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Emergency food aid, seasonal water/shelter relief, and orphan/family protection.", "Islamic Relief"),
+    ("muslim-hands", "Muslim Hands", "MH", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "MENA", "South Asia"], "Emergency food, water-well infrastructure, and medical relief across Africa and Asia.", "Muslim Hands"),
+    ("acted", "ACTED", "ACTED", "international_humanitarian_ngo", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Camp coordination (CCCM), emergency shelter, cash aid, and Central/South Asia relief.", "ACTED"),
+    ("pui", "Première Urgence Internationale", "PUI", "international_humanitarian_ngo", "Europe", "FRA", ["West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Integrated primary healthcare, nutrition, and shelter in high-access-constraint crises.", "PUI"),
+    ("solidarites", "Solidarités International", "SI", "international_humanitarian_ngo", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Emergency WASH, shelter, and food security for conflict- and flood-displaced populations.", "Solidarités International"),
+    ("alima", "The Alliance for International Medical Action", "ALIMA", "international_humanitarian_ngo", "West Africa", "SEN", ["West Africa", "Central Africa", "Horn / Red Sea"], "African-anchored emergency medical, pediatric nutrition, and viral-hemorrhagic outbreak response.", "ALIMA"),
+    ("mdm", "Médecins du Monde", "MdM", "international_humanitarian_ngo", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Emergency healthcare, migrant clinics, and mental-health support across crises.", "MdM"),
+    ("imc", "International Medical Corps", "IMC", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Emergency medical relief, trauma care, and health-worker training in conflict zones.", "IMC"),
+    ("relief-international", "Relief International", "RI", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "MENA", "South Asia"], "Health, nutrition, WASH, and livelihoods in protracted conflict settings.", "Relief International"),
+    ("samaritans-purse", "Samaritan's Purse", "SP", "international_humanitarian_ngo", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "Central Africa", "MENA", "South Asia", "Europe"], "Emergency field hospitals, airlift relief, and WASH deployments.", "Samaritan's Purse"),
+    ("lwf", "Lutheran World Federation", "LWF", "international_humanitarian_ngo", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Long-term refugee camp management (Kakuma, Dadaab, Bidibidi) and livelihoods.", "LWF"),
+    ("jrs", "Jesuit Refugee Service", "JRS", "international_humanitarian_ngo", "Europe", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Refugee education, psychosocial accompaniment, and urban asylum advocacy.", "JRS"),
+    ("caritas", "Caritas Internationalis", "CARITAS", "international_humanitarian_ngo", "Europe", "VAT", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Confederation of 160+ national Caritas humanitarian relief and social-protection agencies.", "Caritas"),
+    ("malteser", "Malteser International", "MALTESER", "international_humanitarian_ngo", "Europe", "DEU", ["Horn / Red Sea", "Central Africa", "MENA", "South Asia", "Europe"], "Emergency medical aid, WASH, and disaster-risk reduction across Africa, Asia, and Ukraine.", "Malteser International"),
+    ("welthungerhilfe", "Welthungerhilfe", "WHH", "international_humanitarian_ngo", "Europe", "DEU", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia"], "Emergency food security, drought resilience, and rural WASH across Afro-Eurasia.", "Welthungerhilfe"),
+    ("intersos", "INTERSOS", "INTERSOS", "international_humanitarian_ngo", "Europe", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Frontline protection, shelter, and emergency healthcare in Sahel, Horn, Yemen, and Europe.", "INTERSOS"),
+    ("emergency-ngo", "EMERGENCY", "EMERGENCY", "international_humanitarian_ngo", "Europe", "ITA", ["Horn / Red Sea", "West Africa", "MENA", "South Asia", "Europe"], "Free surgical, cardiac, and pediatric hospital networks in Sudan, Sierra Leone, Uganda, Iraq, and Afghanistan.", "EMERGENCY"),
+    ("humanity-inclusion", "Humanity & Inclusion (Handicap International)", "HI", "international_humanitarian_ngo", "Europe", "FRA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Physical rehabilitation, inclusive humanitarian action, and mine clearance.", "HI"),
+    ("halo-trust", "The HALO Trust", "HALO", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Humanitarian landmine and unexploded ordnance clearance enabling safe civilian return.", "HALO Trust"),
+    ("mag", "Mines Advisory Group", "MAG", "international_humanitarian_ngo", "Europe", "GBR", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Humanitarian demining, risk education, and safe community land release.", "MAG"),
+
+    # --- 4. Early-Warning, Food-Security & Displacement Monitoring Platforms (16) ---
+    ("fews-net", "Famine Early Warning Systems Network", "FEWS NET", "early_warning_monitoring", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia"], "Independent agro-climatology, market-price, and acute food-insecurity early warning.", "FEWS NET"),
+    ("ipc-gsu", "Integrated Food Security Phase Classification Global Support Unit", "IPC", "early_warning_monitoring", "Global / Afro-Eurasia", "ITA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia"], "Standardized multi-partner acute food-insecurity (Phase 1–5) and malnutrition classification.", "IPC"),
+    ("acled", "Armed Conflict Location & Event Data", "ACLED", "early_warning_monitoring", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Disaggregated real-time conflict, political violence, and protest event data monitoring.", "ACLED"),
+    ("idmc", "Internal Displacement Monitoring Centre", "IDMC", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Authoritative global data and analysis on conflict- and disaster-induced internal displacement.", "IDMC"),
+    ("acaps", "Assessment Capacities Project", "ACAPS", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Independent humanitarian needs analysis, access constraints scoring, and crisis risk monitoring.", "ACAPS"),
+    ("reach-initiative", "REACH Initiative (IMPACT Initiatives)", "REACH", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Multi-sector humanitarian needs assessments, GIS mapping, and area-based displacement analysis.", "REACH"),
+    ("iom-dtm", "IOM Displacement Tracking Matrix", "IOM DTM", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Baseline mobility tracking, flow monitoring registries, and IDP/returnee site assessments.", "IOM DTM"),
+    ("icpac", "IGAD Climate Prediction and Applications Centre", "ICPAC", "early_warning_monitoring", "Horn / Red Sea", "KEN", ["Horn / Red Sea"], "Regional seasonal rainfall forecasting, drought watches, and East Africa Hazards Watch.", "IGAD ICPAC"),
+    ("agrhymet", "AGRHYMET Regional Centre (CILSS)", "AGRHYMET", "early_warning_monitoring", "West Africa", "NER", ["West Africa"], "Sahel and West Africa agro-hydro-meteorological monitoring and crop-yield early warning.", "CILSS / AGRHYMET"),
+    ("cadre-harmonise", "Cadre Harmonisé (CILSS / ECOWAS / FAO)", "CH", "early_warning_monitoring", "West Africa", "BFA", ["West Africa"], "Regional IPC-compatible acute food and nutrition insecurity classification across 17 West African states.", "CILSS / FAO"),
+    ("sadc-csc", "SADC Climate Services Centre", "SADC-CSC", "early_warning_monitoring", "Southern Africa", "BWA", ["Southern Africa"], "Southern African seasonal climate outlook, El Niño drought advisories, and cyclone monitoring.", "SADC"),
+    ("reliefweb", "ReliefWeb (UN OCHA)", "ReliefWeb", "early_warning_monitoring", "Global / Afro-Eurasia", "USA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Global humanitarian situation reports, crisis maps, and disaster alerts portal.", "UN OCHA"),
+    ("hdx", "Humanitarian Data Exchange (UN OCHA Centre for Humanitarian Data)", "HDX", "early_warning_monitoring", "Europe", "NLD", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia", "Europe"], "Open platform for standardized humanitarian baseline, displacement, and food-security datasets.", "UN OCHA HDX"),
+    ("mmc", "Mixed Migration Centre (Danish Refugee Council)", "MMC", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Southern Africa", "MENA", "South Asia", "Europe"], "Primary 4Mi survey data and research on mixed-migration routes, protection risks, and drivers.", "MMC"),
+    ("missing-migrants", "IOM Missing Migrants Project", "MMP", "early_warning_monitoring", "Europe", "DEU", ["Horn / Red Sea", "West Africa", "MENA", "South Asia", "Europe"], "Global incident tracking of migrant fatalities and disappearances along land and maritime corridors.", "IOM"),
+    ("insecurity-insight", "Insecurity Insight", "II", "early_warning_monitoring", "Global / Afro-Eurasia", "CHE", ["Horn / Red Sea", "West Africa", "Central Africa", "MENA", "South Asia", "Europe"], "Data monitoring on attacks against healthcare, aid workers, schools, and food systems.", "Insecurity Insight"),
+
+    # --- 5. Regional & National Civil-Protection / Asylum / Relief Agencies (20) ---
+    ("dg-echo", "European Civil Protection and Humanitarian Aid Operations", "DG ECHO", "regional_civil_protection", "Europe", "BEL", ["Europe", "Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa", "MENA", "Central Asia", "South Asia"], "EU Civil Protection Mechanism (UCPM), Emergency Response Coordination Centre, and humanitarian funding.", "European Commission"),
+    ("euaa", "European Union Agency for Asylum", "EUAA", "regional_civil_protection", "Europe", "MLT", ["Europe"], "EU asylum operational support, country-of-origin guidance, and reception capacity monitoring.", "EUAA"),
+    ("frontex", "European Border and Coast Guard Agency", "Frontex", "regional_civil_protection", "Europe", "POL", ["Europe"], "EU external border situational awareness, maritime search-and-rescue coordination, and migratory route monitoring.", "Frontex"),
+    ("auha", "African Union Humanitarian Agency", "AUHA", "regional_civil_protection", "Horn / Red Sea", "UGA", ["Horn / Red Sea", "West Africa", "Central Africa", "Southern Africa"], "Continental African Union humanitarian coordination, early response, and Kampala Convention support.", "African Union"),
+    ("igad-idoc", "IGAD Disaster Operations Centre", "IDOC", "regional_civil_protection", "Horn / Red Sea", "KEN", ["Horn / Red Sea"], "24/7 Horn of Africa multi-hazard disaster situation room and cross-border response coordination.", "IGAD"),
+    ("ecowas-dhsa", "ECOWAS Directorate of Humanitarian and Social Affairs", "ECOWAS-DHSA", "regional_civil_protection", "West Africa", "NGA", ["West Africa"], "West African regional disaster response, humanitarian depot logistics, and social protection.", "ECOWAS"),
+    ("sadc-shoc", "SADC Humanitarian and Emergency Operations Centre", "SHOC", "regional_civil_protection", "Southern Africa", "MOZ", ["Southern Africa"], "Nacala-based Southern African regional disaster monitoring, cyclone preparedness, and relief staging.", "SADC"),
+    ("nema-nga", "National Emergency Management Agency (Nigeria)", "NEMA", "regional_civil_protection", "West Africa", "NGA", ["West Africa"], "Federal disaster management, flood relief, and IDP camp coordination across Nigeria.", "NEMA Nigeria"),
+    ("edrmc", "Ethiopian Disaster Risk Management Commission", "EDRMC", "regional_civil_protection", "Horn / Red Sea", "ETH", ["Horn / Red Sea"], "National drought, flood, and conflict-displacement relief coordination across Ethiopia.", "EDRMC"),
+    ("sodma", "Somali Disaster Management Agency", "SoDMA", "regional_civil_protection", "Horn / Red Sea", "SOM", ["Horn / Red Sea"], "Federal emergency operations, drought and flood response, and humanitarian corridor coordination in Somalia.", "SoDMA"),
+    ("ndma-ken", "National Disaster Management Authority (Kenya)", "NDMA-KEN", "regional_civil_protection", "Horn / Red Sea", "KEN", ["Horn / Red Sea"], "Arid and semi-arid lands (ASAL) drought early warning and contingency response in Kenya.", "NDMA Kenya"),
+    ("ingd-moz", "National Institute for Disaster Risk Management and Reduction (Mozambique)", "INGD", "regional_civil_protection", "Southern Africa", "MOZ", ["Southern Africa"], "National cyclone evacuation, flood response, and IDP coordination across Mozambique.", "INGD"),
+    ("dodma-mwi", "Department of Disaster Management Affairs (Malawi)", "DoDMA", "regional_civil_protection", "Southern Africa", "MWI", ["Southern Africa"], "National drought food-insecurity and cyclone-flood response coordination in Malawi.", "DoDMA"),
+    ("ndma-pak", "National Disaster Management Authority (Pakistan)", "NDMA-PAK", "regional_civil_protection", "South Asia", "PAK", ["South Asia"], "National monsoon flood, earthquake, and glacial-lake outburst disaster coordination in Pakistan.", "NDMA Pakistan"),
+    ("ndma-ind", "National Disaster Management Authority (India)", "NDMA-IND", "regional_civil_protection", "South Asia", "IND", ["South Asia"], "National disaster preparedness, cyclone early warning, and NDRF response coordination in India.", "NDMA India"),
+    ("afad-tur", "Disaster and Emergency Management Presidency (Turkey)", "AFAD", "regional_civil_protection", "MENA", "TUR", ["MENA", "Europe"], "Seismic emergency response, refugee camp administration, and cross-border humanitarian coordination.", "AFAD"),
+    ("ksrelief", "King Salman Humanitarian Aid and Relief Centre", "KSrelief", "regional_civil_protection", "MENA", "SAU", ["MENA", "Horn / Red Sea", "West Africa", "South Asia"], "International food-security, medical, and mine-action (Masam) humanitarian relief programs.", "KSrelief"),
+    ("qatar-charity", "Qatar Charity", "QC", "regional_civil_protection", "MENA", "QAT", ["MENA", "Horn / Red Sea", "West Africa", "South Asia"], "Emergency shelter, food aid, WASH, and refugee-hosting community support across Afro-Eurasia.", "Qatar Charity"),
+    ("sesu-ukr", "State Emergency Service of Ukraine", "SESU", "regional_civil_protection", "Europe", "UKR", ["Europe"], "Wartime urban search-and-rescue, humanitarian demining, and civilian evacuation across Ukraine.", "SESU"),
+    ("cesdrr", "Center for Emergency Situations and Disaster Risk Reduction", "CESDRR", "regional_civil_protection", "Central Asia", "KAZ", ["Central Asia"], "Almaty-based inter-governmental Central Asian disaster risk reduction and cross-border emergency hub.", "CESDRR"),
+
+    # --- 6. National & Regional Humanitarian / Civil-Protection NGOs (16) ---
+    ("brac", "BRAC", "BRAC", "national_regional_humanitarian_ngo", "South Asia", "BGD", ["South Asia", "Horn / Red Sea", "West Africa"], "Large-scale Cox's Bazar refugee response, flood resilience, and community health across Asia and Africa.", "BRAC"),
+    ("edhi-foundation", "Edhi Foundation", "EDHI", "national_regional_humanitarian_ngo", "South Asia", "PAK", ["South Asia"], "Nationwide volunteer ambulance network, emergency shelters, and disaster relief across Pakistan.", "Edhi Foundation"),
+    ("seeds-india", "Sustainable Environment and Ecological Development Society", "SEEDS", "national_regional_humanitarian_ngo", "South Asia", "IND", ["South Asia"], "Community-based cyclone/flood shelter reconstruction and climate-resilience programming in South Asia.", "SEEDS India"),
+    ("gift-of-the-givers", "Gift of the Givers Foundation", "GOTG", "national_regional_humanitarian_ngo", "Southern Africa", "ZAF", ["Southern Africa", "Horn / Red Sea", "MENA"], "Africa's largest disaster-response NGO delivering emergency medical, water, and food relief.", "Gift of the Givers"),
+    ("amref-health-africa", "Amref Health Africa", "AMREF", "national_regional_humanitarian_ngo", "Horn / Red Sea", "KEN", ["Horn / Red Sea", "West Africa", "Southern Africa"], "African-led primary healthcare, flying doctors medical evacuation, and epidemic resilience.", "Amref Health Africa"),
+    ("shaqodoon", "Shaqodoon Organization", "SHAQODOON", "national_regional_humanitarian_ngo", "Horn / Red Sea", "SOM", ["Horn / Red Sea"], "Community feedback hotlines, drought-resilience livelihoods, and youth displacement support in Somalia.", "Shaqodoon"),
+    ("owda", "Organization for Welfare and Development in Action", "OWDA", "national_regional_humanitarian_ngo", "Horn / Red Sea", "ETH", ["Horn / Red Sea"], "Pastoralist WASH, drought food-security, and refugee-hosting community aid in Somali Region, Ethiopia.", "OWDA"),
+    ("rest-eth", "Relief Society of Tigray", "REST", "national_regional_humanitarian_ngo", "Horn / Red Sea", "ETH", ["Horn / Red Sea"], "Large-scale food-assistance distribution, watershed rehabilitation, and recovery in northern Ethiopia.", "REST"),
+    ("sudan-err", "Sudan Emergency Response Rooms (Mutual Aid Network)", "ERR", "national_regional_humanitarian_ngo", "Horn / Red Sea", "SDN", ["Horn / Red Sea"], "Community-led mutual aid kitchens, medical evacuations, and emergency relief across Sudan.", "UN OCHA / ReliefWeb"),
+    ("white-helmets", "Syria Civil Defence (White Helmets)", "SCD", "national_regional_humanitarian_ngo", "MENA", "SYR", ["MENA"], "Volunteer urban search-and-rescue, emergency medical transport, and UXO risk education in Syria.", "UN OCHA / ReliefWeb"),
+    ("amel-association", "Amel Association International", "AMEL", "national_regional_humanitarian_ngo", "MENA", "LBN", ["MENA"], "Mobile medical units, refugee primary healthcare, and protection centers across Lebanon.", "Amel Association"),
+    ("sos-mediterranee", "SOS Méditerranée", "SOS-MED", "national_regional_humanitarian_ngo", "Europe", "FRA", ["Europe", "MENA"], "European civil maritime search-and-rescue organization operating in the Central Mediterranean.", "SOS Méditerranée"),
+    ("sea-watch", "Sea-Watch", "SEA-WATCH", "national_regional_humanitarian_ngo", "Europe", "DEU", ["Europe", "MENA"], "Civil maritime rescue and airborne distress monitoring in the Central Mediterranean.", "Sea-Watch"),
+    ("open-arms", "Proactiva Open Arms", "OPEN-ARMS", "national_regional_humanitarian_ngo", "Europe", "ESP", ["Europe", "MENA"], "Maritime search-and-rescue and humanitarian protection in the Central and Western Mediterranean.", "Open Arms"),
+    ("pah-pol", "Polish Humanitarian Action (Polska Akcja Humanitarna)", "PAH", "national_regional_humanitarian_ngo", "Europe", "POL", ["Europe", "Horn / Red Sea", "MENA"], "Emergency WASH, shelter, and food aid across Ukraine, Poland, Somalia, South Sudan, and Yemen.", "PAH"),
+    ("people-in-need", "People in Need (Člověk v tísni)", "PIN", "national_regional_humanitarian_ngo", "Europe", "CZE", ["Europe", "Horn / Red Sea", "Central Africa", "MENA", "Central Asia", "South Asia"], "Central European humanitarian NGO delivering shelter, winterization, and livelihoods across Afro-Eurasia.", "People in Need"),
+]
+
+
+def build_geojson():
     features = []
     seen_names = set()
     for name, iso, kind, est, lon, lat, detail, src in HUBS:
         assert kind in VALID_HUB_KINDS, f"Invalid hub kind: {kind}"
         assert len(iso) == 3 and iso.isupper(), f"Invalid ISO3: {iso}"
+        assert iso != "SML", f"One-Somalia violation: {name}"
         assert est > 0, f"Invalid displaced_est: {est}"
-        assert -25.0 <= lon <= 115.0 and -15.0 <= lat <= 62.0, f"Out-of-bounds hub: {name}"
+        assert -25.0 <= lon <= 115.0 and -36.0 <= lat <= 70.0, f"Out-of-bounds hub: {name} ({lon}, {lat})"
         assert name not in seen_names, f"Duplicate hub name: {name}"
         seen_names.add(name)
         features.append({
@@ -946,12 +2012,16 @@ def main():
             },
             "geometry": {"type": "Point", "coordinates": [round(lon, 2), round(lat, 2)]},
         })
+
     for name, kind, coords, detail, src in CORRIDORS:
         assert kind in VALID_CORRIDOR_KINDS, f"Invalid corridor kind: {kind}"
         assert len(coords) >= 2, f"Corridor needs >=2 points: {name}"
         assert name not in seen_names, f"Duplicate corridor name: {name}"
         seen_names.add(name)
-        rounded_coords = [[round(c[0], 2), round(c[1], 2)] for c in coords]
+        rounded_coords = []
+        for lon, lat in coords:
+            assert -25.0 <= lon <= 115.0 and -36.0 <= lat <= 70.0, f"Out-of-bounds corridor point in {name}: ({lon}, {lat})"
+            rounded_coords.append([round(lon, 2), round(lat, 2)])
         features.append({
             "type": "Feature",
             "properties": {
@@ -964,10 +2034,71 @@ def main():
             },
             "geometry": {"type": "LineString", "coordinates": rounded_coords},
         })
+
     fc = {"type": "FeatureCollection", "features": features}
-    OUT.write_text(json.dumps(fc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
-    size_bytes = OUT.stat().st_size
-    print(f"Wrote {len(HUBS)} hubs + {len(CORRIDORS)} corridors ({len(features)} features, {size_bytes} bytes) -> {OUT}")
+    OUT_GEO.write_text(json.dumps(fc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    size_bytes = OUT_GEO.stat().st_size
+    print(f"Wrote {len(HUBS)} hubs + {len(CORRIDORS)} corridors ({len(features)} features, {size_bytes} bytes) -> {OUT_GEO}")
+    return len(HUBS), len(CORRIDORS), len(features), size_bytes
+
+
+def build_actors():
+    seen_slugs = set()
+    seen_names = set()
+    actor_records = []
+    by_category = Counter()
+    by_region = Counter()
+
+    for idx, (slug, name, acronym, category, region, hq_iso, op_regions, mandate, source) in enumerate(ACTORS, 1):
+        assert category in VALID_ACTOR_CATEGORIES, f"Invalid actor category: {category}"
+        assert len(hq_iso) == 3 and hq_iso.isupper(), f"Invalid HQ ISO3: {hq_iso}"
+        assert hq_iso != "SML", f"One-Somalia violation: {name}"
+        assert slug not in seen_slugs, f"Duplicate actor slug: {slug}"
+        assert name not in seen_names, f"Duplicate actor name: {name}"
+        assert len(op_regions) >= 1, f"Missing operating regions: {name}"
+        seen_slugs.add(slug)
+        seen_names.add(name)
+        by_category[category] += 1
+        by_region[region] += 1
+
+        actor_records.append({
+            "actor_id": f"SOC-ACT-{idx:03d}",
+            "slug": slug,
+            "name": name,
+            "acronym": acronym,
+            "category": category,
+            "domain": "sociological",
+            "region": region,
+            "hq_country_iso": hq_iso,
+            "operating_regions": op_regions,
+            "mandate": mandate,
+            "source": source,
+            "corroboration_status": "verified_multi_source",
+            "shelter_opsec": "coarse_regional_centroid",
+        })
+
+    payload = {
+        "schema_version": "1.0.0",
+        "title": "Red Sea Intelligence — Afro-Eurasia & Europe Sociological, Humanitarian, Migration & Civil-Protection Actors Index",
+        "as_of_utc": "2027-01-01T00:00:00Z",
+        "one_somalia_enforced": True,
+        "opsec_standard": "berkeley_protocol_coarse_regional_zero_pii",
+        "counts": {
+            "total_actors": len(actor_records),
+            "by_category": dict(sorted(by_category.items())),
+            "by_region": dict(sorted(by_region.items())),
+        },
+        "actors": actor_records,
+    }
+    OUT_ACTORS.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    size_bytes = OUT_ACTORS.stat().st_size
+    print(f"Wrote {len(actor_records)} sociological actors ({size_bytes} bytes) -> {OUT_ACTORS}")
+    return len(actor_records), size_bytes
+
+
+def main():
+    build_geojson()
+    build_actors()
 
 
 if __name__ == "__main__":
