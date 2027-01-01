@@ -93,6 +93,8 @@ window.RSIGroundline = (() => {
     capitalsGeo: null,
     defactoVerifiedGeo: null,
     admin1AfroGeo: null,
+    admin1LabelsGeo: null,
+    roadsAfroGeo: null,
     pockets45Geo: null,
     corridors45Geo: null,
     kinetic90dGeo: null,
@@ -158,7 +160,7 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, p45, c45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, mono, caps, dfv, adm1, adm1Lbl, rds, p45, c45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
@@ -171,6 +173,8 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/afro-eurasia-capitals.geojson'),
       loadJson('data/v1/geo/defacto-verified-pockets.geojson'),
       loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/admin1-labels-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/roads-afro-eurasia.geojson'),
       loadJson('data/v1/geo/osint-pockets-45.geojson'),
       loadJson('data/v1/geo/corridors-45-expanded.geojson'),
       loadJson('data/v1/live/kinetic-events-90d.geojson'),
@@ -186,6 +190,7 @@ window.RSIGroundline = (() => {
     state.portsAirportsGeo = pa; state.flagsGeo = flg;
     state.monochromeEconGeo = mono; state.capitalsGeo = caps;
     state.defactoVerifiedGeo = dfv; state.admin1AfroGeo = adm1;
+    state.admin1LabelsGeo = adm1Lbl; state.roadsAfroGeo = rds;
     state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     state.actors45 = a45; state.econActors = ea; state.socActors = sa;
@@ -247,7 +252,8 @@ window.RSIGroundline = (() => {
         ctx.strokeStyle = 'rgba(11,15,20,0.65)';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(0.75, 0.75, 46.5, 30.5);
-        m.addImage(id, ctx.getImageData(0, 0, 48, 32), { pixelRatio: 2 });
+        const imgData = ctx.getImageData(0, 0, 48, 32);
+        m.addImage(id, { width: 48, height: 32, data: new Uint8Array(imgData.data.buffer) }, { pixelRatio: 2 });
         m.triggerRepaint?.();
       } catch {
         try { m.addImage(id, img, { pixelRatio: 2 }); m.triggerRepaint?.(); } catch {}
@@ -416,17 +422,31 @@ window.RSIGroundline = (() => {
     };
   };
 
-  const buildLabelGeo = () => ({
-    type: 'FeatureCollection',
-    features: EXT_LABELS.map(([name, lon, lat]) => ({
-      type: 'Feature',
-      properties: { name },
-      geometry: { type: 'Point', coordinates: [lon, lat] },
-    })),
-  });
+  const buildLabelGeo = () => {
+    if (state.flagsGeo?.features?.length) {
+      return {
+        type: 'FeatureCollection',
+        features: state.flagsGeo.features.map(f => ({
+          type: 'Feature',
+          properties: { name: String(f.properties?.name || f.properties?.iso3 || '').toUpperCase() },
+          geometry: f.geometry,
+        })),
+      };
+    }
+    return {
+      type: 'FeatureCollection',
+      features: EXT_LABELS.map(([name, lon, lat]) => ({
+        type: 'Feature',
+        properties: { name },
+        geometry: { type: 'Point', coordinates: [lon, lat] },
+      })),
+    };
+  };
+
+  const isMapStyleReady = m => Boolean(m && m.getStyle?.()?.layers?.length);
 
   const ensureLayers = m => {
-    if (!m || !m.isStyleLoaded()) return false;
+    if (!isMapStyleReady(m)) return false;
     registerBrandIcons(m);
     const before = m.getLayer('lyr-events-verified') ? 'lyr-events-verified' : undefined;
     const dim = getDim();
@@ -470,7 +490,7 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-sovereign-flags')) {
       m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.5, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.5, 0.65, 3.5, 0.85, 6, 1.15], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.92 } }, 'lyr-rsi-ext-labels');
+      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 1.2, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1.2, 0.58, 3.2, 0.88, 6, 1.18], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'visibility': 'none' }, paint: { 'icon-opacity': 0.94 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-pockets-45')) {
       m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
@@ -484,7 +504,26 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-admin1-afro')) {
       m.addSource('rsi-admin1-afro', { type: 'geojson', data: state.admin1AfroGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 4.0, paint: { 'line-color': '#64748B', 'line-width': 0.65, 'line-opacity': 0.38 } }, before);
+      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 3.0, paint: { 'line-color': '#94A3B8', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.0, 0.6, 5.5, 1.1], 'line-opacity': 0.55 } }, 'lyr-rsi-sovereign-flags');
+    }
+    if (!m.getSource('rsi-roads-afro')) {
+      m.addSource('rsi-roads-afro', { type: 'geojson', data: state.roadsAfroGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({
+        id: 'lyr-rsi-roads-afro', type: 'line', source: 'rsi-roads-afro', minzoom: 3.4,
+        paint: {
+          'line-color': ['case', ['==', ['get', 't'], 'M'], '#D97706', '#64748B'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 3.4, ['case', ['==', ['get', 't'], 'M'], 0.85, 0.45], 6.0, ['case', ['==', ['get', 't'], 'M'], 1.6, 0.95]],
+          'line-opacity': ['case', ['==', ['get', 't'], 'M'], 0.62, 0.42],
+        },
+      }, 'lyr-rsi-sovereign-flags');
+    }
+    if (!m.getSource('rsi-admin1-labels')) {
+      m.addSource('rsi-admin1-labels', { type: 'geojson', data: state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({
+        id: 'lyr-rsi-admin1-labels', type: 'symbol', source: 'rsi-admin1-labels', minzoom: 4.4,
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 4.4, 8.5, 6.5, 10.5], 'text-max-width': 8 },
+        paint: { 'text-color': '#94A3B8', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.3, 'text-opacity': 0.82 },
+      }, 'lyr-rsi-sovereign-flags');
     }
     if (!m.getSource('rsi-corridors-45')) {
       m.addSource('rsi-corridors-45', { type: 'geojson', data: buildCorridors45(dim) });
@@ -796,9 +835,14 @@ window.RSIGroundline = (() => {
     m.getSource('rsi-capitals')?.setData(state.capitalsGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-capitals')) m.setLayoutProperty('lyr-rsi-capitals', 'visibility', (dim === 'economic' || dim === 'political') ? 'visible' : 'none');
 
-    // Afro-Eurasia Admin-1 sub-district boundaries across Africa, Europe & Asia (z>=4.0)
+    // Afro-Eurasia Admin-1 sub-district boundaries, Admin-1 labels, and Major/Secondary Roads across ALL 145+ Afro-Eurasian countries
+    m.getSource('rsi-ext-labels')?.setData(buildLabelGeo());
     m.getSource('rsi-admin1-afro')?.setData(state.admin1AfroGeo || { type: 'FeatureCollection', features: [] });
     if (m.getLayer('lyr-rsi-admin1-afro')) m.setLayoutProperty('lyr-rsi-admin1-afro', 'visibility', 'visible');
+    m.getSource('rsi-admin1-labels')?.setData(state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] });
+    if (m.getLayer('lyr-rsi-admin1-labels')) m.setLayoutProperty('lyr-rsi-admin1-labels', 'visibility', 'visible');
+    m.getSource('rsi-roads-afro')?.setData(state.roadsAfroGeo || { type: 'FeatureCollection', features: [] });
+    if (m.getLayer('lyr-rsi-roads-afro')) m.setLayoutProperty('lyr-rsi-roads-afro', 'visibility', 'visible');
 
     // Military bases ONLY on Military
     m.getSource('rsi-bases-175')?.setData(buildBasesFiltered());
@@ -832,6 +876,9 @@ window.RSIGroundline = (() => {
     m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
     const flagVis = (dim === 'political' || dim === 'sociological' || (dim === 'military' && isSov)) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
+    if (m.getLayer('lyr-rsi-ext-labels')) {
+      m.setLayoutProperty('lyr-rsi-ext-labels', 'text-offset', flagVis === 'visible' ? [0, 1.35] : [0, 0]);
+    }
 
     // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto (even before toggling unverified OSINT!)
     m.getSource('rsi-defacto-verified')?.setData(state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
@@ -1061,8 +1108,8 @@ window.RSIGroundline = (() => {
     }
     const poll = setInterval(() => {
       const m = hook.getMap?.();
-      if (m && m.isStyleLoaded?.()) { syncLayers(); clearInterval(poll); }
-    }, 800);
+      if (isMapStyleReady(m)) { syncLayers(); clearInterval(poll); }
+    }, 300);
     setTimeout(() => clearInterval(poll), 20000);
   };
 
