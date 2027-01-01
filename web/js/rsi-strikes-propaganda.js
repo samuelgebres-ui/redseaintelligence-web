@@ -179,10 +179,13 @@ window.RSIStrikesWatch = (() => {
   const boot = () => {
     mountControls();
     loadAll();
-    window.addEventListener('rsi:telemetry', () => {
+    const refreshIfOpen = () => {
       const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
       if (drawer && !drawer.hidden && title?.textContent === 'Strikes & Propaganda Watch') renderDrawer(body);
-    });
+    };
+    window.addEventListener('rsi:telemetry', refreshIfOpen);
+    document.addEventListener('click', e => { if (e.target.closest('#dates,#windows')) setTimeout(refreshIfOpen, 60); });
+    document.addEventListener('change', e => { if (e.target.closest('#dates')) setTimeout(refreshIfOpen, 60); });
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
