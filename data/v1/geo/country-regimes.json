@@ -19,136 +19,1762 @@
       "id": "war-sudan-civil",
       "name": "Sudan Civil War",
       "status": "high_intensity",
-      "countries": ["SDN", "TCD", "SSD"],
-      "belligerents_a": ["SAF", "Darfur Joint Force", "Sudan Shield Forces"],
-      "belligerents_b": ["RSF (Tasis)", "SPLM-N (al-Hilu)"],
-      "external_links": ["EGY", "ERI", "SAU", "ARE", "IRN", "RUS"],
+      "countries": [
+        "SDN",
+        "TCD",
+        "SSD"
+      ],
+      "belligerents_a": [
+        "SAF",
+        "Darfur Joint Force",
+        "Sudan Shield Forces"
+      ],
+      "belligerents_b": [
+        "RSF (Tasis)",
+        "SPLM-N (al-Hilu)"
+      ],
+      "external_links": [
+        "EGY",
+        "ERI",
+        "SAU",
+        "ARE",
+        "IRN",
+        "RUS"
+      ],
       "summary": "Nationwide armed conflict between SAF and RSF across Khartoum, Gezira, Kordofan, Darfur, and Red Sea approaches."
     },
     {
       "id": "war-ethiopia-internal",
       "name": "Ethiopia Multi-Front Insurgencies (Amhara / Oromia / Tigray)",
       "status": "high_intensity",
-      "countries": ["ETH"],
-      "belligerents_a": ["ENDF", "Regional Police"],
-      "belligerents_b": ["Fano / AFNM", "OLA", "TDF / TPLF (contested)"],
-      "external_links": ["ERI", "DJI", "SOM", "SDN"],
+      "countries": [
+        "ETH"
+      ],
+      "belligerents_a": [
+        "ENDF",
+        "Regional Police"
+      ],
+      "belligerents_b": [
+        "Fano / AFNM",
+        "OLA",
+        "TDF / TPLF (contested)"
+      ],
+      "external_links": [
+        "ERI",
+        "DJI",
+        "SOM",
+        "SDN"
+      ],
       "summary": "Concurrent federal counter-insurgency operations in Amhara and Oromia alongside post-Pretoria northern security friction."
     },
     {
       "id": "war-red-sea-maritime",
       "name": "Red Sea & Bab al-Mandab Maritime Crisis / Yemen War",
       "status": "high_intensity",
-      "countries": ["YEM", "SAU", "DJI", "ERI", "EGY"],
-      "belligerents_a": ["Ansar Allah (Houthi)"],
-      "belligerents_b": ["Yemen PLC", "STC", "National Resistance", "US/UK/EUNAVFOR Aspides"],
-      "external_links": ["IRN", "SAU", "ARE", "USA", "GBR", "FRA", "ITA"],
+      "countries": [
+        "YEM",
+        "SAU",
+        "DJI",
+        "ERI",
+        "EGY"
+      ],
+      "belligerents_a": [
+        "Ansar Allah (Houthi)"
+      ],
+      "belligerents_b": [
+        "Yemen PLC",
+        "STC",
+        "National Resistance",
+        "US/UK/EUNAVFOR Aspides"
+      ],
+      "external_links": [
+        "IRN",
+        "SAU",
+        "ARE",
+        "USA",
+        "GBR",
+        "FRA",
+        "ITA"
+      ],
       "summary": "Anti-ship missile, USV, and UAV interdiction in the southern Red Sea and Gulf of Aden alongside Yemen territorial partition."
     },
     {
       "id": "war-somalia-insurgency",
       "name": "Somalia Counter-Insurgency & Federal-Regional Friction",
       "status": "high_intensity",
-      "countries": ["SOM", "KEN", "ETH"],
-      "belligerents_a": ["SNA", "AUSSOM", "Puntland Forces", "Somaliland Forces", "SSC-Khatumo"],
-      "belligerents_b": ["Al-Shabaab", "ISIS-Somalia"],
-      "external_links": ["TUR", "USA", "ARE", "EGY", "UGA", "BDI"],
+      "countries": [
+        "SOM",
+        "KEN",
+        "ETH"
+      ],
+      "belligerents_a": [
+        "SNA",
+        "AUSSOM",
+        "Puntland Forces",
+        "Somaliland Forces",
+        "SSC-Khatumo"
+      ],
+      "belligerents_b": [
+        "Al-Shabaab",
+        "ISIS-Somalia"
+      ],
+      "external_links": [
+        "TUR",
+        "USA",
+        "ARE",
+        "EGY",
+        "UGA",
+        "BDI"
+      ],
       "summary": "Federal and regional counter-terrorism operations against al-Shabaab and Bari ISIS-Somalia cells inside unified ISO: SOM."
     },
     {
       "id": "war-drc-eastern",
       "name": "Eastern DRC Conflict (Kivus / Ituri)",
       "status": "high_intensity",
-      "countries": ["COD", "RWA", "UGA", "BDI"],
-      "belligerents_a": ["FARDC", "SAMIDRC", "FDNB", "Wazalendo"],
-      "belligerents_b": ["M23 / AFC", "ADF", "CODECO", "FDLR"],
-      "external_links": ["RWA", "UGA", "BDI", "TZA"],
+      "countries": [
+        "COD",
+        "RWA",
+        "UGA",
+        "BDI"
+      ],
+      "belligerents_a": [
+        "FARDC",
+        "SAMIDRC",
+        "FDNB",
+        "Wazalendo"
+      ],
+      "belligerents_b": [
+        "M23 / AFC",
+        "ADF",
+        "CODECO",
+        "FDLR"
+      ],
+      "external_links": [
+        "RWA",
+        "UGA",
+        "BDI",
+        "TZA"
+      ],
       "summary": "High-intensity maneuvering across North and South Kivu and Ituri involving M23/AFC and regional contingents."
     },
     {
       "id": "war-sahel-insurgency",
       "name": "Sahel & Lake Chad Insurgencies",
       "status": "high_intensity",
-      "countries": ["MLI", "BFA", "NER", "NGA", "TCD"],
-      "belligerents_a": ["AES Joint Force (FAMa/FABF/FAN)", "NAF", "MNJTF"],
-      "belligerents_b": ["JNIM", "ISGS", "CSP-FLA (Azawad)", "Boko Haram / ISWAP"],
-      "external_links": ["RUS", "TUR", "MAR", "DZA"],
+      "countries": [
+        "MLI",
+        "BFA",
+        "NER",
+        "NGA",
+        "TCD"
+      ],
+      "belligerents_a": [
+        "AES Joint Force (FAMa/FABF/FAN)",
+        "NAF",
+        "MNJTF"
+      ],
+      "belligerents_b": [
+        "JNIM",
+        "ISGS",
+        "CSP-FLA (Azawad)",
+        "Boko Haram / ISWAP"
+      ],
+      "external_links": [
+        "RUS",
+        "TUR",
+        "MAR",
+        "DZA"
+      ],
       "summary": "Tri-border Liptako-Gourma, northern Mali, and Lake Chad basin insurgency operations."
     },
     {
       "id": "war-levant-gaza-syria",
       "name": "Levant & Syria Post-Transition Security Arc",
       "status": "high_intensity",
-      "countries": ["SYR", "LBN", "ISR", "PSE", "IRQ"],
-      "belligerents_a": ["Israel (IDF)", "Syrian Transitional Authorities", "SDF", "LAF"],
-      "belligerents_b": ["Hamas", "Hezbollah", "ISIS remnants", "Axis of Resistance militias"],
-      "external_links": ["USA", "IRN", "TUR", "RUS", "JOR", "EGY"],
+      "countries": [
+        "SYR",
+        "LBN",
+        "ISR",
+        "PSE",
+        "IRQ"
+      ],
+      "belligerents_a": [
+        "Israel (IDF)",
+        "Syrian Transitional Authorities",
+        "SDF",
+        "LAF"
+      ],
+      "belligerents_b": [
+        "Hamas",
+        "Hezbollah",
+        "ISIS remnants",
+        "Axis of Resistance militias"
+      ],
+      "external_links": [
+        "USA",
+        "IRN",
+        "TUR",
+        "RUS",
+        "JOR",
+        "EGY"
+      ],
       "summary": "Multi-front Levant security dynamics including Gaza, southern Lebanon, SDF northeast Syria, and Suwayda Druze autonomy."
     },
     {
       "id": "war-myanmar-civil",
       "name": "Myanmar Civil War",
       "status": "high_intensity",
-      "countries": ["MMR"],
-      "belligerents_a": ["Tatmadaw (SAC)"],
-      "belligerents_b": ["Three Brotherhood Alliance", "PDF / NUG", "KIA / KNU / AA"],
-      "external_links": ["CHN", "IND", "BGD"],
+      "countries": [
+        "MMR"
+      ],
+      "belligerents_a": [
+        "Tatmadaw (SAC)"
+      ],
+      "belligerents_b": [
+        "Three Brotherhood Alliance",
+        "PDF / NUG",
+        "KIA / KNU / AA"
+      ],
+      "external_links": [
+        "CHN",
+        "IND",
+        "BGD"
+      ],
       "summary": "Nationwide resistance and ethnic armed organization territorial consolidation across Myanmar borderlands."
+    },
+    {
+      "id": "war-russia-ukraine",
+      "name": "Russia–Ukraine War & Black Sea Theater",
+      "status": "high_intensity",
+      "countries": [
+        "UKR",
+        "RUS",
+        "BLR"
+      ],
+      "belligerents_a": [
+        "Armed Forces of Ukraine (AFU)"
+      ],
+      "belligerents_b": [
+        "Russian Armed Forces (RuAF)"
+      ],
+      "external_links": [
+        "USA",
+        "POL",
+        "FRA",
+        "ITA",
+        "ESP",
+        "ROU",
+        "BGR",
+        "LTU",
+        "LVA",
+        "EST",
+        "IRN",
+        "CHN"
+      ],
+      "summary": "High-intensity conventional & drone/missile war across eastern and southern Ukraine and Black Sea maritime approaches."
+    },
+    {
+      "id": "war-coastal-west-africa",
+      "name": "Sahel-to-Gulf of Guinea Spillover (Togo / Benin)",
+      "status": "low_intensity",
+      "countries": [
+        "TGO",
+        "BEN",
+        "BFA",
+        "NER"
+      ],
+      "belligerents_a": [
+        "FAT (Togo)",
+        "FAB (Benin)"
+      ],
+      "belligerents_b": [
+        "JNIM",
+        "ISGS"
+      ],
+      "external_links": [
+        "FRA",
+        "USA",
+        "GHA",
+        "CIV"
+      ],
+      "summary": "Cross-border northern Savanes (Togo) and Alibori/Atakora (Benin) counter-insurgency containment along the Sahel frontier."
     }
   ],
   "countries": {
-    "ERI": { "name": "Eritrea", "regime_type": "one_party_state", "ruling_party": "PFDJ", "leader": "Isaias Afwerki", "area_km2": 117600, "pop_m": 3.7, "gdp_usd_b": 2.6, "alliances": ["IGAD", "Mecca/RSC", "CEN-SAD"], "rivals": ["TPLF/TDF"], "active_wars": [], "tier": "red_sea_theater_7" },
-    "ETH": { "name": "Ethiopia", "regime_type": "dominant_party", "ruling_party": "Prosperity Party", "leader": "Abiy Ahmed", "area_km2": 1104300, "pop_m": 129.7, "gdp_usd_b": 159.7, "alliances": ["IGAD", "BRICS+", "COMESA", "Nile Basin"], "rivals": ["Fano/AFNM", "OLA"], "active_wars": ["war-ethiopia-internal"], "tier": "eritrean_region_11" },
-    "SDN": { "name": "Sudan", "regime_type": "military_junta_transitional", "ruling_party": "Transitional Sovereignty Council (SAF)", "leader": "Abdel Fattah al-Burhan", "area_km2": 1886068, "pop_m": 50.0, "gdp_usd_b": 28.0, "alliances": ["Arab League", "Mecca/RSC", "OIC"], "rivals": ["RSF (Tasis)"], "active_wars": ["war-sudan-civil"], "tier": "red_sea_theater_7" },
-    "EGY": { "name": "Egypt", "regime_type": "presidential_republic", "ruling_party": "Nation's Future Party", "leader": "Abdel Fattah el-Sisi", "area_km2": 1002450, "pop_m": 114.5, "gdp_usd_b": 380.0, "alliances": ["Arab League", "BRICS+", "Mecca/RSC", "Hexagon"], "rivals": [], "active_wars": ["war-red-sea-maritime"], "tier": "red_sea_theater_7" },
-    "DJI": { "name": "Djibouti", "regime_type": "dominant_party", "ruling_party": "RPP / UMP", "leader": "Ismail Omar Guelleh", "area_km2": 23200, "pop_m": 1.16, "gdp_usd_b": 4.3, "alliances": ["IGAD", "Arab League", "Mecca/RSC", "OIC"], "rivals": [], "active_wars": ["war-red-sea-maritime"], "tier": "red_sea_theater_7" },
-    "SOM": { "name": "Somalia (ISO: SOM)", "regime_type": "federal_transitional", "ruling_party": "Federal Government of Somalia (UPD)", "leader": "Hassan Sheikh Mohamud", "area_km2": 637657, "pop_m": 18.7, "gdp_usd_b": 12.8, "alliances": ["IGAD", "EAC", "Arab League", "OIC"], "rivals": ["Al-Shabaab", "ISIS-Somalia"], "active_wars": ["war-somalia-insurgency"], "tier": "red_sea_theater_7" },
-    "YEM": { "name": "Yemen", "regime_type": "contested_fragmented", "ruling_party": "PLC (Aden) / Ansar Allah SPC (Sanaa)", "leader": "Rashad al-Alimi / Abdul-Malik al-Houthi", "area_km2": 527968, "pop_m": 39.4, "gdp_usd_b": 19.1, "alliances": ["Arab League", "Mecca/RSC", "OIC"], "rivals": ["Ansar Allah (internal)"], "active_wars": ["war-red-sea-maritime"], "tier": "red_sea_theater_7" },
-    "SAU": { "name": "Saudi Arabia", "regime_type": "absolute_monarchy", "ruling_party": "House of Saud", "leader": "Salman bin Abdulaziz / Mohammed bin Salman", "area_km2": 2149690, "pop_m": 33.9, "gdp_usd_b": 1106.0, "alliances": ["GCC", "Arab League", "Mecca/RSC", "IMEC", "OIC"], "rivals": ["Ansar Allah"], "active_wars": ["war-red-sea-maritime"], "tier": "red_sea_theater_7" },
-    "SSD": { "name": "South Sudan", "regime_type": "federal_transitional", "ruling_party": "SPLM (RTGoNU)", "leader": "Salva Kiir Mayardit", "area_km2": 619745, "pop_m": 11.4, "gdp_usd_b": 6.5, "alliances": ["IGAD", "EAC", "Nile Basin"], "rivals": ["SPLM-IO factions"], "active_wars": ["war-sudan-civil"], "tier": "eritrean_region_11" },
-    "KEN": { "name": "Kenya", "regime_type": "presidential_republic", "ruling_party": "United Democratic Alliance (UDA)", "leader": "William Ruto", "area_km2": 580367, "pop_m": 56.4, "gdp_usd_b": 116.3, "alliances": ["IGAD", "EAC", "COMESA", "Major Non-NATO Ally"], "rivals": ["Al-Shabaab"], "active_wars": ["war-somalia-insurgency"], "tier": "eritrean_region_11" },
-    "UGA": { "name": "Uganda", "regime_type": "dominant_party", "ruling_party": "National Resistance Movement (NRM)", "leader": "Yoweri Museveni", "area_km2": 241038, "pop_m": 49.9, "gdp_usd_b": 55.5, "alliances": ["IGAD", "EAC", "COMESA", "Nile Basin"], "rivals": ["ADF"], "active_wars": ["war-drc-eastern", "war-somalia-insurgency"], "tier": "eritrean_region_11" },
-    "COD": { "name": "DR Congo", "regime_type": "presidential_republic", "ruling_party": "UDPS / Sacred Union", "leader": "Félix Tshisekedi", "area_km2": 2344858, "pop_m": 105.8, "gdp_usd_b": 72.5, "alliances": ["EAC", "SADC", "COMESA", "Nile Basin"], "rivals": ["M23/AFC", "RWA (diplomatic/security)"], "active_wars": ["war-drc-eastern"], "tier": "extended_corridor" },
-    "RWA": { "name": "Rwanda", "regime_type": "dominant_party", "ruling_party": "Rwandan Patriotic Front (RPF)", "leader": "Paul Kagame", "area_km2": 26338, "pop_m": 14.3, "gdp_usd_b": 14.8, "alliances": ["EAC", "COMESA", "Nile Basin"], "rivals": ["FDLR", "COD (security friction)"], "active_wars": ["war-drc-eastern"], "tier": "extended_corridor" },
-    "BDI": { "name": "Burundi", "regime_type": "dominant_party", "ruling_party": "CNDD-FDD", "leader": "Évariste Ndayishimiye", "area_km2": 27834, "pop_m": 13.7, "gdp_usd_b": 3.1, "alliances": ["EAC", "COMESA", "Nile Basin"], "rivals": ["RED-Tabara"], "active_wars": ["war-drc-eastern"], "tier": "extended_corridor" },
-    "TZA": { "name": "Tanzania", "regime_type": "dominant_party", "ruling_party": "Chama Cha Mapinduzi (CCM)", "leader": "Samia Suluhu Hassan", "area_km2": 945087, "pop_m": 68.6, "gdp_usd_b": 84.0, "alliances": ["EAC", "SADC", "Nile Basin"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "TCD": { "name": "Chad", "regime_type": "dominant_party", "ruling_party": "Patriotic Salvation Movement (MPS)", "leader": "Mahamat Idriss Déby", "area_km2": 1284000, "pop_m": 19.3, "gdp_usd_b": 18.7, "alliances": ["CEN-SAD", "OIC", "MNJTF"], "rivals": ["Boko Haram", "FACT"], "active_wars": ["war-sahel-insurgency", "war-sudan-civil"], "tier": "extended_corridor" },
-    "CAF": { "name": "Central African Republic", "regime_type": "dominant_party", "ruling_party": "United Hearts Movement (MCU)", "leader": "Faustin-Archange Touadéra", "area_km2": 622984, "pop_m": 5.9, "gdp_usd_b": 2.8, "alliances": ["CEN-SAD", "CEMAC"], "rivals": ["CPC", "FPRC", "PRNC"], "active_wars": [], "tier": "extended_corridor" },
-    "LBY": { "name": "Libya", "regime_type": "contested_fragmented", "ruling_party": "GNU (Tripoli) / HoR-LNA (East)", "leader": "Abdul Hamid Dbeibeh / Khalifa Haftar", "area_km2": 1759540, "pop_m": 7.4, "gdp_usd_b": 44.8, "alliances": ["Arab League", "COMESA", "CEN-SAD", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "DZA": { "name": "Algeria", "regime_type": "presidential_republic", "ruling_party": "FLN / Presidential Coalition", "leader": "Abdelmadjid Tebboune", "area_km2": 2381741, "pop_m": 46.8, "gdp_usd_b": 260.0, "alliances": ["Arab League", "OIC", "OPEC"], "rivals": ["MAR (diplomatic)"], "active_wars": [], "tier": "extended_corridor" },
-    "TUN": { "name": "Tunisia", "regime_type": "presidential_republic", "ruling_party": "Independent / Presidential", "leader": "Kais Saied", "area_km2": 163610, "pop_m": 12.3, "gdp_usd_b": 52.6, "alliances": ["Arab League", "COMESA", "CEN-SAD", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "MAR": { "name": "Morocco", "regime_type": "constitutional_monarchy", "ruling_party": "RNI / Royal Court", "leader": "King Mohammed VI", "area_km2": 446550, "pop_m": 38.1, "gdp_usd_b": 157.0, "alliances": ["Arab League", "Abraham Accords", "CEN-SAD", "OIC"], "rivals": ["Polisario", "DZA (diplomatic)"], "active_wars": [], "tier": "extended_corridor" },
-    "MRT": { "name": "Mauritania", "regime_type": "presidential_republic", "ruling_party": "El Insaf", "leader": "Mohamed Ould Ghazouani", "area_km2": 1030700, "pop_m": 5.0, "gdp_usd_b": 10.9, "alliances": ["Arab League", "CEN-SAD", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "MLI": { "name": "Mali", "regime_type": "military_junta_transitional", "ruling_party": "CNSP / AES Transitional", "leader": "Assimi Goïta", "area_km2": 1240192, "pop_m": 24.0, "gdp_usd_b": 22.1, "alliances": ["AES (Sahel)", "OIC"], "rivals": ["JNIM", "ISGS", "CSP-FLA"], "active_wars": ["war-sahel-insurgency"], "tier": "extended_corridor" },
-    "NER": { "name": "Niger", "regime_type": "military_junta_transitional", "ruling_party": "CNSP / AES Transitional", "leader": "Abdourahamane Tchiani", "area_km2": 1267000, "pop_m": 27.0, "gdp_usd_b": 19.5, "alliances": ["AES (Sahel)", "OIC"], "rivals": ["ISGS", "JNIM", "Boko Haram"], "active_wars": ["war-sahel-insurgency"], "tier": "extended_corridor" },
-    "BFA": { "name": "Burkina Faso", "regime_type": "military_junta_transitional", "ruling_party": "MPSR / AES Transitional", "leader": "Ibrahim Traoré", "area_km2": 274200, "pop_m": 23.5, "gdp_usd_b": 21.9, "alliances": ["AES (Sahel)", "OIC"], "rivals": ["JNIM", "ISGS"], "active_wars": ["war-sahel-insurgency"], "tier": "extended_corridor" },
-    "NGA": { "name": "Nigeria", "regime_type": "presidential_republic", "ruling_party": "All Progressives Congress (APC)", "leader": "Bola Tinubu", "area_km2": 923768, "pop_m": 232.7, "gdp_usd_b": 252.0, "alliances": ["ECOWAS", "OPEC", "MNJTF", "OIC"], "rivals": ["Boko Haram", "ISWAP"], "active_wars": ["war-sahel-insurgency"], "tier": "extended_corridor" },
-    "GHA": { "name": "Ghana", "regime_type": "presidential_republic", "ruling_party": "National Democratic Congress (NDC)", "leader": "John Dramani Mahama", "area_km2": 238533, "pop_m": 34.4, "gdp_usd_b": 76.0, "alliances": ["ECOWAS", "AU"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "CIV": { "name": "Côte d'Ivoire", "regime_type": "presidential_republic", "ruling_party": "RHDP", "leader": "Alassane Ouattara", "area_km2": 322463, "pop_m": 31.9, "gdp_usd_b": 86.5, "alliances": ["ECOWAS", "AU"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "SYR": { "name": "Syria", "regime_type": "federal_transitional", "ruling_party": "Syrian Transitional Government", "leader": "Ahmed al-Sharaa", "area_km2": 185180, "pop_m": 24.7, "gdp_usd_b": 15.0, "alliances": ["Arab League", "OIC"], "rivals": ["ISIS remnants"], "active_wars": ["war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "IRQ": { "name": "Iraq", "regime_type": "parliamentary_republic", "ruling_party": "Coordination Framework / KRG (North)", "leader": "Mohammed Shia' Al Sudani", "area_km2": 438317, "pop_m": 46.0, "gdp_usd_b": 264.0, "alliances": ["Arab League", "OPEC", "OIC"], "rivals": ["ISIS remnants"], "active_wars": ["war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "LBN": { "name": "Lebanon", "regime_type": "parliamentary_republic", "ruling_party": "Confessional Coalition", "leader": "Joseph Aoun / Nawaf Salam", "area_km2": 10452, "pop_m": 5.8, "gdp_usd_b": 21.8, "alliances": ["Arab League", "OIC"], "rivals": [], "active_wars": ["war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "JOR": { "name": "Jordan", "regime_type": "constitutional_monarchy", "ruling_party": "Hashemite Monarchy", "leader": "King Abdullah II", "area_km2": 89342, "pop_m": 11.5, "gdp_usd_b": 53.4, "alliances": ["Arab League", "IMEC", "Hexagon", "Mecca/RSC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "ISR": { "name": "Israel", "regime_type": "parliamentary_republic", "ruling_party": "Likud Coalition", "leader": "Benjamin Netanyahu", "area_km2": 22072, "pop_m": 9.9, "gdp_usd_b": 530.0, "alliances": ["IMEC", "Abraham Accords", "US Strategic Ally"], "rivals": ["IRN", "Hamas", "Hezbollah", "Ansar Allah"], "active_wars": ["war-levant-gaza-syria", "war-red-sea-maritime"], "tier": "extended_corridor" },
-    "PSE": { "name": "Palestine", "regime_type": "contested_fragmented", "ruling_party": "PA/Fatah (West Bank) / Contested (Gaza)", "leader": "Mahmoud Abbas", "area_km2": 6020, "pop_m": 5.5, "gdp_usd_b": 13.7, "alliances": ["Arab League", "OIC"], "rivals": [], "active_wars": ["war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "ARE": { "name": "United Arab Emirates", "regime_type": "absolute_monarchy", "ruling_party": "Federal Supreme Council", "leader": "Mohamed bin Zayed Al Nahyan", "area_km2": 83600, "pop_m": 10.9, "gdp_usd_b": 545.0, "alliances": ["GCC", "BRICS+", "IMEC", "Abraham Accords", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "QAT": { "name": "Qatar", "regime_type": "absolute_monarchy", "ruling_party": "House of Thani", "leader": "Tamim bin Hamad Al Thani", "area_km2": 11586, "pop_m": 3.0, "gdp_usd_b": 221.0, "alliances": ["GCC", "Arab League", "Major Non-NATO Ally", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "BHR": { "name": "Bahrain", "regime_type": "constitutional_monarchy", "ruling_party": "House of Khalifa", "leader": "King Hamad bin Isa Al Khalifa", "area_km2": 786, "pop_m": 1.6, "gdp_usd_b": 47.0, "alliances": ["GCC", "Arab League", "Abraham Accords", "CMF"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "KWT": { "name": "Kuwait", "regime_type": "constitutional_monarchy", "ruling_party": "House of Sabah", "leader": "Mishal Al-Ahmad Al-Jaber Al-Sabah", "area_km2": 17818, "pop_m": 4.9, "gdp_usd_b": 161.0, "alliances": ["GCC", "Arab League", "OPEC", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "OMN": { "name": "Oman", "regime_type": "absolute_monarchy", "ruling_party": "House of Al Said", "leader": "Haitham bin Tariq", "area_km2": 309500, "pop_m": 5.3, "gdp_usd_b": 109.0, "alliances": ["GCC", "Arab League", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "IRN": { "name": "Iran", "regime_type": "theocratic_republic", "ruling_party": "Islamic Republic System", "leader": "Supreme Leader / Masoud Pezeshkian", "area_km2": 1648195, "pop_m": 91.5, "gdp_usd_b": 434.0, "alliances": ["BRICS+", "SCO", "OPEC", "OIC"], "rivals": ["ISR", "USA"], "active_wars": ["war-red-sea-maritime", "war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "TUR": { "name": "Turkey", "regime_type": "presidential_republic", "ruling_party": "AKP (Justice and Development Party)", "leader": "Recep Tayyip Erdoğan", "area_km2": 783562, "pop_m": 85.4, "gdp_usd_b": 1344.0, "alliances": ["NATO", "OIC", "OTS"], "rivals": ["PKK/YPG"], "active_wars": ["war-levant-gaza-syria"], "tier": "extended_corridor" },
-    "AZE": { "name": "Azerbaijan", "regime_type": "dominant_party", "ruling_party": "New Azerbaijan Party (YAP)", "leader": "Ilham Aliyev", "area_km2": 86600, "pop_m": 10.2, "gdp_usd_b": 75.6, "alliances": ["OTS", "OIC"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "ARM": { "name": "Armenia", "regime_type": "parliamentary_republic", "ruling_party": "Civil Contract", "leader": "Nikol Pashinyan", "area_km2": 29743, "pop_m": 3.0, "gdp_usd_b": 25.4, "alliances": ["EAEU"], "rivals": [], "active_wars": [], "tier": "extended_corridor" },
-    "AFG": { "name": "Afghanistan", "regime_type": "theocratic_republic", "ruling_party": "Islamic Emirate of Afghanistan (Taliban)", "leader": "Hibatullah Akhundzada", "area_km2": 652864, "pop_m": 42.6, "gdp_usd_b": 17.2, "alliances": ["OIC"], "rivals": ["ISKP", "NRF"], "active_wars": [], "tier": "extended_corridor" },
-    "PAK": { "name": "Pakistan", "regime_type": "parliamentary_republic", "ruling_party": "PML-N / PPP Coalition", "leader": "Shehbaz Sharif", "area_km2": 881913, "pop_m": 251.3, "gdp_usd_b": 374.0, "alliances": ["SCO", "CPEC", "OIC"], "rivals": ["TTP", "BLA"], "active_wars": [], "tier": "extended_corridor" },
-    "IND": { "name": "India", "regime_type": "parliamentary_republic", "ruling_party": "Bharatiya Janata Party (BJP / NDA)", "leader": "Narendra Modi", "area_km2": 3287263, "pop_m": 1450.9, "gdp_usd_b": 3940.0, "alliances": ["QUAD", "BRICS+", "SCO", "IMEC"], "rivals": ["CHN (LAC)", "PAK (Kashmir)"], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "BGD": { "name": "Bangladesh", "regime_type": "federal_transitional", "ruling_party": "Interim / Parliamentary Transition", "leader": "Interim Administration", "area_km2": 148460, "pop_m": 173.6, "gdp_usd_b": 451.0, "alliances": ["SAARC", "BIMSTEC", "OIC"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "NPL": { "name": "Nepal", "regime_type": "parliamentary_republic", "ruling_party": "Parliamentary Coalition", "leader": "Prime Minister of Nepal", "area_km2": 147516, "pop_m": 29.7, "gdp_usd_b": 43.7, "alliances": ["SAARC", "BIMSTEC"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "MMR": { "name": "Myanmar", "regime_type": "military_junta_transitional", "ruling_party": "State Administration Council (SAC)", "leader": "Min Aung Hlaing", "area_km2": 676578, "pop_m": 54.5, "gdp_usd_b": 64.3, "alliances": ["ASEAN", "BIMSTEC"], "rivals": ["NUG/PDF", "Three Brotherhood Alliance", "KIA/KNU/AA"], "active_wars": ["war-myanmar-civil"], "tier": "afro_eurasia_macro" },
-    "CHN": { "name": "China", "regime_type": "one_party_state", "ruling_party": "Chinese Communist Party (CCP)", "leader": "Xi Jinping", "area_km2": 9596961, "pop_m": 1409.0, "gdp_usd_b": 18530.0, "alliances": ["BRICS+", "SCO", "BRI"], "rivals": ["USA (strategic)", "IND (LAC)"], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "UZB": { "name": "Uzbekistan", "regime_type": "presidential_republic", "ruling_party": "UzLiDeP", "leader": "Shavkat Mirziyoyev", "area_km2": 448978, "pop_m": 37.0, "gdp_usd_b": 112.0, "alliances": ["SCO", "OTS", "OIC"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "TJK": { "name": "Tajikistan", "regime_type": "dominant_party", "ruling_party": "PDPT", "leader": "Emomali Rahmon", "area_km2": 143100, "pop_m": 10.6, "gdp_usd_b": 13.0, "alliances": ["SCO", "CSTO", "OIC"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" },
-    "KGZ": { "name": "Kyrgyzstan", "regime_type": "presidential_republic", "ruling_party": "Presidential System", "leader": "Sadyr Japarov", "area_km2": 199951, "pop_m": 7.2, "gdp_usd_b": 15.8, "alliances": ["SCO", "CSTO", "OTS", "EAEU"], "rivals": [], "active_wars": [], "tier": "afro_eurasia_macro" }
+    "ERI": {
+      "name": "Eritrea",
+      "regime_type": "one_party_state",
+      "ruling_party": "PFDJ",
+      "leader": "Isaias Afwerki",
+      "area_km2": 117600,
+      "pop_m": 3.7,
+      "gdp_usd_b": 2.6,
+      "alliances": [
+        "IGAD",
+        "Mecca/RSC",
+        "CEN-SAD"
+      ],
+      "rivals": [
+        "TPLF/TDF"
+      ],
+      "active_wars": [],
+      "tier": "red_sea_theater_7"
+    },
+    "ETH": {
+      "name": "Ethiopia",
+      "regime_type": "dominant_party",
+      "ruling_party": "Prosperity Party",
+      "leader": "Abiy Ahmed",
+      "area_km2": 1104300,
+      "pop_m": 129.7,
+      "gdp_usd_b": 159.7,
+      "alliances": [
+        "IGAD",
+        "BRICS+",
+        "COMESA",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "Fano/AFNM",
+        "OLA"
+      ],
+      "active_wars": [
+        "war-ethiopia-internal"
+      ],
+      "tier": "eritrean_region_11"
+    },
+    "SDN": {
+      "name": "Sudan",
+      "regime_type": "military_junta_transitional",
+      "ruling_party": "Transitional Sovereignty Council (SAF)",
+      "leader": "Abdel Fattah al-Burhan",
+      "area_km2": 1886068,
+      "pop_m": 50.0,
+      "gdp_usd_b": 28.0,
+      "alliances": [
+        "Arab League",
+        "Mecca/RSC",
+        "OIC"
+      ],
+      "rivals": [
+        "RSF (Tasis)"
+      ],
+      "active_wars": [
+        "war-sudan-civil"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "EGY": {
+      "name": "Egypt",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Nation's Future Party",
+      "leader": "Abdel Fattah el-Sisi",
+      "area_km2": 1002450,
+      "pop_m": 114.5,
+      "gdp_usd_b": 380.0,
+      "alliances": [
+        "Arab League",
+        "BRICS+",
+        "Mecca/RSC",
+        "Hexagon"
+      ],
+      "rivals": [],
+      "active_wars": [
+        "war-red-sea-maritime"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "DJI": {
+      "name": "Djibouti",
+      "regime_type": "dominant_party",
+      "ruling_party": "RPP / UMP",
+      "leader": "Ismail Omar Guelleh",
+      "area_km2": 23200,
+      "pop_m": 1.16,
+      "gdp_usd_b": 4.3,
+      "alliances": [
+        "IGAD",
+        "Arab League",
+        "Mecca/RSC",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [
+        "war-red-sea-maritime"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "SOM": {
+      "name": "Somalia (ISO: SOM)",
+      "regime_type": "federal_transitional",
+      "ruling_party": "Federal Government of Somalia (UPD)",
+      "leader": "Hassan Sheikh Mohamud",
+      "area_km2": 637657,
+      "pop_m": 18.7,
+      "gdp_usd_b": 12.8,
+      "alliances": [
+        "IGAD",
+        "EAC",
+        "Arab League",
+        "OIC"
+      ],
+      "rivals": [
+        "Al-Shabaab",
+        "ISIS-Somalia"
+      ],
+      "active_wars": [
+        "war-somalia-insurgency"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "YEM": {
+      "name": "Yemen",
+      "regime_type": "contested_fragmented",
+      "ruling_party": "PLC (Aden) / Ansar Allah SPC (Sanaa)",
+      "leader": "Rashad al-Alimi / Abdul-Malik al-Houthi",
+      "area_km2": 527968,
+      "pop_m": 39.4,
+      "gdp_usd_b": 19.1,
+      "alliances": [
+        "Arab League",
+        "Mecca/RSC",
+        "OIC"
+      ],
+      "rivals": [
+        "Ansar Allah (internal)"
+      ],
+      "active_wars": [
+        "war-red-sea-maritime"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "SAU": {
+      "name": "Saudi Arabia",
+      "regime_type": "absolute_monarchy",
+      "ruling_party": "House of Saud",
+      "leader": "Salman bin Abdulaziz / Mohammed bin Salman",
+      "area_km2": 2149690,
+      "pop_m": 33.9,
+      "gdp_usd_b": 1106.0,
+      "alliances": [
+        "GCC",
+        "Arab League",
+        "Mecca/RSC",
+        "IMEC",
+        "OIC"
+      ],
+      "rivals": [
+        "Ansar Allah"
+      ],
+      "active_wars": [
+        "war-red-sea-maritime"
+      ],
+      "tier": "red_sea_theater_7"
+    },
+    "SSD": {
+      "name": "South Sudan",
+      "regime_type": "federal_transitional",
+      "ruling_party": "SPLM (RTGoNU)",
+      "leader": "Salva Kiir Mayardit",
+      "area_km2": 619745,
+      "pop_m": 11.4,
+      "gdp_usd_b": 6.5,
+      "alliances": [
+        "IGAD",
+        "EAC",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "SPLM-IO factions"
+      ],
+      "active_wars": [
+        "war-sudan-civil"
+      ],
+      "tier": "eritrean_region_11"
+    },
+    "KEN": {
+      "name": "Kenya",
+      "regime_type": "presidential_republic",
+      "ruling_party": "United Democratic Alliance (UDA)",
+      "leader": "William Ruto",
+      "area_km2": 580367,
+      "pop_m": 56.4,
+      "gdp_usd_b": 116.3,
+      "alliances": [
+        "IGAD",
+        "EAC",
+        "COMESA",
+        "Major Non-NATO Ally"
+      ],
+      "rivals": [
+        "Al-Shabaab"
+      ],
+      "active_wars": [
+        "war-somalia-insurgency"
+      ],
+      "tier": "eritrean_region_11"
+    },
+    "UGA": {
+      "name": "Uganda",
+      "regime_type": "dominant_party",
+      "ruling_party": "National Resistance Movement (NRM)",
+      "leader": "Yoweri Museveni",
+      "area_km2": 241038,
+      "pop_m": 49.9,
+      "gdp_usd_b": 55.5,
+      "alliances": [
+        "IGAD",
+        "EAC",
+        "COMESA",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "ADF"
+      ],
+      "active_wars": [
+        "war-drc-eastern",
+        "war-somalia-insurgency"
+      ],
+      "tier": "eritrean_region_11"
+    },
+    "COD": {
+      "name": "DR Congo",
+      "regime_type": "presidential_republic",
+      "ruling_party": "UDPS / Sacred Union",
+      "leader": "Félix Tshisekedi",
+      "area_km2": 2344858,
+      "pop_m": 105.8,
+      "gdp_usd_b": 72.5,
+      "alliances": [
+        "EAC",
+        "SADC",
+        "COMESA",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "M23/AFC",
+        "RWA (diplomatic/security)"
+      ],
+      "active_wars": [
+        "war-drc-eastern"
+      ],
+      "tier": "extended_corridor"
+    },
+    "RWA": {
+      "name": "Rwanda",
+      "regime_type": "dominant_party",
+      "ruling_party": "Rwandan Patriotic Front (RPF)",
+      "leader": "Paul Kagame",
+      "area_km2": 26338,
+      "pop_m": 14.3,
+      "gdp_usd_b": 14.8,
+      "alliances": [
+        "EAC",
+        "COMESA",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "FDLR",
+        "COD (security friction)"
+      ],
+      "active_wars": [
+        "war-drc-eastern"
+      ],
+      "tier": "extended_corridor"
+    },
+    "BDI": {
+      "name": "Burundi",
+      "regime_type": "dominant_party",
+      "ruling_party": "CNDD-FDD",
+      "leader": "Évariste Ndayishimiye",
+      "area_km2": 27834,
+      "pop_m": 13.7,
+      "gdp_usd_b": 3.1,
+      "alliances": [
+        "EAC",
+        "COMESA",
+        "Nile Basin"
+      ],
+      "rivals": [
+        "RED-Tabara"
+      ],
+      "active_wars": [
+        "war-drc-eastern"
+      ],
+      "tier": "extended_corridor"
+    },
+    "TZA": {
+      "name": "Tanzania",
+      "regime_type": "dominant_party",
+      "ruling_party": "Chama Cha Mapinduzi (CCM)",
+      "leader": "Samia Suluhu Hassan",
+      "area_km2": 945087,
+      "pop_m": 68.6,
+      "gdp_usd_b": 84.0,
+      "alliances": [
+        "EAC",
+        "SADC",
+        "Nile Basin"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "TCD": {
+      "name": "Chad",
+      "regime_type": "dominant_party",
+      "ruling_party": "Patriotic Salvation Movement (MPS)",
+      "leader": "Mahamat Idriss Déby",
+      "area_km2": 1284000,
+      "pop_m": 19.3,
+      "gdp_usd_b": 18.7,
+      "alliances": [
+        "CEN-SAD",
+        "OIC",
+        "MNJTF"
+      ],
+      "rivals": [
+        "Boko Haram",
+        "FACT"
+      ],
+      "active_wars": [
+        "war-sahel-insurgency",
+        "war-sudan-civil"
+      ],
+      "tier": "extended_corridor"
+    },
+    "CAF": {
+      "name": "Central African Republic",
+      "regime_type": "dominant_party",
+      "ruling_party": "United Hearts Movement (MCU)",
+      "leader": "Faustin-Archange Touadéra",
+      "area_km2": 622984,
+      "pop_m": 5.9,
+      "gdp_usd_b": 2.8,
+      "alliances": [
+        "CEN-SAD",
+        "CEMAC"
+      ],
+      "rivals": [
+        "CPC",
+        "FPRC",
+        "PRNC"
+      ],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "LBY": {
+      "name": "Libya",
+      "regime_type": "contested_fragmented",
+      "ruling_party": "GNU (Tripoli) / HoR-LNA (East)",
+      "leader": "Abdul Hamid Dbeibeh / Khalifa Haftar",
+      "area_km2": 1759540,
+      "pop_m": 7.4,
+      "gdp_usd_b": 44.8,
+      "alliances": [
+        "Arab League",
+        "COMESA",
+        "CEN-SAD",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "DZA": {
+      "name": "Algeria",
+      "regime_type": "presidential_republic",
+      "ruling_party": "FLN / Presidential Coalition",
+      "leader": "Abdelmadjid Tebboune",
+      "area_km2": 2381741,
+      "pop_m": 46.8,
+      "gdp_usd_b": 260.0,
+      "alliances": [
+        "Arab League",
+        "OIC",
+        "OPEC"
+      ],
+      "rivals": [
+        "MAR (diplomatic)"
+      ],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "TUN": {
+      "name": "Tunisia",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Independent / Presidential",
+      "leader": "Kais Saied",
+      "area_km2": 163610,
+      "pop_m": 12.3,
+      "gdp_usd_b": 52.6,
+      "alliances": [
+        "Arab League",
+        "COMESA",
+        "CEN-SAD",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "MAR": {
+      "name": "Morocco",
+      "regime_type": "constitutional_monarchy",
+      "ruling_party": "RNI / Royal Court",
+      "leader": "King Mohammed VI",
+      "area_km2": 446550,
+      "pop_m": 38.1,
+      "gdp_usd_b": 157.0,
+      "alliances": [
+        "Arab League",
+        "Abraham Accords",
+        "CEN-SAD",
+        "OIC"
+      ],
+      "rivals": [
+        "Polisario",
+        "DZA (diplomatic)"
+      ],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "MRT": {
+      "name": "Mauritania",
+      "regime_type": "presidential_republic",
+      "ruling_party": "El Insaf",
+      "leader": "Mohamed Ould Ghazouani",
+      "area_km2": 1030700,
+      "pop_m": 5.0,
+      "gdp_usd_b": 10.9,
+      "alliances": [
+        "Arab League",
+        "CEN-SAD",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "MLI": {
+      "name": "Mali",
+      "regime_type": "military_junta_transitional",
+      "ruling_party": "CNSP / AES Transitional",
+      "leader": "Assimi Goïta",
+      "area_km2": 1240192,
+      "pop_m": 24.0,
+      "gdp_usd_b": 22.1,
+      "alliances": [
+        "AES (Sahel)",
+        "OIC"
+      ],
+      "rivals": [
+        "JNIM",
+        "ISGS",
+        "CSP-FLA"
+      ],
+      "active_wars": [
+        "war-sahel-insurgency"
+      ],
+      "tier": "extended_corridor"
+    },
+    "NER": {
+      "name": "Niger",
+      "regime_type": "military_junta_transitional",
+      "ruling_party": "CNSP / AES Transitional",
+      "leader": "Abdourahamane Tchiani",
+      "area_km2": 1267000,
+      "pop_m": 27.0,
+      "gdp_usd_b": 19.5,
+      "alliances": [
+        "AES (Sahel)",
+        "OIC"
+      ],
+      "rivals": [
+        "ISGS",
+        "JNIM",
+        "Boko Haram"
+      ],
+      "active_wars": [
+        "war-sahel-insurgency"
+      ],
+      "tier": "extended_corridor"
+    },
+    "BFA": {
+      "name": "Burkina Faso",
+      "regime_type": "military_junta_transitional",
+      "ruling_party": "MPSR / AES Transitional",
+      "leader": "Ibrahim Traoré",
+      "area_km2": 274200,
+      "pop_m": 23.5,
+      "gdp_usd_b": 21.9,
+      "alliances": [
+        "AES (Sahel)",
+        "OIC"
+      ],
+      "rivals": [
+        "JNIM",
+        "ISGS"
+      ],
+      "active_wars": [
+        "war-sahel-insurgency"
+      ],
+      "tier": "extended_corridor"
+    },
+    "NGA": {
+      "name": "Nigeria",
+      "regime_type": "presidential_republic",
+      "ruling_party": "All Progressives Congress (APC)",
+      "leader": "Bola Tinubu",
+      "area_km2": 923768,
+      "pop_m": 232.7,
+      "gdp_usd_b": 252.0,
+      "alliances": [
+        "ECOWAS",
+        "OPEC",
+        "MNJTF",
+        "OIC"
+      ],
+      "rivals": [
+        "Boko Haram",
+        "ISWAP"
+      ],
+      "active_wars": [
+        "war-sahel-insurgency"
+      ],
+      "tier": "extended_corridor"
+    },
+    "GHA": {
+      "name": "Ghana",
+      "regime_type": "presidential_republic",
+      "ruling_party": "National Democratic Congress (NDC)",
+      "leader": "John Dramani Mahama",
+      "area_km2": 238533,
+      "pop_m": 34.4,
+      "gdp_usd_b": 76.0,
+      "alliances": [
+        "ECOWAS",
+        "AU"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "CIV": {
+      "name": "Côte d'Ivoire",
+      "regime_type": "presidential_republic",
+      "ruling_party": "RHDP",
+      "leader": "Alassane Ouattara",
+      "area_km2": 322463,
+      "pop_m": 31.9,
+      "gdp_usd_b": 86.5,
+      "alliances": [
+        "ECOWAS",
+        "AU"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "SYR": {
+      "name": "Syria",
+      "regime_type": "federal_transitional",
+      "ruling_party": "Syrian Transitional Government",
+      "leader": "Ahmed al-Sharaa",
+      "area_km2": 185180,
+      "pop_m": 24.7,
+      "gdp_usd_b": 15.0,
+      "alliances": [
+        "Arab League",
+        "OIC"
+      ],
+      "rivals": [
+        "ISIS remnants"
+      ],
+      "active_wars": [
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "IRQ": {
+      "name": "Iraq",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Coordination Framework / KRG (North)",
+      "leader": "Mohammed Shia' Al Sudani",
+      "area_km2": 438317,
+      "pop_m": 46.0,
+      "gdp_usd_b": 264.0,
+      "alliances": [
+        "Arab League",
+        "OPEC",
+        "OIC"
+      ],
+      "rivals": [
+        "ISIS remnants"
+      ],
+      "active_wars": [
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "LBN": {
+      "name": "Lebanon",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Confessional Coalition",
+      "leader": "Joseph Aoun / Nawaf Salam",
+      "area_km2": 10452,
+      "pop_m": 5.8,
+      "gdp_usd_b": 21.8,
+      "alliances": [
+        "Arab League",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "JOR": {
+      "name": "Jordan",
+      "regime_type": "constitutional_monarchy",
+      "ruling_party": "Hashemite Monarchy",
+      "leader": "King Abdullah II",
+      "area_km2": 89342,
+      "pop_m": 11.5,
+      "gdp_usd_b": 53.4,
+      "alliances": [
+        "Arab League",
+        "IMEC",
+        "Hexagon",
+        "Mecca/RSC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "ISR": {
+      "name": "Israel",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Likud Coalition",
+      "leader": "Benjamin Netanyahu",
+      "area_km2": 22072,
+      "pop_m": 9.9,
+      "gdp_usd_b": 530.0,
+      "alliances": [
+        "IMEC",
+        "Abraham Accords",
+        "US Strategic Ally"
+      ],
+      "rivals": [
+        "IRN",
+        "Hamas",
+        "Hezbollah",
+        "Ansar Allah"
+      ],
+      "active_wars": [
+        "war-levant-gaza-syria",
+        "war-red-sea-maritime"
+      ],
+      "tier": "extended_corridor"
+    },
+    "PSE": {
+      "name": "Palestine",
+      "regime_type": "contested_fragmented",
+      "ruling_party": "PA/Fatah (West Bank) / Contested (Gaza)",
+      "leader": "Mahmoud Abbas",
+      "area_km2": 6020,
+      "pop_m": 5.5,
+      "gdp_usd_b": 13.7,
+      "alliances": [
+        "Arab League",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "ARE": {
+      "name": "United Arab Emirates",
+      "regime_type": "absolute_monarchy",
+      "ruling_party": "Federal Supreme Council",
+      "leader": "Mohamed bin Zayed Al Nahyan",
+      "area_km2": 83600,
+      "pop_m": 10.9,
+      "gdp_usd_b": 545.0,
+      "alliances": [
+        "GCC",
+        "BRICS+",
+        "IMEC",
+        "Abraham Accords",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "QAT": {
+      "name": "Qatar",
+      "regime_type": "absolute_monarchy",
+      "ruling_party": "House of Thani",
+      "leader": "Tamim bin Hamad Al Thani",
+      "area_km2": 11586,
+      "pop_m": 3.0,
+      "gdp_usd_b": 221.0,
+      "alliances": [
+        "GCC",
+        "Arab League",
+        "Major Non-NATO Ally",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "BHR": {
+      "name": "Bahrain",
+      "regime_type": "constitutional_monarchy",
+      "ruling_party": "House of Khalifa",
+      "leader": "King Hamad bin Isa Al Khalifa",
+      "area_km2": 786,
+      "pop_m": 1.6,
+      "gdp_usd_b": 47.0,
+      "alliances": [
+        "GCC",
+        "Arab League",
+        "Abraham Accords",
+        "CMF"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "KWT": {
+      "name": "Kuwait",
+      "regime_type": "constitutional_monarchy",
+      "ruling_party": "House of Sabah",
+      "leader": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "area_km2": 17818,
+      "pop_m": 4.9,
+      "gdp_usd_b": 161.0,
+      "alliances": [
+        "GCC",
+        "Arab League",
+        "OPEC",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "OMN": {
+      "name": "Oman",
+      "regime_type": "absolute_monarchy",
+      "ruling_party": "House of Al Said",
+      "leader": "Haitham bin Tariq",
+      "area_km2": 309500,
+      "pop_m": 5.3,
+      "gdp_usd_b": 109.0,
+      "alliances": [
+        "GCC",
+        "Arab League",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "IRN": {
+      "name": "Iran",
+      "regime_type": "theocratic_republic",
+      "ruling_party": "Islamic Republic System",
+      "leader": "Supreme Leader / Masoud Pezeshkian",
+      "area_km2": 1648195,
+      "pop_m": 91.5,
+      "gdp_usd_b": 434.0,
+      "alliances": [
+        "BRICS+",
+        "SCO",
+        "OPEC",
+        "OIC"
+      ],
+      "rivals": [
+        "ISR",
+        "USA"
+      ],
+      "active_wars": [
+        "war-red-sea-maritime",
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "TUR": {
+      "name": "Turkey",
+      "regime_type": "presidential_republic",
+      "ruling_party": "AKP (Justice and Development Party)",
+      "leader": "Recep Tayyip Erdoğan",
+      "area_km2": 783562,
+      "pop_m": 85.4,
+      "gdp_usd_b": 1344.0,
+      "alliances": [
+        "NATO",
+        "OIC",
+        "OTS"
+      ],
+      "rivals": [
+        "PKK/YPG"
+      ],
+      "active_wars": [
+        "war-levant-gaza-syria"
+      ],
+      "tier": "extended_corridor"
+    },
+    "AZE": {
+      "name": "Azerbaijan",
+      "regime_type": "dominant_party",
+      "ruling_party": "New Azerbaijan Party (YAP)",
+      "leader": "Ilham Aliyev",
+      "area_km2": 86600,
+      "pop_m": 10.2,
+      "gdp_usd_b": 75.6,
+      "alliances": [
+        "OTS",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "ARM": {
+      "name": "Armenia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Civil Contract",
+      "leader": "Nikol Pashinyan",
+      "area_km2": 29743,
+      "pop_m": 3.0,
+      "gdp_usd_b": 25.4,
+      "alliances": [
+        "EAEU"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "AFG": {
+      "name": "Afghanistan",
+      "regime_type": "theocratic_republic",
+      "ruling_party": "Islamic Emirate of Afghanistan (Taliban)",
+      "leader": "Hibatullah Akhundzada",
+      "area_km2": 652864,
+      "pop_m": 42.6,
+      "gdp_usd_b": 17.2,
+      "alliances": [
+        "OIC"
+      ],
+      "rivals": [
+        "ISKP",
+        "NRF"
+      ],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "PAK": {
+      "name": "Pakistan",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "PML-N / PPP Coalition",
+      "leader": "Shehbaz Sharif",
+      "area_km2": 881913,
+      "pop_m": 251.3,
+      "gdp_usd_b": 374.0,
+      "alliances": [
+        "SCO",
+        "CPEC",
+        "OIC"
+      ],
+      "rivals": [
+        "TTP",
+        "BLA"
+      ],
+      "active_wars": [],
+      "tier": "extended_corridor"
+    },
+    "IND": {
+      "name": "India",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Bharatiya Janata Party (BJP / NDA)",
+      "leader": "Narendra Modi",
+      "area_km2": 3287263,
+      "pop_m": 1450.9,
+      "gdp_usd_b": 3940.0,
+      "alliances": [
+        "QUAD",
+        "BRICS+",
+        "SCO",
+        "IMEC"
+      ],
+      "rivals": [
+        "CHN (LAC)",
+        "PAK (Kashmir)"
+      ],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "BGD": {
+      "name": "Bangladesh",
+      "regime_type": "federal_transitional",
+      "ruling_party": "Interim / Parliamentary Transition",
+      "leader": "Interim Administration",
+      "area_km2": 148460,
+      "pop_m": 173.6,
+      "gdp_usd_b": 451.0,
+      "alliances": [
+        "SAARC",
+        "BIMSTEC",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "NPL": {
+      "name": "Nepal",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Parliamentary Coalition",
+      "leader": "Prime Minister of Nepal",
+      "area_km2": 147516,
+      "pop_m": 29.7,
+      "gdp_usd_b": 43.7,
+      "alliances": [
+        "SAARC",
+        "BIMSTEC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "MMR": {
+      "name": "Myanmar",
+      "regime_type": "military_junta_transitional",
+      "ruling_party": "State Administration Council (SAC)",
+      "leader": "Min Aung Hlaing",
+      "area_km2": 676578,
+      "pop_m": 54.5,
+      "gdp_usd_b": 64.3,
+      "alliances": [
+        "ASEAN",
+        "BIMSTEC"
+      ],
+      "rivals": [
+        "NUG/PDF",
+        "Three Brotherhood Alliance",
+        "KIA/KNU/AA"
+      ],
+      "active_wars": [
+        "war-myanmar-civil"
+      ],
+      "tier": "afro_eurasia_macro"
+    },
+    "CHN": {
+      "name": "China",
+      "regime_type": "one_party_state",
+      "ruling_party": "Chinese Communist Party (CCP)",
+      "leader": "Xi Jinping",
+      "area_km2": 9596961,
+      "pop_m": 1409.0,
+      "gdp_usd_b": 18530.0,
+      "alliances": [
+        "BRICS+",
+        "SCO",
+        "BRI"
+      ],
+      "rivals": [
+        "USA (strategic)",
+        "IND (LAC)"
+      ],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "UZB": {
+      "name": "Uzbekistan",
+      "regime_type": "presidential_republic",
+      "ruling_party": "UzLiDeP",
+      "leader": "Shavkat Mirziyoyev",
+      "area_km2": 448978,
+      "pop_m": 37.0,
+      "gdp_usd_b": 112.0,
+      "alliances": [
+        "SCO",
+        "OTS",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "TJK": {
+      "name": "Tajikistan",
+      "regime_type": "dominant_party",
+      "ruling_party": "PDPT",
+      "leader": "Emomali Rahmon",
+      "area_km2": 143100,
+      "pop_m": 10.6,
+      "gdp_usd_b": 13.0,
+      "alliances": [
+        "SCO",
+        "CSTO",
+        "OIC"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "KGZ": {
+      "name": "Kyrgyzstan",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Presidential System",
+      "leader": "Sadyr Japarov",
+      "area_km2": 199951,
+      "pop_m": 7.2,
+      "gdp_usd_b": 15.8,
+      "alliances": [
+        "SCO",
+        "CSTO",
+        "OTS",
+        "EAEU"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "TGO": {
+      "name": "Togo",
+      "regime_type": "dominant_party",
+      "ruling_party": "UNIR",
+      "leader": "Faure Gnassingbé",
+      "area_km2": 56785,
+      "pop_m": 9.3,
+      "gdp_usd_b": 9.8,
+      "alliances": [
+        "ECOWAS",
+        "AU",
+        "OIC"
+      ],
+      "rivals": [
+        "JNIM (northern frontier)"
+      ],
+      "active_wars": [
+        "war-coastal-west-africa"
+      ],
+      "tier": "afro_eurasia_macro"
+    },
+    "BEN": {
+      "name": "Benin",
+      "regime_type": "presidential_republic",
+      "ruling_party": "UPR / Progressive Bloc",
+      "leader": "Patrice Talon",
+      "area_km2": 114763,
+      "pop_m": 14.1,
+      "gdp_usd_b": 21.4,
+      "alliances": [
+        "ECOWAS",
+        "AU",
+        "OIC"
+      ],
+      "rivals": [
+        "JNIM (northern frontier)"
+      ],
+      "active_wars": [
+        "war-coastal-west-africa"
+      ],
+      "tier": "afro_eurasia_macro"
+    },
+    "TKM": {
+      "name": "Turkmenistan",
+      "regime_type": "one_party_state",
+      "ruling_party": "Democratic Party of Turkmenistan",
+      "leader": "Serdar Berdimuhamedow",
+      "area_km2": 488100,
+      "pop_m": 7.5,
+      "gdp_usd_b": 64.2,
+      "alliances": [
+        "Permanent Neutrality",
+        "OIC",
+        "OTS Observer"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "afro_eurasia_macro"
+    },
+    "RUS": {
+      "name": "Russia",
+      "regime_type": "dominant_party",
+      "ruling_party": "United Russia",
+      "leader": "Vladimir Putin",
+      "area_km2": 17098246,
+      "pop_m": 143.8,
+      "gdp_usd_b": 2170.0,
+      "alliances": [
+        "CSTO",
+        "BRICS+",
+        "SCO",
+        "EAEU"
+      ],
+      "rivals": [
+        "NATO",
+        "UKR"
+      ],
+      "active_wars": [
+        "war-russia-ukraine"
+      ],
+      "tier": "europe_eurasia"
+    },
+    "UKR": {
+      "name": "Ukraine",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Servant of the People (Wartime)",
+      "leader": "Volodymyr Zelenskyy",
+      "area_km2": 603550,
+      "pop_m": 37.9,
+      "gdp_usd_b": 190.0,
+      "alliances": [
+        "EU Candidate",
+        "NATO Partner"
+      ],
+      "rivals": [
+        "RUS",
+        "BLR"
+      ],
+      "active_wars": [
+        "war-russia-ukraine"
+      ],
+      "tier": "europe_eurasia"
+    },
+    "BLR": {
+      "name": "Belarus",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Belaya Rus / Presidential System",
+      "leader": "Alexander Lukashenko",
+      "area_km2": 207600,
+      "pop_m": 9.1,
+      "gdp_usd_b": 73.1,
+      "alliances": [
+        "Union State (RUS)",
+        "CSTO",
+        "SCO",
+        "EAEU"
+      ],
+      "rivals": [
+        "NATO"
+      ],
+      "active_wars": [
+        "war-russia-ukraine"
+      ],
+      "tier": "europe_eurasia"
+    },
+    "POL": {
+      "name": "Poland",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Civic Coalition (KO)",
+      "leader": "Donald Tusk",
+      "area_km2": 312696,
+      "pop_m": 36.6,
+      "gdp_usd_b": 844.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Three Seas"
+      ],
+      "rivals": [
+        "RUS",
+        "BLR"
+      ],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "ROU": {
+      "name": "Romania",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "PSD / PNL Coalition",
+      "leader": "Romania Presidential / PM Coalition",
+      "area_km2": 238397,
+      "pop_m": 19.0,
+      "gdp_usd_b": 384.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Three Seas"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "BGR": {
+      "name": "Bulgaria",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Parliamentary Coalition",
+      "leader": "Rumen Radev / PM",
+      "area_km2": 110994,
+      "pop_m": 6.4,
+      "gdp_usd_b": 108.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Three Seas"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "MKD": {
+      "name": "North Macedonia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "VMRO-DPMNE Coalition",
+      "leader": "Hristijan Mickoski",
+      "area_km2": 25713,
+      "pop_m": 1.8,
+      "gdp_usd_b": 16.7,
+      "alliances": [
+        "NATO",
+        "EU Candidate"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "MNE": {
+      "name": "Montenegro",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Europe Now Coalition",
+      "leader": "Milojko Spajić",
+      "area_km2": 13812,
+      "pop_m": 0.62,
+      "gdp_usd_b": 8.1,
+      "alliances": [
+        "NATO",
+        "EU Candidate"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "SRB": {
+      "name": "Serbia",
+      "regime_type": "dominant_party",
+      "ruling_party": "Serbian Progressive Party (SNS)",
+      "leader": "Aleksandar Vučić",
+      "area_km2": 88361,
+      "pop_m": 6.6,
+      "gdp_usd_b": 82.6,
+      "alliances": [
+        "EU Candidate",
+        "Military Neutrality"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "BIH": {
+      "name": "Bosnia and Herzegovina",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Tripartite Presidency / Dayton Coalition",
+      "leader": "Tripartite Presidency",
+      "area_km2": 51197,
+      "pop_m": 3.2,
+      "gdp_usd_b": 28.4,
+      "alliances": [
+        "EU Candidate",
+        "NATO MAP"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "HRV": {
+      "name": "Croatia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "HDZ Coalition",
+      "leader": "Andrej Plenković",
+      "area_km2": 56594,
+      "pop_m": 3.9,
+      "gdp_usd_b": 91.2,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "HUN": {
+      "name": "Hungary",
+      "regime_type": "dominant_party",
+      "ruling_party": "Fidesz–KDNP",
+      "leader": "Viktor Orbán",
+      "area_km2": 93030,
+      "pop_m": 9.6,
+      "gdp_usd_b": 223.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Visegrád"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "SVK": {
+      "name": "Slovakia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Smer–Hlas Coalition",
+      "leader": "Robert Fico",
+      "area_km2": 49035,
+      "pop_m": 5.4,
+      "gdp_usd_b": 141.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "ITA": {
+      "name": "Italy",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Brothers of Italy (FdI) Coalition",
+      "leader": "Giorgia Meloni",
+      "area_km2": 301340,
+      "pop_m": 58.9,
+      "gdp_usd_b": 2380.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "G7",
+        "EUNAVFOR ASPIDES"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "ESP": {
+      "name": "Spain",
+      "regime_type": "constitutional_monarchy",
+      "ruling_party": "PSOE Coalition",
+      "leader": "Pedro Sánchez",
+      "area_km2": 505990,
+      "pop_m": 48.8,
+      "gdp_usd_b": 1730.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "PRT": {
+      "name": "Portugal",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "AD Coalition",
+      "leader": "Luís Montenegro",
+      "area_km2": 92226,
+      "pop_m": 10.6,
+      "gdp_usd_b": 308.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "FRA": {
+      "name": "France",
+      "regime_type": "presidential_republic",
+      "ruling_party": "Ensemble / Presidential Republic",
+      "leader": "Emmanuel Macron",
+      "area_km2": 551695,
+      "pop_m": 68.4,
+      "gdp_usd_b": 3170.0,
+      "alliances": [
+        "NATO",
+        "EU",
+        "G7",
+        "UNSC P5",
+        "EUNAVFOR ASPIDES"
+      ],
+      "rivals": [],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "LTU": {
+      "name": "Lithuania",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Parliamentary Coalition",
+      "leader": "Gitanas Nausėda",
+      "area_km2": 65300,
+      "pop_m": 2.9,
+      "gdp_usd_b": 84.8,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone",
+        "Baltic Defense"
+      ],
+      "rivals": [
+        "RUS",
+        "BLR"
+      ],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "EST": {
+      "name": "Estonia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "Reform Party Coalition",
+      "leader": "Kristen Michal",
+      "area_km2": 45339,
+      "pop_m": 1.37,
+      "gdp_usd_b": 43.1,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone",
+        "Baltic Defense"
+      ],
+      "rivals": [
+        "RUS"
+      ],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    },
+    "LVA": {
+      "name": "Latvia",
+      "regime_type": "parliamentary_republic",
+      "ruling_party": "New Unity Coalition",
+      "leader": "Evika Siliņa",
+      "area_km2": 64589,
+      "pop_m": 1.87,
+      "gdp_usd_b": 45.5,
+      "alliances": [
+        "NATO",
+        "EU",
+        "Eurozone",
+        "Baltic Defense"
+      ],
+      "rivals": [
+        "RUS",
+        "BLR"
+      ],
+      "active_wars": [],
+      "tier": "europe_eurasia"
+    }
   }
 }

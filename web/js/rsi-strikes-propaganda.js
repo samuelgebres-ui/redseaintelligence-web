@@ -1,8 +1,6 @@
 'use strict';
-/* Red Sea Intelligence — Sprint 5 Strikes Ledger, Propaganda Watch & ACLED Directory Module
- * Surfaces Frontlines.et verified/claimed strikes (weapon tags + lower-bound casualties),
- * strictly quarantined Propaganda Watch / Claims feed (Never Alters Map Control),
- * and the ACLED-adapted 7-Tier OSINT Source Directory (52 sources across YEM/SDN/ETH/SOM).
+/* Red Sea Intelligence — Sprint 5+7 Strikes Ledger, Propaganda Watch, Time-Scrubber Sync & ACLED Directory
+ * Respects bottom time-scrubber windows (24h / 7d / 30d / 90d / All) via window.RSIHistory.
  */
 window.RSIStrikesWatch = (() => {
   const hook = window.RSI_DECK_HOOK;
@@ -15,6 +13,7 @@ window.RSIStrikesWatch = (() => {
     weapon: 'all',
     grade: 'all',
     theater: 'ALL',
+    syncTimeWindow: true,
     strikes: [],
     claims: [],
     acled: null,
@@ -35,6 +34,11 @@ window.RSIStrikesWatch = (() => {
     return tags.length ? tags : ['Unverified claim'];
   };
 
+  const inActiveWindow = dateStr => {
+    if (!state.syncTimeWindow || !window.RSIHistory?.overlaps) return true;
+    return window.RSIHistory.overlaps(dateStr);
+  };
+
   const loadAll = async () => {
     const get = async p => { try { const r = await fetch('/' + p, { credentials: 'omit' }); return r.ok ? await r.json() : null; } catch { return null; } };
     const [st, unv, dir] = await Promise.all([
@@ -48,8 +52,12 @@ window.RSIStrikesWatch = (() => {
   };
 
   const renderDrawer = node => {
+    const bounds = window.RSIHistory?.bounds?.();
+    const winLabel = bounds?.since && bounds?.until ? `${bounds.since} → ${bounds.until}` : 'All dates';
+    const timeStrikes = state.strikes.filter(s => inActiveWindow(s.date));
+    const timeClaims = state.claims.filter(c => inActiveWindow(c.date));
     const weapons = [...new Set(state.strikes.flatMap(s => s.weapons || [s.type || 'aerial']))].slice(0, 8);
-    const filteredStrikes = state.strikes.filter(s => {
+    const filteredStrikes = timeStrikes.filter(s => {
       const wOk = state.weapon === 'all' || (s.weapons || []).includes(state.weapon) || s.type === state.weapon;
       const gOk = state.grade === 'all' || String(s.grade || '').toUpperCase() === state.grade;
       return wOk && gOk;
@@ -60,13 +68,14 @@ window.RSIStrikesWatch = (() => {
     if (state.tab === 'strikes') {
       bodyHtml = `
         <div class="kpi-grid">
-          <div class="kpi-box"><span class="k-lbl">Logged Strikes</span><span class="k-val">${filteredStrikes.length}</span></div>
+          <div class="kpi-box"><span class="k-lbl">Strikes in Window</span><span class="k-val">${filteredStrikes.length}</span></div>
           <div class="kpi-box"><span class="k-lbl">Lower-Bound Fatalities</span><span class="k-val">${totalMinFat}</span></div>
         </div>
-        <div class="filter-pills" id="sw-grades">
+        <div class="layer-row"><label><input type="checkbox" id="sw-tsync" ${state.syncTimeWindow ? 'checked' : ''}><span>Sync with Time Scrubber (${esc(winLabel)})</span></label></div>
+        <div class="filter-pills">
           ${['all','A','B','C'].map(g => `<button type="button" data-g="${g}" aria-pressed="${state.grade === g}">${g === 'all' ? 'All Grades' : 'Grade ' + g}</button>`).join('')}
         </div>
-        <div class="filter-pills" id="sw-weapons">
+        <div class="filter-pills">
           <button type="button" data-w="all" aria-pressed="${state.weapon === 'all'}">All Platforms</button>
           ${weapons.map(w => `<button type="button" data-w="${esc(w)}" aria-pressed="${state.weapon === w}">${esc(w.replace(/_/g,' '))}</button>`).join('')}
         </div>
@@ -78,17 +87,18 @@ window.RSIStrikesWatch = (() => {
               ${s.summary || s.headline ? `<p class="small">${esc(String(s.summary || s.headline).slice(0, 180))}</p>` : ''}
               ${s.source_url ? `<a class="small" href="${esc(s.source_url)}" target="_blank" rel="noopener">Frontlines.et Source ↗</a>` : ''}
             </div>
-          `).join('') || '<p class="small">No strike records match the current filter.</p>'}
+          `).join('') || '<p class="small">No strike records in this time window. Toggle off Time Scrubber sync or widen to 90d / All.</p>'}
         </div>
       `;
     } else if (state.tab === 'propaganda') {
       bodyHtml = `
         <div class="spec-card warn">
           <strong>Quarantined Claims — Never Alters Map Control</strong>
-          <p class="small">Single-source combatant statements and unverified leads (<code>counts_in_totals: false</code>). Summarized neutrally with rhetorical tags per Berkeley Protocol &amp; Frontlines.et grading.</p>
+          <p class="small">Single-source combatant statements &amp; unverified leads (<code>counts_in_totals: false</code>). Window: ${esc(winLabel)}.</p>
+          <div class="layer-row"><label><input type="checkbox" id="sw-tsync" ${state.syncTimeWindow ? 'checked' : ''}><span>Sync with Time Scrubber</span></label></div>
         </div>
         <div class="list">
-          ${state.claims.slice(0, 35).map(c => {
+          ${timeClaims.slice(0, 35).map(c => {
             const text = c.summary || c.headline || c.text || c.title || 'Unverified report';
             const tags = tagRhetoric(text);
             return `
@@ -98,7 +108,7 @@ window.RSIStrikesWatch = (() => {
                 <p class="small"><b>Tags:</b> ${tags.map(t => `<span class="l-cnt">${esc(t)}</span>`).join(' ')}</p>
               </div>
             `;
-          }).join('') || '<p class="small">No quarantined claims loaded.</p>'}
+          }).join('') || '<p class="small">No quarantined claims in this time window.</p>'}
         </div>
       `;
     } else {
@@ -111,7 +121,7 @@ window.RSIStrikesWatch = (() => {
         <div class="spec-card">
           <strong>ACLED-Adapted 7-Tier OSINT Directory</strong>
           <p class="small">${list.length} indexed outlets &amp; trackers across Yemen, Sudan, Ethiopia, and Somalia (ISO: SOM).</p>
-          <div class="filter-pills" id="sw-theaters">
+          <div class="filter-pills">
             ${['ALL', ...keys].map(k => `<button type="button" data-th="${k}" aria-pressed="${state.theater === k}">${k}</button>`).join('')}
           </div>
         </div>
@@ -127,9 +137,9 @@ window.RSIStrikesWatch = (() => {
     }
 
     node.innerHTML = `
-      <div class="seg-toggle" id="sw-tabs">
-        <button type="button" data-sw="strikes" aria-pressed="${state.tab === 'strikes'}">Strikes (${state.strikes.length})</button>
-        <button type="button" data-sw="propaganda" aria-pressed="${state.tab === 'propaganda'}">Propaganda Watch (${state.claims.length})</button>
+      <div class="seg-toggle">
+        <button type="button" data-sw="strikes" aria-pressed="${state.tab === 'strikes'}">Strikes (${timeStrikes.length})</button>
+        <button type="button" data-sw="propaganda" aria-pressed="${state.tab === 'propaganda'}">Claims (${timeClaims.length})</button>
         <button type="button" data-sw="sources" aria-pressed="${state.tab === 'sources'}">OSINT Sources</button>
       </div>
       ${bodyHtml}
@@ -139,15 +149,13 @@ window.RSIStrikesWatch = (() => {
     node.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { state.grade = b.dataset.g; renderDrawer(node); });
     node.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { state.weapon = b.dataset.w; renderDrawer(node); });
     node.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { state.theater = b.dataset.th; renderDrawer(node); });
+    if ($('sw-tsync')) $('sw-tsync').onchange = e => { state.syncTimeWindow = e.target.checked; renderDrawer(node); };
   };
 
   const openWatchDrawer = () => {
-    const drawer = $('drawer');
-    const body = $('bodyPanel');
-    const title = $('panelName');
+    const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
     if (!drawer || !body || !title) return;
-    const isOpen = !drawer.hidden && title.textContent === 'Strikes & Propaganda Watch';
-    if (isOpen) { drawer.hidden = true; return; }
+    if (!drawer.hidden && title.textContent === 'Strikes & Propaganda Watch') { drawer.hidden = true; return; }
     title.textContent = 'Strikes & Propaganda Watch';
     drawer.hidden = false;
     renderDrawer(body);
@@ -163,13 +171,16 @@ window.RSIStrikesWatch = (() => {
     btn.title = 'Drone/Air Strikes Ledger, Propaganda Watch & ACLED OSINT Sources';
     btn.onclick = openWatchDrawer;
     const anchor = $('gl-atlas-btn') || $('alerts');
-    if (anchor) anchor.after(btn);
-    else bar.append(btn);
+    if (anchor) anchor.after(btn); else bar.append(btn);
   };
 
   const boot = () => {
     mountControls();
     loadAll();
+    window.addEventListener('rsi:telemetry', () => {
+      const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
+      if (drawer && !drawer.hidden && title?.textContent === 'Strikes & Propaganda Watch') renderDrawer(body);
+    });
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

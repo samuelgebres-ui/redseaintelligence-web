@@ -12,9 +12,10 @@ import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ADMIN1 = ROOT / "data/v1/geo/admin1-substate-horn.geojson"
-NE_ADM1 = ROOT / "data/prefetch/geo/ne_50m_admin_1_states_provinces.geojson"
-NE_ADM0 = ROOT / "data/prefetch/geo/ne_50m_admin_0_countries.geojson"
+PREFETCH_ROOT = ROOT.parent / "Red Sea Intelligence Website"
+ADMIN1 = PREFETCH_ROOT / "data/v1/geo/admin1-substate-horn.geojson"
+NE_ADM1 = PREFETCH_ROOT / "data/prefetch/geo/ne_50m_admin_1_states_provinces.geojson"
+NE_ADM0 = PREFETCH_ROOT / "data/prefetch/geo/ne_50m_admin_0_countries.geojson"
 OUT = ROOT / "data/v1/geo/extended-control-afro-eurasia.geojson"
 
 AS_OF = "2027-01-01T00:00:00Z"
@@ -163,9 +164,31 @@ MACRO_COUNTRIES = {
     "MMR": ("MMR-CONTESTED", "Myanmar (Tatmadaw / Brotherhood-PDF-EAO Contested)", "#DC2626"),
     "GHA": ("GAF", "Ghana Armed Forces", "#15803D"),
     "CIV": ("FACI", "Côte d'Ivoire (FACI)", "#0284C7"),
+    "TGO": ("FAT", "Togo (FAT — Northern Savanes Sahel Frontier)", "#0D9488"),
+    "BEN": ("FAB", "Benin (FAB — Northern Alibori Sahel Frontier)", "#0284C7"),
     "UZB": ("UZB-AF", "Uzbekistan Armed Forces", "#1D4ED8"),
     "TJK": ("TJK-AF", "Tajikistan Armed Forces", "#4F46E5"),
     "KGZ": ("KGZ-AF", "Kyrgyzstan Armed Forces", "#2563EB"),
+    "TKM": ("TKM-AF", "Turkmenistan Armed Forces (Neutral)", "#0F766E"),
+    "UKR": ("UKR-AFU-FRONT", "Ukraine (AFU Sovereign / Active Eastern-Southern Front)", "#2563EB"),
+    "BLR": ("BLR-AF", "Belarus Armed Forces (Union State / CSTO)", "#991B1B"),
+    "POL": ("NATO-POL", "Poland (NATO Eastern Flank)", "#1D4ED8"),
+    "ROU": ("NATO-ROU", "Romania (NATO Black Sea Flank)", "#1D4ED8"),
+    "BGR": ("NATO-BGR", "Bulgaria (NATO Black Sea Flank)", "#1D4ED8"),
+    "MKD": ("NATO-MKD", "North Macedonia (NATO Balkans)", "#1D4ED8"),
+    "MNE": ("NATO-MNE", "Montenegro (NATO Adriatic)", "#1D4ED8"),
+    "SRB": ("SRB-AF", "Serbia (SAF — Neutral)", "#475569"),
+    "BIH": ("BIH-AF", "Bosnia and Herzegovina (OSBiH / EUFOR)", "#0369A1"),
+    "HRV": ("NATO-HRV", "Croatia (NATO / EU)", "#1D4ED8"),
+    "HUN": ("NATO-HUN", "Hungary (NATO / EU)", "#1D4ED8"),
+    "SVK": ("NATO-SVK", "Slovakia (NATO / EU)", "#1D4ED8"),
+    "ITA": ("NATO-ITA", "Italy (NATO / EU / ASPIDES)", "#1D4ED8"),
+    "ESP": ("NATO-ESP", "Spain (NATO / EU)", "#1D4ED8"),
+    "PRT": ("NATO-PRT", "Portugal (NATO / EU)", "#1D4ED8"),
+    "FRA": ("NATO-FRA", "France (NATO / EU / ASPIDES)", "#1D4ED8"),
+    "LTU": ("NATO-LTU", "Lithuania (NATO Baltic Flank)", "#1D4ED8"),
+    "EST": ("NATO-EST", "Estonia (NATO Baltic Flank)", "#1D4ED8"),
+    "LVA": ("NATO-LVA", "Latvia (NATO Baltic Flank)", "#1D4ED8"),
 }
 
 
@@ -202,18 +225,20 @@ def main():
         })
         counts[iso] = counts.get(iso, 0) + 1
 
-    # 2. India (36) and China (31) sub-national provinces from Natural Earth 50m Admin-1
+    # 2. India (36), China (31), and Russia (85) sub-national provinces from Natural Earth 50m Admin-1
     ne1 = json.loads(NE_ADM1.read_text(encoding="utf-8"))
     for f in ne1.get("features", []):
         p = f.get("properties", {})
         iso = p.get("adm0_a3") or p.get("iso_a3") or ""
-        if iso not in ("IND", "CHN"):
+        if iso not in ("IND", "CHN", "RUS"):
             continue
         name = p.get("name", "Unknown")
         if iso == "IND":
             code, label, color = ("IND-AF", "Republic of India (Macro Context)", "#F97316")
-        else:
+        elif iso == "CHN":
             code, label, color = ("CHN-PLA", "People's Republic of China (Macro Context)", "#991B1B")
+        else:
+            code, label, color = ("RUS-AF", "Russian Federation (RuAF)", "#B91C1C")
         geom = {"type": f["geometry"]["type"], "coordinates": round_coords(f["geometry"]["coordinates"], 3)}
         area = round(approx_area_km2(geom), 1)
         features.append({
