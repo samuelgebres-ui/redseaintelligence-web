@@ -11,6 +11,10 @@
       "/data/v1/live/rapid-wire.json",
       "/data/v1/live/weather-marine.json",
       "/data/v1/live/cisa-kev-infra.json",
+      "/data/v1/live/global-strikes-90d.json",
+      "/data/v1/live/global-claims-90d.json",
+      "/data/v1/live/kinetic-events-90d.geojson",
+      "/data/v1/frontlines-et/*",
       "/data/v1/events/ucdp-43-events.geojson",
       "/data/v1/events/ucdp-43-rollups.json",
       "/api/v1/assistant"

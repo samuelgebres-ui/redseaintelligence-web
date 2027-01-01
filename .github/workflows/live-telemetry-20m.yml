@@ -47,10 +47,23 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python3 scripts/sync_cisa_kev_infra.py
+      - name: Refresh Frontlines.et live Ethiopia woredas, strikes & reports
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/sync_frontlines_et.py
+      - name: Refresh ACLED-adapted global strikes & claims OSINT wire
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/sync_acled_osint_wire.py
       - name: Validate publication set
         run: |
           python3 scripts/sync_gate.py stage
-          python3 scripts/qa_firewall_audit.py data/v1/live
+          for extra in data/v1/frontlines-et/*.json data/v1/live/global-strikes-90d.json data/v1/live/global-claims-90d.json data/v1/live/kinetic-events-90d.geojson; do
+            if [ -f "$extra" ] && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$extra" 2>/dev/null; then
+              git add -- "$extra"
+            fi
+          done
+          python3 scripts/qa_firewall_audit.py data/v1/live data/v1/frontlines-et
           git diff --cached --name-only > "$RUNNER_TEMP/changed"
       - name: Commit validated changes only
         run: |

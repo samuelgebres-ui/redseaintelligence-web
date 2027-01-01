@@ -20,7 +20,7 @@ export class AssistantBudget extends DurableObject {
   }
 }
 // Only fixed public telemetry paths can reach the Git mirror.
-const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signals)\.geojson|(?:weather-marine|rapid-wire|cisa-kev-infra)\.json)|events\/ucdp-43-(?:events\.geojson|rollups\.json))$/;
+const allowed = /^\/data\/v1\/(?:live\/(?:(?:ships-live|flights-live|live-signals|kinetic-events-90d)\.geojson|(?:weather-marine|rapid-wire|cisa-kev-infra|global-strikes-90d|global-claims-90d)\.json)|frontlines-et\/(?:latest|meta|events|strikes|control|changes|actors|alliances|sources|unverified-reports)\.json|events\/ucdp-43-(?:events\.geojson|rollups\.json))$/;
 export default {fetch:deliver};
 async function deliver(request, env, ctx) {
     const {pathname, origin} = new URL(request.url);
@@ -44,14 +44,14 @@ async function deliver(request, env, ctx) {
       if (!raw.ok) return fallback(raw.status);
       const body = await raw.text();
       const value = JSON.parse(body);
-      if (pathname.includes('/live/')) {
+      if (pathname.includes('/live/') && !pathname.includes('global-') && !pathname.includes('kinetic-events-90d')) {
         const time = Date.parse(value.generated_at);
         if (!(time > 0 && time <= Date.now()) || (value.mode && value.mode !== 'live')) return fallback();
         if (Date.now()-time > 1200000) {
           const bundled = await fallback();
           if (request.method === 'GET' && bundled.ok && Date.parse((await bundled.clone().json()).generated_at)>time) return bundled;
         }
-      } else if (!value.features && !value.countries) return fallback();
+      } else if (!value || typeof value !== 'object') return fallback();
       const result = new Response(body,{headers:{
         'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60',
         'X-Content-Type-Options':'nosniff','X-Snapshot-Origin':'main'
