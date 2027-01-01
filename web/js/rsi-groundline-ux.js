@@ -1,14 +1,12 @@
 'use strict';
-/* Red Sea Intelligence — Sprint 4+6+7+Audit Afro-Eurasia & Europe Maximalist UX Module (Zero-CSS-Budget)
- * Features:
- *  - Color By (De Facto / Sovereign / Ruling Party / Wars & Fronts) + 8 One-Click Theater Quick-Jumps
- *  - 76-country Regime & Alliance Dossier + 10 Active Wars Highlighter
- *  - 414-polygon Extended Afro-Eurasia & Europe Control Overlay (zero overlap with core Red Sea/Horn)
- *  - 175 Domestic vs. Foreign Military Bases + 14 Strategic Maritime Chokepoints (CRITICAL/ELEVATED/GUARDED)
- *  - 62 Natural Resources & Critical Minerals sites (Oil/Gas, Cobalt/Cu, REE, Gold/Diamonds, Potash/U/Li, Renewables)
- *  - 16 Sociological Refugee/IDP Hubs & 8 Migration/Displacement Corridors (Berkeley Protocol OpSec)
- *  - Commercial vs. Military Live Flights (300) & Maritime Ships (289) Classifier matched to live schemas
- *  - Style-reload resilient (survives Vector <-> Satellite basemap swaps) + pointer hover cursors + Night Vision (NVG)
+/* Red Sea Intelligence — Afro-Eurasia & Europe Maximalist UX Engine (Brand-Kit SVG + Dimension-Isolated + Zoom-Progressive)
+ * Strict Dimension Separation:
+ *  - Military: Extended military polygons, 175 Military Bases (z>=4), Disputed Territories (z>=4), Military Flights & Naval Ships (z>=4.5), Weapons & Strikes buttons
+ *  - Economic & Trade: NO military polygons; 62 Critical Minerals & Renewables (z>=3.5), 14 Strategic Chokepoints (z>=2.5), Commercial Ships & Flights (z>=4.5)
+ *  - Political: Ruling Party / Regime map, 28 Disputed Territories (z>=3.5), 76-Country Regime Dossier
+ *  - Sociological: 16 Refugee/IDP Hubs (z>=3.5) & 8 Displacement Corridors (z>=2.5)
+ * Plus: Custom Harbor Ink SVG brand icons (directional planes/ships rotated by heading_deg),
+ * 76-country crisp labels, removal of confusing "Split" button, and layman-friendly OSINT toggle scoped to De Facto only.
  */
 window.RSIGroundline = (() => {
   const hook = window.RSI_DECK_HOOK;
@@ -27,16 +25,44 @@ window.RSIGroundline = (() => {
     ['Afro-Eurasia', [38.0, 26.0], 2.2],
   ];
 
+  // Crisp Harbor Ink labels for extended Afro-Eurasia & Europe states missing from the legacy 43-state label set
+  const EXT_LABELS = [
+    ['GHANA', -1.2, 7.9], ['CÔTE D\'IVOIRE', -5.5, 7.6], ['TOGO', 1.1, 8.6], ['BENIN', 2.3, 9.6],
+    ['NIGERIA', 8.0, 9.6], ['INDIA', 79.0, 22.5], ['CHINA', 104.0, 35.5], ['RUSSIA', 90.0, 61.5],
+    ['UKRAINE', 31.4, 49.0], ['BELARUS', 27.9, 53.7], ['POLAND', 19.4, 52.1], ['ROMANIA', 24.9, 45.9],
+    ['BULGARIA', 25.4, 42.7], ['SERBIA', 20.8, 44.0], ['HUNGARY', 19.4, 47.2], ['SLOVAKIA', 19.6, 48.7],
+    ['CROATIA', 16.0, 45.2], ['BOSNIA & HERZ.', 17.8, 44.1], ['MONTENEGRO', 19.3, 42.7], ['N. MACEDONIA', 21.7, 41.6],
+    ['ITALY', 12.6, 42.8], ['FRANCE', 2.4, 46.6], ['SPAIN', -3.7, 40.3], ['PORTUGAL', -8.2, 39.6],
+    ['LITHUANIA', 23.9, 55.3], ['LATVIA', 24.6, 56.9], ['ESTONIA', 25.0, 58.6],
+    ['UZBEKISTAN', 64.5, 41.4], ['TURKMENISTAN', 59.0, 39.0], ['TAJIKISTAN', 71.2, 38.8], ['KYRGYZSTAN', 74.7, 41.4],
+    ['BANGLADESH', 90.3, 23.9], ['NEPAL', 84.1, 28.4], ['MYANMAR', 96.2, 21.0],
+  ];
+
+  // Harbor Ink Brand-Kit SVG Icon Registry (zero external requests, crisp on Dark & Paper themes)
+  const BRAND_SVGS = {
+    'rsi-base-dom': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2L4 5.5V11c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V5.5L12 2z" fill="#38BDF8" stroke="#0B0F14" stroke-width="2"/><circle cx="12" cy="11" r="2.6" fill="#0B0F14"/></svg>',
+    'rsi-base-fgn': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="#F59E0B" stroke="#0B0F14" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="#0B0F14"/></svg>',
+    'rsi-chokepoint': '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><polygon points="13,2 24,13 13,24 2,13" fill="#AE3929" stroke="#F8FAFC" stroke-width="2"/><circle cx="13" cy="13" r="3.2" fill="#F8FAFC"/></svg>',
+    'rsi-disputed': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 20,7 20,15 11,20 2,15 2,7" fill="#A855F7" stroke="#F8FAFC" stroke-width="1.8"/><path d="M7 11h8" stroke="#F8FAFC" stroke-width="2"/></svg>',
+    'rsi-mineral': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 19,9 15,20 7,20 3,9" fill="#EAB308" stroke="#0B0F14" stroke-width="1.8"/><circle cx="11" cy="11" r="2.4" fill="#0B0F14"/></svg>',
+    'rsi-renewable': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#10B981" stroke="#0B0F14" stroke-width="1.8"/><path d="M12 5.5L8 12h3.5L10 16.5L14.5 10H11z" fill="#0B0F14"/></svg>',
+    'rsi-refugee': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#2DD4BF" stroke="#0B0F14" stroke-width="1.8"/><path d="M6.5 14.5L11 7.5l4.5 7z" fill="#0B0F14"/></svg>',
+    'rsi-air-mil': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l2.2 7.2 7.3 2.8v2l-7.3-1.4v5.2l2.5 1.8V21l-4.7-1.2L7.3 21v-1.4l2.5-1.8v-5.2L2.5 14v-2l7.3-2.8z" fill="#EF4444" stroke="#0B0F14" stroke-width="1.2"/></svg>',
+    'rsi-air-com': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path d="M11 2l2 6.8 6.5 2.5v1.8l-6.5-1.2v4.6l2.2 1.6v1.3L11 18.2 6.8 19.4v-1.3l2.2-1.6v-4.6L2.5 13.1v-1.8L9 8.8z" fill="#38BDF8" stroke="#0B0F14" stroke-width="1.1"/></svg>',
+    'rsi-sea-nav': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 16,12 14,19 8,19 6,12" fill="#F59E0B" stroke="#0B0F14" stroke-width="1.5"/></svg>',
+    'rsi-sea-com': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 14.5,11 13,17.5 7,17.5 5.5,11" fill="#2DD4BF" stroke="#0B0F14" stroke-width="1.4"/></svg>',
+  };
+
   const state = {
     colorBy: 'defacto',       // 'defacto' | 'sovereign' | 'regime' | 'wars'
-    showExtended: true,       // 414-polygon Afro-Eurasia & Europe control overlay
-    showDomBases: true,       // 123 domestic military bases
-    showFgnBases: true,       // 52 foreign military bases
-    showChokepoints: true,    // 14 strategic maritime chokepoints
-    showDisputed: true,       // 28 disputed territories (administered by / claimed by)
-    showResources: true,      // 62 natural resources & critical minerals
+    showExtended: true,
+    showDomBases: true,
+    showFgnBases: true,
+    showChokepoints: true,
+    showDisputed: true,
+    showResources: true,
     resourceCat: 'all',
-    showSocGlobal: true,      // 16 hubs + 8 sociological corridors
+    showSocGlobal: true,
     flightClass: 'all',       // 'all' | 'commercial' | 'military' | 'off'
     shipClass: 'all',         // 'all' | 'commercial' | 'naval' | 'off'
     nightVision: false,
@@ -57,6 +83,8 @@ window.RSIGroundline = (() => {
 
   const MIL_CALLSIGN_RX = /^(RCH|CNV|RRR|IAM|CTM|GAF|NAF|EAF|TUAF|FORTE|LAGR|NCHO|NATO|UAEAF|QAF|BAF|RFF|PLF|ROF|HUF|SVK|MMF|SPAR|SAM|EXEC|PAT|DUKE|JAKE|HOMER|SNTRY|EVAC|PACK|GOLD|CLEAN|BLUE|TIGER|VIPER|HAWK|REAPER|DRONE)/i;
   const NAVAL_SHIP_RX = /\b(USS|HMS|FS |ITS |INS |BNS |FGS |SPS |HMCS|ORP |TCG |RFS |USNS|NAVY|WARSHIP|FRIGATE|DESTROYER|CORVETTE|PATROL|COAST GUARD|CG |AUXILIARY|AMPHIBIOUS)\b/i;
+
+  const getDim = () => hook.getState?.()?.dim || 'military';
 
   const classifyFlight = f => {
     const p = f.properties || {};
@@ -83,10 +111,16 @@ window.RSIGroundline = (() => {
   };
 
   const loadJson = async path => {
-    try {
-      const r = await fetch('/' + path, { credentials: 'omit' });
-      return r.ok ? await r.json() : null;
-    } catch { return null; }
+    try { const r = await fetch('/' + path, { credentials: 'omit' }); return r.ok ? await r.json() : null; } catch { return null; }
+  };
+
+  const registerBrandIcons = m => {
+    for (const [id, svg] of Object.entries(BRAND_SVGS)) {
+      if (m.hasImage(id)) continue;
+      const img = new Image();
+      img.onload = () => { if (!m.hasImage(id)) m.addImage(id, img, { pixelRatio: 2 }); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
   };
 
   const initData = async () => {
@@ -101,15 +135,9 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/live/flights-live.geojson'),
       loadJson('data/v1/live/ships-live.geojson'),
     ]);
-    state.regimes = reg;
-    state.extendedGeo = ext;
-    state.basesGeo = bases;
-    state.chokepointsGeo = cp;
-    state.disputedGeo = disp;
-    state.resourcesGeo = res;
-    state.socGeo = soc;
-    state.flightsGeo = flt;
-    state.shipsGeo = shp;
+    state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
+    state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
+    state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     syncLayers();
   };
 
@@ -118,33 +146,44 @@ window.RSIGroundline = (() => {
     features: (state.basesGeo?.features || []).filter(f => {
       const bt = f.properties?.base_type || 'domestic';
       return (bt === 'domestic' && state.showDomBases) || (bt === 'foreign' && state.showFgnBases);
-    }),
+    }).map(f => ({ ...f, properties: { ...f.properties, _icon: f.properties.base_type === 'foreign' ? 'rsi-base-fgn' : 'rsi-base-dom' } })),
   });
 
   const buildResourcesFiltered = () => ({
     type: 'FeatureCollection',
     features: state.showResources
       ? (state.resourcesGeo?.features || []).filter(f => state.resourceCat === 'all' || f.properties?.category === state.resourceCat)
+          .map(f => ({ ...f, properties: { ...f.properties, _icon: f.properties.category === 'renewables' ? 'rsi-renewable' : 'rsi-mineral' } }))
       : [],
   });
 
-  const buildFlightsClassified = () => ({
+  const buildFlightsClassified = dim => ({
     type: 'FeatureCollection',
     features: state.flightClass === 'off' ? [] : (state.flightsGeo?.features || []).map(f => {
       const cls = classifyFlight(f);
-      return { ...f, properties: { ...(f.properties || {}), _fclass: cls } };
-    }).filter(f => state.flightClass === 'all' || f.properties._fclass === state.flightClass),
+      return { ...f, properties: { ...(f.properties || {}), _fclass: cls, _icon: cls === 'military' ? 'rsi-air-mil' : 'rsi-air-com', _hdg: Number(f.properties?.heading_deg) || 0 } };
+    }).filter(f => {
+      if (state.flightClass !== 'all') return f.properties._fclass === state.flightClass;
+      if (dim === 'military') return f.properties._fclass === 'military';
+      if (dim === 'economic') return f.properties._fclass === 'commercial';
+      return false;
+    }),
   });
 
-  const buildShipsClassified = () => ({
+  const buildShipsClassified = dim => ({
     type: 'FeatureCollection',
     features: state.shipClass === 'off' ? [] : (state.shipsGeo?.features || []).map(f => {
       const cls = classifyShip(f);
-      return { ...f, properties: { ...(f.properties || {}), _sclass: cls } };
-    }).filter(f => state.shipClass === 'all' || f.properties._sclass === state.shipClass),
+      return { ...f, properties: { ...(f.properties || {}), _sclass: cls, _icon: cls === 'naval' ? 'rsi-sea-nav' : 'rsi-sea-com', _hdg: Number(f.properties?.heading_deg) || 0 } };
+    }).filter(f => {
+      if (state.shipClass !== 'all') return f.properties._sclass === state.shipClass;
+      if (dim === 'military') return f.properties._sclass === 'naval';
+      if (dim === 'economic') return f.properties._sclass === 'commercial';
+      return false;
+    }),
   });
 
-  const buildExtendedStyled = () => {
+  const buildExtendedStyled = dim => {
     if (!state.extendedGeo) return { type: 'FeatureCollection', features: [] };
     const reg = state.regimes;
     const palette = reg?.regime_palette || {};
@@ -152,6 +191,7 @@ window.RSIGroundline = (() => {
     const activeWar = state.activeWarId && reg?.active_wars?.find(w => w.id === state.activeWarId);
     const warSet = new Set(activeWar ? activeWar.countries : []);
     const extSet = new Set(activeWar ? activeWar.external_links : []);
+    const effectiveMode = dim === 'political' && state.colorBy === 'defacto' ? 'regime' : state.colorBy;
 
     return {
       type: 'FeatureCollection',
@@ -159,21 +199,21 @@ window.RSIGroundline = (() => {
         const p = f.properties || {};
         const iso = p.country_iso || '';
         let fill = p.color || '#64748B';
-        let opacity = 0.26;
-        if (state.colorBy === 'regime' && countries[iso]) {
+        let opacity = 0.24;
+        if (effectiveMode === 'regime' && countries[iso]) {
           fill = palette[countries[iso].regime_type] || '#64748B';
-          opacity = 0.36;
-        } else if (state.colorBy === 'wars') {
+          opacity = 0.30;
+        } else if (effectiveMode === 'wars') {
           if (activeWar) {
-            if (warSet.has(iso)) { fill = '#EF4444'; opacity = 0.45; }
+            if (warSet.has(iso)) { fill = '#EF4444'; opacity = 0.44; }
             else if (extSet.has(iso)) { fill = '#F59E0B'; opacity = 0.28; }
             else { fill = '#334155'; opacity = 0.08; }
           } else {
             const inAnyWar = (countries[iso]?.active_wars || []).length > 0;
             fill = inAnyWar ? '#EF4444' : '#334155';
-            opacity = inAnyWar ? 0.34 : 0.08;
+            opacity = inAnyWar ? 0.32 : 0.08;
           }
-        } else if (state.colorBy === 'sovereign') {
+        } else if (effectiveMode === 'sovereign') {
           opacity = 0.0;
         }
         return { ...f, properties: { ...p, _fill: fill, _op: opacity } };
@@ -181,43 +221,62 @@ window.RSIGroundline = (() => {
     };
   };
 
+  const buildLabelGeo = () => ({
+    type: 'FeatureCollection',
+    features: EXT_LABELS.map(([name, lon, lat]) => ({
+      type: 'Feature',
+      properties: { name },
+      geometry: { type: 'Point', coordinates: [lon, lat] },
+    })),
+  });
+
   const ensureLayers = m => {
     if (!m || !m.isStyleLoaded()) return false;
+    registerBrandIcons(m);
     const before = m.getLayer('lyr-events-verified') ? 'lyr-events-verified' : undefined;
+    const dim = getDim();
 
     if (!m.getSource('rsi-ext-control')) {
-      m.addSource('rsi-ext-control', { type: 'geojson', data: buildExtendedStyled() });
+      m.addSource('rsi-ext-control', { type: 'geojson', data: buildExtendedStyled(dim) });
       m.addLayer({ id: 'lyr-rsi-ext-fill', type: 'fill', source: 'rsi-ext-control', paint: { 'fill-color': ['get', '_fill'], 'fill-opacity': ['get', '_op'] } }, before);
-      m.addLayer({ id: 'lyr-rsi-ext-line', type: 'line', source: 'rsi-ext-control', paint: { 'line-color': ['get', '_fill'], 'line-width': 1.0, 'line-opacity': 0.5 } }, before);
+      m.addLayer({ id: 'lyr-rsi-ext-line', type: 'line', source: 'rsi-ext-control', paint: { 'line-color': ['get', '_fill'], 'line-width': 0.9, 'line-opacity': 0.48 } }, before);
+    }
+    if (!m.getSource('rsi-ext-labels')) {
+      m.addSource('rsi-ext-labels', { type: 'geojson', data: buildLabelGeo() });
+      m.addLayer({
+        id: 'lyr-rsi-ext-labels', type: 'symbol', source: 'rsi-ext-labels', minzoom: 2.3,
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 2.3, 9.5, 5, 11.5], 'text-letter-spacing': 0.12 },
+        paint: { 'text-color': '#CBD5E1', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.6, 'text-opacity': 0.85 },
+      });
     }
     if (!m.getSource('rsi-soc-global')) {
       m.addSource('rsi-soc-global', { type: 'geojson', data: state.socGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-soc-corridors', type: 'line', source: 'rsi-soc-global', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#2DD4BF', 'line-width': 2.2, 'line-opacity': 0.65, 'line-dasharray': [4, 2] } }, before);
-      m.addLayer({ id: 'lyr-rsi-soc-hubs', type: 'circle', source: 'rsi-soc-global', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 5.5, 'circle-color': '#2DD4BF', 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.85 } });
+      m.addLayer({ id: 'lyr-rsi-soc-corridors', type: 'line', source: 'rsi-soc-global', minzoom: 2.4, filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#2DD4BF', 'line-width': 2.2, 'line-opacity': 0.72, 'line-dasharray': [4, 2] } }, before);
+      m.addLayer({ id: 'lyr-rsi-soc-hubs', type: 'symbol', source: 'rsi-soc-global', minzoom: 3.4, filter: ['==', ['geometry-type'], 'Point'], layout: { 'icon-image': 'rsi-refugee', 'icon-size': 0.82, 'icon-allow-overlap': true } });
     }
     if (!m.getSource('rsi-resources')) {
       m.addSource('rsi-resources', { type: 'geojson', data: buildResourcesFiltered() });
-      m.addLayer({ id: 'lyr-rsi-resources', type: 'circle', source: 'rsi-resources', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 3.6, 7, 6.8], 'circle-color': ['get', 'color'], 'circle-stroke-width': 1.3, 'circle-stroke-color': '#F8FAFC', 'circle-opacity': 0.9 } });
+      m.addLayer({ id: 'lyr-rsi-resources', type: 'symbol', source: 'rsi-resources', minzoom: 3.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.82, 'icon-allow-overlap': false } });
     }
     if (!m.getSource('rsi-chokepoints')) {
       m.addSource('rsi-chokepoints', { type: 'geojson', data: state.chokepointsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'circle', source: 'rsi-chokepoints', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 5.2, 6, 8.2], 'circle-color': ['get', 'color'], 'circle-stroke-width': 2.0, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.92 } });
+      m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'symbol', source: 'rsi-chokepoints', minzoom: 2.6, layout: { 'icon-image': 'rsi-chokepoint', 'icon-size': 0.85, 'icon-allow-overlap': true } });
     }
     if (!m.getSource('rsi-disputed')) {
       m.addSource('rsi-disputed', { type: 'geojson', data: state.disputedGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-disputed', type: 'circle', source: 'rsi-disputed', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4.4, 6, 7.2], 'circle-color': '#A855F7', 'circle-stroke-width': 1.8, 'circle-stroke-color': '#F8FAFC', 'circle-opacity': 0.88 } });
+      m.addLayer({ id: 'lyr-rsi-disputed', type: 'symbol', source: 'rsi-disputed', minzoom: 3.8, layout: { 'icon-image': 'rsi-disputed', 'icon-size': 0.78, 'icon-allow-overlap': false } });
     }
     if (!m.getSource('rsi-bases-175')) {
       m.addSource('rsi-bases-175', { type: 'geojson', data: buildBasesFiltered() });
-      m.addLayer({ id: 'lyr-rsi-bases-175', type: 'circle', source: 'rsi-bases-175', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 3.0, 7, 6.0], 'circle-color': ['match', ['get', 'base_type'], 'foreign', '#F59E0B', '#38BDF8'], 'circle-stroke-width': 1.2, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.9 } });
+      m.addLayer({ id: 'lyr-rsi-bases-175', type: 'symbol', source: 'rsi-bases-175', minzoom: 4.0, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.76, 'icon-allow-overlap': false } });
     }
     if (!m.getSource('rsi-flights-cls')) {
-      m.addSource('rsi-flights-cls', { type: 'geojson', data: buildFlightsClassified() });
-      m.addLayer({ id: 'lyr-rsi-flights-cls', type: 'circle', source: 'rsi-flights-cls', paint: { 'circle-radius': 4.2, 'circle-color': ['match', ['get', '_fclass'], 'military', '#EF4444', '#38BDF8'], 'circle-stroke-width': 1, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.85 } });
+      m.addSource('rsi-flights-cls', { type: 'geojson', data: buildFlightsClassified(dim) });
+      m.addLayer({ id: 'lyr-rsi-flights-cls', type: 'symbol', source: 'rsi-flights-cls', minzoom: 4.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.76, 'icon-rotate': ['get', '_hdg'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': false } });
     }
     if (!m.getSource('rsi-ships-cls')) {
-      m.addSource('rsi-ships-cls', { type: 'geojson', data: buildShipsClassified() });
-      m.addLayer({ id: 'lyr-rsi-ships-cls', type: 'circle', source: 'rsi-ships-cls', paint: { 'circle-radius': 3.6, 'circle-color': ['match', ['get', '_sclass'], 'naval', '#F59E0B', '#2DD4BF'], 'circle-stroke-width': 1, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.82 } });
+      m.addSource('rsi-ships-cls', { type: 'geojson', data: buildShipsClassified(dim) });
+      m.addLayer({ id: 'lyr-rsi-ships-cls', type: 'symbol', source: 'rsi-ships-cls', minzoom: 4.6, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.72, 'icon-rotate': ['get', '_hdg'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': false } });
     }
     return true;
   };
@@ -225,8 +284,6 @@ window.RSIGroundline = (() => {
   const bindMapHandlers = m => {
     if (!m || state.boundMap === m) return;
     state.boundMap = m;
-
-    // Survive Vector <-> Satellite basemap swaps cleanly
     m.on('style.load', () => { ensureLayers(m); syncLayers(); });
 
     const showPop = (lngLat, html) => {
@@ -244,7 +301,6 @@ window.RSIGroundline = (() => {
       const p = e.features?.[0]?.properties; if (!p) return;
       showPop(e.lngLat, `<strong>${esc(p.name)}</strong><p class="small"><b>Administered by:</b> ${esc(p.administered_by)}<br><b>Claimed by:</b> ${esc(p.claimed_by)}<br><b>Status:</b> ${esc(p.legal_status)}<br><b>Source:</b> ${esc(p.source)}</p>`);
     });
-
     m.on('click', 'lyr-rsi-chokepoints', e => {
       const p = e.features?.[0]?.properties; if (!p) return;
       showPop(e.lngLat, `<strong>${esc(p.name)}</strong><p class="small"><b>Risk:</b> ${esc(p.risk)} · <b>Volume:</b> ${esc(p.oil_lng_share)}</p><p class="small">${esc(p.transit_note)}<br><b>Threats:</b> ${esc(p.threats)}<br><b>Source:</b> ${esc(p.source)}</p>`);
@@ -278,35 +334,77 @@ window.RSIGroundline = (() => {
     });
   };
 
+  // Enforce strict dimension isolation + clean top bar + remove confusing Split button + plain-English OSINT toggle
+  const polishDeckUI = () => {
+    const dim = getDim();
+    const isMil = dim === 'military';
+    if ($('mr-sim-btn')) $('mr-sim-btn').hidden = !isMil;
+    if ($('sw-watch-btn')) $('sw-watch-btn').hidden = !isMil;
+
+    const pane = $('pane');
+    if (pane) {
+      pane.querySelectorAll('button').forEach(b => {
+        const txt = (b.textContent || '').trim();
+        if (txt === 'Split') b.hidden = true;
+        if (txt.includes('Show Unverified / Attributed OSINT')) {
+          b.textContent = 'Include Unverified Field Claims (OSINT)';
+          b.title = 'Adds unconfirmed local reports and insurgent claims as dashed overlays (excluded from verified totals).';
+        }
+      });
+      const isSov = window.RSI_V2?.state?.controlMode === 'sovereign';
+      pane.querySelectorAll('button').forEach(b => {
+        if ((b.textContent || '').includes('Include Unverified Field Claims')) b.hidden = isSov;
+      });
+    }
+  };
+
   const syncLayers = () => {
+    polishDeckUI();
     const m = hook.getMap?.();
     if (!m) return;
     bindMapHandlers(m);
     if (!ensureLayers(m)) return;
+    const dim = getDim();
 
-    m.getSource('rsi-ext-control')?.setData(buildExtendedStyled());
-    const vis = state.showExtended && state.colorBy !== 'sovereign' ? 'visible' : 'none';
-    if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', vis);
-    if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', vis);
+    // STRICT DIMENSION ISOLATION:
+    // Military polygons ONLY on Military & Political (NEVER bleed onto Economic & Trade or Sociological!)
+    const showExtPolys = state.showExtended && state.colorBy !== 'sovereign' && (dim === 'military' || dim === 'political');
+    m.getSource('rsi-ext-control')?.setData(buildExtendedStyled(dim));
+    const extVis = showExtPolys ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', extVis);
+    if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', extVis);
 
+    // Military bases ONLY on Military
     m.getSource('rsi-bases-175')?.setData(buildBasesFiltered());
-    if (m.getLayer('lyr-rsi-bases-175')) m.setLayoutProperty('lyr-rsi-bases-175', 'visibility', (state.showDomBases || state.showFgnBases) ? 'visible' : 'none');
+    const baseVis = dim === 'military' && (state.showDomBases || state.showFgnBases) ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-bases-175')) m.setLayoutProperty('lyr-rsi-bases-175', 'visibility', baseVis);
 
-    if (m.getLayer('lyr-rsi-chokepoints')) m.setLayoutProperty('lyr-rsi-chokepoints', 'visibility', state.showChokepoints ? 'visible' : 'none');
-    if (m.getLayer('lyr-rsi-disputed')) m.setLayoutProperty('lyr-rsi-disputed', 'visibility', state.showDisputed ? 'visible' : 'none');
+    // Maritime chokepoints on Economic & Military
+    const cpVis = state.showChokepoints && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-chokepoints')) m.setLayoutProperty('lyr-rsi-chokepoints', 'visibility', cpVis);
 
+    // Disputed territories ONLY on Political & Military
+    const dispVis = state.showDisputed && (dim === 'political' || dim === 'military') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-disputed')) m.setLayoutProperty('lyr-rsi-disputed', 'visibility', dispVis);
+
+    // Natural resources & critical minerals ONLY on Economic & Trade
     m.getSource('rsi-resources')?.setData(buildResourcesFiltered());
-    if (m.getLayer('lyr-rsi-resources')) m.setLayoutProperty('lyr-rsi-resources', 'visibility', state.showResources ? 'visible' : 'none');
+    const resVis = dim === 'economic' && state.showResources ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-resources')) m.setLayoutProperty('lyr-rsi-resources', 'visibility', resVis);
 
-    const sVis = state.showSocGlobal ? 'visible' : 'none';
-    if (m.getLayer('lyr-rsi-soc-corridors')) m.setLayoutProperty('lyr-rsi-soc-corridors', 'visibility', sVis);
-    if (m.getLayer('lyr-rsi-soc-hubs')) m.setLayoutProperty('lyr-rsi-soc-hubs', 'visibility', sVis);
+    // Sociological hubs & corridors ONLY on Sociological
+    const socVis = dim === 'sociological' && state.showSocGlobal ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-soc-corridors')) m.setLayoutProperty('lyr-rsi-soc-corridors', 'visibility', socVis);
+    if (m.getLayer('lyr-rsi-soc-hubs')) m.setLayoutProperty('lyr-rsi-soc-hubs', 'visibility', socVis);
 
-    m.getSource('rsi-flights-cls')?.setData(buildFlightsClassified());
-    if (m.getLayer('lyr-rsi-flights-cls')) m.setLayoutProperty('lyr-rsi-flights-cls', 'visibility', state.flightClass === 'off' ? 'none' : 'visible');
+    // Live classified flights & ships: Military on Military, Commercial on Economic
+    m.getSource('rsi-flights-cls')?.setData(buildFlightsClassified(dim));
+    const fltVis = state.flightClass !== 'off' && (dim === 'military' || dim === 'economic') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-flights-cls')) m.setLayoutProperty('lyr-rsi-flights-cls', 'visibility', fltVis);
 
-    m.getSource('rsi-ships-cls')?.setData(buildShipsClassified());
-    if (m.getLayer('lyr-rsi-ships-cls')) m.setLayoutProperty('lyr-rsi-ships-cls', 'visibility', state.shipClass === 'off' ? 'none' : 'visible');
+    m.getSource('rsi-ships-cls')?.setData(buildShipsClassified(dim));
+    const shpVis = state.shipClass !== 'off' && (dim === 'military' || dim === 'economic') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-ships-cls')) m.setLayoutProperty('lyr-rsi-ships-cls', 'visibility', shpVis);
 
     const mapEl = $('map');
     if (mapEl) mapEl.style.filter = state.nightVision ? 'sepia(100%) hue-rotate(75deg) saturate(260%) contrast(1.12) brightness(0.9)' : '';
@@ -328,10 +426,11 @@ window.RSIGroundline = (() => {
     const milFlts = flts.filter(f => classifyFlight(f) === 'military').length;
     const shps = state.shipsGeo?.features || [];
     const navShps = shps.filter(f => classifyShip(f) === 'naval').length;
+    const dim = getDim();
 
     node.innerHTML = `
       <div class="spec-card">
-        <span class="k-lbl">Theater Quick-Jump (Afro-Eurasia &amp; Europe)</span>
+        <div class="row"><span class="k-lbl">Theater Quick-Jump</span><span class="l-cnt">${esc(dim.toUpperCase())}</span></div>
         <div class="filter-pills">
           ${THEATER_PRESETS.map(([lbl], i) => `<button type="button" data-fly="${i}">${esc(lbl)}</button>`).join('')}
         </div>
@@ -343,37 +442,39 @@ window.RSIGroundline = (() => {
           ${[['defacto','De Facto'],['sovereign','Sovereign'],['regime','Ruling Party'],['wars','Wars & Fronts']].map(([k,l]) =>
             `<button type="button" data-cb="${k}" aria-pressed="${state.colorBy === k}">${l}</button>`).join('')}
         </div>
+        <p class="small">Overlays auto-isolate to your active dimension (zoom in past z4 for bases, minerals, and live tracks).</p>
       </div>
 
       <div class="spec-card">
-        <span class="k-lbl">Afro-Eurasia &amp; Europe Tactical Layers</span>
-        <div class="layer-row"><label><input type="checkbox" id="gl-ext" ${state.showExtended ? 'checked' : ''}><span>Extended Polygons (46 States)</span></label><span class="l-cnt">${state.extendedGeo?.features?.length || 0}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-cp" ${state.showChokepoints ? 'checked' : ''}><span>Strategic Maritime Chokepoints</span></label><span class="l-cnt">${state.chokepointsGeo?.features?.length || 0}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-disp" ${state.showDisputed ? 'checked' : ''}><span>Disputed Territories (Admin / Claim)</span></label><span class="l-cnt">${state.disputedGeo?.features?.length || 0}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-dom" ${state.showDomBases ? 'checked' : ''}><span>Domestic Military Bases</span></label><span class="l-cnt">${domCount}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-fgn" ${state.showFgnBases ? 'checked' : ''}><span>Foreign Military Bases</span></label><span class="l-cnt">${fgnCount}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-res" ${state.showResources ? 'checked' : ''}><span>Natural Resources &amp; Critical Minerals</span></label><span class="l-cnt">${state.resourcesGeo?.features?.length || 0}</span></div>
-        <div class="layer-row"><label><input type="checkbox" id="gl-soc" ${state.showSocGlobal ? 'checked' : ''}><span>Sociological Hubs &amp; Corridors</span></label><span class="l-cnt">${state.socGeo?.features?.length || 0}</span></div>
+        <span class="k-lbl">Dimension-Scoped Overlays</span>
+        <div class="layer-row"><label><input type="checkbox" id="gl-ext" ${state.showExtended ? 'checked' : ''}><span>Extended Polygons (Mil/Pol)</span></label><span class="l-cnt">${state.extendedGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-cp" ${state.showChokepoints ? 'checked' : ''}><span>Maritime Chokepoints (Econ/Mil)</span></label><span class="l-cnt">${state.chokepointsGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-disp" ${state.showDisputed ? 'checked' : ''}><span>Disputed Territories (Pol/Mil)</span></label><span class="l-cnt">${state.disputedGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-dom" ${state.showDomBases ? 'checked' : ''}><span>Domestic Military Bases (Mil)</span></label><span class="l-cnt">${domCount}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-fgn" ${state.showFgnBases ? 'checked' : ''}><span>Foreign Military Bases (Mil)</span></label><span class="l-cnt">${fgnCount}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-res" ${state.showResources ? 'checked' : ''}><span>Critical Minerals &amp; Renewables (Econ)</span></label><span class="l-cnt">${state.resourcesGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-soc" ${state.showSocGlobal ? 'checked' : ''}><span>Sociological Hubs &amp; Corridors (Soc)</span></label><span class="l-cnt">${state.socGeo?.features?.length || 0}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-nvg" ${state.nightVision ? 'checked' : ''}><span>Night Vision (NVG) Tactical Filter</span></label><span class="l-cnt">STYLE</span></div>
       </div>
 
+      ${dim === 'economic' ? `
       <div class="spec-card">
-        <span class="k-lbl">Natural Resources &amp; Critical Minerals Filter</span>
+        <span class="k-lbl">Critical Minerals &amp; Energy Filter</span>
         <div class="filter-pills">
           ${[['all','All'],['oil_gas','Oil/Gas'],['cobalt_copper','Cobalt/Cu'],['rare_earths','Rare Earths'],['gold_diamonds','Gold/Diam'],['strategic_minerals','Potash/U/Li'],['renewables','Renewables']].map(([k,l]) =>
             `<button type="button" data-rc="${k}" aria-pressed="${state.resourceCat === k}">${l}</button>`).join('')}
         </div>
-      </div>
+      </div>` : ''}
 
       <div class="spec-card">
-        <span class="k-lbl">Live Flights &amp; Maritime Split (Commercial vs. Military)</span>
-        <p class="small">Flights: ${flts.length} live (${milFlts} military/ISR) · Ships: ${shps.length} live (${navShps} naval/gov)</p>
+        <span class="k-lbl">Live Flights &amp; Maritime Filter (Zoom &ge; 4.4)</span>
+        <p class="small">Flights: ${flts.length} live (${milFlts} mil/ISR) · Ships: ${shps.length} live (${navShps} naval/gov)</p>
         <div class="filter-pills">
-          ${[['all','All Air'],['commercial','Comm Air'],['military','Mil/ISR Air'],['off','Hide Air']].map(([k,l]) =>
+          ${[['all','Auto by Dim'],['commercial','Comm Air'],['military','Mil/ISR Air'],['off','Hide Air']].map(([k,l]) =>
             `<button type="button" data-fc="${k}" aria-pressed="${state.flightClass === k}">${l}</button>`).join('')}
         </div>
         <div class="filter-pills">
-          ${[['all','All Sea'],['commercial','Comm Sea'],['naval','Naval/Gov'],['off','Hide Sea']].map(([k,l]) =>
+          ${[['all','Auto by Dim'],['commercial','Comm Sea'],['naval','Naval/Gov'],['off','Hide Sea']].map(([k,l]) =>
             `<button type="button" data-sc="${k}" aria-pressed="${state.shipClass === k}">${l}</button>`).join('')}
         </div>
       </div>
@@ -387,7 +488,7 @@ window.RSIGroundline = (() => {
         ${state.activeWarId ? (() => {
           const w = wars.find(x => x.id === state.activeWarId);
           return w ? `<p class="small"><b>${esc(w.name)}</b><br>${esc(w.summary)}<br><b>Side A:</b> ${esc(w.belligerents_a.join(', '))}<br><b>Side B:</b> ${esc(w.belligerents_b.join(', '))}<br><b>External Links:</b> ${esc(w.external_links.join(', '))}</p>` : '';
-        })() : '<p class="small">Select a theater to highlight primary belligerent zones (red) and external power links (amber).</p>'}
+        })() : '<p class="small">Select a conflict theater to highlight belligerents (red) and external power links (amber).</p>'}
       </div>
 
       <div class="spec-card">
@@ -432,9 +533,9 @@ window.RSIGroundline = (() => {
   const openAtlasDrawer = () => {
     const drawer = $('drawer'), body = $('bodyPanel'), title = $('panelName');
     if (!drawer || !body || !title) return;
-    if (!drawer.hidden && title.textContent === 'Afro-Eurasia Atlas & Regimes') { drawer.hidden = true; return; }
+    if (!drawer.hidden && title.textContent === 'Afro-Eurasia Intel & Layers') { drawer.hidden = true; return; }
     drawer.style.cssText = '';
-    title.textContent = 'Afro-Eurasia Atlas & Regimes';
+    title.textContent = 'Afro-Eurasia Intel & Layers';
     drawer.hidden = false;
     drawer.scrollTop = 0;
     renderDrawer(body);
@@ -446,8 +547,8 @@ window.RSIGroundline = (() => {
     const btn = document.createElement('button');
     btn.id = 'gl-atlas-btn';
     btn.type = 'button';
-    btn.textContent = 'Atlas+';
-    btn.title = 'Afro-Eurasia & Europe Color By, Chokepoints, Critical Minerals, Wars & Bases';
+    btn.textContent = 'Intel';
+    btn.title = 'Afro-Eurasia & Europe Regimes, Chokepoints, Minerals, Wars & Bases';
     btn.onclick = openAtlasDrawer;
     const alerts = $('alerts');
     if (alerts) alerts.after(btn); else bar.append(btn);
@@ -456,6 +557,12 @@ window.RSIGroundline = (() => {
   const boot = () => {
     mountControls();
     initData();
+    // Re-sync whenever dimension or control mode changes
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-dim],#pane,.seg-toggle')) setTimeout(syncLayers, 80);
+    });
+    const pane = $('pane');
+    if (pane) new MutationObserver(polishDeckUI).observe(pane, { childList: true, subtree: true });
     const poll = setInterval(() => {
       const m = hook.getMap?.();
       if (m && m.isStyleLoaded?.()) { syncLayers(); clearInterval(poll); }
