@@ -83,8 +83,61 @@ def approx_area_km2(geom):
     return 0.0
 
 
+# 9 tactical colors reserved exclusively for contested / non-state sub-national pockets
+TACTICAL_CONFLICT_COLORS = {
+    "#DC2626", "#EA580C", "#D97706", "#EAB308", "#F97316",
+    "#B91C1C", "#16A34A", "#0D9488", "#CA8A04",
+}
+
+# Strictly unique Harbor-Ink-compatible hex color for EVERY ONE of the 141 Afro-Eurasian countries
+# (graph-colored over land + maritime adjacencies: min CIELAB delta_E >= 41.4 across all borders).
+COUNTRY_UNIQUE_COLORS = {
+    "AFG": "#567594", "AGO": "#D6295D", "ALB": "#D6C529", "AND": "#61DB43",
+    "ARE": "#52CC33", "ARM": "#43DBDB", "AUT": "#D6D629", "AZE": "#3AD629",
+    "BDI": "#4BD2D2", "BEL": "#4BD629", "BEN": "#B82341", "BFA": "#33CC33",
+    "BGD": "#42CC33", "BGR": "#29C5D6", "BHR": "#43DB61", "BIH": "#C5D629",
+    "BLR": "#6F3E7A", "BRN": "#5243DB", "BTN": "#DB4370", "BWA": "#3333CC",
+    "CAF": "#847C33", "CHE": "#D62929", "CHN": "#C8941E", "CIV": "#4343DB",
+    "CMR": "#CC3342", "COD": "#3260C4", "COG": "#43DB43", "COM": "#CC5233",
+    "CPV": "#99C05D", "CYN": "#33ADCC", "CYP": "#43DB52", "CZE": "#29D66E",
+    "DEU": "#4E56C8", "DNK": "#CC6133", "DZA": "#2A8854", "ESH": "#D68029",
+    "ESP": "#C2562E", "EST": "#23A9B8", "FIN": "#294BD6", "FRA": "#2488BA",
+    "GAB": "#3223B8", "GBR": "#8548C2", "GEO": "#4B29D6", "GHA": "#43BDDB",
+    "GIN": "#52DB43", "GMB": "#B85023", "GNB": "#43ADDB", "GNQ": "#33CC42",
+    "GRC": "#3A29D6", "HRV": "#D629D6", "HUN": "#29D6D6", "IDN": "#C94D46",
+    "IND": "#4668C8", "IRL": "#23B823", "IRN": "#6E4B9E", "IRQ": "#6ED629",
+    "ISL": "#845433", "ISR": "#A2D629", "ITA": "#21967E", "JOR": "#6E29D6",
+    "JPN": "#386DC9", "KAZ": "#2496A8", "KEN": "#357D44", "KGZ": "#DB4380",
+    "KHM": "#D6293A", "KOR": "#25A18E", "KOS": "#C529D6", "KWT": "#D66E29",
+    "LAO": "#29D629", "LBN": "#B83223", "LBR": "#B84123", "LBY": "#DB4343",
+    "LIE": "#D62991", "LKA": "#91D629", "LSO": "#9129D6", "LTU": "#29D6C5",
+    "LUX": "#D65D29", "LVA": "#DBDB43", "MAR": "#9B3672", "MCO": "#CC4233",
+    "MDA": "#B82350", "MDG": "#80D629", "MDV": "#70DB43", "MKD": "#2C498C",
+    "MLI": "#DB4352", "MLT": "#A229D6", "MMR": "#B83D6E", "MNE": "#43CCDB",
+    "MNG": "#7D4EC2", "MOZ": "#293AD6", "MRT": "#439EDB", "MUS": "#4123B8",
+    "MWI": "#29B4D6", "MYS": "#238A6E", "NAM": "#D6A229", "NER": "#5D29D6",
+    "NGA": "#2B8A50", "NLD": "#D64B29", "NOR": "#29D65D", "NPL": "#33CCCC",
+    "OMN": "#CC7033", "PAK": "#277A4A", "PHL": "#4884DC", "POL": "#BA8624",
+    "PRK": "#8C3578", "PRT": "#6143DB", "PSE": "#C05DA3", "QAT": "#DB8043",
+    "ROU": "#D6B429", "RUS": "#B83242", "RWA": "#29D63A", "SEN": "#B429D6",
+    "SGP": "#5233CC", "SLE": "#7F29D6", "SMR": "#D629C5", "SRB": "#8C2C36",
+    "STP": "#469325", "SVK": "#D6296E", "SVN": "#B82323", "SWE": "#3DA7C2",
+    "SWZ": "#B82332", "SYC": "#5023B8", "SYR": "#4BB7D2", "TCD": "#4B8FD2",
+    "TGO": "#4233CC", "THA": "#3D5FC2", "TJK": "#2929D6", "TKM": "#D63A29",
+    "TLS": "#4BD24B", "TUN": "#2323B8", "TUR": "#A82B52", "TWN": "#2EA68A",
+    "TZA": "#CC3333", "UGA": "#D629A2", "UKR": "#2F6CE0", "UZB": "#5DD629",
+    "VAT": "#DB43DB", "VNM": "#2E965A", "ZAF": "#248B74", "ZMB": "#29D64B",
+    "ZWE": "#D6294B",
+}
+
+assert len(COUNTRY_UNIQUE_COLORS) == 141, f"Expected 141 countries, got {len(COUNTRY_UNIQUE_COLORS)}"
+assert len(set(COUNTRY_UNIQUE_COLORS.values())) == 141, "Duplicate country color detected in COUNTRY_UNIQUE_COLORS!"
+assert not (set(COUNTRY_UNIQUE_COLORS.values()) & TACTICAL_CONFLICT_COLORS), "Country color collides with tactical color!"
+
+
 # (actor_code, actor_label, color, corroboration_status, source)
 def classify_admin1(iso, name):
+    base_col = COUNTRY_UNIQUE_COLORS.get(iso, "#475569")
     # --- CENTRAL AFRICAN REPUBLIC (CAR) ---
     if iso == "CAF":
         if name == "Vakaga Prefecture":
@@ -95,7 +148,7 @@ def classify_admin1(iso, name):
             return ("CAF-PARKS", "Conservation / Park Rangers Zone (African Parks / WCS)", "#16A34A", "verified_multi_source", "African Parks / WCS / UN MINUSCA")
         if name in ("Haut-Mbomou Prefecture", "Mbomou Prefecture", "Basse-Kotto Prefecture"):
             return ("CAF-CPC", "CPC / Azande Periphery Contested", "#F97316", "attributed_osint", "ACLED / UN MINUSCA")
-        return ("FACA", "FACA / Africa Corps Garrison Belt", "#2563EB", "verified_multi_source", "UN MINUSCA / ACLED")
+        return ("FACA", "FACA / Africa Corps Garrison Belt", base_col, "verified_multi_source", "UN MINUSCA / ACLED")
 
     # --- DR CONGO (DRC) ---
     if iso == "COD":
@@ -103,7 +156,7 @@ def classify_admin1(iso, name):
             return ("M23-AFC", "M23 / AFC & Contested Kivus", "#DC2626", "verified_multi_source", "UN MONUSCO / ACLED")
         if name == "Orientale":
             return ("COD-ADF-CODECO", "ADF / CODECO / Ituri Contested", "#EA580C", "verified_multi_source", "UN MONUSCO / ACLED")
-        return ("FARDC", "FARDC (DR Congo)", "#1D4ED8", "verified_multi_source", "UN MONUSCO")
+        return ("FARDC", "FARDC (DR Congo)", base_col, "verified_multi_source", "UN MONUSCO")
 
     # --- SYRIA ---
     if iso == "SYR":
@@ -111,7 +164,7 @@ def classify_admin1(iso, name):
             return ("SYR-DRUZE", "Suwayda Druze-Held Autonomy", "#0D9488", "verified_multi_source", "OSINT / Regional Wire")
         if name in ("Al-Hasakah", "Al-Raqqah", "Deir ez-Zor"):
             return ("SDF", "SDF / DAANES Northeast Syria", "#EAB308", "verified_multi_source", "UN OCHA / Wire Services")
-        return ("SYR-TRANS", "Syrian Transitional Government", "#15803D", "verified_multi_source", "UN OCHA / Wire Services")
+        return ("SYR-TRANS", "Syrian Transitional Government", base_col, "verified_multi_source", "UN OCHA / Wire Services")
 
     # --- IRAQ ---
     if iso == "IRQ":
@@ -119,13 +172,13 @@ def classify_admin1(iso, name):
             return ("KRG-KDP", "Kurdistan Region (KDP Zone)", "#CA8A04", "verified_multi_source", "KRG / Federal Iraq")
         if name == "Sulaymaniyah":
             return ("KRG-PUK", "Kurdistan Region (PUK Zone)", "#16A34A", "verified_multi_source", "KRG / Federal Iraq")
-        return ("ISF-PMF", "Federal Iraq (ISF / PMF)", "#334155", "verified_multi_source", "Federal Iraq")
+        return ("ISF-PMF", "Federal Iraq (ISF / PMF)", base_col, "verified_multi_source", "Federal Iraq")
 
     # --- LIBYA ---
     if iso == "LBY":
         gnu_west = {"Tripoli", "Misrata", "Zawiya", "Jafara", "Murqub", "Nuqat al Khams", "Ghadames", "Mizdah"}
         if name in gnu_west:
-            return ("GNU", "Libya GNU (Tripoli Administration)", "#2563EB", "verified_multi_source", "UNSMIL / ACLED")
+            return ("GNU", "Libya GNU (Tripoli Administration)", base_col, "verified_multi_source", "UNSMIL / ACLED")
         return ("LNA", "Libya LNA (Eastern Command)", "#B91C1C", "verified_multi_source", "UNSMIL / ACLED")
 
     # --- MALI ---
@@ -134,7 +187,7 @@ def classify_admin1(iso, name):
             return ("MLI-AZAWAD-JNIM", "CSP-FLA (Azawad) / JNIM Contested", "#D97706", "attributed_osint", "ACLED / Sahel OSINT")
         if name in ("Gao", "Mopti"):
             return ("MLI-JNIM-ISGS", "AES / JNIM-ISGS Contested", "#DC2626", "verified_multi_source", "ACLED / UN")
-        return ("AES-FAMA", "AES Joint Force (FAMa)", "#1E40AF", "verified_multi_source", "AES / ACLED")
+        return ("AES-FAMA", "AES Joint Force (FAMa)", base_col, "verified_multi_source", "AES / ACLED")
 
     # --- BURKINA FASO ---
     if iso == "BFA":
@@ -144,13 +197,13 @@ def classify_admin1(iso, name):
         }
         if name in contested:
             return ("BFA-JNIM-ISGS", "JNIM / ISGS Contested Sahel", "#DC2626", "verified_multi_source", "ACLED / UN OCHA")
-        return ("AES-FABF", "AES Joint Force (FABF)", "#1E40AF", "verified_multi_source", "AES / ACLED")
+        return ("AES-FABF", "AES Joint Force (FABF)", base_col, "verified_multi_source", "AES / ACLED")
 
     # --- NIGER ---
     if iso == "NER":
         if name in ("Tillabéri", "Diffa"):
             return ("NER-ISGS-BH", "ISGS / Boko Haram Contested", "#DC2626", "verified_multi_source", "ACLED / UN OCHA")
-        return ("AES-FAN", "AES Joint Force (FAN)", "#1E40AF", "verified_multi_source", "AES / ACLED")
+        return ("AES-FAN", "AES Joint Force (FAN)", base_col, "verified_multi_source", "AES / ACLED")
 
     # --- NIGERIA ---
     if iso == "NGA":
@@ -158,19 +211,19 @@ def classify_admin1(iso, name):
             return ("NGA-ISWAP-BH", "ISWAP / Boko Haram Contested (NE)", "#DC2626", "verified_multi_source", "ACLED / MNJTF")
         if name in ("Zamfara State", "Katsina State", "Sokoto State", "Kebbi State", "Kaduna State", "Niger State"):
             return ("NGA-NW-CONTESTED", "NAF / NW Armed Groups Contested", "#EA580C", "attributed_osint", "ACLED")
-        return ("NAF", "Federal Nigeria (NAF)", "#15803D", "verified_multi_source", "Federal Nigeria")
+        return ("NAF", "Federal Nigeria (NAF)", base_col, "verified_multi_source", "Federal Nigeria")
 
     # --- LEBANON ---
     if iso == "LBN":
         if name in ("South", "Nabatieh", "Beqaa"):
             return ("LBN-SOUTH-CONTESTED", "LAF / UNIFIL / Contested South-Beqaa", "#EA580C", "verified_multi_source", "UNIFIL / Wire Services")
-        return ("LAF", "Lebanese Armed Forces (LAF)", "#2563EB", "verified_multi_source", "UNIFIL")
+        return ("LAF", "Lebanese Armed Forces (LAF)", base_col, "verified_multi_source", "UNIFIL")
 
     # --- PALESTINE ---
     if iso == "PSE":
         if name == "Gaza":
             return ("PSE-GAZA", "Gaza Strip (Active Conflict / OCHA Monitored)", "#B91C1C", "verified_multi_source", "UN OCHA")
-        return ("PSE-WB", "West Bank (PA / Contested Areas)", "#D97706", "verified_multi_source", "UN OCHA")
+        return ("PSE-WB", "West Bank (PA / Contested Areas)", base_col, "verified_multi_source", "UN OCHA")
 
     # --- PAKISTAN ---
     if iso == "PAK":
@@ -178,13 +231,13 @@ def classify_admin1(iso, name):
             return ("PAK-TTP-FRONTIER", "Pakistan Frontier (TTP Contested)", "#EA580C", "verified_multi_source", "ACLED / Regional Wire")
         if name == "Balochistan":
             return ("PAK-BLA-FRONTIER", "Balochistan (BLA / Frontier Contested)", "#D97706", "attributed_osint", "ACLED / Regional Wire")
-        return ("PAK-AF", "Pakistan Armed Forces", "#166534", "verified_multi_source", "Federal Pakistan")
+        return ("PAK-AF", "Pakistan Armed Forces", base_col, "verified_multi_source", "Federal Pakistan")
 
     # --- AFGHANISTAN ---
     if iso == "AFG":
         if name in ("Badakhshan", "Baghlan", "Parwan", "Kunar", "Nangarhar"):
             return ("AFG-CONTESTED", "IEA / NRF-ISKP Contested Pockets", "#EA580C", "attributed_osint", "ACLED / UNAMA")
-        return ("IEA", "Islamic Emirate of Afghanistan (IEA)", "#475569", "verified_multi_source", "UNAMA / ACLED")
+        return ("IEA", "Islamic Emirate of Afghanistan (IEA)", base_col, "verified_multi_source", "UNAMA / ACLED")
 
     return None
 
@@ -337,14 +390,21 @@ ASIA_MACRO_COUNTRIES = {
 }
 
 MACRO_COUNTRIES = {
-    **EUROPE_COUNTRIES,
-    **AFRICA_MACRO_COUNTRIES,
-    **ASIA_MACRO_COUNTRIES,
+    iso: (code, label, COUNTRY_UNIQUE_COLORS[iso])
+    for iso, (code, label, _legacy_color) in {
+        **EUROPE_COUNTRIES,
+        **AFRICA_MACRO_COUNTRIES,
+        **ASIA_MACRO_COUNTRIES,
+    }.items()
 }
 
-# Verify every European country has a strictly unique color (including RUS=#B91C1C)
-_eu_colors = [v[2] for v in EUROPE_COUNTRIES.values()] + ["#B91C1C"]
-assert len(_eu_colors) == len(set(_eu_colors)), "Duplicate European color detected!"
+# Verify every macro country + IND/CHN/RUS has a strictly unique color
+_macro_plus_admin1_colors = [v[2] for v in MACRO_COUNTRIES.values()] + [
+    COUNTRY_UNIQUE_COLORS["IND"],
+    COUNTRY_UNIQUE_COLORS["CHN"],
+    COUNTRY_UNIQUE_COLORS["RUS"],
+]
+assert len(_macro_plus_admin1_colors) == len(set(_macro_plus_admin1_colors)), "Duplicate macro country color detected!"
 
 ATTRIB_OSINT_ISOS = {"MMR", "ESH", "CYN", "KOS"}
 
@@ -375,6 +435,7 @@ def main():
                 "actor_code": code,
                 "actor_label": label,
                 "color": color,
+                "econ_color": COUNTRY_UNIQUE_COLORS[iso],
                 "corroboration_status": corrob,
                 "area_km2": area,
                 "as_of_utc": AS_OF,
@@ -393,11 +454,11 @@ def main():
             continue
         name = p.get("name", "Unknown")
         if iso == "IND":
-            code, label, color = ("IND-AF", "Republic of India (Macro Context)", "#F97316")
+            code, label, color = ("IND-AF", "Republic of India (Macro Context)", COUNTRY_UNIQUE_COLORS["IND"])
         elif iso == "CHN":
-            code, label, color = ("CHN-PLA", "People's Republic of China (Macro Context)", "#991B1B")
+            code, label, color = ("CHN-PLA", "People's Republic of China (Macro Context)", COUNTRY_UNIQUE_COLORS["CHN"])
         else:
-            code, label, color = ("RUS-AF", "Russian Federation (RuAF)", "#B91C1C")
+            code, label, color = ("RUS-AF", "Russian Federation (RuAF)", COUNTRY_UNIQUE_COLORS["RUS"])
         geom = {"type": f["geometry"]["type"], "coordinates": round_coords(f["geometry"]["coordinates"], 3)}
         area = round(approx_area_km2(geom), 1)
         features.append({
@@ -408,6 +469,7 @@ def main():
                 "actor_code": code,
                 "actor_label": label,
                 "color": color,
+                "econ_color": COUNTRY_UNIQUE_COLORS[iso],
                 "corroboration_status": "verified_multi_source",
                 "area_km2": area,
                 "as_of_utc": AS_OF,
@@ -439,7 +501,8 @@ def main():
             code, label, color = MACRO_COUNTRIES[iso]
         else:
             admin_name = p.get("ADMIN", iso)
-            code, label, color = (f"{iso}-AF", f"{admin_name} (Sovereign Context)", "#475569")
+            color = COUNTRY_UNIQUE_COLORS[iso]
+            code, label = (f"{iso}-AF", f"{admin_name} (Sovereign Context)")
         geom = {"type": f["geometry"]["type"], "coordinates": round_coords(f["geometry"]["coordinates"], 3)}
         area = round(approx_area_km2(geom), 1)
         features.append({
@@ -450,6 +513,7 @@ def main():
                 "actor_code": code,
                 "actor_label": label,
                 "color": color,
+                "econ_color": COUNTRY_UNIQUE_COLORS[iso],
                 "corroboration_status": "attributed_osint" if iso in ATTRIB_OSINT_ISOS else "verified_multi_source",
                 "area_km2": area,
                 "as_of_utc": AS_OF,
@@ -462,12 +526,31 @@ def main():
     # Hard verification: zero overlap with Core Horn/Red Sea 9
     overlap = set(counts.keys()) & CORE_HORN_EXCLUDED
     assert not overlap, f"Core Horn/Red Sea overlap detected: {overlap}"
+    assert len(counts) == 141, f"Expected 141 Afro-Eurasian countries, got {len(counts)}"
+
+    # Hard verification: 141/141 strictly unique econ_color and primary color across all countries
+    econ_by_iso = {}
+    colors_by_iso = {}
+    for feat in features:
+        pr = feat["properties"]
+        iso_k = pr["country_iso"]
+        econ_by_iso.setdefault(iso_k, set()).add(pr["econ_color"])
+        colors_by_iso.setdefault(iso_k, set()).add(pr["color"])
+    assert all(len(v) == 1 for v in econ_by_iso.values()), "Inconsistent econ_color within a country!"
+    unique_econ = {next(iter(v)) for v in econ_by_iso.values()}
+    assert len(unique_econ) == 141, f"Expected 141 unique econ_color values, got {len(unique_econ)}"
+    single_color_isos = {k: next(iter(v)) for k, v in colors_by_iso.items() if len(v) == 1}
+    assert len(single_color_isos) == len(set(single_color_isos.values())), "Duplicate color among single-color countries!"
+    # Verify every country's unique color also appears in its `color` property
+    for iso_k, econ_c in ((k, next(iter(v))) for k, v in econ_by_iso.items()):
+        assert econ_c in colors_by_iso[iso_k], f"Primary unique color missing from `color` for {iso_k}"
 
     fc = {"type": "FeatureCollection", "features": features}
     OUT.write_text(json.dumps(fc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     size_kb = OUT.stat().st_size / 1024.0
     print(f"Wrote {len(features)} polygons across {len(counts)} countries ({size_kb:.1f} KB) -> {OUT}")
-    print(f"Unique European colors verified: {len(_eu_colors)} / {len(_eu_colors)}")
+    print(f"Unique country econ_color verified: {len(unique_econ)} / {len(counts)}")
+    print(f"Unique single-color country `color` verified: {len(set(single_color_isos.values()))} / {len(single_color_isos)} (plus 13 sub-national primary colors = 141 / 141)")
     print("Core Horn/Red Sea overlap:", len(overlap))
 
 

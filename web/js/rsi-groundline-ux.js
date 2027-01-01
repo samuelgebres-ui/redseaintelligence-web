@@ -47,6 +47,7 @@ window.RSIGroundline = (() => {
     'rsi-disputed': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 20,7 20,15 11,20 2,15 2,7" fill="#A855F7" stroke="#F8FAFC" stroke-width="1.8"/><path d="M7 11h8" stroke="#F8FAFC" stroke-width="2"/></svg>',
     'rsi-mineral': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 19,9 15,20 7,20 3,9" fill="#EAB308" stroke="#0B0F14" stroke-width="1.8"/><circle cx="11" cy="11" r="2.4" fill="#0B0F14"/></svg>',
     'rsi-renewable': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#10B981" stroke="#0B0F14" stroke-width="1.8"/><path d="M12 5.5L8 12h3.5L10 16.5L14.5 10H11z" fill="#0B0F14"/></svg>',
+    'rsi-econ-hub': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="3" width="16" height="16" rx="3" fill="#38BDF8" stroke="#0B0F14" stroke-width="1.8"/><path d="M7 15V9h2.5v6M12.5 15V7H15v8" stroke="#0B0F14" stroke-width="1.8"/></svg>',
     'rsi-refugee': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#2DD4BF" stroke="#0B0F14" stroke-width="1.8"/><path d="M6.5 14.5L11 7.5l4.5 7z" fill="#0B0F14"/></svg>',
     'rsi-air-mil': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l2.2 7.2 7.3 2.8v2l-7.3-1.4v5.2l2.5 1.8V21l-4.7-1.2L7.3 21v-1.4l2.5-1.8v-5.2L2.5 14v-2l7.3-2.8z" fill="#EF4444" stroke="#0B0F14" stroke-width="1.2"/></svg>',
     'rsi-air-com': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path d="M11 2l2 6.8 6.5 2.5v1.8l-6.5-1.2v4.6l2.2 1.6v1.3L11 18.2 6.8 19.4v-1.3l2.2-1.6v-4.6L2.5 13.1v-1.8L9 8.8z" fill="#38BDF8" stroke="#0B0F14" stroke-width="1.1"/></svg>',
@@ -87,6 +88,8 @@ window.RSIGroundline = (() => {
     resourcesGeo: null,
     portsAirportsGeo: null,
     flagsGeo: null,
+    defactoVerifiedGeo: null,
+    admin1AfroGeo: null,
     pockets45Geo: null,
     corridors45Geo: null,
     kinetic90dGeo: null,
@@ -140,7 +143,7 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, pa, flg, p45, c45, k90, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, dfv, adm1, p45, c45, k90, soc, flt, shp] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
@@ -149,6 +152,8 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/natural-resources.geojson'),
       loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
       loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
+      loadJson('data/v1/geo/defacto-verified-pockets.geojson'),
+      loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
       loadJson('data/v1/geo/osint-pockets-45.geojson'),
       loadJson('data/v1/geo/corridors-45-expanded.geojson'),
       loadJson('data/v1/live/kinetic-events-90d.geojson'),
@@ -159,6 +164,7 @@ window.RSIGroundline = (() => {
     state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
     state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
     state.portsAirportsGeo = pa; state.flagsGeo = flg;
+    state.defactoVerifiedGeo = dfv; state.admin1AfroGeo = adm1;
     state.pockets45Geo = p45; state.corridors45Geo = c45; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     syncLayers();
@@ -230,7 +236,7 @@ window.RSIGroundline = (() => {
     type: 'FeatureCollection',
     features: state.showResources
       ? (state.resourcesGeo?.features || []).filter(f => state.resourceCat === 'all' || f.properties?.category === state.resourceCat)
-          .map(f => ({ ...f, properties: { ...f.properties, _icon: f.properties.category === 'renewables' ? 'rsi-renewable' : 'rsi-mineral' } }))
+          .map(f => ({ ...f, properties: { ...f.properties, _icon: f.properties.category === 'renewables' ? 'rsi-renewable' : f.properties.category === 'economic_hub' ? 'rsi-econ-hub' : 'rsi-mineral' } }))
       : [],
   });
 
@@ -275,8 +281,8 @@ window.RSIGroundline = (() => {
       features: (state.extendedGeo.features || []).map(f => {
         const p = f.properties || {};
         const iso = p.country_iso || '';
-        let fill = p.color || '#64748B';
-        let opacity = 0.24;
+        let fill = (dim === 'economic' ? (p.econ_color || p.color) : p.color) || '#64748B';
+        let opacity = dim === 'economic' ? 0.16 : 0.24;
         if (effectiveMode === 'regime' && countries[iso]) {
           fill = palette[countries[iso].regime_type] || '#64748B';
           opacity = 0.30;
@@ -290,8 +296,8 @@ window.RSIGroundline = (() => {
             fill = inAnyWar ? '#EF4444' : '#334155';
             opacity = inAnyWar ? 0.32 : 0.08;
           }
-        } else if (effectiveMode === 'sovereign') {
-          opacity = 0.0;
+        } else if (effectiveMode === 'sovereign' && dim !== 'economic') {
+          opacity = 0.14;
         }
         return { ...f, properties: { ...p, _fill: fill, _op: opacity } };
       }),
@@ -349,6 +355,15 @@ window.RSIGroundline = (() => {
       m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': 0.28 } }, before);
       m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 1.8, 'line-dasharray': [3, 2], 'line-opacity': 0.85 } }, before);
     }
+    if (!m.getSource('rsi-defacto-verified')) {
+      m.addSource('rsi-defacto-verified', { type: 'geojson', data: state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-defacto-v-fill', type: 'fill', source: 'rsi-defacto-verified', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': 0.34 } }, before);
+      m.addLayer({ id: 'lyr-rsi-defacto-v-line', type: 'line', source: 'rsi-defacto-verified', paint: { 'line-color': ['coalesce', ['get', 'color'], '#F8FAFC'], 'line-width': 1.3, 'line-opacity': 0.78 } }, before);
+    }
+    if (!m.getSource('rsi-admin1-afro')) {
+      m.addSource('rsi-admin1-afro', { type: 'geojson', data: state.admin1AfroGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 4.0, paint: { 'line-color': '#64748B', 'line-width': 0.65, 'line-opacity': 0.38 } }, before);
+    }
     if (!m.getSource('rsi-corridors-45')) {
       m.addSource('rsi-corridors-45', { type: 'geojson', data: buildCorridors45(dim) });
       m.addLayer({ id: 'lyr-rsi-corridors-45', type: 'line', source: 'rsi-corridors-45', minzoom: 2.8, paint: { 'line-color': ['coalesce', ['get', 'color'], '#38BDF8'], 'line-width': 2.0, 'line-opacity': 0.68, 'line-dasharray': [5, 2] } }, before);
@@ -399,6 +414,10 @@ window.RSIGroundline = (() => {
     m.on('click', 'lyr-rsi-pockets-45-fill', e => {
       const p = e.features?.[0]?.properties; if (!p) return;
       showPop(e.lngLat, `<strong>${esc(p.actor_label || p.faction || p.name)} (${esc(p.country_iso)})</strong><p class="small"><span class="k-delta k-warn">Attributed OSINT — Treat With Caution</span><br><b>Zone:</b> ${esc(p.name)} · <b>Counts in Verified Totals:</b> No<br><b>Source:</b> ${esc(p.source || 'OSINT Attribution')}</p>`);
+    });
+    m.on('click', 'lyr-rsi-defacto-v-fill', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      showPop(e.lngLat, `<strong>${esc(p.actor_label || p.name)} (${esc(p.country_iso)})</strong><p class="small"><span class="k-delta k-pos">De Facto Operational Pocket</span><br><b>Zone:</b> ${esc(p.name)} · <b>Status:</b> ${esc(p.corroboration_status)}<br><b>Source:</b> ${esc(p.source || 'Frontlines.et / ACLED / Groundline Baseline')}</p>`);
     });
     m.on('click', 'lyr-rsi-kinetic-90d', e => {
       const p = e.features?.[0]?.properties; if (!p) return;
@@ -474,6 +493,27 @@ window.RSIGroundline = (() => {
         const h = [...pane.querySelectorAll('h2,h3,strong,summary')].find(el => (el.textContent || '').includes('Sentinel-2'));
         if (h) h.insertAdjacentHTML('afterend', '<p class="small rsi-suez-exec"><b>Executive Purpose:</b> Optical satellite before/after comparison verifying real Suez Canal &amp; Red Sea port vessel volume shifts independently of self-reported shipping manifests.</p>');
       }
+      // Inject Military-Only Command Deck Tools (Weapons Range Simulator & Strikes/Propaganda Watch) inside Tools tab
+      const toolsTabActive = document.querySelector('#inspector [data-tab="tools"]')?.getAttribute('aria-pressed') === 'true';
+      if (isMil && toolsTabActive && !pane.querySelector('#rsi-mil-deck-tools')) {
+        const wrap = document.createElement('div');
+        wrap.id = 'rsi-mil-deck-tools';
+        wrap.innerHTML = `
+          <div class="spec-card ox">
+            <strong>Weapons &amp; Missile Range Simulator (142 Systems)</strong>
+            <p class="small">Project spherical strike &amp; air-defense envelopes (from 4 km mortars to 18,000 km ICBMs) from any of 175 bases or click-anywhere on the 3D Globe.</p>
+            <div class="actions"><button type="button" id="rsi-open-weapons-tool">Open Weapons Simulator</button></div>
+          </div>
+          <div class="spec-card warn">
+            <strong>Strikes Ledger, Propaganda Watch &amp; 138 OSINT Sources</strong>
+            <p class="small">Review 213 verified/attributed strikes, 1,369 quarantined combatant claims (never altering map control), and 138 vetted OSINT outlets across 24H/7D/30D/90D/All-Time.</p>
+            <div class="actions"><button type="button" id="rsi-open-strikes-tool">Open Strikes &amp; Claims</button></div>
+          </div>
+        `;
+        pane.prepend(wrap);
+        wrap.querySelector('#rsi-open-weapons-tool').onclick = () => window.RSIMissileRange?.open?.();
+        wrap.querySelector('#rsi-open-strikes-tool').onclick = () => window.RSIStrikesWatch?.open?.();
+      }
     }
   };
 
@@ -485,13 +525,16 @@ window.RSIGroundline = (() => {
     if (!ensureLayers(m)) return;
     const dim = getDim();
 
-    // STRICT DIMENSION ISOLATION:
-    // Military polygons ONLY on Military & Political (NEVER bleed onto Economic & Trade or Sociological!)
-    const showExtPolys = state.showExtended && state.colorBy !== 'sovereign' && (dim === 'military' || dim === 'political');
+    // Extended Afro-Eurasia unique-color polygons on Military, Political, AND Economic & Trade (soft economic tint!)
+    const showExtPolys = state.showExtended && (dim === 'military' || dim === 'political' || dim === 'economic');
     m.getSource('rsi-ext-control')?.setData(buildExtendedStyled(dim));
     const extVis = showExtPolys ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ext-fill')) m.setLayoutProperty('lyr-rsi-ext-fill', 'visibility', extVis);
     if (m.getLayer('lyr-rsi-ext-line')) m.setLayoutProperty('lyr-rsi-ext-line', 'visibility', extVis);
+
+    // Afro-Eurasia Admin-1 sub-district boundaries across Africa, Europe & Asia (z>=4.0)
+    m.getSource('rsi-admin1-afro')?.setData(state.admin1AfroGeo || { type: 'FeatureCollection', features: [] });
+    if (m.getLayer('lyr-rsi-admin1-afro')) m.setLayoutProperty('lyr-rsi-admin1-afro', 'visibility', 'visible');
 
     // Military bases ONLY on Military
     m.getSource('rsi-bases-175')?.setData(buildBasesFiltered());
@@ -516,12 +559,18 @@ window.RSIGroundline = (() => {
     const paVis = state.showPortsAirports && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-ports-airports')) m.setLayoutProperty('lyr-rsi-ports-airports', 'visibility', paVis);
 
-    // 148 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country when De Jure (Sovereign) is active
+    // 148 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country on Military De Jure, Political, AND Economic & Trade!
     registerSovereignFlags(m);
     m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
     const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
-    const flagVis = isSov && (dim === 'military' || dim === 'political') ? 'visible' : 'none';
+    const flagVis = (dim === 'economic' || (isSov && (dim === 'military' || dim === 'political'))) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
+
+    // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto (even before toggling unverified OSINT!)
+    m.getSource('rsi-defacto-verified')?.setData(state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
+    const dfvVis = dim === 'military' && !isSov ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-defacto-v-fill')) m.setLayoutProperty('lyr-rsi-defacto-v-fill', 'visibility', dfvVis);
+    if (m.getLayer('lyr-rsi-defacto-v-line')) m.setLayoutProperty('lyr-rsi-defacto-v-line', 'visibility', dfvVis);
 
     // 109 Attributed OSINT Operational Pockets across 45-country macro: appears when Military + De Facto + Include Unverified Field Claims ON
     m.getSource('rsi-pockets-45')?.setData(state.pockets45Geo || { type: 'FeatureCollection', features: [] });
@@ -607,9 +656,9 @@ window.RSIGroundline = (() => {
 
       ${dim === 'economic' ? `
       <div class="spec-card">
-        <span class="k-lbl">Critical Minerals &amp; Energy Filter</span>
+        <span class="k-lbl">Critical Minerals, Energy &amp; Economic Hubs Filter</span>
         <div class="filter-pills">
-          ${[['all','All'],['oil_gas','Oil/Gas'],['cobalt_copper','Cobalt/Cu'],['rare_earths','Rare Earths'],['gold_diamonds','Gold/Diam'],['strategic_minerals','Potash/U/Li'],['renewables','Renewables']].map(([k,l]) =>
+          ${[['all','All'],['oil_gas','Oil/Gas'],['cobalt_copper','Cobalt/Cu'],['rare_earths','Rare Earths'],['gold_diamonds','Gold/Diam'],['strategic_minerals','Potash/U/Li'],['renewables','Renewables'],['economic_hub','Econ Hubs']].map(([k,l]) =>
             `<button type="button" data-rc="${k}" aria-pressed="${state.resourceCat === k}">${l}</button>`).join('')}
         </div>
       </div>` : ''}

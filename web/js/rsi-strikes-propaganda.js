@@ -181,16 +181,7 @@ window.RSIStrikesWatch = (() => {
   };
 
   const mountControls = () => {
-    const bar = $('workbar');
-    if (!bar || $('sw-watch-btn')) return;
-    const btn = document.createElement('button');
-    btn.id = 'sw-watch-btn';
-    btn.type = 'button';
-    btn.textContent = 'Strikes';
-    btn.title = '90-Day Multi-Theater Strikes Ledger, Quarantined Claims & 138 OSINT Sources';
-    btn.onclick = openWatchDrawer;
-    const anchor = $('gl-atlas-btn') || $('alerts');
-    if (anchor) anchor.after(btn); else bar.append(btn);
+    // Mounted inside Military Command Deck -> Tools tab (not top #workbar)
   };
 
   const boot = () => {

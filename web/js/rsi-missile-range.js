@@ -378,16 +378,7 @@ window.RSIMissileRange = (() => {
   };
 
   const mountControls = () => {
-    const bar = $('workbar');
-    if (!bar || $('mr-sim-btn')) return;
-    const btn = document.createElement('button');
-    btn.id = 'mr-sim-btn';
-    btn.type = 'button';
-    btn.textContent = 'Weapons';
-    btn.title = 'Full-Spectrum Weapons, Artillery, SAM, UAV & Missile Range Simulator';
-    btn.onclick = openMissileDrawer;
-    const anchor = $('sw-watch-btn') || $('gl-atlas-btn') || $('alerts');
-    if (anchor) anchor.after(btn); else bar.append(btn);
+    // Mounted inside Military Command Deck -> Tools tab (not top #workbar)
   };
 
   const boot = () => { mountControls(); loadData(); };
