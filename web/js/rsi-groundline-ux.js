@@ -33,6 +33,7 @@ window.RSIGroundline = (() => {
     showDomBases: true,       // 123 domestic military bases
     showFgnBases: true,       // 52 foreign military bases
     showChokepoints: true,    // 14 strategic maritime chokepoints
+    showDisputed: true,       // 28 disputed territories (administered by / claimed by)
     showResources: true,      // 62 natural resources & critical minerals
     resourceCat: 'all',
     showSocGlobal: true,      // 16 hubs + 8 sociological corridors
@@ -45,6 +46,7 @@ window.RSIGroundline = (() => {
     extendedGeo: null,
     basesGeo: null,
     chokepointsGeo: null,
+    disputedGeo: null,
     resourcesGeo: null,
     socGeo: null,
     flightsGeo: null,
@@ -88,11 +90,12 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, res, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, soc, flt, shp] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
       loadJson('data/v1/geo/maritime-chokepoints.geojson'),
+      loadJson('data/v1/geo/disputed-territories.geojson'),
       loadJson('data/v1/geo/natural-resources.geojson'),
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
@@ -102,6 +105,7 @@ window.RSIGroundline = (() => {
     state.extendedGeo = ext;
     state.basesGeo = bases;
     state.chokepointsGeo = cp;
+    state.disputedGeo = disp;
     state.resourcesGeo = res;
     state.socGeo = soc;
     state.flightsGeo = flt;
@@ -199,6 +203,10 @@ window.RSIGroundline = (() => {
       m.addSource('rsi-chokepoints', { type: 'geojson', data: state.chokepointsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'circle', source: 'rsi-chokepoints', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 5.2, 6, 8.2], 'circle-color': ['get', 'color'], 'circle-stroke-width': 2.0, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.92 } });
     }
+    if (!m.getSource('rsi-disputed')) {
+      m.addSource('rsi-disputed', { type: 'geojson', data: state.disputedGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-disputed', type: 'circle', source: 'rsi-disputed', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4.4, 6, 7.2], 'circle-color': '#A855F7', 'circle-stroke-width': 1.8, 'circle-stroke-color': '#F8FAFC', 'circle-opacity': 0.88 } });
+    }
     if (!m.getSource('rsi-bases-175')) {
       m.addSource('rsi-bases-175', { type: 'geojson', data: buildBasesFiltered() });
       m.addLayer({ id: 'lyr-rsi-bases-175', type: 'circle', source: 'rsi-bases-175', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 3.0, 7, 6.0], 'circle-color': ['match', ['get', 'base_type'], 'foreign', '#F59E0B', '#38BDF8'], 'circle-stroke-width': 1.2, 'circle-stroke-color': '#0B0F14', 'circle-opacity': 0.9 } });
@@ -226,10 +234,15 @@ window.RSIGroundline = (() => {
       state.popup = new maplibregl.Popup({ maxWidth: '330px' }).setLngLat(lngLat).setHTML(html).addTo(m);
     };
 
-    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-chokepoints', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls'];
+    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls'];
     interactive.forEach(lid => {
       m.on('mouseenter', lid, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', lid, () => { m.getCanvas().style.cursor = ''; });
+    });
+
+    m.on('click', 'lyr-rsi-disputed', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      showPop(e.lngLat, `<strong>${esc(p.name)}</strong><p class="small"><b>Administered by:</b> ${esc(p.administered_by)}<br><b>Claimed by:</b> ${esc(p.claimed_by)}<br><b>Status:</b> ${esc(p.legal_status)}<br><b>Source:</b> ${esc(p.source)}</p>`);
     });
 
     m.on('click', 'lyr-rsi-chokepoints', e => {
@@ -280,6 +293,7 @@ window.RSIGroundline = (() => {
     if (m.getLayer('lyr-rsi-bases-175')) m.setLayoutProperty('lyr-rsi-bases-175', 'visibility', (state.showDomBases || state.showFgnBases) ? 'visible' : 'none');
 
     if (m.getLayer('lyr-rsi-chokepoints')) m.setLayoutProperty('lyr-rsi-chokepoints', 'visibility', state.showChokepoints ? 'visible' : 'none');
+    if (m.getLayer('lyr-rsi-disputed')) m.setLayoutProperty('lyr-rsi-disputed', 'visibility', state.showDisputed ? 'visible' : 'none');
 
     m.getSource('rsi-resources')?.setData(buildResourcesFiltered());
     if (m.getLayer('lyr-rsi-resources')) m.setLayoutProperty('lyr-rsi-resources', 'visibility', state.showResources ? 'visible' : 'none');
@@ -335,6 +349,7 @@ window.RSIGroundline = (() => {
         <span class="k-lbl">Afro-Eurasia &amp; Europe Tactical Layers</span>
         <div class="layer-row"><label><input type="checkbox" id="gl-ext" ${state.showExtended ? 'checked' : ''}><span>Extended Polygons (46 States)</span></label><span class="l-cnt">${state.extendedGeo?.features?.length || 0}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-cp" ${state.showChokepoints ? 'checked' : ''}><span>Strategic Maritime Chokepoints</span></label><span class="l-cnt">${state.chokepointsGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-disp" ${state.showDisputed ? 'checked' : ''}><span>Disputed Territories (Admin / Claim)</span></label><span class="l-cnt">${state.disputedGeo?.features?.length || 0}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-dom" ${state.showDomBases ? 'checked' : ''}><span>Domestic Military Bases</span></label><span class="l-cnt">${domCount}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-fgn" ${state.showFgnBases ? 'checked' : ''}><span>Foreign Military Bases</span></label><span class="l-cnt">${fgnCount}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-res" ${state.showResources ? 'checked' : ''}><span>Natural Resources &amp; Critical Minerals</span></label><span class="l-cnt">${state.resourcesGeo?.features?.length || 0}</span></div>
@@ -404,6 +419,7 @@ window.RSIGroundline = (() => {
     node.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { state.shipClass = b.dataset.sc; syncLayers(); renderDrawer(node); });
     $('gl-ext').onchange = e => { state.showExtended = e.target.checked; syncLayers(); };
     $('gl-cp').onchange = e => { state.showChokepoints = e.target.checked; syncLayers(); };
+    $('gl-disp').onchange = e => { state.showDisputed = e.target.checked; syncLayers(); };
     $('gl-dom').onchange = e => { state.showDomBases = e.target.checked; syncLayers(); };
     $('gl-fgn').onchange = e => { state.showFgnBases = e.target.checked; syncLayers(); };
     $('gl-res').onchange = e => { state.showResources = e.target.checked; syncLayers(); };

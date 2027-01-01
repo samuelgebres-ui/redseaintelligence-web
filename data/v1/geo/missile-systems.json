@@ -1,0 +1,1318 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Red Sea Intelligence — World Missile & Long-Range UAV Range Database",
+  "as_of_utc": "2027-01-01T00:00:00Z",
+  "system_count": 78,
+  "systems": [
+    {
+      "id": "yem-palestine-2",
+      "name": "Palestine-2",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "MRBM / HGV Claimed",
+      "range_km": 2150,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "IISS / CSIS Missile Threat"
+    },
+    {
+      "id": "yem-toufan",
+      "name": "Toufan (Ghadr Derivative)",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "MRBM",
+      "range_km": 1950,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "CSIS / UN Panel of Experts"
+    },
+    {
+      "id": "yem-quds-4",
+      "name": "Quds-4",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "LACM (Cruise)",
+      "range_km": 2000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "UN Panel / IISS"
+    },
+    {
+      "id": "yem-burkan-3",
+      "name": "Burkan-3 / Zulfiqar",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "MRBM",
+      "range_km": 1200,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "yem-asef",
+      "name": "Asef (Fateh-313 ASBM)",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "ASBM (Anti-Ship)",
+      "range_km": 450,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "DIA / UKMTO"
+    },
+    {
+      "id": "yem-tankil",
+      "name": "Tankil",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "ASBM (Anti-Ship)",
+      "range_km": 500,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "DIA / UN Panel"
+    },
+    {
+      "id": "yem-samad-3",
+      "name": "Samad-3",
+      "origin_iso": "YEM",
+      "origin_name": "Yemen (Ansar Allah)",
+      "category": "OWA-UAV",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ansar Allah"
+      ],
+      "source": "UN Panel of Experts"
+    },
+    {
+      "id": "irn-khorramshahr-4",
+      "name": "Khorramshahr-4 (Kheibar)",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "MRBM",
+      "range_km": 2000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "CSIS Missile Threat / IISS"
+    },
+    {
+      "id": "irn-sejjil",
+      "name": "Sejjil-2",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "MRBM",
+      "range_km": 2000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "irn-emad",
+      "name": "Emad / Shahab-3",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "MRBM",
+      "range_km": 1700,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "irn-paveh",
+      "name": "Paveh (351)",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "LACM (Cruise)",
+      "range_km": 1650,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "IISS / DIA"
+    },
+    {
+      "id": "irn-fattah-1",
+      "name": "Fattah-1",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "MRBM (MaRV)",
+      "range_km": 1400,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "IISS"
+    },
+    {
+      "id": "irn-zolfaghar",
+      "name": "Zolfaghar",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "SRBM",
+      "range_km": 700,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "irn-fateh-110",
+      "name": "Fateh-110",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "SRBM",
+      "range_km": 300,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran",
+        "Syria"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "irn-shahed-136",
+      "name": "Shahed-136 / Geran-2",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "OWA-UAV",
+      "range_km": 2000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran",
+        "Russia",
+        "Ansar Allah"
+      ],
+      "source": "DIA / RUSI"
+    },
+    {
+      "id": "irn-khalij-fars",
+      "name": "Khalij Fars",
+      "origin_iso": "IRN",
+      "origin_name": "Iran",
+      "category": "ASBM (Anti-Ship)",
+      "range_km": 300,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Iran"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "sau-df3a",
+      "name": "DF-3A (CSS-2)",
+      "origin_iso": "SAU",
+      "origin_name": "Saudi Arabia",
+      "category": "MRBM",
+      "range_km": 2800,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Saudi Arabia"
+      ],
+      "source": "CSIS / IISS"
+    },
+    {
+      "id": "sau-df21",
+      "name": "DF-21 (CSS-5)",
+      "origin_iso": "SAU",
+      "origin_name": "Saudi Arabia",
+      "category": "MRBM",
+      "range_km": 1750,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Saudi Arabia"
+      ],
+      "source": "IISS Military Balance"
+    },
+    {
+      "id": "sau-storm-shadow",
+      "name": "Storm Shadow",
+      "origin_iso": "SAU",
+      "origin_name": "Saudi Arabia",
+      "category": "ALCM (Cruise)",
+      "range_km": 560,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Saudi Arabia",
+        "UK",
+        "France",
+        "Italy",
+        "Egypt",
+        "Ukraine"
+      ],
+      "source": "MBDA"
+    },
+    {
+      "id": "are-black-shaheen",
+      "name": "Black Shaheen",
+      "origin_iso": "ARE",
+      "origin_name": "UAE",
+      "category": "ALCM (Cruise)",
+      "range_km": 290,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "UAE"
+      ],
+      "source": "MBDA / SIPRI"
+    },
+    {
+      "id": "egy-scalp",
+      "name": "SCALP-EG",
+      "origin_iso": "EGY",
+      "origin_name": "Egypt",
+      "category": "ALCM (Cruise)",
+      "range_km": 560,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Egypt",
+        "France"
+      ],
+      "source": "MBDA / IISS"
+    },
+    {
+      "id": "egy-project-t",
+      "name": "Project-T (Scud-B Mod)",
+      "origin_iso": "EGY",
+      "origin_name": "Egypt",
+      "category": "SRBM",
+      "range_km": 450,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Egypt"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "egy-exocet",
+      "name": "Exocet MM40 Block 3",
+      "origin_iso": "EGY",
+      "origin_name": "Egypt",
+      "category": "ASCM (Anti-Ship)",
+      "range_km": 200,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Sea / Land",
+      "status": "In Service",
+      "operators": [
+        "Egypt",
+        "France",
+        "Morocco",
+        "UAE",
+        "Qatar"
+      ],
+      "source": "MBDA"
+    },
+    {
+      "id": "isr-jericho-3",
+      "name": "Jericho III",
+      "origin_iso": "ISR",
+      "origin_name": "Israel",
+      "category": "ICBM",
+      "range_km": 6500,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Israel"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "isr-jericho-2",
+      "name": "Jericho II",
+      "origin_iso": "ISR",
+      "origin_name": "Israel",
+      "category": "MRBM",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Israel"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "isr-popeye-turbo",
+      "name": "Popeye Turbo SLCM",
+      "origin_iso": "ISR",
+      "origin_name": "Israel",
+      "category": "SLCM (Submarine)",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "Israel"
+      ],
+      "source": "FAS / CSIS"
+    },
+    {
+      "id": "isr-lora",
+      "name": "LORA",
+      "origin_iso": "ISR",
+      "origin_name": "Israel",
+      "category": "SRBM",
+      "range_km": 430,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Land / Sea",
+      "status": "In Service",
+      "operators": [
+        "Israel",
+        "Azerbaijan"
+      ],
+      "source": "IAI"
+    },
+    {
+      "id": "isr-rampage",
+      "name": "Rampage",
+      "origin_iso": "ISR",
+      "origin_name": "Israel",
+      "category": "Air-to-Surface",
+      "range_km": 250,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Israel"
+      ],
+      "source": "IAI / Elbit"
+    },
+    {
+      "id": "tur-tayfun",
+      "name": "Tayfun",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "SRBM",
+      "range_km": 560,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Turkey"
+      ],
+      "source": "Roketsan / Turkish MoD"
+    },
+    {
+      "id": "tur-bora",
+      "name": "Bora (Khan)",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "SRBM",
+      "range_km": 280,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Turkey"
+      ],
+      "source": "Roketsan"
+    },
+    {
+      "id": "tur-som-j",
+      "name": "SOM-B2 / SOM-J",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "ALCM (Cruise)",
+      "range_km": 275,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Turkey",
+        "Azerbaijan"
+      ],
+      "source": "Roketsan / TÜBİTAK"
+    },
+    {
+      "id": "tur-atmaca",
+      "name": "Atmaca",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "ASCM (Anti-Ship)",
+      "range_km": 250,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Sea / Land",
+      "status": "In Service",
+      "operators": [
+        "Turkey"
+      ],
+      "source": "Roketsan"
+    },
+    {
+      "id": "tur-akinci",
+      "name": "Bayraktar Akıncı (Combat Radius)",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "UCAV Envelope",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Turkey",
+        "Ethiopia",
+        "Saudi Arabia",
+        "Pakistan",
+        "Azerbaijan",
+        "Libya"
+      ],
+      "source": "Baykar"
+    },
+    {
+      "id": "tur-tb2",
+      "name": "Bayraktar TB2 (LOS Radius)",
+      "origin_iso": "TUR",
+      "origin_name": "Turkey",
+      "category": "UCAV Envelope",
+      "range_km": 300,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Turkey",
+        "Ukraine",
+        "Ethiopia",
+        "Djibouti",
+        "Morocco",
+        "Poland",
+        "Romania"
+      ],
+      "source": "Baykar"
+    },
+    {
+      "id": "chn-wing-loong-2",
+      "name": "Wing Loong II (Combat Radius)",
+      "origin_iso": "CHN",
+      "origin_name": "China / Horn Operators",
+      "category": "UCAV Envelope",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "China",
+        "Ethiopia",
+        "Egypt",
+        "UAE",
+        "Saudi Arabia",
+        "Pakistan",
+        "Nigeria"
+      ],
+      "source": "AVIC / SIPRI"
+    },
+    {
+      "id": "chn-phl03",
+      "name": "AR2 / PHL-03 300mm MLRS",
+      "origin_iso": "CHN",
+      "origin_name": "China / Horn Operators",
+      "category": "Long-Range MLRS",
+      "range_km": 130,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "China",
+        "Ethiopia",
+        "Morocco"
+      ],
+      "source": "NORINCO / SIPRI"
+    },
+    {
+      "id": "irn-mohajer-6",
+      "name": "Mohajer-6 (Combat Radius)",
+      "origin_iso": "IRN",
+      "origin_name": "Iran / Horn Operators",
+      "category": "UCAV Envelope",
+      "range_km": 200,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Iran",
+        "Ethiopia",
+        "Sudan",
+        "Russia"
+      ],
+      "source": "IISS / OSINT"
+    },
+    {
+      "id": "rus-sarmat",
+      "name": "RS-28 Sarmat",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "ICBM",
+      "range_km": 18000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "Russian MoD / CSIS"
+    },
+    {
+      "id": "rus-yars",
+      "name": "RS-24 Yars",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "ICBM",
+      "range_km": 11000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "rus-oreshnik",
+      "name": "Oreshnik (RS-26 Derivative)",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "IRBM",
+      "range_km": 5500,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "IISS / Pentagon Briefings"
+    },
+    {
+      "id": "rus-kh101",
+      "name": "Kh-101",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "ALCM (Cruise)",
+      "range_km": 4500,
+      "range_class": "Intermediate Range (3,000–5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "CSIS / RUSI"
+    },
+    {
+      "id": "rus-kalibr",
+      "name": "3M-14 Kalibr",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "LACM / SLCM",
+      "range_km": 2500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "rus-kinzhal",
+      "name": "Kh-47M2 Kinzhal",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "ALBM (Air-Launched)",
+      "range_km": 2000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "CSIS / IISS"
+    },
+    {
+      "id": "rus-zircon",
+      "name": "3M22 Zircon",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "Hypersonic ASCM",
+      "range_km": 1000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "Russia"
+      ],
+      "source": "IISS"
+    },
+    {
+      "id": "rus-oniks",
+      "name": "P-800 Oniks (Bastion)",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "ASCM / LACM",
+      "range_km": 600,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land / Sea",
+      "status": "In Service",
+      "operators": [
+        "Russia",
+        "Syria"
+      ],
+      "source": "CSIS"
+    },
+    {
+      "id": "rus-iskander-m",
+      "name": "9M723 Iskander-M",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "SRBM",
+      "range_km": 500,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Russia",
+        "Belarus",
+        "Armenia",
+        "Algeria"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "rus-s400",
+      "name": "S-400 Triumf (40N6 SAM)",
+      "origin_iso": "RUS",
+      "origin_name": "Russia",
+      "category": "SAM Envelope",
+      "range_km": 400,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Russia",
+        "Belarus",
+        "Turkey",
+        "India",
+        "China"
+      ],
+      "source": "Almaz-Antey / IISS"
+    },
+    {
+      "id": "ukr-long-neptune",
+      "name": "R-360 Long Neptune",
+      "origin_iso": "UKR",
+      "origin_name": "Ukraine",
+      "category": "LACM / ASCM",
+      "range_km": 1000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ukraine"
+      ],
+      "source": "Ukrainian MoD"
+    },
+    {
+      "id": "ukr-liutyi",
+      "name": "AN-196 Liutyi",
+      "origin_iso": "UKR",
+      "origin_name": "Ukraine",
+      "category": "OWA-UAV",
+      "range_km": 1000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ukraine"
+      ],
+      "source": "Ukrainian OSINT / RUSI"
+    },
+    {
+      "id": "ukr-peklo",
+      "name": "Peklo / Palianytsia",
+      "origin_iso": "UKR",
+      "origin_name": "Ukraine",
+      "category": "Turbojet Drone-Missile",
+      "range_km": 700,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ukraine"
+      ],
+      "source": "Ukrainian MoD"
+    },
+    {
+      "id": "ukr-hrim-2",
+      "name": "Hrim-2 (Sapsan)",
+      "origin_iso": "UKR",
+      "origin_name": "Ukraine",
+      "category": "SRBM",
+      "range_km": 500,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "Development",
+      "operators": [
+        "Ukraine"
+      ],
+      "source": "CSIS / Ukrainian MoD"
+    },
+    {
+      "id": "ukr-neptune",
+      "name": "R-360 Neptune (Anti-Ship)",
+      "origin_iso": "UKR",
+      "origin_name": "Ukraine",
+      "category": "ASCM",
+      "range_km": 300,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Ukraine"
+      ],
+      "source": "Luch Design Bureau"
+    },
+    {
+      "id": "usa-minuteman-3",
+      "name": "LGM-30G Minuteman III",
+      "origin_iso": "USA",
+      "origin_name": "United States",
+      "category": "ICBM",
+      "range_km": 13000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "United States"
+      ],
+      "source": "U.S. Air Force"
+    },
+    {
+      "id": "usa-trident-d5",
+      "name": "UGM-133 Trident II D5",
+      "origin_iso": "USA",
+      "origin_name": "United States / UK",
+      "category": "SLBM",
+      "range_km": 12000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "United States",
+        "United Kingdom"
+      ],
+      "source": "CSIS / FAS"
+    },
+    {
+      "id": "usa-dark-eagle",
+      "name": "Dark Eagle (LRHW)",
+      "origin_iso": "USA",
+      "origin_name": "United States",
+      "category": "Hypersonic IRBM",
+      "range_km": 2775,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "United States"
+      ],
+      "source": "U.S. Army"
+    },
+    {
+      "id": "usa-tomahawk",
+      "name": "BGM-109 Tomahawk Block V",
+      "origin_iso": "USA",
+      "origin_name": "United States",
+      "category": "LACM / SLCM",
+      "range_km": 1600,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Sea / Sub / Land",
+      "status": "In Service",
+      "operators": [
+        "United States",
+        "UK"
+      ],
+      "source": "U.S. Navy / Raytheon"
+    },
+    {
+      "id": "usa-jassm-er",
+      "name": "AGM-158B JASSM-ER",
+      "origin_iso": "USA",
+      "origin_name": "United States / NATO",
+      "category": "ALCM (Cruise)",
+      "range_km": 925,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "United States",
+        "Poland",
+        "Finland"
+      ],
+      "source": "Lockheed Martin"
+    },
+    {
+      "id": "usa-prsm",
+      "name": "PrSM Increment 1",
+      "origin_iso": "USA",
+      "origin_name": "United States",
+      "category": "SRBM",
+      "range_km": 500,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "United States"
+      ],
+      "source": "U.S. Army"
+    },
+    {
+      "id": "usa-atacms",
+      "name": "MGM-140 ATACMS (M57)",
+      "origin_iso": "USA",
+      "origin_name": "United States / Allies",
+      "category": "SRBM",
+      "range_km": 300,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "United States",
+        "Ukraine",
+        "Poland",
+        "Romania",
+        "Turkey",
+        "UAE",
+        "Bahrain"
+      ],
+      "source": "Lockheed Martin"
+    },
+    {
+      "id": "fra-m51",
+      "name": "M51.3 SLBM",
+      "origin_iso": "FRA",
+      "origin_name": "France",
+      "category": "SLBM",
+      "range_km": 10000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "France"
+      ],
+      "source": "French MoD / FAS"
+    },
+    {
+      "id": "fra-mdcn",
+      "name": "MdCN (Naval Cruise Missile)",
+      "origin_iso": "FRA",
+      "origin_name": "France",
+      "category": "SLCM (Cruise)",
+      "range_km": 1000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "France"
+      ],
+      "source": "MBDA / Marine Nationale"
+    },
+    {
+      "id": "eur-taurus",
+      "name": "TAURUS KEPD 350",
+      "origin_iso": "ESP",
+      "origin_name": "Germany / Spain",
+      "category": "ALCM (Cruise)",
+      "range_km": 500,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Air",
+      "status": "In Service",
+      "operators": [
+        "Germany",
+        "Spain"
+      ],
+      "source": "TAURUS Systems"
+    },
+    {
+      "id": "eur-nsm",
+      "name": "Naval Strike Missile (NSM)",
+      "origin_iso": "POL",
+      "origin_name": "NATO / Norway / Poland",
+      "category": "ASCM / LACM",
+      "range_km": 250,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Land / Sea",
+      "status": "In Service",
+      "operators": [
+        "Poland",
+        "Romania",
+        "Spain",
+        "United States",
+        "Norway"
+      ],
+      "source": "Kongsberg"
+    },
+    {
+      "id": "eur-aster-30",
+      "name": "SAMP/T Aster 30 (ASPIDES SAM)",
+      "origin_iso": "ITA",
+      "origin_name": "France / Italy",
+      "category": "SAM Envelope",
+      "range_km": 120,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "MANUFACTURER",
+      "launch_mode": "Land / Sea",
+      "status": "In Service",
+      "operators": [
+        "France",
+        "Italy",
+        "Ukraine"
+      ],
+      "source": "Eurosam / MBDA"
+    },
+    {
+      "id": "ind-agni-5",
+      "name": "Agni-V",
+      "origin_iso": "IND",
+      "origin_name": "India",
+      "category": "ICBM",
+      "range_km": 5500,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "India"
+      ],
+      "source": "DRDO / CSIS"
+    },
+    {
+      "id": "ind-agni-4",
+      "name": "Agni-IV",
+      "origin_iso": "IND",
+      "origin_name": "India",
+      "category": "IRBM",
+      "range_km": 4000,
+      "range_class": "Intermediate Range (3,000–5,500 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "India"
+      ],
+      "source": "DRDO"
+    },
+    {
+      "id": "ind-nirbhay",
+      "name": "Nirbhay",
+      "origin_iso": "IND",
+      "origin_name": "India",
+      "category": "LACM (Cruise)",
+      "range_km": 1000,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "India"
+      ],
+      "source": "DRDO"
+    },
+    {
+      "id": "ind-brahmos-er",
+      "name": "BrahMos-ER",
+      "origin_iso": "IND",
+      "origin_name": "India",
+      "category": "Supersonic Cruise",
+      "range_km": 800,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land / Sea / Air",
+      "status": "In Service",
+      "operators": [
+        "India"
+      ],
+      "source": "BrahMos Aerospace"
+    },
+    {
+      "id": "pak-shaheen-3",
+      "name": "Shaheen-III",
+      "origin_iso": "PAK",
+      "origin_name": "Pakistan",
+      "category": "MRBM",
+      "range_km": 2750,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "Pakistan"
+      ],
+      "source": "ISPR / CSIS"
+    },
+    {
+      "id": "pak-ababeel",
+      "name": "Ababeel (MIRV)",
+      "origin_iso": "PAK",
+      "origin_name": "Pakistan",
+      "category": "MRBM",
+      "range_km": 2200,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Land",
+      "status": "Development",
+      "operators": [
+        "Pakistan"
+      ],
+      "source": "ISPR / CSIS"
+    },
+    {
+      "id": "pak-babur-3",
+      "name": "Babur-3",
+      "origin_iso": "PAK",
+      "origin_name": "Pakistan",
+      "category": "SLCM (Submarine)",
+      "range_km": 450,
+      "range_class": "Short Range (<1,000 km)",
+      "range_basis": "OFFICIAL",
+      "launch_mode": "Sea / Sub",
+      "status": "In Service",
+      "operators": [
+        "Pakistan"
+      ],
+      "source": "ISPR"
+    },
+    {
+      "id": "chn-df41",
+      "name": "DF-41 (CSS-20)",
+      "origin_iso": "CHN",
+      "origin_name": "China",
+      "category": "ICBM",
+      "range_km": 12000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "China"
+      ],
+      "source": "CSIS / DoD CMPR"
+    },
+    {
+      "id": "chn-df26",
+      "name": "DF-26 (Guam Express)",
+      "origin_iso": "CHN",
+      "origin_name": "China",
+      "category": "IRBM / ASBM",
+      "range_km": 4000,
+      "range_class": "Intermediate Range (3,000–5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "China"
+      ],
+      "source": "DoD CMPR / CSIS"
+    },
+    {
+      "id": "chn-df17",
+      "name": "DF-17 (HGV)",
+      "origin_iso": "CHN",
+      "origin_name": "China",
+      "category": "MRBM (Hypersonic)",
+      "range_km": 2500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "China"
+      ],
+      "source": "DoD CMPR"
+    },
+    {
+      "id": "chn-df21d",
+      "name": "DF-21D",
+      "origin_iso": "CHN",
+      "origin_name": "China",
+      "category": "ASBM (Anti-Ship)",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "China"
+      ],
+      "source": "DoD CMPR / CSIS"
+    },
+    {
+      "id": "chn-cj10",
+      "name": "CJ-10 / DF-10",
+      "origin_iso": "CHN",
+      "origin_name": "China",
+      "category": "LACM (Cruise)",
+      "range_km": 1500,
+      "range_class": "Medium Range (1,000–3,000 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land / Air",
+      "status": "In Service",
+      "operators": [
+        "China"
+      ],
+      "source": "CSIS"
+    },
+    {
+      "id": "prk-hwasong-18",
+      "name": "Hwasong-18",
+      "origin_iso": "PRK",
+      "origin_name": "North Korea",
+      "category": "ICBM",
+      "range_km": 15000,
+      "range_class": "Intercontinental (>5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "North Korea"
+      ],
+      "source": "CSIS Missile Threat"
+    },
+    {
+      "id": "prk-hwasong-12",
+      "name": "Hwasong-12",
+      "origin_iso": "PRK",
+      "origin_name": "North Korea",
+      "category": "IRBM",
+      "range_km": 4500,
+      "range_class": "Intermediate Range (3,000–5,500 km)",
+      "range_basis": "ESTIMATED",
+      "launch_mode": "Land",
+      "status": "In Service",
+      "operators": [
+        "North Korea"
+      ],
+      "source": "CSIS Missile Threat"
+    }
+  ]
+}
