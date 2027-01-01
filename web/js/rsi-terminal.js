@@ -139,7 +139,7 @@ window.Terminal=(()=>{
       id:p.record_id,utc:p.observed||p.date,category:p.signal_kind,iso:p.country_iso,summary:Scope.clean(p.headline||p.name),
       status:p.corroboration_status,sources:p.source,kind:'Signal',dim:p.dim,xy:geometry.coordinates,kinetic:RSILive.subtype(p),claim:p.detail
     }));
-    const leads=filters.showCaution&&filters.controlMode==='defacto'?(window.Orbital?.leads()||[]).map(({properties:p,geometry:g},i)=>({
+    const leads=filters.showCaution&&filters.controlMode!=='sovereign'?(window.Orbital?.leads()||[]).map(({properties:p,geometry:g},i)=>({
         id:'OSINT-'+i,utc:p.as_of_utc,category:'Attributed OSINT',iso:p.country_iso,summary:p.name,status:p.corroboration_status,sources:p.source_credit,kind:'Signal',dim:'military',xy:g.coordinates,claim:p.description,kinetic:RSILive.subtype(p)
       })):[];
     return chronological([...ledger(all),...ports,...wire,...signals,...leads]);

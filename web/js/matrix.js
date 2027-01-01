@@ -4,7 +4,7 @@ window.Matrix=(()=>{
   const slate='#475569';
   let map,last='',texture;
   function controls(){
-    return S.controlMode==='defacto'?'<p class="small">Incumbent colors provide a baseline. Local control may differ.</p>':'';
+    return S.controlMode!=='sovereign'?'<p class="small">Incumbent colors provide a baseline. Local control may differ.</p>':'';
   }
   // A single reusable Mercator atlas. Clip every island and interior ring before
   // drawing, so changing the camera never shifts a flag relative to its border.
@@ -72,10 +72,10 @@ window.Matrix=(()=>{
   function sync(m){
     if(map!==m||!m.getLayer('incumbent-base'))install(m);
     const dim=H.getState().dim,political=dim==='political',military=dim==='military';
-    const operational=S.controlMode==='defacto';
+    const operational=S.controlMode!=='sovereign';
     const active=(military||political)&&(!S.soloLayer||S.soloLayer===(military?'military-control':'control-defacto'));
     const fill=active&&operational&&V.isLayerVisible(dim,military?'military-control':'control-defacto',dim);
-    const overlay=active&&!operational;
+    const overlay=active&&(!operational||S.controlMode==='split');
     if(overlay)flags(m);
     const {since,until}=RSIHistory.bounds();
     const key=[S.revision,S.counts['military-control'],dim,active,operational,fill,overlay,since,until].join('|');
@@ -86,7 +86,8 @@ window.Matrix=(()=>{
     show('ghana-context',dim==='sociological');
     m.setFilter('lyr-political-flags',['==',['get','kind'],operational?'capital':'none']);
     show('incumbent-base',fill);
-    show('sovereign-base',overlay);
+    show('sovereign-base',overlay&&!operational);
+    V.syncDistricts(m,fill,until);
     if(!fill)return;
 
     // The scrubber end is the assessment cutoff. The start limits shift
@@ -118,13 +119,14 @@ window.Matrix=(()=>{
   }
   function pick(m,pt){
     if(!m.getLayer('incumbent-base')||m.getLayoutProperty('incumbent-base','visibility')!=='visible')return null;
-    const layers=['pocket-fill','pocket-edge','lyr-military-control-solid','lyr-control-defacto-fill','incumbent-base'];
+    const layers=['pocket-fill','pocket-edge','eth-control-fill','lyr-military-control-solid','lyr-control-defacto-fill','incumbent-base'];
     const hits=m.queryRenderedFeatures(pt,{layers:layers.filter(id=>m.getLayer(id))});
     const feature=hits.find(f=>f.layer.id.startsWith('pocket-'))||hits[0];
     if(!feature)return null;
     const p=feature.properties,esc=H.esc;
     if(feature.layer.id.startsWith('pocket-'))return {feature,tooltipHtml:
       '<strong style="color:#F59E0B">Attributed OSINT — Treat With Caution</strong><br>'+esc(p.tag||p.name||p.country_iso)};
+    if(feature.layer.id==='eth-control-fill')return {feature,tooltipHtml:V.districtCard(p)};
     const reports=new Set(hits.filter(h=>h.properties.feature_kind&&h.properties.tag).map(h=>h.properties.tag));
     const actor=Factions.incumbent(p.country_iso);
     const date=p.as_of_utc||p.date;

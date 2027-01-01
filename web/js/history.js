@@ -150,14 +150,14 @@ window.RSIHistory=(()=>{
   function install(m){
     if(m.getSource('woredas'))return;
     installed=m;
-    m.addSource('woredas',{type:'geojson',data:fc([]),tolerance:0,attribution:'OCHA COD-AB Ethiopia · CC BY-IGO'});
+    m.addSource('woredas',{type:'geojson',data:fc([]),tolerance:0,attribution:'<a href="https://frontlines.et/en/methodology/">Frontlines.et</a> · OCHA COD-AB Ethiopia · CC BY-IGO'});
     m.addLayer({id:'woreda-fill',source:'woredas',type:'fill',minzoom:6.5,paint:{'fill-color':'#45988e','fill-opacity':.18}},'relief');
+    V.installDistricts(m);
     m.addSource('priority',{type:'geojson',data:fc([]),tolerance:0,attribution:'OCHA COD-AB · CC BY-IGO'});
     m.addLayer({id:'priority-fill',source:'priority',type:'fill',minzoom:6,paint:{'fill-color':'#429D9B','fill-opacity':.18}},'relief');
     function loadPriority(){
       if(m.getZoom()<6||!m.getSource('priority'))return;
       m.off('zoom',loadPriority);
-      m.getSource('woredas').setData('/data/v1/geo/eth-woredas-admin3.geojson');
       m.getSource('priority').setData('/data/v1/geo/priority-subunits.geojson');
     }
     m.on('zoom',loadPriority);
@@ -179,7 +179,7 @@ window.RSIHistory=(()=>{
   function inspect(m,e){
     if(m.getLayer('military-corridors')&&m.queryRenderedFeatures(e.point,{layers:['military-corridors']}).length)return false;
     if(!m.getLayer('woreda-fill')||m.queryRenderedFeatures(e.point,{layers:['lyr-refugee-camps','lyr-firms']}).length)return false;
-    const list=m.queryRenderedFeatures(e.point,{layers:['strike-claim','strike-verified','ged-history','priority-fill','woreda-fill','lyr-events-verified','lyr-events-ghost'].filter(l=>m.getLayer(l))});
+    const list=m.queryRenderedFeatures(e.point,{layers:['strike-claim','strike-verified','ged-history','priority-fill','woreda-fill','eth-control-fill','lyr-events-verified','lyr-events-ghost'].filter(l=>m.getLayer(l))});
     const hit=list[0];if(!hit||hit.layer.id.startsWith('lyr-'))return false;
     const p=hit.properties;
     if(hit.source==='priority'){
@@ -199,7 +199,8 @@ window.RSIHistory=(()=>{
       const local=(V.state.cache["events.geojson"]?.features||[]).map(f=>f.properties).filter(r=>overlaps(r.event_date_utc)&&r.public_display!==0&&!r.is_training_example).filter(r=>r.country_iso==='ETH'&&(r.ADM3_PCODE||areas[r.record_id]?.code)===p.ADM3_PCODE);
       const n=local.filter(r=>r.corroboration_status===T.verified).length;
       $('dt').textContent=p.ADM3_NAME+' · Woreda intelligence';
-      $('modal').innerHTML=`<p>${esc(p.ADM2_NAME)} zone · ${esc(p.ADM1_NAME)} region</p>
+      const control=m.getLayoutProperty('eth-control-fill','visibility')==='visible'&&p.edition;
+      $('modal').innerHTML=`${control?'<p>'+V.districtCard(p)+'</p>':''}<p>${esc(p.ADM2_NAME)} zone · ${esc(p.ADM1_NAME)} region</p>
       <p class="mono">OCHA P-code · ${esc(p.ADM3_PCODE)} / ${esc(p.ADM3_SRCID)}</p>
       <p>Historical UCDP events · ${ged?totals(rows):'Unavailable'} ${end?'in selected dates':'since 2019'}</p>
       <p>${n?n+' verified':'No verified report'} · ${local.filter(r=>['authenticated_claim_uncorroborated','single_source_unverified'].includes(r.corroboration_status)).length} attributed or unverified claims. Boundary and historical records imply no control finding.</p>

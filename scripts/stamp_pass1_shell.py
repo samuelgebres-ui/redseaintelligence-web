@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-NAV_ITEMS = ("Home", "Map", "Maritime", "Actors", "Reports", "Verify", "Charter", "Methodology", "Press")
+NAV_ITEMS = ("Home", "Map", "Maritime", "Actors", "Reports", "Charter", "Methodology", "Press")
 FOUC_SCRIPT = "<script>(()=>{const d=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)'),def=location.pathname.startsWith('/map/')||location.pathname.startsWith('/embed')?'dark':'light';let pref=def;try{const v=localStorage.getItem('rsi-theme');if(v==='light'||v==='dark'||v==='system')pref=v}catch{}d.dataset.themePref=pref;d.dataset.theme=pref==='system'?(m.matches?'dark':'light'):pref})();</script>"
 
 X_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 2h6.3l5.1 6.9L19.4 2h2.2l-7.2 8.3L22.5 22h-6.3l-5.6-7.8L3.8 22H1.5l8.1-9.2zM5.2 3.7l11.8 16.6h2.3L7.4 3.7z"/></svg>'
@@ -90,7 +90,7 @@ def main():
     for name in ('_headers', 'tools/reader.js', 'web/styles/base.css', 'web/styles/verify.css', 'web/js/rsi-verify-workbench.js', 'web/js/command-deck-v2.js'):
         if (ROOT / name).is_file():
             write(PUBLIC / name, (ROOT / name).read_text())
-    print(f"Stamped {len(pages)} routes with the canonical nine-link navigation.")
+    print(f"Stamped {len(pages)} routes with the canonical {len(NAV_ITEMS)}-link navigation.")
 
 
 if __name__ == "__main__":

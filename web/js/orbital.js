@@ -102,13 +102,13 @@ window.Orbital=(()=>{
     if(m!==map)install(m);
     window.Matrix?.sync(m);
     const dim=H.getState().dim, mil=dim==='military';
-    const territorial=S.controlMode==='defacto'&&V.isLayerVisible(dim,mil?'military-control':'control-defacto',dim);
-    const show=S.showCaution&&S.controlMode==='defacto'&&(mil||dim==='political')&&!D.focused();
+    const territorial=S.controlMode!=='sovereign'&&V.isLayerVisible(dim,mil?'military-control':'control-defacto',dim);
+    const show=S.showCaution&&S.controlMode!=='sovereign'&&(mil||dim==='political')&&!D.focused();
     const pins=mil?V.isLayerVisible(dim,'events-kinetic',dim):territorial;
     const key=[revision,S.counts['adsb-arcs'],T.scopeKey(),S.controlMode,territorial,pins,show,V.serializeActiveLayers(dim)].join('|');
     if(last===key)return;
     last=key;
-    m.setLayoutProperty('force-directory','visibility',mil&&S.controlMode==='defacto'&&V.isLayerVisible(dim,'military-control',dim)?'visible':'none');
+    m.setLayoutProperty('force-directory','visibility',mil&&S.controlMode!=='sovereign'&&V.isLayerVisible(dim,'military-control',dim)?'visible':'none');
     Factions.sync(m,mil);
     popup?.remove();
     const wire=show&&pins?RSILive.wire().filter(p=>p.dim===dim&&Scope.has(p.country_iso)&&Number.isFinite(p.lon)&&Number.isFinite(p.lat)&&D.overlaps(p.published||p.timestamp_utc||p.published_at)).map(p=>({type:'Feature',properties:{...p,name:p.title,date:p.published,source_url:p.url,counts_in_totals:false},geometry:{type:'Point',coordinates:[p.lon,p.lat]}})):[];

@@ -35,7 +35,7 @@ CORE_ROUTES = [
     "press/fact-sheet-v1.3.html",
 ]
 
-EXPECTED_NAV = ["Home","Map","Maritime","Actors","Reports","Verify","Charter","Methodology","Press"]
+EXPECTED_NAV = ["Home","Map","Maritime","Actors","Reports","Charter","Methodology","Press"]
 PAGES=sorted({p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*.html')
               if not any(x.startswith('.') or x=='node_modules' for x in p.relative_to(ROOT).parts)} | set(CORE_ROUTES))
 
@@ -131,7 +131,7 @@ def check_routes_and_header():
             if bad in t:
                 errors.append(f"FAIL: stale string '{bad}' found in {rel}")
     if not errors:
-        print(f"PASS  ROUTES-HEADER  {len(PAGES)} HTML pages | unified 9-link nav | zero-FOUC | 0 stale strings")
+        print(f"PASS  ROUTES-HEADER  {len(PAGES)} HTML pages | unified {len(EXPECTED_NAV)}-link nav | zero-FOUC | 0 stale strings")
     return errors
 
 def check_css_budget(max_bytes=25000):

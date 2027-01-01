@@ -893,6 +893,77 @@
     }
   }
 
+  // One boundary source serves the existing historical inspector and the dated
+  // control overlay. Never infer control from event points or unverified reports.
+  const districts=new WeakMap();
+  const districtGrade=p=>p&&((p.grade==='A'&&p.corroboration_status==='verified_multi_source')||
+    (p.grade==='B'&&p.corroboration_status==='verified_single_source'))&&
+    ['controlled','contested'].includes(p.status)&&p.actor_code&&p.color;
+  async function installDistricts(m){
+    const hidden={visibility:'none'};
+    m.addLayer({id:'eth-control-fill',type:'fill',source:'woredas',layout:hidden,
+      paint:{'fill-color':['coalesce',['get','color'],Factions.incumbent('ETH')?.color||'#FF805D'],
+        'fill-opacity':['case',['==',['get','inferred'],true],.14,.22],
+        'fill-antialias':false}},'relief');
+    m.addLayer({id:'eth-control-outline',type:'line',source:'woredas',layout:hidden,
+      minzoom:4,paint:{'line-color':['coalesce',['get','color'],'#94A3B8'],
+      'line-opacity':['case',['has','grade'],.84,.25],
+      'line-width':['interpolate',['linear'],['zoom'],4,.4,8,1.15]}},'relief');
+    m.addLayer({id:'eth-contested',type:'line',source:'woredas',layout:hidden,
+      filter:['==',['get','status'],'contested'],
+      paint:{'line-color':'#FFD487','line-width':2,'line-dasharray':[2,2]}},'relief');
+    async function read(path){
+      const r=await fetch('/data/v1/'+path,{credentials:'omit'});
+      if(!r.ok)throw Error('District data unavailable');
+      return r.json();
+    }
+    try{
+      const [geo,history]=await Promise.all([read('geo/eth-control-admin3.geojson'),
+        read('frontlines-et/control.json').catch(()=>null)]);
+      if(geo.features.length!==1148||geo.features.some(f=>f.properties.country_iso!=='ETH'))
+        throw Error('Incomplete district edition');
+      if(m!==RSI_DECK_HOOK.getMap())return;
+      districts.set(m,{geo,history});
+      state.revision=(state.revision||0)+1;
+      RSI_DECK_HOOK.paint();
+    }catch{
+      if(m===RSI_DECK_HOOK.getMap())m.getSource('woredas')?.setData('/data/v1/geo/eth-woredas-admin3.geojson');
+    }
+  }
+
+  function syncDistricts(m,show,until){
+    const data=districts.get(m);
+    if(!data)return;
+    const {geo,history}=data;
+    const day=until<geo.as_of?until:geo.as_of;
+    if(data.day!==day){
+      const features=geo.features.map(({geometry,properties:p})=>{
+        const props={ADM3_PCODE:p.adm3_pcode,ADM3_SRCID:p.adm3_srcid,ADM3_NAME:p.adm3_name,
+          ADM2_NAME:p.adm2_name,ADM1_NAME:p.adm1_name,country_iso:'ETH',area_km2:p.area_km2,edition:day};
+        const assessment=day===geo.as_of?p:history?.[p.adm3_pcode]?.find(r=>
+          r.start<=day&&(!r.end||day<r.end));
+        if(districtGrade(assessment))Object.assign(props,assessment);
+        return {type:'Feature',geometry,properties:props};
+      });
+      m.getSource('woredas').setData({type:'FeatureCollection',features});
+      data.day=day;
+    }
+    for(const id of ['eth-control-fill','eth-control-outline','eth-contested'])
+      m.setLayoutProperty(id,'visibility',show?'visible':'none');
+    // Districts supply the reference tint themselves, including unassessed areas.
+    m.setFilter('incumbent-base',show?['!=',['get','country_iso'],'ETH']:null);
+  }
+
+  function districtCard(p){
+    const esc=RSI_DECK_HOOK.esc;
+    const header='<strong>'+esc(p.ADM3_NAME)+'</strong> · '+esc(p.ADM2_NAME)+' · '+esc(p.ADM1_NAME)+
+      '<br>'+Number(p.area_km2).toLocaleString('en-US')+' km²';
+    const assessment=districtGrade(p)?esc(p.actor_label)+' · Grade '+esc(p.grade)+
+      (p.inferred?' · Inferred':'')+' · '+esc(p.as_of_utc.slice(0,10)):
+      'No Grade A/B assessment · '+esc(p.edition)+' · Background is a reference only';
+    return header+'<br>'+assessment+'<br><a href="https://frontlines.et/data/control.json" target="_blank" rel="noopener">Frontlines.et ↗</a> · OCHA COD-AB';
+  }
+
   const INTERACTIVE_LAYERS = [
     'lyr-events-verified', 'lyr-events-ghost', 'lyr-ports-9','lyr-lanes',
     'military-corridors','economic-corridors','sociological-corridors','lyr-econ-nodes', 'lyr-cable-landings', 'lyr-orbat-bases', 'lyr-firms',
@@ -906,7 +977,7 @@
 
   function pickFeature(m, pt) {
     const avail = INTERACTIVE_LAYERS.filter(id => m.getLayer(id) && m.getLayoutProperty(id, 'visibility') !== 'none');
-    if (!avail.length) return null;
+    if (!avail.length) return window.Matrix?.pick(m,pt)||null;
     const pad = 5;
     const feats = m.queryRenderedFeatures([[pt.x - pad, pt.y - pad], [pt.x + pad, pt.y + pad]], { layers: avail });
     // Test polygons at the cursor itself, never across a padded border.
@@ -1141,10 +1212,11 @@
     return `<div class="seg-toggle" role="group" aria-label="Control boundaries">
       <button data-ctrl="sovereign" aria-pressed="${state.controlMode==='sovereign'}">De Jure (Sovereign)</button>
       <button data-ctrl="defacto" aria-pressed="${state.controlMode==='defacto'}">De Facto (Operational Pockets)</button>
+      <button data-ctrl="split" aria-pressed="${state.controlMode==='split'}" title="Sovereign flags and operational districts">Split</button>
       </div>
       ${window.Matrix?.controls()||''}
       <button id="toggleCaution" aria-pressed="${state.showCaution}">Show Unverified / Attributed OSINT (Ghost)</button>
-      <p class="small">${state.controlMode==='sovereign'?(state.showCaution?'Low-signal claims are non-actionable. They cannot alter sovereign recognition.':'International borders and Admin-1 outlines.'):'Corroborated polygons only where supported. No fill means no assessment.'}</p>
+      <p class="small">${state.controlMode==='sovereign'?(state.showCaution?'Low-signal claims are non-actionable. They cannot alter sovereign recognition.':'International borders and Admin-1 outlines.'):'Ethiopia · Frontlines.et grades A (multiple sources) and B (one independent source). Lighter fills indicate inference. Dashed gold marks contested districts.'}</p>
       ${state.showCaution?'<p class="small">Attributed OSINT — Treat With Caution · Excluded from verified totals</p>':''}`;
   }
 
@@ -1487,7 +1559,7 @@
 
   window.RSI_V2 = {
     LAYER_BINDINGS, state, acceptLedger, getActiveSet, isLayerVisible,
-    installDeckLayers,
+    installDeckLayers, installDistricts, syncDistricts, districtCard,
     buildPrecisionRingsGeoJSON, geodesicRingCoords, syncWebGLLayers,
     pickFeature,
     handleMapClick,
