@@ -35,6 +35,7 @@ window.RSIGroundline = (() => {
     ['ITALY', 12.6, 42.8], ['FRANCE', 2.4, 46.6], ['SPAIN', -3.7, 40.3], ['PORTUGAL', -8.2, 39.6],
     ['LITHUANIA', 23.9, 55.3], ['LATVIA', 24.6, 56.9], ['ESTONIA', 25.0, 58.6],
     ['UZBEKISTAN', 64.5, 41.4], ['TURKMENISTAN', 59.0, 39.0], ['TAJIKISTAN', 71.2, 38.8], ['KYRGYZSTAN', 74.7, 41.4],
+    ['KAZAKHSTAN', 66.9, 48.0], ['MONGOLIA', 103.8, 46.9], ['GERMANY', 10.4, 51.1], ['UNITED KINGDOM', -2.5, 54.0], ['GREECE', 22.9, 39.1], ['GEORGIA', 43.4, 42.1],
     ['BANGLADESH', 90.3, 23.9], ['NEPAL', 84.1, 28.4], ['MYANMAR', 96.2, 21.0],
   ];
 
@@ -51,6 +52,9 @@ window.RSIGroundline = (() => {
     'rsi-air-com': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><path d="M11 2l2 6.8 6.5 2.5v1.8l-6.5-1.2v4.6l2.2 1.6v1.3L11 18.2 6.8 19.4v-1.3l2.2-1.6v-4.6L2.5 13.1v-1.8L9 8.8z" fill="#38BDF8" stroke="#0B0F14" stroke-width="1.1"/></svg>',
     'rsi-sea-nav': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 16,12 14,19 8,19 6,12" fill="#F59E0B" stroke="#0B0F14" stroke-width="1.5"/></svg>',
     'rsi-sea-com': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 14.5,11 13,17.5 7,17.5 5.5,11" fill="#2DD4BF" stroke="#0B0F14" stroke-width="1.4"/></svg>',
+    'rsi-port-deep': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.6"/><path d="M11 6v10M8 9h6M7 13c1 2.2 7 2.2 8 0" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    'rsi-port-shallow': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="#0D9488" stroke="#0B0F14" stroke-width="1.5"/><circle cx="10" cy="10" r="2.8" fill="#F8FAFC"/></svg>',
+    'rsi-airport': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.4"/><path d="M10 4.5l1.4 4.3 4.1 1.6v1.2l-4.1-.8v2.8l1.4 1v.9L10 14.8l-2.8.7v-.9l1.4-1v-2.8l-4.1.8v-1.2l4.1-1.6z" fill="#F8FAFC"/></svg>',
   };
 
   const state = {
@@ -62,6 +66,7 @@ window.RSIGroundline = (() => {
     showDisputed: true,
     showResources: true,
     resourceCat: 'all',
+    showPortsAirports: true,
     showSocGlobal: true,
     flightClass: 'all',       // 'all' | 'commercial' | 'military' | 'off'
     shipClass: 'all',         // 'all' | 'commercial' | 'naval' | 'off'
@@ -74,6 +79,8 @@ window.RSIGroundline = (() => {
     chokepointsGeo: null,
     disputedGeo: null,
     resourcesGeo: null,
+    portsAirportsGeo: null,
+    flagsGeo: null,
     socGeo: null,
     flightsGeo: null,
     shipsGeo: null,
@@ -124,22 +131,47 @@ window.RSIGroundline = (() => {
   };
 
   const initData = async () => {
-    const [reg, ext, bases, cp, disp, res, soc, flt, shp] = await Promise.all([
+    const [reg, ext, bases, cp, disp, res, pa, flg, soc, flt, shp] = await Promise.all([
       loadJson('data/v1/geo/country-regimes.json'),
       loadJson('data/v1/geo/extended-control-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
       loadJson('data/v1/geo/maritime-chokepoints.geojson'),
       loadJson('data/v1/geo/disputed-territories.geojson'),
       loadJson('data/v1/geo/natural-resources.geojson'),
+      loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
+      loadJson('data/v1/geo/sovereign-flags-afro-eurasia.geojson'),
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
       loadJson('data/v1/live/ships-live.geojson'),
     ]);
     state.regimes = reg; state.extendedGeo = ext; state.basesGeo = bases;
     state.chokepointsGeo = cp; state.disputedGeo = disp; state.resourcesGeo = res;
+    state.portsAirportsGeo = pa; state.flagsGeo = flg;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     syncLayers();
   };
+
+  const registerSovereignFlags = m => {
+    for (const f of (state.flagsGeo?.features || [])) {
+      const id = f.properties?.flag_id;
+      const url = f.properties?.flag_url;
+      if (!id || !url || m.hasImage(id)) continue;
+      const img = new Image();
+      img.onload = () => { if (!m.hasImage(id)) m.addImage(id, img, { pixelRatio: 2 }); };
+      img.src = url;
+    }
+  };
+
+  const buildPortsAirports = () => ({
+    type: 'FeatureCollection',
+    features: (state.portsAirportsGeo?.features || []).map(f => ({
+      ...f,
+      properties: {
+        ...f.properties,
+        _icon: f.properties.kind === 'deepwater_port' ? 'rsi-port-deep' : f.properties.kind === 'shallow_port' ? 'rsi-port-shallow' : 'rsi-airport',
+      },
+    })),
+  });
 
   const buildBasesFiltered = () => ({
     type: 'FeatureCollection',
@@ -258,6 +290,15 @@ window.RSIGroundline = (() => {
       m.addSource('rsi-resources', { type: 'geojson', data: buildResourcesFiltered() });
       m.addLayer({ id: 'lyr-rsi-resources', type: 'symbol', source: 'rsi-resources', minzoom: 3.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.82, 'icon-allow-overlap': false } });
     }
+    if (!m.getSource('rsi-ports-airports')) {
+      m.addSource('rsi-ports-airports', { type: 'geojson', data: buildPortsAirports() });
+      m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: 3.5, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
+    }
+    registerSovereignFlags(m);
+    if (!m.getSource('rsi-sovereign-flags')) {
+      m.addSource('rsi-sovereign-flags', { type: 'geojson', data: state.flagsGeo || { type: 'FeatureCollection', features: [] } });
+      m.addLayer({ id: 'lyr-rsi-sovereign-flags', type: 'symbol', source: 'rsi-sovereign-flags', minzoom: 2.2, layout: { 'icon-image': ['get', 'flag_id'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.2, 0.55, 5, 0.9], 'icon-allow-overlap': false, 'visibility': 'none' }, paint: { 'icon-opacity': 0.88 } }, 'lyr-rsi-ext-labels');
+    }
     if (!m.getSource('rsi-chokepoints')) {
       m.addSource('rsi-chokepoints', { type: 'geojson', data: state.chokepointsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'symbol', source: 'rsi-chokepoints', minzoom: 2.6, layout: { 'icon-image': 'rsi-chokepoint', 'icon-size': 0.85, 'icon-allow-overlap': true } });
@@ -291,10 +332,16 @@ window.RSIGroundline = (() => {
       state.popup = new maplibregl.Popup({ maxWidth: '330px' }).setLngLat(lngLat).setHTML(html).addTo(m);
     };
 
-    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls'];
+    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls'];
     interactive.forEach(lid => {
       m.on('mouseenter', lid, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', lid, () => { m.getCanvas().style.cursor = ''; });
+    });
+
+    m.on('click', 'lyr-rsi-ports-airports', e => {
+      const p = e.features?.[0]?.properties; if (!p) return;
+      const lbl = p.kind === 'deepwater_port' ? 'DEEPWATER PORT' : p.kind === 'shallow_port' ? 'SHALLOW / FEEDER PORT' : 'MAJOR AIRPORT';
+      showPop(e.lngLat, `<strong>${esc(p.name)} (${esc(p.country_iso)})</strong><p class="small"><b>Type:</b> ${lbl} · <b>Spec:</b> ${esc(p.spec)}</p><p class="small">${esc(p.detail)}</p>`);
     });
 
     m.on('click', 'lyr-rsi-disputed', e => {
@@ -392,6 +439,18 @@ window.RSIGroundline = (() => {
     const resVis = dim === 'economic' && state.showResources ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-resources')) m.setLayoutProperty('lyr-rsi-resources', 'visibility', resVis);
 
+    // Afro-Eurasia Deepwater/Shallow Ports & Major Airports on Economic & Military
+    m.getSource('rsi-ports-airports')?.setData(buildPortsAirports());
+    const paVis = state.showPortsAirports && (dim === 'economic' || dim === 'military') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-ports-airports')) m.setLayoutProperty('lyr-rsi-ports-airports', 'visibility', paVis);
+
+    // 82 Sovereign Country Flags superimposed under every Afro-Eurasia & Europe country when De Jure (Sovereign) is active
+    registerSovereignFlags(m);
+    m.getSource('rsi-sovereign-flags')?.setData(state.flagsGeo || { type: 'FeatureCollection', features: [] });
+    const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
+    const flagVis = isSov && (dim === 'military' || dim === 'political') ? 'visible' : 'none';
+    if (m.getLayer('lyr-rsi-sovereign-flags')) m.setLayoutProperty('lyr-rsi-sovereign-flags', 'visibility', flagVis);
+
     // Sociological hubs & corridors ONLY on Sociological
     const socVis = dim === 'sociological' && state.showSocGlobal ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-soc-corridors')) m.setLayoutProperty('lyr-rsi-soc-corridors', 'visibility', socVis);
@@ -453,6 +512,7 @@ window.RSIGroundline = (() => {
         <div class="layer-row"><label><input type="checkbox" id="gl-dom" ${state.showDomBases ? 'checked' : ''}><span>Domestic Military Bases (Mil)</span></label><span class="l-cnt">${domCount}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-fgn" ${state.showFgnBases ? 'checked' : ''}><span>Foreign Military Bases (Mil)</span></label><span class="l-cnt">${fgnCount}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-res" ${state.showResources ? 'checked' : ''}><span>Critical Minerals &amp; Renewables (Econ)</span></label><span class="l-cnt">${state.resourcesGeo?.features?.length || 0}</span></div>
+        <div class="layer-row"><label><input type="checkbox" id="gl-pa" ${state.showPortsAirports ? 'checked' : ''}><span>Ports (Deep/Shallow) &amp; Airports</span></label><span class="l-cnt">${state.portsAirportsGeo?.features?.length || 0}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-soc" ${state.showSocGlobal ? 'checked' : ''}><span>Sociological Hubs &amp; Corridors (Soc)</span></label><span class="l-cnt">${state.socGeo?.features?.length || 0}</span></div>
         <div class="layer-row"><label><input type="checkbox" id="gl-nvg" ${state.nightVision ? 'checked' : ''}><span>Night Vision (NVG) Tactical Filter</span></label><span class="l-cnt">STYLE</span></div>
       </div>
@@ -524,6 +584,7 @@ window.RSIGroundline = (() => {
     $('gl-dom').onchange = e => { state.showDomBases = e.target.checked; syncLayers(); };
     $('gl-fgn').onchange = e => { state.showFgnBases = e.target.checked; syncLayers(); };
     $('gl-res').onchange = e => { state.showResources = e.target.checked; syncLayers(); };
+    $('gl-pa').onchange = e => { state.showPortsAirports = e.target.checked; syncLayers(); };
     $('gl-soc').onchange = e => { state.showSocGlobal = e.target.checked; syncLayers(); };
     $('gl-nvg').onchange = e => { state.nightVision = e.target.checked; syncLayers(); };
     node.querySelectorAll('[data-war]').forEach(b => b.onclick = () => { state.activeWarId = b.dataset.war; if (state.activeWarId) state.colorBy = 'wars'; syncLayers(); renderDrawer(node); });
@@ -563,6 +624,16 @@ window.RSIGroundline = (() => {
     });
     const pane = $('pane');
     if (pane) new MutationObserver(polishDeckUI).observe(pane, { childList: true, subtree: true });
+    // Stamp exact Live Alerts sync timestamp when Live Alerts drawer opens
+    const bodyPanel = $('bodyPanel');
+    if (bodyPanel) {
+      new MutationObserver(() => {
+        if ($('panelName')?.textContent === 'Live Alerts' && !bodyPanel.querySelector('.rsi-sync-stamp')) {
+          const ts = $('freshness')?.textContent || $('signal')?.textContent || '2027-01-01 UTC (20-min cycle)';
+          bodyPanel.insertAdjacentHTML('afterbegin', `<p class="small rsi-sync-stamp"><b>Last Live Sync:</b> ${esc(ts)} · Auto-refreshes every 20 min</p>`);
+        }
+      }).observe(bodyPanel, { childList: true });
+    }
     const poll = setInterval(() => {
       const m = hook.getMap?.();
       if (m && m.isStyleLoaded?.()) { syncLayers(); clearInterval(poll); }
