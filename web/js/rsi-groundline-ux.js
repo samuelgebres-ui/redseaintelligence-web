@@ -1145,6 +1145,17 @@ window.RSIGroundline = (() => {
     const flagVis = (dim === 'political' || dim === 'sociological' || (dim === 'military' && isSov)) ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-afro-flag-atlas')) {
       m.setLayoutProperty('lyr-rsi-afro-flag-atlas', 'visibility', flagVis);
+      const socChoroOn = dim === 'sociological' && m.getLayer('lyr-human-terrain-fill') && m.getLayoutProperty('lyr-human-terrain-fill', 'visibility') !== 'none';
+      m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socChoroOn ? 0.14 : 0.34);
+      if (socChoroOn) {
+        const anchor = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
+        try {
+          if (anchor) {
+            m.moveLayer('lyr-human-terrain-fill', anchor);
+            if (m.getLayer('lyr-human-terrain-line')) m.moveLayer('lyr-human-terrain-line', anchor);
+          }
+        } catch (_) {}
+      }
       // Hide legacy 45-country country-flags layer so Iran/Saudi Arabia/etc. render ONCE uniformly with all 148 states
       if (flagVis === 'visible' && m.getLayer('country-flags')) {
         m.setLayoutProperty('country-flags', 'visibility', 'none');

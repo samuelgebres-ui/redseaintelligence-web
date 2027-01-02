@@ -125,7 +125,7 @@ window.RSILive = (() => {
     for (const id of fills) {
       if(id==='lyr-military-control-solid'||id==='lyr-control-defacto-fill')continue;
       const value=id.includes('hatch')?b*.35:id.includes('defacto')?b*.65:/gnss|dark-zone/.test(id)?b:a;
-      map.setPaintProperty(id,'fill-opacity',/control|human-terrain/.test(id)?.22:value);
+      map.setPaintProperty(id,'fill-opacity',id==='lyr-human-terrain-fill'?Math.min(.88,a*2.15):/control/.test(id)?.22:value);
     }
   }
   function dock() {

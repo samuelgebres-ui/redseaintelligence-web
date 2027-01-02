@@ -464,8 +464,19 @@
       source: 'src-human-terrain',
       meta: { dim: 'sociological', key: 'human-terrain' },
       paint: {
-        'fill-color': ['interpolate', ['linear'], ['get', 'idps'], 0, '#2A8093', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'],
-        'fill-opacity': 0.22,
+        'fill-color': ['interpolate', ['linear'], ['to-number', ['get', 'idps'], 0], 0, '#1E3A5F', 250000, '#0F766E', 1500000, '#14B8A6', 4000000, '#F59E0B', 8500000, '#DC2626'],
+        'fill-opacity': light ? 0.66 : 0.76,
+      },
+    }, 'relief');
+    addL({
+      id: 'lyr-human-terrain-line',
+      type: 'line',
+      source: 'src-human-terrain',
+      meta: { dim: 'sociological', key: 'human-terrain' },
+      paint: {
+        'line-color': light ? '#1E293B' : '#E2E8F0',
+        'line-width': 0.9,
+        'line-opacity': light ? 0.42 : 0.32,
       },
     }, 'relief');
 
@@ -807,7 +818,7 @@
     ['political', 'treaty-arcs', ['lyr-treaty-arcs']],
     ['political', 'political-pins', ['flashpoints','lyr-political-capitals-dot', 'lyr-political-flags', 'lyr-political-gov']],
 
-    ['sociological', 'human-terrain', ['lyr-human-terrain-fill']],
+    ['sociological', 'human-terrain', ['lyr-human-terrain-fill', 'lyr-human-terrain-line']],
     ['sociological', 'sociological-refugees', ['lyr-refugee-flows-verified', 'lyr-refugee-flows-ghost', 'lyr-refugee-camps', 'lyr-refugee-camps-label','flow-arrow-verified','flow-glow-verified','flow-arrow-ghost','flow-glow-ghost']],
     ['sociological', 'cities', ['lyr-cities']],
   ];
@@ -882,14 +893,27 @@
 
     // Sociological Choropleth Metric Switcher
     if (m.getLayer('lyr-human-terrain-fill')) {
+      const field = state.socMetric === 'poverty' ? 'wb_poverty_pct'
+        : state.socMetric === 'hdi' ? 'undp_hdi'
+        : state.socMetric === 'ipc' ? 'ipc_phase3_pct' : 'idps';
+      const numVal = ['to-number', ['get', field], 0];
       const expr = state.socMetric === 'poverty'
-        ? ['interpolate', ['linear'], ['get', 'wb_poverty_pct'], 0, '#2A8093', 15, '#0F766E', 35, '#D97706', 60, '#EF4444']
+        ? ['interpolate', ['linear'], numVal, 0, '#1E6078', 15, '#0F766E', 35, '#D97706', 60, '#DC2626']
         : state.socMetric === 'hdi'
-        ? ['interpolate', ['linear'], ['get', 'undp_hdi'], 0.35, '#EF4444', 0.50, '#F59E0B', 0.70, '#14B8A6', 0.90, '#38BDF8']
+        ? ['interpolate', ['linear'], numVal, 0.35, '#DC2626', 0.50, '#F59E0B', 0.70, '#14B8A6', 0.90, '#38BDF8']
         : state.socMetric === 'ipc'
-        ? ['interpolate', ['linear'], ['get', 'ipc_phase3_pct'], 0, '#2A8093', 15, '#0D9488', 35, '#F59E0B', 55, '#EF4444']
-        : ['interpolate', ['linear'], ['get', 'idps'], 0, '#2A8093', 250000, '#115E59', 1500000, '#0D9488', 4000000, '#F59E0B', 8500000, '#EF4444'];
-      m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', ['case',['==',['typeof',expr[2]],'number'],expr,'#475569']);
+        ? ['interpolate', ['linear'], numVal, 0, '#1E6078', 15, '#0D9488', 35, '#F59E0B', 55, '#DC2626']
+        : ['interpolate', ['linear'], numVal, 0, '#1E3A5F', 250000, '#0F766E', 1500000, '#14B8A6', 4000000, '#F59E0B', 8500000, '#DC2626'];
+      m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', ['case', ['==', ['typeof', ['get', field]], 'number'], expr, '#334155']);
+      m.setPaintProperty('lyr-human-terrain-fill', 'fill-opacity', document.documentElement.dataset.theme === 'light' ? 0.66 : 0.76);
+      const socVis = S.dim === 'sociological' && m.getLayoutProperty('lyr-human-terrain-fill', 'visibility') !== 'none';
+      if (m.getLayer('lyr-rsi-afro-flag-atlas')) {
+        m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socVis ? 0.14 : 0.34);
+        if (socVis) {
+          const anchor = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
+          try { if (anchor) { m.moveLayer('lyr-human-terrain-fill', anchor); if (m.getLayer('lyr-human-terrain-line')) m.moveLayer('lyr-human-terrain-line', anchor); } } catch (_) {}
+        }
+      }
     }
   }
 
@@ -1481,6 +1505,17 @@
           <button type="button" data-socm="hdi" aria-pressed="${state.socMetric === 'hdi'}">UNDP HDI</button>
           <button type="button" data-socm="ipc" aria-pressed="${state.socMetric === 'ipc'}">IPC Food 3+</button>
         </div>
+        ${(() => {
+          const meta = state.socMetric === 'poverty'
+            ? { lbl: 'WB Poverty ($3.00 PPP)', f: 'wb_poverty_pct', grad: 'linear-gradient(90deg,#1E6078,#0F766E,#D97706,#DC2626)', stops: ['0%','15%','35%','60%+'] }
+            : state.socMetric === 'hdi'
+            ? { lbl: 'UNDP Human Dev. Index', f: 'undp_hdi', grad: 'linear-gradient(90deg,#DC2626,#F59E0B,#14B8A6,#38BDF8)', stops: ['0.35','0.50','0.70','0.90+'] }
+            : state.socMetric === 'ipc'
+            ? { lbl: 'IPC Phase 3+ Acute Food', f: 'ipc_phase3_pct', grad: 'linear-gradient(90deg,#1E6078,#0D9488,#F59E0B,#DC2626)', stops: ['0%','15%','35%','55%+'] }
+            : { lbl: 'UNHCR Internal IDPs', f: 'idps', grad: 'linear-gradient(90deg,#1E3A5F,#0F766E,#14B8A6,#F59E0B,#DC2626)', stops: ['0','250k','1.5M','4M','8.5M+'] };
+          const avail = (htFc.features || []).filter(ft => typeof ft.properties?.[meta.f] === 'number').length;
+          return `<div style="margin-top:8px;padding:6px 8px;border:1px solid rgba(148,163,184,.2);border-radius:6px;background:rgba(15,23,42,.35)"><div style="display:flex;justify-content:space-between;font-size:10px;opacity:.85;margin-bottom:4px"><span>${meta.lbl}</span><span class="mono">${avail}/${htFc.features.length} states · 2025–2026</span></div><div style="height:7px;border-radius:4px;background:${meta.grad}"></div><div style="display:flex;justify-content:space-between;font-size:9px;opacity:.75;margin-top:3px" class="mono">${meta.stops.map(s => `<span>${s}</span>`).join('')}</div></div>`;
+        })()}
         <div class="actions" style="margin-top:6px">
           <button type="button" id="toggleGhostArcs" aria-pressed="${state.showGhostArcs}">Uncorroborated Flow Arcs: ${state.showGhostArcs ? 'VISIBLE' : 'HIDDEN'}</button>
         </div>
@@ -1587,7 +1622,7 @@
     if (cA) cA.onchange = e => { state.compareA = e.target.value; render(); };
     if (cB) cB.onchange = e => { state.compareB = e.target.value; render(); };
 
-    pane.querySelectorAll('[data-socm]').forEach(b => { b.onclick = () => { state.socMetric = b.dataset.socm; render(); paint(); }; });
+    pane.querySelectorAll('[data-socm]').forEach(b => { b.onclick = () => { state.socMetric = b.dataset.socm; state.soloLayer = ''; getActiveSet('sociological').add('human-terrain'); render(); paint(); }; });
     const tg = pane.querySelector('#toggleGhostArcs');
     if (tg) tg.onclick = () => { state.showGhostArcs = !state.showGhostArcs; render(); paint(); };
     const sp = pane.querySelector('#socCountryPick');
