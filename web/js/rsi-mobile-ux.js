@@ -26,6 +26,19 @@
   window.addEventListener('orientationchange', syncViewportHeight, { passive: true });
   window.visualViewport?.addEventListener('resize', syncViewportHeight, { passive: true });
 
+  // Ensure viewport-fit=cover across all 182 pages so env(safe-area-inset-*) works in TikTok/iOS WebView
+  try {
+    let vp = document.querySelector('meta[name="viewport"]');
+    if (!vp && document.head) {
+      vp = document.createElement('meta');
+      vp.name = 'viewport';
+      vp.content = 'width=device-width,initial-scale=1,viewport-fit=cover';
+      document.head.appendChild(vp);
+    } else if (vp && !/viewport-fit/i.test(vp.content || '')) {
+      vp.content = (vp.content || 'width=device-width,initial-scale=1') + ',viewport-fit=cover';
+    }
+  } catch {}
+
   // Inject core global Harbor Ink mobile polish CSS (Light & Dark themes)
   if (!document.getElementById('rsi-mobile-ux-css')) {
     const style = document.createElement('style');
@@ -56,13 +69,7 @@ html.rsi-drawer-open,body.rsi-drawer-open{overflow:hidden!important;overscroll-b
 #rsi-drawer.rsi-drawer-enhanced .rsi-drawer-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--rule);border-radius:8px;background:var(--s);color:var(--ink);flex:none;-webkit-tap-highlight-color:transparent;transition:border-color 140ms ease,background-color 140ms ease,color 140ms ease}
 #rsi-drawer.rsi-drawer-enhanced .rsi-drawer-close:hover,#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-close:active{background:var(--u);border-color:var(--ox);color:var(--ox)}
 
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:12px;padding:12px 14px;border-radius:8px;border:1px solid #AE3929;background:#AE3929;color:#FFFFFF;text-decoration:none;font:700 14.5px/1.2 var(--fu);box-shadow:0 2px 10px rgba(174,57,41,.25);-webkit-tap-highlight-color:transparent;transition:background-color 140ms ease,border-color 140ms ease,transform 120ms ease}
-[data-theme="dark"] #rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta{background:#AE3929;border-color:rgba(243,143,119,.48);color:#FFFFFF;box-shadow:0 4px 16px rgba(174,57,41,.38)}
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta:hover,#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta:active{background:#962F21;border-color:#962F21;color:#FFFFFF;text-decoration:none}
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta:active{transform:scale(.99)}
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta-left{display:inline-flex;align-items:center;gap:8px;min-width:0}
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-live-dot{width:8px;height:8px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 0 3px rgba(45,212,191,.3);flex:none}
-#rsi-drawer.rsi-drawer-enhanced .rsi-drawer-cta-arrow{font-size:16px;line-height:1;font-weight:700;flex:none}
+[data-theme="dark"] #rsi-drawer.rsi-drawer-enhanced .rsi-drawer-live-dot{width:8px;height:8px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 0 3px rgba(45,212,191,.3);flex:none}
 
 #rsi-drawer.rsi-drawer-enhanced nav{display:grid;grid-template-columns:1fr;gap:8px;padding:14px 16px;margin:0}
 #rsi-drawer.rsi-drawer-enhanced nav a.rsi-drawer-card{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--leaf);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color 140ms ease,background-color 140ms ease}
@@ -95,7 +102,7 @@ html.rsi-drawer-open,body.rsi-drawer-open{overflow:hidden!important;overscroll-b
 
   #rsi-mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:140;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px;padding:4px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--s);border-top:1px solid var(--rule);box-shadow:0 -6px 20px rgba(48,44,42,.08)}
   [data-theme="dark"] #rsi-mobile-tabbar{box-shadow:0 -8px 24px rgba(0,0,0,.48)}
-  @supports (backdrop-filter:blur(12px)){
+  @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
     #rsi-mobile-tabbar{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
     [data-theme="dark"] #rsi-mobile-tabbar{background:rgba(18,24,33,.94)}
   }
@@ -155,6 +162,23 @@ html.rsi-drawer-open,body.rsi-drawer-open{overflow:hidden!important;overscroll-b
       s.dataset.rsiLoadError = '1';
     });
     (document.head || document.documentElement).appendChild(s);
+  }
+
+  // Load Global Search UI & Instant Ranking Engine across all 182 pages (idempotent, CSP-safe 'self')
+  const searchScript = '/web/js/rsi-search.js';
+  if (
+    !window.__rsiSearchInit &&
+    !document.querySelector(`script[src="${searchScript}"],script[data-rsi-search-module]`)
+  ) {
+    const ss = document.createElement('script');
+    ss.src = searchScript;
+    ss.defer = true;
+    ss.async = true;
+    ss.dataset.rsiSearchModule = '1';
+    ss.addEventListener('error', () => {
+      ss.dataset.rsiLoadError = '1';
+    });
+    (document.head || document.documentElement).appendChild(ss);
   }
 
   window.__rsiMobileUx = {

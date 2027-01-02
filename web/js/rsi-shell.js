@@ -64,7 +64,12 @@
     if (persist) {
       try { localStorage.setItem('rsi-theme', pref); } catch {}
     }
-    const meta = document.querySelector('meta[name="theme-color"]');
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta && document.head) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
     if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0B0F14' : '#FBF9F6');
     const btn = document.getElementById('rsi-theme-btn');
     if (btn) {
@@ -217,14 +222,7 @@
             '<span class="rsi-drawer-title">Platform Directory</span>' +
           '</div>' +
           '<button type="button" class="rsi-drawer-close" id="rsi-drawer-close" aria-label="Close navigation menu">' + NAV_ICONS.close + '</button>' +
-        '</div>' +
-        '<a class="rsi-drawer-cta" href="/map/">' +
-          '<span class="rsi-drawer-cta-left">' +
-            '<span class="rsi-drawer-live-dot" aria-hidden="true"></span>' +
-            '<span>Launch Live 3D Map</span>' +
-          '</span>' +
-          '<span class="rsi-drawer-cta-arrow" aria-hidden="true">→</span>' +
-        '</a>';
+        '</div>';
       drawer.prepend(head);
     }
 
@@ -282,6 +280,9 @@
         '</div>' +
         '<div class="rsi-drawer-meta">Washington, D.C. · @redseaintel</div>';
       drawer.appendChild(foot);
+      for (const fa of foot.querySelectorAll('a[href]')) {
+        if (pathname.startsWith(fa.pathname)) fa.setAttribute('aria-current', 'page');
+      }
     }
 
     const drawerCloseBtn = document.getElementById('rsi-drawer-close');
@@ -312,8 +313,9 @@
     }
   }
 
-  // Mobile Bottom Navigation Bar (<= 860px, non-map pages ONLY)
-  if (!isMapPage && document.body && !document.getElementById('rsi-mobile-tabbar')) {
+  // Mobile Bottom Navigation Bar (<= 860px, non-map & non-embedded pages ONLY)
+  const isEmbedded = self !== top || Boolean(document.body?.matches('[data-workspace],.embed'));
+  if (!isMapPage && !isEmbedded && document.body && !document.getElementById('rsi-mobile-tabbar')) {
     document.body.classList.add('rsi-has-tabbar');
     const bar = document.createElement('nav');
     bar.id = 'rsi-mobile-tabbar';

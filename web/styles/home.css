@@ -1,0 +1,115 @@
+/* Red Sea Intelligence — Harbor Ink Maximalist Visual / Minimalist Copy Homepage */
+main,.rsi-footer-inner{max-width:1240px;margin:auto;padding:0 44px}
+.home-v2 section{margin:54px 0}
+.sec-head{margin-bottom:20px}
+.sec-head small,small{font:600 11.5px/1.3 var(--fm);text-transform:uppercase;letter-spacing:.1em;color:var(--ox);display:block;margin-bottom:6px}
+h1{font-size:clamp(38px,4.4vw,60px);letter-spacing:-.04em;line-height:1.05;margin:14px 0 18px;text-wrap:balance;color:var(--ink)}
+h1 span{color:var(--ox);white-space:nowrap}
+h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;line-height:1.15;margin:0;color:var(--ink)}
+h3{font-size:16.5px;margin:12px 0 6px;color:var(--ink)}
+p{color:var(--mute);line-height:1.58}
+
+/* Hero Stage — Nautical Engraving Backdrop & Visual Frame */
+.hero-stage{position:relative;display:grid;grid-template-columns:1.18fr 1fr;gap:36px;align-items:center;padding:clamp(42px,5vw,76px) 0 44px;background-image:radial-gradient(circle at 82% 24%,rgba(174,57,41,.07),transparent 48%),radial-gradient(circle at 18% 85%,rgba(15,103,95,.07),transparent 50%)}
+[data-theme="dark"] .hero-stage{background-image:radial-gradient(circle at 82% 24%,rgba(243,143,119,.09),transparent 52%),radial-gradient(circle at 18% 85%,rgba(45,212,191,.08),transparent 52%)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px/1.3 var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--ox);padding:5px 11px;border:1px solid var(--rule);border-radius:999px;background:var(--s)}
+.live-pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.22);flex:none}
+.hero-lead{font-size:16.5px;max-width:52ch;margin:0;text-wrap:pretty}
+.launch{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;align-items:center}
+.launch a{text-decoration:none;padding:12px 18px;font:700 14.5px/1.1 var(--fu);border:1px solid var(--rule);border-radius:6px;transition:transform 140ms ease,border-color 140ms ease,box-shadow 140ms ease,background-color 140ms ease;display:inline-flex;align-items:center;justify-content:center;min-height:46px}
+.launch a.cta-primary{background:#AE3929;color:#FBF9F6;border-color:#AE3929;box-shadow:0 6px 18px rgba(174,57,41,.24)}
+.launch a.cta-primary:hover{background:#962F21;transform:translateY(-1px)}
+.launch a.cta-ai{background:var(--s);color:var(--teal);border-color:var(--teal)}
+.launch a.cta-ai:hover{background:var(--u);box-shadow:0 0 0 2px var(--teal);transform:translateY(-1px)}
+.launch a.cta-ghost{background:transparent;color:var(--ink)}
+.launch a.cta-ghost:hover{border-color:var(--ox);color:var(--ox)}
+.hero-stamps{display:flex;align-items:center;gap:14px;margin-top:20px;opacity:.88;flex-wrap:wrap}
+.hero-stamps img{height:22px;width:auto}
+[data-theme="dark"] .hero-stamps img{filter:brightness(1.25) contrast(1.05)}
+
+/* Engraved Nautical Chart Hero Visual Card */
+.chart-frame{position:relative;border:1px solid var(--rule);border-top:3px solid var(--ox);border-radius:10px;background:var(--s);overflow:hidden;box-shadow:0 18px 42px rgba(11,15,20,.10)}
+[data-theme="dark"] .chart-frame{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--rule);background:var(--u);font-size:10.5px;letter-spacing:.07em;color:var(--mute)}
+.chart-head .live-tag{color:var(--teal);font-weight:700}
+.chart-art{position:relative;padding:24px 20px 18px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to bottom,var(--rule) 1px,transparent 1px);background-size:36px 36px;background-position:center;min-height:245px;display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .chart-art{background-image:linear-gradient(to right,rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,.08) 1px,transparent 1px)}
+.chart-art .plate-main{position:relative;z-index:2;width:100%;max-width:460px;height:auto;display:block}
+[data-theme="dark"] .chart-art .plate-main{filter:brightness(1.55) contrast(1.06)}
+.chart-art .watermark-seal{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;opacity:.08;pointer-events:none;z-index:1}
+.chart-art .dhow-crest{position:absolute;right:14px;top:12px;width:74px;height:auto;opacity:.85;z-index:3;filter:drop-shadow(0 2px 6px rgba(0,0,0,.15))}
+[data-theme="dark"] .chart-art .dhow-crest{filter:invert(1) brightness(1.2) opacity(.85)}
+.chart-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--rule);background:var(--u);font:600 11px/1 var(--fm);color:var(--ink)}
+.chart-foot span{display:inline-flex;align-items:center;gap:5px}
+
+/* Telemetry Pulse Strip */
+.pulse{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);background:var(--s);border-radius:8px;border:1px solid var(--rule);overflow:hidden}
+.pulse a{text-decoration:none;padding:18px 20px;color:var(--ink);font:600 13.5px/1.35 var(--fu);border-left:1px solid var(--rule);transition:background-color 140ms ease,color 140ms ease}
+.pulse a:first-child{border-left:0}
+.pulse a:hover{background:var(--u)}
+.pulse strong{display:block;font:600 32px/1.1 var(--fd);color:var(--teal);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.pulse small{font:500 11px/1.3 var(--fm);text-transform:none;letter-spacing:.02em;color:var(--mute);margin:4px 0 0}
+
+/* 4-Dimension Visual Command Cards */
+.dim-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dim-card{display:flex;align-items:center;gap:12px;padding:16px 15px;border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:8px;background:var(--s);text-decoration:none;color:var(--ink);transition:transform 140ms ease,border-color 140ms ease,background-color 140ms ease}
+.dim-card.d-mil{border-top-color:#AE3929}
+.dim-card.d-econ{border-top-color:#38BDF8}
+.dim-card.d-pol{border-top-color:#F59E0B}
+.dim-card.d-soc{border-top-color:#2DD4BF}
+.dim-card:hover{background:var(--u);transform:translateY(-2px)}
+.dim-ic{width:42px;height:42px;border-radius:8px;background:var(--u);border:1px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dim-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.dim-body strong{font:600 16px/1.2 var(--fd);color:var(--ink);margin:0}
+.dim-body span{font:500 11.5px/1.3 var(--fm);color:var(--mute)}
+.dim-go{font:700 15px/1 var(--fm);color:var(--mute);flex:none}
+.dim-card:hover .dim-go{color:var(--ox)}
+
+/* Workspaces Portals */
+.portals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.portals a{position:relative;display:flex;flex-direction:column;text-decoration:none;padding:20px 18px;background:var(--s);border:1px solid var(--rule);border-radius:8px;color:var(--ink);transition:transform 140ms ease,border-color 140ms ease,background-color 140ms ease}
+.portals a:hover{border-color:var(--ox);background:var(--u);transform:translateY(-2px)}
+.portals .p-mk{margin-bottom:12px}
+.portals b{font:600 19px/1.25 var(--fd);color:var(--ink);margin-bottom:6px}
+.portals span{font:400 13px/1.4 var(--fu);color:var(--mute)}
+
+/* Flagship Publications Dossier Shelf */
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shelf a{display:block;text-decoration:none;padding:18px 18px 18px 20px;background:var(--s);border:1px solid var(--rule);border-left:3px solid var(--ox);border-radius:6px;font:600 17.5px/1.35 var(--fd);color:var(--ink);transition:transform 140ms ease,border-color 140ms ease,background-color 140ms ease}
+.shelf a:hover{background:var(--u);color:var(--ox);transform:translateY(-1px)}
+.shelf small{margin-bottom:8px}
+
+/* 3-Pillar Mandate Strip */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{padding:20px;border:1px solid var(--rule);border-radius:8px;background:var(--s)}
+.pillar img{height:24px;width:auto;display:block}
+[data-theme="dark"] .pillar img[src*="dhow"]{filter:invert(1) brightness(1.2)}
+.pillar p{font-size:14px;margin:0}
+.pillar a{color:var(--ox);font-weight:600}
+.rsi-footer-inner{padding-block:22px}
+
+@media(max-width:1040px){
+  .hero-stage{grid-template-columns:1fr;gap:24px;padding:34px 0 28px}
+  .dim-cards,.portals{grid-template-columns:repeat(2,1fr)}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  main,.rsi-footer-inner{padding-inline:18px}
+  .home-v2 section{margin:34px 0}
+  .hero-stage{padding:22px 0 18px;gap:18px}
+  .hero-eyebrow{font-size:9.5px;padding:4px 9px}
+  h1{font-size:clamp(31px,8.5vw,40px);margin:12px 0 12px}
+  .hero-lead{font-size:15px}
+  .launch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .launch a.cta-primary{grid-column:1 / -1}
+  .chart-art{min-height:175px;padding:18px 14px 14px}
+  .chart-art .dhow-crest{width:54px;right:10px;top:8px}
+  .pulse{grid-template-columns:1fr 1fr}
+  .pulse a{padding:14px 12px;border-top:1px solid var(--rule)}
+  .pulse a:nth-child(1),.pulse a:nth-child(2){border-top:0}
+  .pulse a:nth-child(odd){border-left:0}
+  .pulse strong{font-size:25px}
+  .dim-cards,.portals,.shelf{grid-template-columns:1fr;gap:10px}
+  .dim-card,.portals a,.shelf a,.pillar{padding:14px}
+}

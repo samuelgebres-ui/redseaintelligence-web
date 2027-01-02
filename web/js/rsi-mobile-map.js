@@ -4,8 +4,9 @@
  *
  * Delivers:
  *  1. TikTok in-app WebView & iOS Safari 100dvh + env(safe-area-inset-bottom) viewport safety
- *  2. Zero-cutoff single-row 46px mobile top map bar (<=860px): Deck | Dimension | Theater | Controls ⋯
- *  3. Sleek non-clipped Controls ⋯ dropdown popover delegating cleanly to original listeners
+ *  2. Zero-cutoff 5-slot single-row 46px mobile top map bar (<=860px): Deck | Dimension | Theater | Tools ▾ | View
+ *  3. Dedicated Harbor Ink Intelligence Tools ▾ popover (AI Assistant hero + Alerts/Intel/Measure/Events/Share)
+ *     and separate Map View popover delegating cleanly to original listeners
  *  4. Native iOS/Android-style Command Deck Bottom Sheet (Half 62dvh <-> Expanded 84dvh <-> Closed),
  *     starting CLOSED on mobile initial load with floating bottom pill ("▲ Command Deck · Layers & Intel")
  *  5. Compact single-row 40px mobile bottom time bar (LIVE · 24H · 7D · 30D · 90D · ALL)
@@ -86,28 +87,11 @@
     'economic-corridors-direction', 'military-corridors-direction', 'sociological-corridors-direction',
   ];
 
-  const MODE_SHORT_LABELS = {
+  const MODE_FULL_LABELS = {
     military: 'Military',
-    economic: 'Econ',
-    political: 'Political',
-    sociological: 'Social',
-  };
-
-  const MODE_DESKTOP_LABELS = {
-    military: 'Military',
-    economic: 'Economic',
+    economic: 'Economic & Trade',
     political: 'Political',
     sociological: 'Sociological',
-  };
-
-  const THEATER_SHORT_LABELS = {
-    maritime_red_sea: 'Red Sea 7',
-    nile_valley_corridor: 'Nile Valley',
-    horn_substate_conflict: 'Horn 11',
-    greater_arabian_peninsula: 'Arabia',
-    levant_eastern_med: 'Levant',
-    north_africa_sahara: 'N. Africa',
-    macro39: '45-Macro',
   };
 
   const state = {
@@ -116,6 +100,7 @@
     sheetSnap: 'half', // 'half' | 'expanded'
     sheetClosing: false,
     controlsOpen: false,
+    toolsOpen: false,
     initialMobileClosed: false,
     framedMobileOnce: false,
     userInteracted: false,
@@ -191,16 +176,16 @@
 html, body.deck:not(.embed) {
   height: 100vh;
   height: 100dvh;
-  height: var(--rsi-vh, 100dvh);
+  height: var(--rsi-vh, var(--rsi-dvh, 100vh));
   max-height: 100vh;
   max-height: 100dvh;
-  max-height: var(--rsi-vh, 100dvh);
+  max-height: var(--rsi-vh, var(--rsi-dvh, 100vh));
   overflow: hidden;
 }
 body.deck:not(.embed) main {
   height: 100vh;
   height: 100dvh;
-  height: var(--rsi-vh, 100dvh);
+  height: var(--rsi-vh, var(--rsi-dvh, 100vh));
 }
 body.deck:not(.embed) .rsi-drawer:not(.rsi-drawer-enhanced).open {
   position: fixed;
@@ -245,11 +230,26 @@ body.deck:not(.embed) #workbar {
   z-index: 35;
 }
 body.deck:not(.embed) #dates {
-  z-index: 20;
+  z-index: 28;
 }
 body.deck:not(.embed) #toast {
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   z-index: 60;
+}
+@media (max-width: 860px) {
+  body.deck:not(.embed) #toast {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  body.deck:not(.embed).rsi-drawer-active main {
+    z-index: 36 !important;
+  }
+  body.deck:not(.embed) #pane input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body.deck:not(.embed) #pane select,
+  body.deck:not(.embed) #pane textarea,
+  body.deck:not(.embed) #drawer input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body.deck:not(.embed) #drawer select,
+  body.deck:not(.embed) #drawer textarea {
+    font-size: 16px !important;
+  }
 }
 body.deck:not(.embed) #factions small {
   color: var(--rmm-mute);
@@ -268,6 +268,7 @@ body.deck:not(.embed) .zooms button:hover {
 
 /* Mobile-only elements hidden on desktop */
 #rsi-m-deck-btn,
+#rsi-m-tools-btn,
 #rsi-m-controls-btn,
 #rsi-m-deck-pill,
 #rsi-sheet-handle,
@@ -276,12 +277,16 @@ body.deck:not(.embed) .zooms button:hover {
   display: none;
 }
 
-/* === DESKTOP (> 860px): Calm, spacious institutional map bar & layout === */
+/* === DESKTOP (> 860px): Zero-overflow institutional map bar (0px overflow at 1440px) === */
 @media (min-width: 861px) {
+  #rsi-m-tools-pop,
+  #rsi-m-controls-pop {
+    display: none !important;
+  }
   body.deck:not(.embed) #workbar {
     height: 44px;
-    padding: 4px 10px;
-    gap: 5px;
+    padding: 4px 8px;
+    gap: 3px;
     align-items: center;
     border-top: 0;
     border-left: 0;
@@ -295,19 +300,20 @@ body.deck:not(.embed) .zooms button:hover {
     display: none;
   }
   body.deck:not(.embed) #workbar #open {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    height: 32px;
-    min-height: 32px;
-    padding: 0 10px;
+    font: 600 10.5px/1 var(--fu, sans-serif);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    height: 28px;
+    min-height: 28px;
+    min-width: 0;
+    padding: 0 7px;
     border-radius: 6px;
     border: 1px solid var(--rmm-border-strong);
     background: var(--rmm-teal-soft);
     color: var(--rmm-teal);
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
   }
   body.deck:not(.embed) #workbar #open::before {
@@ -316,7 +322,7 @@ body.deck:not(.embed) .zooms button:hover {
   body.deck:not(.embed) #workbar .dims {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 1px;
     padding: 2px;
     border-radius: 7px;
     background: var(--rmm-elevated);
@@ -324,21 +330,22 @@ body.deck:not(.embed) .zooms button:hover {
     position: static;
   }
   body.deck:not(.embed) #workbar .dims button {
-    min-height: 28px;
-    height: 28px;
-    padding: 0 6px;
-    font-size: 10.5px;
-    font-weight: 500;
+    min-height: 26px;
+    height: 26px;
+    min-width: 0;
+    padding: 0 5px;
+    font: 600 10.5px/1 var(--fu, sans-serif);
+    text-transform: none;
     border-radius: 5px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--rmm-mute);
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
   }
   body.deck:not(.embed) #workbar .dims button svg {
-    width: 13px;
-    height: 13px;
+    width: 11px;
+    height: 11px;
     flex: none;
   }
   body.deck:not(.embed) #workbar .dims button:hover {
@@ -355,14 +362,15 @@ body.deck:not(.embed) .zooms button:hover {
     display: inline-flex;
     align-items: center;
     gap: 0;
-    padding-left: 5px;
+    padding-left: 4px;
     margin-left: 0;
     border-left: 1px solid var(--rmm-border);
   }
   body.deck:not(.embed) #workbar > div:not(.dims) button {
     height: 28px;
     min-height: 28px;
-    padding: 0 6px;
+    min-width: 0;
+    padding: 0 5px;
     font-size: 10px;
     letter-spacing: 0.01em;
     border-radius: 0;
@@ -384,30 +392,68 @@ body.deck:not(.embed) .zooms button:hover {
   }
   body.deck:not(.embed) #workbar > div:not(.dims) button:hover {
     border-color: var(--rmm-teal);
-    z-index: 1;
+    z-index: 2;
   }
   body.deck:not(.embed) #workbar > div:not(.dims) button[aria-pressed="true"] {
     background: var(--rmm-teal);
     color: var(--rmm-teal-ink);
     border-color: var(--rmm-teal);
     font-weight: 700;
+    z-index: 3;
+  }
+  /* Prominent Harbor Ink teal/cyan accent on desktop AI Assistant */
+  body.deck:not(.embed) #workbar #assistant {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0 7px;
+    background: var(--rmm-teal-soft);
+    border-color: var(--rmm-border-strong);
+    color: var(--rmm-teal);
+    font: 700 10px/1 var(--fu, sans-serif);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    position: relative;
+    z-index: 1;
+  }
+  body.deck:not(.embed) #workbar #assistant .rmm-ai-spark {
+    color: var(--rmm-teal);
+    font-size: 11px;
+    line-height: 1;
+  }
+  body.deck:not(.embed) #workbar #assistant:hover {
+    border-color: var(--rmm-teal);
+    background: rgba(45, 212, 191, 0.22);
     z-index: 2;
+  }
+  :root[data-theme="light"] body.deck:not(.embed) #workbar #assistant:hover {
+    background: rgba(15, 103, 95, 0.18);
+  }
+  body.deck:not(.embed) #workbar #assistant[aria-pressed="true"] {
+    background: var(--rmm-teal);
+    color: var(--rmm-teal-ink);
+    border-color: var(--rmm-teal);
+    z-index: 3;
+  }
+  body.deck:not(.embed) #workbar #assistant[aria-pressed="true"] .rmm-ai-spark {
+    color: var(--rmm-teal-ink);
   }
   body.deck:not(.embed) #workbar #rsi-clean-view-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    height: 30px;
-    min-height: 30px;
-    padding: 0 10px;
-    margin-left: 2px;
+    gap: 3px;
+    height: 28px;
+    min-height: 28px;
+    min-width: 0;
+    padding: 0 6px;
+    margin-left: 1px;
     border-radius: 6px;
     border: 1px solid var(--rmm-border);
     background: var(--rmm-elevated);
     color: var(--rmm-ink);
-    font: 600 10.5px/1 var(--fm, monospace);
+    font: 600 10px/1 var(--fm, monospace);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     transition: background 0.16s, border-color 0.16s, color 0.16s;
   }
@@ -421,28 +467,32 @@ body.deck:not(.embed) .zooms button:hover {
     border-color: var(--rmm-teal);
   }
   body.deck:not(.embed) #workbar #theater {
-    height: 30px;
-    min-height: 30px;
-    width: 126px;
-    padding: 0 22px 0 8px;
-    font: 500 11px/1 var(--fu, sans-serif);
+    height: 28px;
+    min-height: 28px;
+    width: 118px;
+    max-width: 122px;
+    min-width: 0;
+    padding: 0 18px 0 6px;
+    font: 500 10.5px/1 var(--fu, sans-serif);
     border-radius: 6px;
     border: 1px solid var(--rmm-border);
-    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 6px center;
+    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 5px center;
     color: var(--rmm-ink);
     -webkit-appearance: none;
     appearance: none;
     margin-left: auto;
+    text-overflow: ellipsis;
   }
   body.deck:not(.embed) #workbar #share {
-    height: 30px;
-    min-height: 30px;
-    padding: 0 10px;
+    height: 28px;
+    min-height: 28px;
+    min-width: 0;
+    padding: 0 7px;
     border-radius: 6px;
     border: 1px solid var(--rmm-border);
     background: var(--rmm-elevated);
     color: var(--rmm-ink);
-    font: 600 10.5px/1 var(--fm, monospace);
+    font: 600 10px/1 var(--fm, monospace);
     text-transform: uppercase;
   }
   body.deck:not(.embed) #workbar #share:hover {
@@ -486,21 +536,28 @@ body.deck:not(.embed) .zooms button:hover {
   }
 }
 
-@media (min-width: 861px) and (max-width: 1080px) {
+@media (min-width: 861px) and (max-width: 1460px) {
+  body.deck:not(.embed) #workbar .dims button svg {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1180px) {
   body.deck:not(.embed) #workbar .dims {
     display: none;
   }
   body.deck:not(.embed) #workbar #mode {
     display: block;
-    height: 30px;
-    min-height: 30px;
-    width: 104px;
-    padding: 0 22px 0 8px;
+    height: 28px;
+    min-height: 28px;
+    width: 106px;
+    min-width: 0;
+    padding: 0 18px 0 7px;
     border-radius: 6px;
     border: 1px solid var(--rmm-border);
-    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 6px center;
+    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 5px center;
     color: var(--rmm-ink);
-    font: 600 11px/1 var(--fu, sans-serif);
+    font: 600 10.5px/1 var(--fu, sans-serif);
     text-transform: none;
     -webkit-appearance: none;
     appearance: none;
@@ -510,38 +567,39 @@ body.deck:not(.embed) .zooms button:hover {
   }
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1640px) {
   body.deck:not(.embed) #workbar {
-    padding: 5px 18px;
-    gap: 10px;
+    padding: 5px 14px;
+    gap: 7px;
   }
   body.deck:not(.embed) #workbar .dims button {
-    padding: 0 11px;
-    font-size: 12px;
+    padding: 0 9px;
+    font-size: 11.5px;
   }
   body.deck:not(.embed) #workbar > div:not(.dims) {
-    padding-left: 10px;
+    padding-left: 7px;
   }
   body.deck:not(.embed) #workbar > div:not(.dims) button {
-    padding: 0 10px;
-    font-size: 11px;
+    padding: 0 8px;
+    font-size: 10.5px;
   }
   body.deck:not(.embed) #workbar #theater {
-    width: 152px;
+    width: 148px;
+    max-width: 152px;
   }
 }
 
 /* === MOBILE (<= 860px): Apple Maps / Flightradar24 / Bloomberg Grade === */
 @media (max-width: 860px) {
-  /* 2. Zero-cutoff single-row 46px mobile top map bar */
+  /* 2. Zero-cutoff 5-slot single-row 46px mobile top map bar: Deck | Dimension | Theater | Tools ▾ | View */
   body.deck:not(.embed) #workbar {
     display: grid !important;
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.12fr) auto !important;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto auto !important;
     align-items: center !important;
-    gap: 5px !important;
+    gap: 4px !important;
     height: 46px !important;
     min-height: 46px !important;
-    padding: 3px 6px !important;
+    padding: 3px 5px !important;
     overflow: hidden !important;
     border-top: 0 !important;
     border-left: 0 !important;
@@ -551,7 +609,7 @@ body.deck:not(.embed) .zooms button:hover {
     position: relative !important;
     z-index: 35 !important;
   }
-  body.deck:not(.embed) #workbar > *:not(#rsi-m-deck-btn):not(#mode):not(#theater):not(#rsi-m-controls-btn) {
+  body.deck:not(.embed) #workbar > *:not(#rsi-m-deck-btn):not(#mode):not(#theater):not(#rsi-m-tools-btn):not(#rsi-m-controls-btn) {
     display: none !important;
   }
 
@@ -560,30 +618,34 @@ body.deck:not(.embed) .zooms button:hover {
     order: 1;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    height: 40px;
-    min-height: 40px;
-    min-width: 44px;
-    padding: 0 9px;
+    gap: 4px;
+    height: 38px;
+    min-height: 38px;
+    min-width: 0;
+    padding: 0 7px;
     border-radius: 8px;
-    border: 1px solid var(--rmm-border-strong);
-    background: var(--rmm-teal-soft);
-    color: var(--rmm-teal);
-    font: 700 12px/1 var(--fu, sans-serif);
+    border: 1px solid var(--rmm-border);
+    background: var(--rmm-elevated);
+    color: var(--rmm-ink);
+    font: 700 11.5px/1 var(--fu, sans-serif);
     text-transform: none;
     letter-spacing: 0.01em;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
+  }
+  body.deck:not(.embed) #rsi-m-deck-btn svg {
+    width: 13px;
+    height: 13px;
+    color: var(--rmm-teal);
+    flex: none;
   }
   body.deck:not(.embed) #rsi-m-deck-btn[aria-pressed="true"] {
     background: var(--rmm-teal);
     color: var(--rmm-teal-ink);
     border-color: var(--rmm-teal);
   }
-  body.deck:not(.embed) #rsi-m-deck-btn svg {
-    width: 14px;
-    height: 14px;
-    flex: none;
+  body.deck:not(.embed) #rsi-m-deck-btn[aria-pressed="true"] svg {
+    color: var(--rmm-teal-ink);
   }
 
   body.deck:not(.embed) #workbar #mode {
@@ -593,12 +655,12 @@ body.deck:not(.embed) .zooms button:hover {
     min-width: 0 !important;
     height: 38px !important;
     min-height: 38px !important;
-    padding: 0 20px 0 8px !important;
+    padding: 0 17px 0 6px !important;
     border-radius: 8px !important;
     border: 1px solid var(--rmm-border) !important;
-    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 5px center !important;
+    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 4px center !important;
     color: var(--rmm-ink) !important;
-    font: 600 12px/1 var(--fu, sans-serif) !important;
+    font: 600 11.5px/1 var(--fu, sans-serif) !important;
     text-transform: none !important;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -614,12 +676,12 @@ body.deck:not(.embed) .zooms button:hover {
     min-width: 0 !important;
     height: 38px !important;
     min-height: 38px !important;
-    padding: 0 20px 0 8px !important;
+    padding: 0 17px 0 6px !important;
     border-radius: 8px !important;
     border: 1px solid var(--rmm-border) !important;
-    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 5px center !important;
+    background: var(--rmm-elevated) var(--rmm-chevron) no-repeat right 4px center !important;
     color: var(--rmm-ink) !important;
-    font: 600 12px/1 var(--fu, sans-serif) !important;
+    font: 600 11.5px/1 var(--fu, sans-serif) !important;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
@@ -627,36 +689,99 @@ body.deck:not(.embed) .zooms button:hover {
     appearance: none;
   }
 
-  body.deck:not(.embed) #rsi-m-controls-btn {
+  body.deck:not(.embed) #rsi-m-tools-btn {
     display: inline-flex !important;
     order: 4;
     position: relative;
     align-items: center;
     justify-content: center;
+    gap: 3px;
+    height: 38px;
+    min-height: 38px;
+    min-width: 0;
+    padding: 0 7px;
+    border-radius: 8px;
+    border: 1px solid var(--rmm-border-strong);
+    background: var(--rmm-teal-soft);
+    color: var(--rmm-teal);
+    font: 700 11.5px/1 var(--fu, sans-serif);
+    text-transform: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn svg {
+    width: 12px;
+    height: 12px;
+    color: var(--rmm-teal);
+    flex: none;
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn .rmm-caret {
+    font-size: 9px;
+    opacity: 0.85;
+    margin-left: 1px;
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn[aria-expanded="true"] {
+    background: var(--rmm-teal);
+    color: var(--rmm-teal-ink);
+    border-color: var(--rmm-teal);
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn[aria-expanded="true"] svg {
+    color: var(--rmm-teal-ink);
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn[data-active-tool="true"]::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rmm-teal);
+    box-shadow: 0 0 0 2px var(--rmm-bg);
+  }
+  body.deck:not(.embed) #rsi-m-tools-btn[aria-expanded="true"]::after {
+    display: none;
+  }
+
+  body.deck:not(.embed) #rsi-m-controls-btn {
+    display: inline-flex !important;
+    order: 5;
+    position: relative;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
-    height: 40px;
-    min-height: 40px;
-    min-width: 44px;
-    padding: 0 9px;
+    height: 38px;
+    min-height: 38px;
+    min-width: 0;
+    padding: 0 7px;
     border-radius: 8px;
     border: 1px solid var(--rmm-border);
     background: var(--rmm-elevated);
     color: var(--rmm-ink);
-    font: 600 12px/1 var(--fu, sans-serif);
+    font: 600 11.5px/1 var(--fu, sans-serif);
     text-transform: none;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
+  }
+  body.deck:not(.embed) #rsi-m-controls-btn svg {
+    width: 13px;
+    height: 13px;
+    color: var(--rmm-mute);
+    flex: none;
   }
   body.deck:not(.embed) #rsi-m-controls-btn[aria-expanded="true"] {
     background: var(--rmm-teal);
     color: var(--rmm-teal-ink);
     border-color: var(--rmm-teal);
   }
+  body.deck:not(.embed) #rsi-m-controls-btn[aria-expanded="true"] svg {
+    color: var(--rmm-teal-ink);
+  }
   body.deck:not(.embed) #rsi-m-controls-btn[data-clean="true"]::after {
     content: "";
     position: absolute;
-    top: 5px;
-    right: 5px;
+    top: 4px;
+    right: 4px;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -667,14 +792,15 @@ body.deck:not(.embed) .zooms button:hover {
     display: none;
   }
 
-
-
-  /* 3. Native iOS/Android-style Command Deck Bottom Sheet */
+  /* 3. Native iOS/Android-style Command Deck Bottom Sheet (flush bottom: 0, iOS WebKit stacking-safe!) */
+  body.deck:not(.embed).rsi-sheet-open main {
+    z-index: 34 !important;
+  }
   body.deck:not(.embed) #rsi-sheet-scrim {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 31;
+    z-index: 30;
     background: var(--rmm-scrim);
     opacity: 0;
     pointer-events: none;
@@ -702,17 +828,18 @@ body.deck:not(.embed) .zooms button:hover {
     background: var(--rmm-surface) !important;
     box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.45) !important;
     z-index: 34 !important;
-    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    pointer-events: auto !important;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     transform: translateY(0);
     transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
     overflow: hidden !important;
     will-change: transform, height;
   }
   body.deck:not(.embed) aside#inspector[data-sheet-snap="expanded"] {
-    height: 84vh !important;
-    height: 84dvh !important;
-    max-height: min(84vh, calc(100vh - var(--rsi-top-chrome, 108px) - 8px)) !important;
-    max-height: min(84dvh, calc(100dvh - var(--rsi-top-chrome, 108px) - 8px)) !important;
+    height: 82vh !important;
+    height: 82dvh !important;
+    max-height: min(86vh, calc(100vh - var(--rsi-top-chrome, 108px) - 8px)) !important;
+    max-height: min(86dvh, calc(100dvh - var(--rsi-top-chrome, 108px) - 8px)) !important;
   }
   body.deck:not(.embed) aside#inspector.rsi-sheet-offscreen {
     transform: translateY(102%) !important;
@@ -747,7 +874,7 @@ body.deck:not(.embed) .zooms button:hover {
     height: 4.5px;
     border-radius: 999px;
     background: var(--rmm-mute);
-    opacity: 0.55;
+    opacity: 0.78;
     transition: opacity 0.15s, width 0.15s;
   }
   body.deck:not(.embed) #rsi-sheet-handle:active span {
@@ -1143,26 +1270,34 @@ body.deck:not(.embed) .zooms button:hover {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 374px) {
   body.deck:not(.embed) #workbar {
-    gap: 4px !important;
+    gap: 3px !important;
     padding: 3px 4px !important;
   }
   body.deck:not(.embed) #rsi-m-deck-btn,
+  body.deck:not(.embed) #rsi-m-tools-btn,
   body.deck:not(.embed) #rsi-m-controls-btn {
-    padding: 0 7px;
+    padding: 0 5px;
     font-size: 11px;
+    gap: 2px;
+  }
+  body.deck:not(.embed) #workbar #mode,
+  body.deck:not(.embed) #workbar #theater {
+    padding: 0 15px 0 5px !important;
+    font-size: 11px !important;
   }
 }
 
-/* === Controls ⋯ Harbor Ink Dropdown Popover === */
-#rsi-m-controls-pop {
+/* === Harbor Ink Dropdown Popovers (Tools ▾ & View) === */
+#rsi-m-controls-pop,
+#rsi-m-tools-pop {
   position: fixed;
   top: calc(var(--rsi-top-chrome, 108px) + 6px);
   right: 8px;
-  width: min(344px, calc(100vw - 16px));
-  max-height: calc(100vh - var(--rsi-top-chrome, 108px) - 58px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - var(--rsi-top-chrome, 108px) - 58px - env(safe-area-inset-bottom, 0px));
+  width: min(352px, calc(100vw - 16px));
+  max-height: calc(100vh - var(--rsi-top-chrome, 108px) - 56px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - var(--rsi-top-chrome, 108px) - 56px - env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -1177,10 +1312,142 @@ body.deck:not(.embed) .zooms button:hover {
   padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
-#rsi-m-controls-pop[hidden] {
+#rsi-m-tools-pop {
+  z-index: 39;
+}
+#rsi-m-controls-pop[hidden],
+#rsi-m-tools-pop[hidden] {
   display: none !important;
+}
+.rmm-ai-hero {
+  width: 100%;
+  min-height: 62px !important;
+  padding: 11px 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--rmm-border-strong) !important;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.19) 0%, rgba(17, 24, 39, 0.92) 100%) !important;
+  color: var(--rmm-ink) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s, background 0.15s;
+}
+:root[data-theme="light"] .rmm-ai-hero {
+  background: linear-gradient(135deg, rgba(15, 103, 95, 0.14) 0%, rgba(242, 237, 230, 0.96) 100%) !important;
+}
+.rmm-ai-hero[aria-pressed="true"] {
+  border-color: var(--rmm-teal) !important;
+  box-shadow: 0 0 0 1px var(--rmm-teal);
+}
+.rmm-ai-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.rmm-ai-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rmm-ai-hero-title {
+  font: 700 13.5px/1.15 var(--fu, sans-serif);
+  color: var(--rmm-ink);
+}
+.rmm-ai-hero-title .rmm-spark {
+  color: var(--rmm-teal);
+  margin-right: 3px;
+}
+.rmm-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--rmm-teal);
+  color: var(--rmm-teal-ink);
+  font: 700 9.5px/1.1 var(--fm, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rmm-ai-hero-sub {
+  font: 500 11.5px/1.25 var(--fu, sans-serif);
+  color: var(--rmm-mute);
+}
+.rmm-ai-hero-arrow {
+  color: var(--rmm-teal);
+  font: 700 16px/1 var(--fu, sans-serif);
+  flex: none;
+}
+.rmm-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rmm-tool-row {
+  width: 100%;
+  min-height: 46px !important;
+  min-width: 0 !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--rmm-border) !important;
+  background: var(--rmm-elevated) !important;
+  color: var(--rmm-ink) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.rmm-tool-row[aria-pressed="true"] {
+  border-color: var(--rmm-teal) !important;
+  background: var(--rmm-teal-soft) !important;
+}
+.rmm-tool-row-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--rmm-teal-soft);
+  color: var(--rmm-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex: none;
+}
+.rmm-tool-row[aria-pressed="true"] .rmm-tool-row-ic {
+  background: var(--rmm-teal);
+  color: var(--rmm-teal-ink);
+}
+.rmm-tool-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.rmm-tool-row-title {
+  font: 700 12.5px/1.15 var(--fu, sans-serif);
+  color: var(--rmm-ink);
+}
+.rmm-tool-row-sub {
+  font: 500 11px/1.25 var(--fu, sans-serif);
+  color: var(--rmm-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rmm-tool-row-chev {
+  color: var(--rmm-mute);
+  font-size: 13px;
+  flex: none;
 }
 .rmm-pop-head {
   display: flex;
@@ -1411,9 +1678,7 @@ body.deck:not(.embed) .zooms button:hover {
     const deskBtn = $('rsi-clean-view-btn');
     if (deskBtn) {
       deskBtn.setAttribute('aria-pressed', String(state.cleanView));
-      deskBtn.innerHTML = state.cleanView
-        ? '<span aria-hidden="true">✦</span> Clean View'
-        : '<span aria-hidden="true">◎</span> Clean View';
+      deskBtn.innerHTML = '<span aria-hidden="true">✦</span> Clean';
       deskBtn.title = state.cleanView
         ? 'Clean View active — click for Full Telemetry'
         : 'Hide dense overlapping flights & minor pins (Clean View)';
@@ -1550,6 +1815,7 @@ body.deck:not(.embed) .zooms button:hover {
     const aside = $('inspector');
     if (!aside) return;
     closeControlsPopover();
+    closeToolsPopover();
     state.sheetClosing = false;
     setSheetSnap(snap);
     if (isMobile()) {
@@ -1629,6 +1895,7 @@ body.deck:not(.embed) .zooms button:hover {
       deckBtn.setAttribute('aria-pressed', String(open));
       deckBtn.setAttribute('aria-expanded', String(open));
     }
+    document.body?.classList.toggle('rsi-sheet-open', open && isMobile());
     const scrim = $('rsi-sheet-scrim');
     if (scrim) {
       scrim.classList.toggle('active', open && isMobile());
@@ -1637,7 +1904,7 @@ body.deck:not(.embed) .zooms button:hover {
     if (pill) {
       const drawerOpen = Boolean(drawer && !drawer.hidden);
       const workOpen = Boolean(workspace && !workspace.hidden);
-      pill.classList.toggle('is-hidden', open || drawerOpen || workOpen || state.controlsOpen);
+      pill.classList.toggle('is-hidden', open || drawerOpen || workOpen || state.controlsOpen || state.toolsOpen);
     }
   }
 
@@ -1645,13 +1912,18 @@ body.deck:not(.embed) .zooms button:hover {
     const aside = $('inspector');
     if (!aside) return;
 
-    // 1. Scrim behind mobile bottom sheet (tapping map area dismisses sheet)
+    // 1. Scrim behind mobile bottom sheet — mounted inside <main> BEFORE aside#inspector
+    //    so iOS Safari / TikTok WebView NEVER stacks scrim on top of aside#inspector!
     if (!$('rsi-sheet-scrim')) {
       const scrim = document.createElement('div');
       scrim.id = 'rsi-sheet-scrim';
       scrim.setAttribute('aria-hidden', 'true');
       scrim.addEventListener('click', () => closeSheet(false));
-      document.body.appendChild(scrim);
+      if (aside.parentNode) {
+        aside.parentNode.insertBefore(scrim, aside);
+      } else {
+        document.body.appendChild(scrim);
+      }
     }
 
     // 2. Floating bottom pill when sheet is closed
@@ -1816,6 +2088,170 @@ body.deck:not(.embed) .zooms button:hover {
     return false;
   }
 
+  // --- Dedicated Intelligence Tools ▾ Popover (#rsi-m-tools-pop) ---
+  function syncToolsPopoverState() {
+    const pop = $('rsi-m-tools-pop');
+    const drawerOpen = Boolean($('drawer') && !$('drawer').hidden);
+    const panelTitle = $('panelName')?.textContent || '';
+    const dlgOpen = Boolean($('dialog')?.open && ($('dt')?.textContent || '').includes('Event'));
+
+    const states = {
+      assistant: drawerOpen && panelTitle === 'RSI Command Assistant',
+      alerts: drawerOpen && panelTitle === 'Live Alerts',
+      intel: drawerOpen && (panelTitle === 'Afro-Eurasia Intel & Layers' || panelTitle === 'Strikes & Propaganda Watch'),
+      draw: drawerOpen && panelTitle === 'Draw & Measure',
+      latest: dlgOpen || (drawerOpen && panelTitle.includes('Event')),
+      share: drawerOpen && panelTitle === 'Share map',
+    };
+
+    const toolsBtn = $('rsi-m-tools-btn');
+    if (toolsBtn) {
+      const anyActive = Object.values(states).some(Boolean);
+      toolsBtn.dataset.activeTool = anyActive ? 'true' : 'false';
+    }
+    if (!pop) return;
+    for (const [key, isOn] of Object.entries(states)) {
+      const el = pop.querySelector(`[data-rmm-tool="${key}"]`);
+      if (el) el.setAttribute('aria-pressed', String(isOn));
+    }
+  }
+
+  function closeToolsPopover() {
+    const pop = $('rsi-m-tools-pop');
+    const btn = $('rsi-m-tools-btn');
+    state.toolsOpen = false;
+    if (pop) pop.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    syncSheetChrome();
+  }
+
+  function openToolsPopover() {
+    const pop = ensureToolsPopover();
+    const btn = $('rsi-m-tools-btn');
+    if (!pop) return;
+    closeControlsPopover();
+    syncChromeMetrics();
+    syncToolsPopoverState();
+    state.toolsOpen = true;
+    pop.hidden = false;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    syncSheetChrome();
+  }
+
+  function toggleToolsPopover() {
+    if (state.toolsOpen) closeToolsPopover();
+    else openToolsPopover();
+  }
+
+  function ensureToolsPopover() {
+    let pop = $('rsi-m-tools-pop');
+    if (pop) return pop;
+    pop = document.createElement('div');
+    pop.id = 'rsi-m-tools-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Intelligence tools');
+    pop.hidden = true;
+    pop.innerHTML = `
+      <div class="rmm-pop-head">
+        <span class="rmm-pop-title">Intelligence Tools</span>
+        <button type="button" class="rmm-pop-close" id="rsi-tools-pop-close" aria-label="Close intelligence tools">×</button>
+      </div>
+
+      <button type="button" class="rmm-ai-hero" data-rmm-tool="assistant" aria-pressed="false">
+        <span class="rmm-ai-hero-main">
+          <span class="rmm-ai-hero-top">
+            <span class="rmm-ai-hero-title"><span class="rmm-spark" aria-hidden="true">✦</span> RSI Command Assistant</span>
+            <span class="rmm-ai-badge" aria-label="AI live">✦ AI</span>
+          </span>
+          <span class="rmm-ai-hero-sub">Ask AI · Briefings · Live Globe Control</span>
+        </span>
+        <span class="rmm-ai-hero-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="rmm-tools-list" role="group" aria-label="Map intelligence modules">
+        <button type="button" class="rmm-tool-row" data-rmm-tool="alerts" aria-pressed="false">
+          <span class="rmm-tool-row-ic" aria-hidden="true">◉</span>
+          <span class="rmm-tool-row-body">
+            <span class="rmm-tool-row-title">Alerts</span>
+            <span class="rmm-tool-row-sub">Live OSINT Alerts &amp; 20m sync</span>
+          </span>
+          <span class="rmm-tool-row-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="rmm-tool-row" data-rmm-tool="intel" aria-pressed="false">
+          <span class="rmm-tool-row-ic" aria-hidden="true">◈</span>
+          <span class="rmm-tool-row-body">
+            <span class="rmm-tool-row-title">Intel</span>
+            <span class="rmm-tool-row-sub">Atlas+ Strikes, Claims &amp; 222 Sources</span>
+          </span>
+          <span class="rmm-tool-row-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="rmm-tool-row" data-rmm-tool="draw" aria-pressed="false">
+          <span class="rmm-tool-row-ic" aria-hidden="true">⌖</span>
+          <span class="rmm-tool-row-body">
+            <span class="rmm-tool-row-title">Measure</span>
+            <span class="rmm-tool-row-sub">Geodesic Distance &amp; Transit ETA</span>
+          </span>
+          <span class="rmm-tool-row-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="rmm-tool-row" data-rmm-tool="latest" aria-pressed="false">
+          <span class="rmm-tool-row-ic" aria-hidden="true">▤</span>
+          <span class="rmm-tool-row-body">
+            <span class="rmm-tool-row-title">Events</span>
+            <span class="rmm-tool-row-sub">Verified Ledger &amp; Quick Filters</span>
+          </span>
+          <span class="rmm-tool-row-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="rmm-tool-row" data-rmm-tool="share" aria-pressed="false">
+          <span class="rmm-tool-row-ic" aria-hidden="true">↗</span>
+          <span class="rmm-tool-row-body">
+            <span class="rmm-tool-row-title">Share</span>
+            <span class="rmm-tool-row-sub">Copy Deep Link &amp; View</span>
+          </span>
+          <span class="rmm-tool-row-chev" aria-hidden="true">›</span>
+        </button>
+      </div>
+    `;
+
+    pop.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'rsi-tools-pop-close') {
+        closeToolsPopover();
+        return;
+      }
+      const tool = btn.dataset.rmmTool;
+      if (tool) {
+        closeToolsPopover();
+        if (tool === 'assistant') {
+          if (window.Terminal?.panel) window.Terminal.panel('RSI Command Assistant', true);
+          else clickOriginal('#assistant');
+        } else if (tool === 'alerts') {
+          clickOriginal('#alerts');
+        } else if (tool === 'intel') {
+          if (!clickOriginal('#gl-atlas-btn')) window.RSIGroundline?.open?.();
+        } else if (tool === 'draw') {
+          clickOriginal('#draw');
+        } else if (tool === 'latest') {
+          clickOriginal('#latest');
+        } else if (tool === 'share') {
+          clickOriginal('#share');
+        }
+        setTimeout(() => {
+          syncToolsPopoverState();
+          syncSheetChrome();
+        }, 50);
+      }
+    });
+
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  // --- Map View & Display Popover (#rsi-m-controls-pop — View Controls Only) ---
   function syncControlsPopoverState() {
     const pop = $('rsi-m-controls-pop');
     if (!pop) return;
@@ -1833,17 +2269,6 @@ body.deck:not(.embed) .zooms button:hover {
     mirrorPressed('[data-rmm-view="0"]', '#workbar [data-view="0"]');
     mirrorPressed('[data-rmm-view="1"]', '#workbar [data-view="1"]');
     mirrorPressed('[data-rmm-view="2"]', '#workbar [data-view="2"]');
-    mirrorPressed('[data-rmm-tool="alerts"]', '#alerts');
-    mirrorPressed('[data-rmm-tool="draw"]', '#draw');
-    mirrorPressed('[data-rmm-tool="assistant"]', '#assistant');
-
-    const intelActive = !$('drawer')?.hidden && $('panelName')?.textContent === 'Afro-Eurasia Intel & Layers';
-    const intelBtn = pop.querySelector('[data-rmm-tool="intel"]');
-    if (intelBtn) intelBtn.setAttribute('aria-pressed', String(intelActive));
-
-    const shareActive = !$('drawer')?.hidden && $('panelName')?.textContent === 'Share map';
-    const shareBtn = pop.querySelector('[data-rmm-tool="share"]');
-    if (shareBtn) shareBtn.setAttribute('aria-pressed', String(shareActive));
 
     updateCleanViewUI();
 
@@ -1877,6 +2302,7 @@ body.deck:not(.embed) .zooms button:hover {
     const pop = ensureControlsPopover();
     const btn = $('rsi-m-controls-btn');
     if (!pop) return;
+    closeToolsPopover();
     syncChromeMetrics();
     syncControlsPopoverState();
     state.controlsOpen = true;
@@ -1896,12 +2322,12 @@ body.deck:not(.embed) .zooms button:hover {
     pop = document.createElement('div');
     pop.id = 'rsi-m-controls-pop';
     pop.setAttribute('role', 'dialog');
-    pop.setAttribute('aria-label', 'Map controls');
+    pop.setAttribute('aria-label', 'Map view controls');
     pop.hidden = true;
     pop.innerHTML = `
       <div class="rmm-pop-head">
-        <span class="rmm-pop-title">Map Controls &amp; View</span>
-        <button type="button" class="rmm-pop-close" id="rsi-pop-close" aria-label="Close map controls">×</button>
+        <span class="rmm-pop-title">Map View &amp; Display</span>
+        <button type="button" class="rmm-pop-close" id="rsi-pop-close" aria-label="Close view controls">×</button>
       </div>
 
       <div class="rmm-sec">
@@ -1931,18 +2357,6 @@ body.deck:not(.embed) .zooms button:hover {
           <button type="button" data-rmm-view="0" aria-pressed="true">Atlas</button>
           <button type="button" data-rmm-view="1" aria-pressed="false">Graph</button>
           <button type="button" data-rmm-view="2" aria-pressed="false">Table</button>
-        </div>
-      </div>
-
-      <div class="rmm-sec">
-        <span class="rmm-sec-lbl">Intelligence Tools</span>
-        <div class="rmm-tool-grid">
-          <button type="button" data-rmm-tool="alerts"><span class="rmm-ic" aria-hidden="true">◉</span>Alerts</button>
-          <button type="button" data-rmm-tool="intel"><span class="rmm-ic" aria-hidden="true">◈</span>Intel</button>
-          <button type="button" data-rmm-tool="draw"><span class="rmm-ic" aria-hidden="true">⌖</span>Measure</button>
-          <button type="button" data-rmm-tool="assistant"><span class="rmm-ic" aria-hidden="true">✦</span>Assistant</button>
-          <button type="button" data-rmm-tool="latest"><span class="rmm-ic" aria-hidden="true">▤</span>Events</button>
-          <button type="button" data-rmm-tool="share"><span class="rmm-ic" aria-hidden="true">↗</span>Share</button>
         </div>
       </div>
 
@@ -1989,17 +2403,9 @@ body.deck:not(.embed) .zooms button:hover {
         return;
       }
       const tool = btn.dataset.rmmTool;
-      if (tool) {
+      if (tool === 'ucdp') {
         closeControlsPopover();
-        if (tool === 'alerts') clickOriginal('#alerts');
-        else if (tool === 'intel') {
-          if (!clickOriginal('#gl-atlas-btn')) window.RSIGroundline?.open?.();
-        }
-        else if (tool === 'draw') clickOriginal('#draw');
-        else if (tool === 'assistant') clickOriginal('#assistant');
-        else if (tool === 'latest') clickOriginal('#latest');
-        else if (tool === 'share') clickOriginal('#share');
-        else if (tool === 'ucdp') clickOriginal('#gedInfo');
+        clickOriginal('#gedInfo');
         setTimeout(syncSheetChrome, 50);
       }
     });
@@ -2031,12 +2437,11 @@ body.deck:not(.embed) .zooms button:hover {
 
   // --- Top Map Bar Enhancement (Mobile 4-slot bar + Desktop Clean View & breathing room) ---
   function polishSelectLabels() {
-    const mobile = isMobile();
+    // Preserve exact full original names across mobile & desktop (zero abbreviations / zero information loss)
     const mode = $('mode');
     if (mode) {
-      const map = mobile ? MODE_SHORT_LABELS : MODE_DESKTOP_LABELS;
       for (const opt of mode.options) {
-        if (map[opt.value]) opt.textContent = map[opt.value];
+        if (MODE_FULL_LABELS[opt.value]) opt.textContent = MODE_FULL_LABELS[opt.value];
       }
     }
     const theater = $('theater');
@@ -2044,24 +2449,15 @@ body.deck:not(.embed) .zooms button:hover {
       for (const opt of theater.options) {
         if (!state.desktopTheaterLabels.has(opt.value)) {
           state.desktopTheaterLabels.set(opt.value, opt.getAttribute('aria-label') || opt.title || opt.textContent);
-        }
-        if (mobile) {
-          if (THEATER_SHORT_LABELS[opt.value]) opt.textContent = THEATER_SHORT_LABELS[opt.value];
         } else {
           const orig = state.desktopTheaterLabels.get(opt.value);
           if (orig) opt.textContent = orig;
         }
       }
     }
-    // Shorten "All-Time" to "ALL" on compact mobile time bar; keep "All-Time" on desktop
     const allBtn = document.querySelector('#windows button[data-win="all"]');
     if (allBtn) {
-      allBtn.textContent = mobile ? 'ALL' : 'All-Time';
-    }
-    // Desktop labeled Deck toggle (concise so 1280px stays spacious)
-    const openBtn = $('open');
-    if (openBtn && !mobile && openBtn.textContent.trim() === '☰ Command Deck') {
-      openBtn.textContent = '☰ Deck';
+      allBtn.textContent = 'All-Time';
     }
   }
 
@@ -2086,7 +2482,25 @@ body.deck:not(.embed) .zooms button:hover {
       bar.prepend(deckBtn);
     }
 
-    // 2. Mobile "Controls ⋯" trigger button
+    // 2a. Mobile dedicated "Tools ▾" Intelligence Tools button
+    if (!$('rsi-m-tools-btn')) {
+      const toolsBtn = document.createElement('button');
+      toolsBtn.id = 'rsi-m-tools-btn';
+      toolsBtn.type = 'button';
+      toolsBtn.setAttribute('aria-haspopup', 'dialog');
+      toolsBtn.setAttribute('aria-expanded', 'false');
+      toolsBtn.setAttribute('aria-controls', 'rsi-m-tools-pop');
+      toolsBtn.setAttribute('aria-label', 'Open intelligence tools');
+      toolsBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.35 7.15L21.5 12l-7.15 2.35L12 21.5l-2.35-7.15L2.5 12l7.15-2.85L12 2z"/></svg><span>Tools</span><span class="rmm-caret" aria-hidden="true">▾</span>';
+      toolsBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleToolsPopover();
+      });
+      bar.appendChild(toolsBtn);
+    }
+
+    // 2b. Mobile "View" Map Controls trigger button (sliders icon)
     if (!$('rsi-m-controls-btn')) {
       const ctrlBtn = document.createElement('button');
       ctrlBtn.id = 'rsi-m-controls-btn';
@@ -2094,7 +2508,9 @@ body.deck:not(.embed) .zooms button:hover {
       ctrlBtn.setAttribute('aria-haspopup', 'dialog');
       ctrlBtn.setAttribute('aria-expanded', 'false');
       ctrlBtn.setAttribute('aria-controls', 'rsi-m-controls-pop');
-      ctrlBtn.innerHTML = '<span>Controls</span><span aria-hidden="true">⋯</span>';
+      ctrlBtn.setAttribute('aria-label', 'Open map view and display settings');
+      ctrlBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2"/></svg><span>View</span>';
       ctrlBtn.addEventListener('click', e => {
         e.stopPropagation();
         toggleControlsPopover();
@@ -2102,13 +2518,21 @@ body.deck:not(.embed) .zooms button:hover {
       bar.appendChild(ctrlBtn);
     }
 
-    // 3. Desktop 1-tap "Clean View" declutter toggle button
+    // 2c. Highlight desktop #assistant with crisp Harbor Ink teal/cyan accent
+    const assistantBtn = $('assistant');
+    if (assistantBtn && !assistantBtn.dataset.rmmAiStyled) {
+      assistantBtn.dataset.rmmAiStyled = '1';
+      assistantBtn.innerHTML = '<span class="rmm-ai-spark" aria-hidden="true">✦</span> <span>AI Assistant</span>';
+      assistantBtn.title = 'RSI Command Assistant — Ask AI, Briefings & Live Globe Control (Shift+A)';
+    }
+
+    // 3. Desktop 1-tap compact "✦ Clean" declutter toggle button
     if (!$('rsi-clean-view-btn')) {
       const cleanBtn = document.createElement('button');
       cleanBtn.id = 'rsi-clean-view-btn';
       cleanBtn.type = 'button';
       cleanBtn.setAttribute('aria-pressed', String(state.cleanView));
-      cleanBtn.innerHTML = '<span aria-hidden="true">◎</span> Clean View';
+      cleanBtn.innerHTML = '<span aria-hidden="true">✦</span> Clean';
       cleanBtn.addEventListener('click', () => setCleanView(!state.cleanView));
       const theater = $('theater');
       if (theater && theater.parentNode === bar) bar.insertBefore(cleanBtn, theater);
@@ -2150,7 +2574,9 @@ body.deck:not(.embed) .zooms button:hover {
       });
     }
 
+    ensureToolsPopover();
     ensureControlsPopover();
+    syncToolsPopoverState();
     polishSelectLabels();
   }
 
@@ -2184,7 +2610,7 @@ body.deck:not(.embed) .zooms button:hover {
     renderSummary();
   }
 
-  // --- Observe #drawer and #workspace so floating pill stays out of the way ---
+  // --- Observe #drawer, #workspace & #dialog so floating pill & Tools badge stay synced ---
   function observeSecondaryPanels() {
     for (const id of ['drawer', 'workspace']) {
       const node = $(id);
@@ -2192,15 +2618,28 @@ body.deck:not(.embed) .zooms button:hover {
       node.dataset.rmmObs = '1';
       new MutationObserver(() => {
         syncSheetChrome();
+        syncToolsPopoverState();
         if (state.controlsOpen) syncControlsPopoverState();
       }).observe(node, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    const dlg = $('dialog');
+    if (dlg && !dlg.dataset.rmmObs) {
+      dlg.dataset.rmmObs = '1';
+      new MutationObserver(() => {
+        syncToolsPopoverState();
+      }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
     }
   }
 
   // --- Global Listeners (outside-click dismiss, Escape, resize, theme, telemetry) ---
   function bindGlobalListeners() {
-    // Dismiss Controls popover or open mobile Key chip on outside tap
+    // Dismiss Tools/View popovers or open mobile Key chip on outside tap
     document.addEventListener('pointerdown', e => {
+      if (state.toolsOpen) {
+        if (!e.target.closest('#rsi-m-tools-pop, #rsi-m-tools-btn')) {
+          closeToolsPopover();
+        }
+      }
       if (state.controlsOpen) {
         if (!e.target.closest('#rsi-m-controls-pop, #rsi-m-controls-btn')) {
           closeControlsPopover();
@@ -2211,14 +2650,19 @@ body.deck:not(.embed) .zooms button:hover {
         key.open = false;
       }
       if (e.target.closest('#rsi-menu-btn')) {
+        closeToolsPopover();
         closeControlsPopover();
       }
     });
 
-    // Escape closes Controls popover first, or mobile bottom sheet
+    // Escape closes Tools/View popovers first, or mobile bottom sheet
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       if (document.querySelector('dialog[open]')) return;
+      if (state.toolsOpen) {
+        closeToolsPopover();
+        return;
+      }
       if (state.controlsOpen) {
         closeControlsPopover();
         return;
@@ -2240,6 +2684,9 @@ body.deck:not(.embed) .zooms button:hover {
       if (state.controlsOpen && e.target.closest('#workbar')) {
         setTimeout(syncControlsPopoverState, 50);
       }
+      if (state.toolsOpen && e.target.closest('#workbar')) {
+        setTimeout(syncToolsPopoverState, 50);
+      }
     });
 
     // Responsive transitions & TikTok WebView dynamic viewport resize
@@ -2251,6 +2698,7 @@ body.deck:not(.embed) .zooms button:hover {
         polishSelectLabels();
         enhanceFactionsKey();
         if (!isMobile()) {
+          closeToolsPopover();
           closeControlsPopover();
           const aside = $('inspector');
           if (aside) {
@@ -2306,7 +2754,21 @@ body.deck:not(.embed) .zooms button:hover {
     syncChromeMetrics();
   }
 
+  function ensureIntelToolsProLoaded() {
+    if (window.__rsiIntelToolsProInit) return;
+    const base = document.body?.dataset?.web || '/web/';
+    const src = (base.endsWith('/') ? base : base + '/') + 'js/rsi-intel-tools-pro.js';
+    if (document.querySelector(`script[src="${src}"],script[data-rsi-module="intel-tools-pro"]`)) return;
+    const s = document.createElement('script');
+    s.src = src;
+    s.defer = true;
+    s.async = true;
+    s.dataset.rsiModule = 'intel-tools-pro';
+    (document.head || document.documentElement).appendChild(s);
+  }
+
   function boot() {
+    ensureIntelToolsProLoaded();
     enhanceAll();
     bindGlobalListeners();
 
@@ -2327,6 +2789,7 @@ body.deck:not(.embed) .zooms button:hover {
       enhanceAll();
       const ready = Boolean(
         $('rsi-m-deck-btn') &&
+        $('rsi-m-tools-btn') &&
         $('rsi-m-controls-btn') &&
         $('rsi-m-deck-pill') &&
         $('factions')?.dataset.rmmBound &&
@@ -2353,6 +2816,7 @@ body.deck:not(.embed) .zooms button:hover {
     openSheet,
     closeSheet,
     setSheetSnap,
+    toggleTools: toggleToolsPopover,
     toggleControls: toggleControlsPopover,
     sync: enhanceAll,
   };

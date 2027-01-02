@@ -774,9 +774,9 @@ body.rsi-page-home .about p {
     min-height: 0 !important;
   }
   .chord-shell:not(.expanded) .chord-canvas-wrap {
-    height: 330px !important;
-    min-height: 290px !important;
-    max-height: 360px !important;
+    height: 380px !important;
+    min-height: 380px !important;
+    max-height: 380px !important;
   }
   .chord-shell:not(.expanded) .chord-canvas-wrap canvas {
     touch-action: pan-y !important;
@@ -1265,7 +1265,7 @@ body.rsi-page-home .about p {
   function enhancePageNavRails() {
     const navs = document.querySelectorAll('main nav');
     for (const nav of navs) {
-      if (nav.closest('.card')) continue;
+      if (nav.closest('.card') || nav.id === 'rsi-home-pills') continue;
       const links = nav.querySelectorAll('a');
       if (links.length < 2) continue;
 
@@ -1329,6 +1329,7 @@ body.rsi-page-home .about p {
   }
 
   function enhanceActorsConstellation() {
+    if (window.innerWidth > 860) return;
     const shell = document.getElementById('c3-shell');
     if (!shell) return;
     const c3Top = shell.querySelector('.c3-top');
