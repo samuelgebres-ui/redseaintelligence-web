@@ -112,6 +112,8 @@ def audit(root, include_staging=False):
                 raise ValueError('Symlink in release ' + str(p))
             if p.is_file():
                 check(p.relative_to(root).as_posix(), p.read_bytes())
+    elif root.is_file() and not zipfile.is_zipfile(root):
+        check(root.name, root.read_bytes())
     else:
         with zipfile.ZipFile(root) as z:
             for item in entries(z):
@@ -124,7 +126,11 @@ def audit(root, include_staging=False):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('target', type=Path, nargs='?', default=HERE.parent)
+    p.add_argument('targets', type=Path, nargs='*')
     p.add_argument('--include-staging', action='store_true')
     args = p.parse_args()
-    sys.exit(int(bool(audit(args.target, include_staging=args.include_staging))))
+    targets = args.targets or [HERE.parent]
+    total_failures = 0
+    for target in targets:
+        total_failures += audit(target, include_staging=args.include_staging)
+    sys.exit(int(bool(total_failures)))
