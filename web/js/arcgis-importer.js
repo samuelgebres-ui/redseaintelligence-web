@@ -432,10 +432,10 @@ window.ArcLayers=(()=>{
     const pulse = (performance.now() / 1800) % 1;
     const zoom = m.getZoom();
 
-    // 1. Animated Global Wind & Swell Streamlines
+    // 1. Animated Global Wind & Swell Streamlines (paused during drag/zoom for 60fps smoothness)
     ctx.save();
     ctx.lineCap = 'round';
-    for (const pt of PARTICLES) {
+    if (!moving) for (const pt of PARTICLES) {
       const f = sampleField(pt.lon, pt.lat);
       if (animating) {
         const step = 0.022 * Math.max(8, Math.min(60, f.spd)) / Math.max(1, zoom * 0.45);
@@ -509,8 +509,8 @@ window.ArcLayers=(()=>{
   }
 
   function animate(t) {
-    if (!active || !animateWind.checked || reduced.matches) return;
-    if (!moving && t - drawn >= 80) { drawn = t; draw(); }
+    if (!active || moving || !animateWind.checked || reduced.matches) { frame = 0; return; }
+    if (t - drawn >= 80) { drawn = t; draw(); }
     frame = requestAnimationFrame(animate);
   }
 
@@ -535,12 +535,25 @@ window.ArcLayers=(()=>{
     if (active) draw();
   }
 
-  const onStart = () => { moving = true; };
-  const onEnd = () => { moving = false; draw(); };
+  const onStart = () => {
+    moving = true;
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+  };
+  const onEnd = () => {
+    moving = false;
+    if (!active) return;
+    draw();
+    if (animateWind.checked && !reduced.matches && !frame) {
+      drawn = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  };
 
   function weather() {
     cancelAnimationFrame(frame);
-    if (active) { active.off('move', draw); active.off('resize', draw); active.off('movestart', onStart); active.off('moveend', onEnd); overlay.remove(); active = null; }
+    frame = 0;
+    moving = false;
+    if (active) { active.off('move', draw); active.off('resize', draw); active.off('dragstart', onStart); active.off('zoomstart', onStart); active.off('movestart', onStart); active.off('moveend', onEnd); overlay.remove(); active = null; }
     const dim = getState().dim;
     const weatherAllowed = ['economic', 'military'].includes(dim);
     if (q('#weather')) q('#weather').hidden = !weatherAllowed;
@@ -559,6 +572,8 @@ window.ArcLayers=(()=>{
     applyOpacity(document.getElementById('tint'));
     active.on('move', draw);
     active.on('resize', draw);
+    active.on('dragstart', onStart);
+    active.on('zoomstart', onStart);
     active.on('movestart', onStart);
     active.on('moveend', onEnd);
     draw();

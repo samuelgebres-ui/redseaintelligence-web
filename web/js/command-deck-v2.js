@@ -342,6 +342,59 @@
     const base=document.getElementById('bm');
     base.value='esri_satellite'; base.onchange();
   }
+  // Unified Non-Sticky Harbor Ink Popup Manager
+  const RSI_POPUP = (() => {
+    let activePopup = null;
+    function ensureStyle() {
+      if (document.getElementById('rsi-popup-style')) return;
+      const st = document.createElement('style');
+      st.id = 'rsi-popup-style';
+      st.textContent =
+        '.rsi-harbor-popup .maplibregl-popup-content{padding:10px 30px 10px 12px;border-radius:10px;max-width:min(340px,calc(100vw - 28px));box-sizing:border-box;font:500 12.5px/1.45 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere;box-shadow:0 10px 28px rgba(0,0,0,.38);background:#0f172a;color:#f1f5f9;border:1px solid rgba(148,163,184,.28)}' +
+        '.rsi-harbor-popup .maplibregl-popup-tip{border-top-color:#0f172a;border-bottom-color:#0f172a;border-left-color:#0f172a;border-right-color:#0f172a}' +
+        '.rsi-harbor-popup .maplibregl-popup-close-button{top:4px;right:6px;width:24px;height:24px;line-height:22px;font-size:18px;font-weight:600;color:#cbd5e1;background:transparent;border:0;border-radius:6px;cursor:pointer;padding:0}' +
+        '.rsi-harbor-popup .maplibregl-popup-close-button:hover{color:#ffffff;background:rgba(148,163,184,.18)}' +
+        '[data-theme="light"] .rsi-harbor-popup .maplibregl-popup-content{background:#fbf9f6;color:#1e293b;border:1px solid rgba(30,41,59,.2);box-shadow:0 10px 24px rgba(15,23,42,.16)}' +
+        '[data-theme="light"] .rsi-harbor-popup .maplibregl-popup-tip{border-top-color:#fbf9f6;border-bottom-color:#fbf9f6;border-left-color:#fbf9f6;border-right-color:#fbf9f6}' +
+        '[data-theme="light"] .rsi-harbor-popup .maplibregl-popup-close-button{color:#475569}' +
+        '[data-theme="light"] .rsi-harbor-popup .maplibregl-popup-close-button:hover{color:#0f172a;background:rgba(15,23,42,.08)}';
+      document.head.appendChild(st);
+    }
+    function closeAll() {
+      if (!activePopup) return;
+      const p = activePopup;
+      activePopup = null;
+      try { p.remove(); } catch (_) {}
+    }
+    function show(m, lngLat, content, opts = {}) {
+      if (!m || !window.maplibregl) return null;
+      ensureStyle();
+      closeAll();
+      const popup = new maplibregl.Popup({
+        closeButton: opts.closeButton !== undefined ? opts.closeButton : true,
+        closeOnClick: opts.closeOnClick !== undefined ? opts.closeOnClick : true,
+        maxWidth: opts.maxWidth || '340px',
+        className: 'rsi-harbor-popup' + (opts.className ? ' ' + opts.className : ''),
+        offset: opts.offset !== undefined ? opts.offset : 10,
+      }).setLngLat(lngLat);
+      if (content instanceof Node) popup.setDOMContent(content);
+      else popup.setHTML(String(content ?? ''));
+      let closed = false;
+      popup.on('close', () => {
+        if (closed) return;
+        closed = true;
+        if (activePopup === popup) activePopup = null;
+        if (opts && typeof opts.onClose === 'function') opts.onClose();
+        window.RSI_GROUNDLINE?.clearCorridorHighlight?.();
+      });
+      activePopup = popup;
+      popup.addTo(m);
+      return popup;
+    }
+    return { show, closeAll };
+  })();
+  window.RSI_POPUP = RSI_POPUP;
+
   function plotHypothesis(m) {
     const id='verify-ring', rad=Math.PI/180, phi=lat*rad, d=radius/6371.0088;
     const coordinates=Array.from({length:97},(_,i)=>{
@@ -355,13 +408,17 @@
     box.style.cssText='color:#794500;background:#FBF9F6;padding:8px;font:bold 12px/1.5 monospace;overflow-wrap:anywhere';
     box.textContent='UNVERIFIED GEOLOCATION HYPOTHESIS (RADIUS: '+radius+' km) '+(verify.get('verify_label')||'').slice(0,80);
     clear.id='verify-clear'; clear.textContent='Clear Hypothesis Pin'; clear.style.display='block'; box.append(clear);
-    const popup=new maplibregl.Popup({closeButton:false,closeOnClick:false}).setLngLat([lon,lat]).setDOMContent(box).addTo(m);
-    clear.onclick=()=>{
-      hypothesis=false; popup.remove(); m.removeLayer(id); m.removeSource(id);
+    const cleanupHypothesis=()=>{
+      if(!hypothesis)return;
+      hypothesis=false;
+      try{if(m.getLayer(id))m.removeLayer(id);}catch(_){}
+      try{if(m.getSource(id))m.removeSource(id);}catch(_){}
       const url=new URL(location.href);
       for(const k of ['verify_r','verify_label','z'])url.searchParams.delete(k);
       history.replaceState(history.state,'',url);
     };
+    RSI_POPUP.show(m,[lon,lat],box,{closeButton:true,closeOnClick:true,onClose:cleanupHypothesis});
+    clear.onclick=()=>{ cleanupHypothesis(); RSI_POPUP.closeAll(); };
     window.RSI_DECK_HOOK.flyTo(lon,lat,11,55);
   }
 
@@ -537,9 +594,42 @@
     // --- ECONOMIC INFRASTRUCTURE & MARITIME LAYERS ---
     addL({ id: 'lyr-nile', type: 'line', source: 'src-nile', minzoom: 2.5, paint: { 'line-color': '#379BCC', 'line-width': 1.7, 'line-opacity': 0.82 } });
     const isDark = S.bm !== 'harbor_paper';
-    addL({id:'cable-glow',type:'line',source:'src-subsea-cables',minzoom:0,paint:{'line-color':'#22D3EE','line-width':6,'line-blur':4,'line-opacity':.35}});
-    addL({ id: 'lyr-subsea-cables', type: 'line', source: 'src-subsea-cables', minzoom: 0, paint: { 'line-color': isDark ? '#22D3EE' : '#0284C7', 'line-width': ['interpolate', ['linear'], ['zoom'], 2.5, 1.4, 8, 2.6], 'line-opacity': 0.85 } });
-    addL({ id: 'lyr-lanes', type: 'line', source: 'src-lanes', minzoom: 2.0, paint: { 'line-color': '#38BDF8', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.8, 6, 3.0], 'line-dasharray': [3, 2], 'line-opacity': 0.9 } });
+    addL({
+      id: 'cable-glow',
+      type: 'line',
+      source: 'src-subsea-cables',
+      minzoom: 0,
+      paint: {
+        'line-color': isDark ? '#0e7490' : '#0369a1',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 2, 2.2, 6, 3.2],
+        'line-blur': 3,
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 2, 0.14, 5.5, 0.10, 7.2, 0.0],
+      },
+    });
+    addL({
+      id: 'lyr-subsea-cables',
+      type: 'line',
+      source: 'src-subsea-cables',
+      minzoom: 0,
+      paint: {
+        'line-color': isDark ? '#38BDF8' : '#0369A1',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.85, 6, 1.35, 9, 1.1],
+        'line-dasharray': [4, 2],
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 2, 0.48, 6.5, 0.42, 8.8, 0.16, 11.2, 0.0],
+      },
+    });
+    addL({
+      id: 'lyr-lanes',
+      type: 'line',
+      source: 'src-lanes',
+      minzoom: 2.0,
+      paint: {
+        'line-color': '#38BDF8',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.8, 6, 3.0, 9.5, 2.0],
+        'line-dasharray': [3, 2],
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 2, 0.85, 7.5, 0.72, 9.0, 0.42, 12.2, 0.08],
+      },
+    });
     addL({ id: 'lyr-dark-zones-fill', type: 'fill', source: 'src-dark-zones', minzoom: 2.5, paint: { 'fill-pattern': 'hatch-amber', 'fill-opacity': 0.16 } });
     addL({ id: 'lyr-dark-zones-line', type: 'line', source: 'src-dark-zones', minzoom: 2.5, paint: { 'line-color': '#F59E0B', 'line-width': 2.6, 'line-dasharray': [4, 2] } });
     addL({
@@ -708,22 +798,25 @@
     });
     for(const [id,ink,arrow] of [['economic-corridors','#2DD4BF','verified'],['military-corridors','#F59E0B','ghost'],['sociological-corridors',light?'#075B83':'#38BDF8','verified']]){
       const source='src-'+id;
-      addL({id:id+'-casing',type:'line',source,minzoom:1,paint:{'line-color':'#0B0F14','line-width':['interpolate',['linear'],['zoom'],1,4.2,7,7],'line-opacity':.8}});
-      addL({id,type:'line',source,minzoom:1,paint:{'line-color':ink,'line-width':['interpolate',['linear'],['zoom'],1,2.0,7,4],'line-dasharray':[5,2]}});
+      addL({id:id+'-casing',type:'line',source,minzoom:1,paint:{'line-color':'#0B0F14','line-width':['interpolate',['linear'],['zoom'],1,4.2,7,7],'line-opacity':['interpolate',['linear'],['zoom'],1,0.72,7.5,0.58,9.0,0.28,12.2,0.0]}});
+      addL({id,type:'line',source,minzoom:1,paint:{'line-color':ink,'line-width':['interpolate',['linear'],['zoom'],1,2.0,7,4],'line-dasharray':[5,2],'line-opacity':['interpolate',['linear'],['zoom'],1,0.92,7.5,0.78,9.0,0.45,12.2,0.08]}});
       addL({id:id+'-direction',type:'symbol',source,minzoom:1,layout:{'symbol-placement':'line','symbol-spacing':88,
-        'icon-image':'rsi-arrow-'+arrow,'icon-size':.63,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}});
+        'icon-image':'rsi-arrow-'+arrow,'icon-size':.63,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true},
+        paint:{'icon-opacity':['interpolate',['linear'],['zoom'],1,0.92,8.5,0.65,10.5,0.12,12.2,0.0]}});
     }
     for(const kind of ['verified','ghost']){
       const ghost=kind==='ghost', color=ghost?'#F59E0B':'#2DD4BF';
       const base={source:'src-sociological-refugees',minzoom:2,
         filter:['all',['==',['geometry-type'],'LineString'],['==',['in',['get','corroboration_status'],['literal',['verified_multi_source','external_dataset']]],!ghost]]};
-      addL({...base,id:'flow-glow-'+kind,type:'line',paint:{'line-width':8,'line-blur':5,'line-color':color,'line-opacity':.35}});
+      addL({...base,id:'flow-glow-'+kind,type:'line',paint:{'line-width':8,'line-blur':5,'line-color':color,'line-opacity':['interpolate',['linear'],['zoom'],2,0.30,7.5,0.22,9.0,0.10,12.2,0.0]}});
       addL({...base,id:'lyr-refugee-flows-'+kind,type:'line',paint:{
         'line-color':color,'line-width':['interpolate',['linear'],['get','volume'],30000,2.5,1200000,4.5],
+        'line-opacity':['interpolate',['linear'],['zoom'],2,0.90,8.5,0.70,10.0,0.35,12.2,0.08],
         ...(ghost?{'line-dasharray':[4,3]}:{})}});
       addL({...base,id:'flow-arrow-'+kind,type:'symbol',layout:{
         'symbol-placement':'line','symbol-spacing':65,'icon-image':'rsi-arrow-'+kind,
-        'icon-size':.5,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}});
+        'icon-size':.5,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true},
+        paint:{'icon-opacity':['interpolate',['linear'],['zoom'],2,0.90,8.5,0.60,10.5,0.10,12.2,0.0]}});
     }
     addL({id:'lyr-refugee-camps',type:'symbol',source:'src-sociological-refugees',minzoom:2,
       filter:['==',['geometry-type'],'Point'],layout:{'icon-image':'rsi-camp-shelter',
@@ -848,6 +941,11 @@
       const value=visible.has(id)?'visible':'none';
       if(m.getLayer(id)&&m.getLayoutProperty(id,'visibility')!==value)m.setLayoutProperty(id,'visibility',value);
     }
+    if(state.controlMode==='sovereign'){
+      for(const id of ['core-control-fill','core-control-line','core-control-claim','eth-control-fill','eth-control-outline','eth-contested','lyr-control-defacto-fill','lyr-military-control-solid']){
+        if(m.getLayer(id)&&m.getLayoutProperty(id,'visibility')!=='none')m.setLayoutProperty(id,'visibility','none');
+      }
+    }
 
     // Kinetic Event-Type Quick-Filter
     if (m.getLayer('lyr-events-verified')) {
@@ -963,10 +1061,17 @@
   }
 
   function syncCore(m,show,until){
+    const effectiveShow=Boolean(show)&&state.controlMode!=='sovereign';
     const data=coreMaps.get(m);
-    if(!data)return;
+    if(!data){
+      if(!effectiveShow){
+        for(const id of ['core-control-fill','core-control-line','core-control-claim'])
+          if(m.getLayer(id))m.setLayoutProperty(id,'visibility','none');
+      }
+      return;
+    }
     const key=until+'|'+state.showCaution;
-    if(show&&data.key!==key){
+    if(effectiveShow&&data.key!==key){
       const baseline=new Map(coreCountries.map(iso=>[iso,Factions.incumbent(iso)?.color]));
       const features=data.geo.features.map(f=>{
         const p=f.properties;
@@ -980,8 +1085,12 @@
       m.getSource('core-admin2').setData({type:'FeatureCollection',features});
       data.key=key;
     }
-    for(const id of ['core-control-fill','core-control-line','core-control-claim'])
-      m.setLayoutProperty(id,'visibility',show?'visible':'none');
+    for(const id of ['core-control-fill','core-control-line']){
+      if(m.getLayer(id))m.setLayoutProperty(id,'visibility',effectiveShow?'visible':'none');
+    }
+    if(m.getLayer('core-control-claim')){
+      m.setLayoutProperty('core-control-claim','visibility',(effectiveShow&&state.showCaution)?'visible':'none');
+    }
   }
 
   function coreCard(p){
@@ -1044,18 +1153,25 @@
   }
 
   function syncDistricts(m,show,until){
-    syncCore(m,show,until);
+    const effectiveShow=Boolean(show)&&state.controlMode!=='sovereign';
+    syncCore(m,effectiveShow,until);
     const data=districts.get(m);
     // Avoid blending the national tint into district actors. Leave the national
     // fallback in place for any country whose boundary source failed to load.
     const covered=coreMaps.has(m)?coreCountries.slice():[];
     if(data)covered.push('ETH');
-    m.setFilter('incumbent-base',show&&covered.length?
+    m.setFilter('incumbent-base',effectiveShow&&covered.length?
       ['!',['in',['get','country_iso'],['literal',covered]]]:null);
-    if(!data)return;
+    if(!data){
+      if(!effectiveShow){
+        for(const id of ['eth-control-fill','eth-control-outline','eth-contested'])
+          if(m.getLayer(id))m.setLayoutProperty(id,'visibility','none');
+      }
+      return;
+    }
     const {geo,history}=data;
     const day=until<geo.as_of?until:geo.as_of;
-    if(data.day!==day){
+    if(effectiveShow&&data.day!==day){
       const features=geo.features.map(({geometry,properties:p})=>{
         const props={ADM3_PCODE:p.adm3_pcode,ADM3_SRCID:p.adm3_srcid,ADM3_NAME:p.adm3_name,
           ADM2_NAME:p.adm2_name,ADM1_NAME:p.adm1_name,country_iso:'ETH',area_km2:p.area_km2,edition:day};
@@ -1068,7 +1184,7 @@
       data.day=day;
     }
     for(const id of ['eth-control-fill','eth-control-outline','eth-contested'])
-      m.setLayoutProperty(id,'visibility',show?'visible':'none');
+      if(m.getLayer(id))m.setLayoutProperty(id,'visibility',effectiveShow?'visible':'none');
   }
 
   function districtCard(p){
@@ -1162,7 +1278,7 @@
       return true;
     }
     if(lid==='lyr-refugee-camps'||lid==='lyr-firms'){
-      new maplibregl.Popup().setLngLat(e.lngLat).setHTML(hit.tooltipHtml).addTo(m);
+      RSI_POPUP.show(m,e.lngLat,hit.tooltipHtml,{closeButton:true,closeOnClick:true});
       return true;
     }
     if(lid==='lyr-econ-nodes'||lid==='lyr-lanes'){
@@ -1622,7 +1738,7 @@
     if (tc) tc.onclick = () => { state.showCaution = !state.showCaution; render(); paint(); };
     pane.querySelectorAll('[data-milf]').forEach(b => { b.onclick = () => { state.milFilter = b.dataset.milf; render(); paint(); }; });
 
-    pane.querySelectorAll('[data-ctrl]').forEach(b => { b.onclick = () => { state.controlMode = b.dataset.ctrl; render(); paint(); }; });
+    pane.querySelectorAll('[data-ctrl]').forEach(b => { b.onclick = () => { state.controlMode = b.dataset.ctrl; window.RSI_POPUP?.closeAll?.(); window.RSI_GROUNDLINE?.clearCorridorHighlight?.(); render(); paint(); }; });
     pane.querySelectorAll('[data-bloc]').forEach(b => {
       b.onclick = () => {
         const id = b.dataset.bloc;

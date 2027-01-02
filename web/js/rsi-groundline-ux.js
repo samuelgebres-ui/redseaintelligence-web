@@ -103,6 +103,7 @@ window.RSIGroundline = (() => {
     admin1LabelsGeo: null,
     roadsAfroGeo: null,
     pockets45Geo: null,
+    attributedPocketsGeo: null,
     corridors45Geo: null,
     kinetic90dGeo: null,
     socGeo: null,
@@ -114,6 +115,10 @@ window.RSIGroundline = (() => {
     actorSearch: '',
     corridorSearch: '',
     selectedCorridorId: '',
+    hoveredCorridorId: '',
+    _lastDim: '',
+    _lastIsSov: null,
+    _escBound: false,
     boundMap: null,
     popup: null,
   };
@@ -186,11 +191,15 @@ window.RSIGroundline = (() => {
   const outsideCoverage = f => !covered.has(f.properties?.country_iso);
   const excludeLegacy = fc => fc && ({ ...fc, features: fc.features.filter(outsideCoverage) });
 
+  const isSovereignMode = () => {
+    const deckMode = window.RSI_V2?.state?.controlMode;
+    return deckMode === 'sovereign' || (!deckMode && state.colorBy === 'sovereign');
+  };
+
   const regionalMode = () => {
     const deck = window.RSI_V2?.state;
-    if (getDim() !== 'military' || state.colorBy !== 'defacto' ||
-        deck?.controlMode !== 'defacto' || !state.showExtended) return '';
-    return 'base' + (deck.showCaution ? '+claims' : '') + (state.showStrikes ? '+strike' : '');
+    if (getDim() !== 'military' || isSovereignMode() || !state.showExtended) return '';
+    return 'base' + (deck?.showCaution ? '+claims' : '') + (state.showStrikes ? '+strike' : '');
   };
 
   // Project only the selected evidence into MapLibre. Claims never replace
@@ -238,7 +247,7 @@ window.RSIGroundline = (() => {
     });
 
     // Stage 2 (Deferred Secondary Layers & Actors): loaded right after first paint so 3D globe spins at 60fps
-    const [adm1, bases, cp, disp, res, pa, caps, p45, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
+    const [adm1, bases, cp, disp, res, pa, caps, p45, attrP, k90, soc, flt, shp, a45, ea, sa] = await Promise.all([
       loadJson('data/v1/geo/admin1-afro-eurasia.geojson'),
       loadJson('data/v1/geo/orbat-bases.geojson'),
       loadJson('data/v1/geo/maritime-chokepoints.geojson'),
@@ -247,6 +256,7 @@ window.RSIGroundline = (() => {
       loadJson('data/v1/geo/afro-eurasia-ports-airports.geojson'),
       loadJson('data/v1/geo/afro-eurasia-capitals.geojson'),
       loadJson('data/v1/geo/osint-pockets-45.geojson'),
+      loadJson('data/v1/geo/attributed-pockets.geojson'),
       loadJson('data/v1/live/kinetic-events-90d.geojson'),
       loadJson('data/v1/geo/sociological-afro-eurasia.geojson'),
       loadJson('data/v1/live/flights-live.geojson'),
@@ -257,7 +267,7 @@ window.RSIGroundline = (() => {
     ]);
     state.admin1AfroGeo = adm1; state.basesGeo = bases; state.chokepointsGeo = cp; state.disputedGeo = disp;
     state.resourcesGeo = res; state.portsAirportsGeo = pa; state.capitalsGeo = caps;
-    state.pockets45Geo = excludeLegacy(p45); state.kinetic90dGeo = k90;
+    state.pockets45Geo = excludeLegacy(p45); state.attributedPocketsGeo = attrP; state.kinetic90dGeo = k90;
     state.socGeo = soc; state.flightsGeo = flt; state.shipsGeo = shp;
     state.actors45 = a45; state.econActors = ea; state.socActors = sa;
     syncLayers();
@@ -269,10 +279,79 @@ window.RSIGroundline = (() => {
   const BUCKET_DAYS = { '24h': 1, '7d': 7, '30d': 30, '90d': 90, all: 99999 };
 
   const DIM_CORRIDOR_COLORS = {
-    military: { dark: '#D9534F', light: '#B91C1C' },
-    economic: { dark: '#38BDF8', light: '#0284C7' },
-    political: { dark: '#A78BFA', light: '#6D28D9' },
-    sociological: { dark: '#2DD4BF', light: '#0F766E' },
+    military: { dark: '#C86058', light: '#9E322B' },
+    economic: { dark: '#56A9C9', light: '#166789' },
+    political: { dark: '#9482C9', light: '#5B469B' },
+    sociological: { dark: '#4CB2A6', light: '#1B6F67' },
+  };
+
+  const openPopup = (m, lngLat, html, opts = {}) => {
+    if (!m || !lngLat) return null;
+    const popOpts = {
+      maxWidth: 'min(340px, calc(100vw - 24px))',
+      closeButton: true,
+      closeOnClick: true,
+      className: 'rsi-ink-popup',
+      ...opts,
+    };
+    if (window.RSI_POPUP?.show) {
+      const pop = window.RSI_POPUP.show(m, lngLat, html, popOpts);
+      state.popup = pop || null;
+      return state.popup;
+    }
+    state.popup?.remove?.();
+    const pop = new maplibregl.Popup(popOpts).setLngLat(lngLat).setHTML(html).addTo(m);
+    state.popup = pop;
+    return pop;
+  };
+
+  const clearCorridorHighlight = (opts = {}) => {
+    const hadSel = Boolean(state.selectedCorridorId || state.hoveredCorridorId);
+    state.selectedCorridorId = '';
+    state.hoveredCorridorId = '';
+    const m = hook.getMap?.();
+    if (m) {
+      const emptyFilt = ['==', ['get', '_cid'], ''];
+      if (m.getLayer('lyr-rsi-corridors-45-active-glow')) m.setFilter('lyr-rsi-corridors-45-active-glow', emptyFilt);
+      if (m.getLayer('lyr-rsi-corridors-45-active-core')) m.setFilter('lyr-rsi-corridors-45-active-core', emptyFilt);
+      if (m.getLayer('lyr-rsi-corridors-45-glow')) m.setFilter('lyr-rsi-corridors-45-glow', emptyFilt);
+    }
+    if (!opts.keepPopup && !opts.fromPopupClose) {
+      if (window.RSI_POPUP?.close) window.RSI_POPUP.close();
+      state.popup?.remove?.();
+      state.popup = null;
+    }
+    const card = $('rsi-expanded-corridors-card');
+    if (card && hadSel) {
+      card.dataset.sig = '';
+      if (typeof polishDeckUI === 'function') polishDeckUI();
+    }
+  };
+
+  const buildUnverifiedPockets = () => {
+    const baseFeats = state.pockets45Geo?.features || [];
+    const attrFeats = (state.attributedPocketsGeo?.features || [])
+      .filter(f => {
+        const t = f?.geometry?.type;
+        return t === 'Polygon' || t === 'MultiPolygon';
+      })
+      .map(f => {
+        const p = f.properties || {};
+        return {
+          ...f,
+          properties: {
+            ...p,
+            actor_label: p.actor_label || p.actor || p.folder || p.name || 'Unverified Field Claim',
+            name: p.name || p.actor || 'Unverified Operational Pocket',
+            source: p.source || p.source_credit || 'Attributed OSINT Field Claim',
+            color: p.color || '#F59E0B',
+            corroboration_status: 'single_source_unverified',
+            display_badge: 'Unverified Field Claim · OSINT',
+            counts_in_totals: false,
+          },
+        };
+      });
+    return { type: 'FeatureCollection', features: [...baseFeats, ...attrFeats] };
   };
 
   const buildCorridors45 = dim => {
@@ -295,26 +374,37 @@ window.RSIGroundline = (() => {
   };
 
   const selectCorridor = (cid, feat, lngLat, openDeck = true) => {
-    state.selectedCorridorId = cid || '';
+    const nextId = String(cid || '');
+    if (nextId && nextId === state.selectedCorridorId) {
+      clearCorridorHighlight();
+      return;
+    }
+    state.selectedCorridorId = nextId;
     const m = hook.getMap?.();
     if (m) {
       const filt = ['==', ['get', '_cid'], state.selectedCorridorId];
       if (m.getLayer('lyr-rsi-corridors-45-active-glow')) m.setFilter('lyr-rsi-corridors-45-active-glow', filt);
       if (m.getLayer('lyr-rsi-corridors-45-active-core')) m.setFilter('lyr-rsi-corridors-45-active-core', filt);
+      if (m.getLayer('lyr-rsi-corridors-45-glow')) m.setFilter('lyr-rsi-corridors-45-glow', filt);
     }
     if (feat && m) {
       const p = feat.properties || {};
       const dim = getDim();
       const pt = lngLat || featureBounds(feat)?.mid;
       if (pt) {
-        state.popup?.remove();
-        state.popup = new maplibregl.Popup({ maxWidth: '330px' })
-          .setLngLat(pt)
-          .setHTML(`<strong>${esc(p.name || cid)}</strong><p class="small"><b>Dimension:</b> ${esc(DIM_LABELS[dim] || dim)} · <b>Region:</b> ${esc(p.region || 'Afro-Eurasia')}${p.status ? ` · <b>Status:</b> ${esc(p.status)}` : ''}</p>${p.detail ? `<p class="small">${esc(p.detail)}</p>` : ''}${p.source ? `<p class="small"><b>Source:</b> ${esc(p.source)}</p>` : ''}`)
-          .addTo(m);
+        const pop = openPopup(
+          m,
+          pt,
+          `<strong>${esc(p.name || nextId)}</strong><p class="small"><b>Dimension:</b> ${esc(DIM_LABELS[dim] || dim)} · <b>Region:</b> ${esc(p.region || 'Afro-Eurasia')}${p.status ? ` · <b>Status:</b> ${esc(p.status)}` : ''}</p>${p.detail ? `<p class="small">${esc(p.detail)}</p>` : ''}${p.source ? `<p class="small"><b>Source:</b> ${esc(p.source)}</p>` : ''}`
+        );
+        if (pop && typeof pop.on === 'function') {
+          pop.on('close', () => {
+            if (state.selectedCorridorId === nextId) clearCorridorHighlight({ fromPopupClose: true });
+          });
+        }
       }
     }
-    if (openDeck && cid) {
+    if (openDeck && nextId) {
       const insp = $('inspector');
       if (insp && insp.hidden) {
         const toggleBtn = document.querySelector('#deck-btn, [aria-controls="inspector"]');
@@ -327,7 +417,7 @@ window.RSIGroundline = (() => {
         if (card) card.dataset.sig = '';
         polishDeckUI();
         setTimeout(() => {
-          const activeBtn = document.querySelector(`#rsi-exp-corr-list [data-exp-cid="${CSS.escape(cid)}"]`);
+          const activeBtn = document.querySelector(`#rsi-exp-corr-list [data-exp-cid="${CSS.escape(nextId)}"]`);
           if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }, 60);
       }, 90);
@@ -458,8 +548,12 @@ window.RSIGroundline = (() => {
     7.5, ['*', ['get', '_op'], 0.45],
     9.5, ['*', ['get', '_op'], 0.20]
   ];
-  const POCKET_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.36, 6.2, 0.28, 7.5, 0.14, 9.5, 0.06];
-  const DEFACTO_V_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.34, 6.2, 0.26, 7.5, 0.14, 9.5, 0.06];
+  const POCKET_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.34, 6.2, 0.26, 8.0, 0.14, 10.2, 0.06];
+  const DEFACTO_V_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.38, 6.2, 0.30, 8.0, 0.16, 10.2, 0.07];
+  const CORRIDOR_CORE_OPACITY = ['interpolate', ['linear'], ['zoom'], 1.0, 0.72, 6.5, 0.68, 8.8, 0.56, 10.6, 0.20, 12.2, 0.04];
+  const CORRIDOR_CASING_OPACITY = ['interpolate', ['linear'], ['zoom'], 1.0, 0.36, 6.5, 0.32, 8.8, 0.22, 10.6, 0.07, 12.2, 0.0];
+  const CORRIDOR_GLOW_OPACITY = ['interpolate', ['linear'], ['zoom'], 1.0, 0.42, 8.8, 0.36, 11.0, 0.14, 12.2, 0.03];
+  const CORRIDOR_ACTIVE_CORE_OPACITY = ['interpolate', ['linear'], ['zoom'], 1.0, 0.94, 8.8, 0.86, 11.0, 0.40, 12.2, 0.10];
 
   const formatZoomTier = z => {
     const zv = Number.isFinite(z) ? z.toFixed(1) : '4.6';
@@ -738,9 +832,9 @@ window.RSIGroundline = (() => {
       m.addLayer({ id: 'lyr-rsi-capitals', type: 'symbol', source: 'rsi-capitals', minzoom: 3.2, layout: { 'icon-image': 'rsi-capital', 'icon-size': 0.72, 'text-field': ['get', 'capital_name'], 'text-font': ['Noto Sans Regular'], 'text-size': 9.5, 'text-offset': [0, 1.0], 'text-anchor': 'top', 'icon-allow-overlap': false }, paint: { 'text-color': '#E2E8F0', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.4 } });
     }
     if (!m.getSource('rsi-pockets-45')) {
-      m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': POCKET_FILL_OPACITY } }, before);
-      m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 2.2, 'line-dasharray': [3, 2], 'line-opacity': 0.92 } }, before);
+      m.addSource('rsi-pockets-45', { type: 'geojson', data: buildUnverifiedPockets() });
+      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', layout: { visibility: 'none' }, paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': POCKET_FILL_OPACITY } }, before);
+      m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', layout: { visibility: 'none' }, paint: { 'line-color': '#F59E0B', 'line-width': 2.0, 'line-dasharray': [3, 2], 'line-opacity': 0.92 } }, before);
     }
     if (!m.getSource('rsi-me')) {
       srcSigs.delete('rsi-me');
@@ -761,8 +855,8 @@ window.RSIGroundline = (() => {
 
     if (!m.getSource('rsi-defacto-verified')) {
       m.addSource('rsi-defacto-verified', { type: 'geojson', data: state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-defacto-v-fill', type: 'fill', source: 'rsi-defacto-verified', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': DEFACTO_V_FILL_OPACITY } }, before);
-      m.addLayer({ id: 'lyr-rsi-defacto-v-line', type: 'line', source: 'rsi-defacto-verified', paint: { 'line-color': ['coalesce', ['get', 'color'], '#F8FAFC'], 'line-width': 1.3, 'line-opacity': 0.78 } }, before);
+      m.addLayer({ id: 'lyr-rsi-defacto-v-fill', type: 'fill', source: 'rsi-defacto-verified', layout: { visibility: 'none' }, paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': DEFACTO_V_FILL_OPACITY } }, before);
+      m.addLayer({ id: 'lyr-rsi-defacto-v-line', type: 'line', source: 'rsi-defacto-verified', layout: { visibility: 'none' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#F8FAFC'], 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.15, 6, 1.65, 10, 2.0], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 2, 0.84, 8.5, 0.72, 11, 0.35] } }, before);
     }
     if (!m.getSource('rsi-admin1-afro')) {
       m.addSource('rsi-admin1-afro', { type: 'geojson', data: state.admin1AfroGeo || { type: 'FeatureCollection', features: [] } });
@@ -796,24 +890,35 @@ window.RSIGroundline = (() => {
       m.addLayer({
         id: 'lyr-rsi-corridors-45-casing', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': isLight() ? '#F4EFE6' : '#0B0F14', 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 2.8, 6, 5.2], 'line-opacity': 0.52 },
+        paint: { 'line-color': isLight() ? '#F4EFE6' : '#0B0F14', 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 2.1, 5.5, 2.8, 8.5, 3.4], 'line-opacity': CORRIDOR_CASING_OPACITY },
+      }, before);
+      m.addLayer({
+        id: 'lyr-rsi-corridors-45-glow', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
+        filter: ['==', ['get', '_cid'], state.selectedCorridorId || state.hoveredCorridorId || ''],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': ['get', '_col'], 'line-width': 6.5, 'line-blur': 3.5, 'line-opacity': CORRIDOR_GLOW_OPACITY },
       }, before);
       m.addLayer({
         id: 'lyr-rsi-corridors-45', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['get', '_col'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 1.2, 6, 2.6], 'line-opacity': 0.78 },
+        paint: { 'line-color': ['get', '_col'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 1.1, 5.5, 1.6, 8.5, 2.0], 'line-opacity': CORRIDOR_CORE_OPACITY },
       }, before);
       m.addLayer({
         id: 'lyr-rsi-corridors-45-active-glow', type: 'line', source: 'rsi-corridors-45',
         filter: ['==', ['get', '_cid'], state.selectedCorridorId || ''],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#F59E0B', 'line-width': 9, 'line-blur': 4, 'line-opacity': 0.62 },
+        paint: { 'line-color': '#E5A93C', 'line-width': 7.0, 'line-blur': 3.5, 'line-opacity': CORRIDOR_GLOW_OPACITY },
       }, before);
       m.addLayer({
         id: 'lyr-rsi-corridors-45-active-core', type: 'line', source: 'rsi-corridors-45',
         filter: ['==', ['get', '_cid'], state.selectedCorridorId || ''],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#FFFBEB', 'line-width': 3.0, 'line-opacity': 0.96 },
+        paint: { 'line-color': '#FEF3C7', 'line-width': 2.2, 'line-opacity': CORRIDOR_ACTIVE_CORE_OPACITY },
+      }, before);
+      m.addLayer({
+        id: 'lyr-rsi-corridors-45-hit', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#000000', 'line-width': 14, 'line-opacity': 0.01 },
       }, before);
     }
     if (!m.getSource('rsi-kinetic-90d')) {
@@ -853,15 +958,27 @@ window.RSIGroundline = (() => {
     });
     updateZoomTierStamp(m);
 
-    const showPop = (lngLat, html) => {
-      state.popup?.remove();
-      state.popup = new maplibregl.Popup({ maxWidth: '330px' }).setLngLat(lngLat).setHTML(html).addTo(m);
-    };
+    const showPop = (lngLat, html, opts) => openPopup(m, lngLat, html, opts);
 
-    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls', 'lyr-rsi-kinetic-90d', 'lyr-rsi-corridors-45'];
+    const interactive = ['lyr-rsi-bases-175', 'lyr-rsi-resources', 'lyr-rsi-ports-airports', 'lyr-rsi-chokepoints', 'lyr-rsi-disputed', 'lyr-rsi-soc-hubs', 'lyr-rsi-flights-cls', 'lyr-rsi-ships-cls', 'lyr-rsi-kinetic-90d', 'lyr-rsi-corridors-45-hit', 'lyr-rsi-corridors-45', 'lyr-rsi-defacto-v-fill', 'lyr-rsi-pockets-45-fill', 'lyr-rsi-me-fill'];
     interactive.forEach(lid => {
       m.on('mouseenter', lid, () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', lid, () => { m.getCanvas().style.cursor = ''; });
+    });
+    m.on('mousemove', 'lyr-rsi-corridors-45-hit', e => {
+      const cid = String(e.features?.[0]?.properties?._cid || '');
+      if (cid !== state.hoveredCorridorId) {
+        state.hoveredCorridorId = cid;
+        if (m.getLayer('lyr-rsi-corridors-45-glow')) {
+          m.setFilter('lyr-rsi-corridors-45-glow', ['==', ['get', '_cid'], state.selectedCorridorId || cid]);
+        }
+      }
+    });
+    m.on('mouseleave', 'lyr-rsi-corridors-45-hit', () => {
+      state.hoveredCorridorId = '';
+      if (m.getLayer('lyr-rsi-corridors-45-glow')) {
+        m.setFilter('lyr-rsi-corridors-45-glow', ['==', ['get', '_cid'], state.selectedCorridorId || '']);
+      }
     });
 
     m.on('click', 'lyr-rsi-me-fill', e => {
@@ -879,7 +996,7 @@ window.RSIGroundline = (() => {
     });
     m.on('click', 'lyr-rsi-pockets-45-fill', e => {
       const p = e.features?.[0]?.properties; if (!p) return;
-      showPop(e.lngLat, `<strong>${esc(p.actor_label || p.faction || p.name)} (${esc(p.country_iso)})</strong><p class="small"><span class="k-delta k-warn">Attributed OSINT — Treat With Caution</span><br><b>Zone:</b> ${esc(p.name)} · <b>Counts in Verified Totals:</b> No<br><b>Source:</b> ${esc(p.source || 'OSINT Attribution')}</p>`);
+      showPop(e.lngLat, `<strong>${esc(p.actor_label || p.faction || p.name)} (${esc(p.country_iso || '')})</strong><p class="small"><span class="k-delta k-warn">Unverified Field Claim · OSINT</span><br><b>Zone:</b> ${esc(p.name)} · <b>Counts in Verified Totals:</b> No<br><b>Source:</b> ${esc(p.source || 'OSINT Attribution')}</p>`);
     });
     m.on('click', 'lyr-rsi-defacto-v-fill', e => {
       const p = e.features?.[0]?.properties; if (!p) return;
@@ -931,17 +1048,32 @@ window.RSIGroundline = (() => {
       if (iso && c) state.selectedIso = iso;
       showPop(e.lngLat, `<strong>${esc(p.name)} (${esc(iso)})</strong><p class="small"><b>Control:</b> ${esc(p.actor_label)}<br><b>Area:</b> ${Number(p.area_km2 || 0).toLocaleString()} km² · <b>Status:</b> ${esc(p.corroboration_status)}<br><b>Source:</b> ${esc(p.source)}</p>${c ? `<p class="small"><b>Ruling Party:</b> ${esc(c.ruling_party)} · <b>Leader:</b> ${esc(c.leader)}</p>` : ''}`);
     });
-    m.on('click', 'lyr-rsi-corridors-45', e => {
+    const onCorridorClick = e => {
+      if (e.originalEvent?._rsiCorrHandled) return;
       const feat = e.features?.[0];
       const p = feat?.properties; if (!p) return;
+      if (e.originalEvent) e.originalEvent._rsiCorrHandled = true;
       const cid = String(p._cid || p.corridor_id || p.name || '');
       selectCorridor(cid, feat, e.lngLat, true);
-    });
-    m.on('click', 'lyr-rsi-corridors-45-casing', e => {
-      const feat = e.features?.[0];
-      const p = feat?.properties; if (!p) return;
-      const cid = String(p._cid || p.corridor_id || p.name || '');
-      selectCorridor(cid, feat, e.lngLat, true);
+    };
+    m.on('click', 'lyr-rsi-corridors-45-hit', onCorridorClick);
+    m.on('click', 'lyr-rsi-corridors-45', onCorridorClick);
+    m.on('click', 'lyr-rsi-corridors-45-casing', onCorridorClick);
+
+    m.on('click', e => {
+      if (e.originalEvent?._rsiCorrHandled) return;
+      const corrLayers = ['lyr-rsi-corridors-45-hit', 'lyr-rsi-corridors-45', 'lyr-rsi-corridors-45-casing'].filter(id => m.getLayer(id));
+      const corrHits = corrLayers.length ? m.queryRenderedFeatures(e.point, { layers: corrLayers }) : [];
+      if (corrHits.length) return;
+      const otherLayers = interactive.filter(id => !corrLayers.includes(id) && m.getLayer(id));
+      const otherHits = otherLayers.length ? m.queryRenderedFeatures(e.point, { layers: otherLayers }) : [];
+      if (state.selectedCorridorId) {
+        clearCorridorHighlight({ keepPopup: otherHits.length > 0 });
+      } else if (!otherHits.length && state.popup) {
+        if (window.RSI_POPUP?.close) window.RSI_POPUP.close();
+        state.popup?.remove?.();
+        state.popup = null;
+      }
     });
   };
 
@@ -1141,7 +1273,12 @@ window.RSIGroundline = (() => {
     bindMapHandlers(m);
     if (!ensureLayers(m)) return;
     const dim = getDim();
-    const isSov = state.colorBy === 'sovereign' || window.RSI_V2?.state?.controlMode === 'sovereign';
+    const isSov = isSovereignMode();
+    if ((state._lastDim && state._lastDim !== dim) || (state._lastIsSov !== null && state._lastIsSov !== isSov)) {
+      clearCorridorHighlight();
+    }
+    state._lastDim = dim;
+    state._lastIsSov = isSov;
 
     // Extended Afro-Eurasia polygons ONLY on Military -> De Facto & Political.
     // On Military -> De Jure (Sovereign), HIDE all operational/extended polygons so zero Balochistan/Punjab/Fano/RSF pockets ever leak!
@@ -1249,31 +1386,37 @@ window.RSIGroundline = (() => {
     if (signature !== srcSigs.get('rsi-me')) {
       state.regionalPopup?.remove();
       setDataIfChanged(m, 'rsi-me', signature, () => mode ? regionalData(mode) : { type: 'FeatureCollection', features: [] });
-      for (const part of ['fill', 'reference', 'control', 'claim', 'strike']) {
-        m.setLayoutProperty('lyr-rsi-me-' + part, 'visibility', mode ? 'visible' : 'none');
-      }
+    }
+    const meVis = mode ? 'visible' : 'none';
+    for (const part of ['fill', 'line', 'reference', 'control', 'claim', 'strike']) {
+      if (m.getLayer('lyr-rsi-me-' + part)) m.setLayoutProperty('lyr-rsi-me-' + part, 'visibility', meVis);
     }
 
     applyStrategicZoomRanges(m);
     updateZoomTierStamp(m);
 
-    // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto
+    // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto, strictly HIDDEN on De Jure
     setDataIfChanged(m, 'rsi-defacto-verified', String(state.defactoVerifiedGeo?.features?.length || 0), () => state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
     const dfvVis = dim === 'military' && !isSov ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-defacto-v-fill')) m.setLayoutProperty('lyr-rsi-defacto-v-fill', 'visibility', dfvVis);
     if (m.getLayer('lyr-rsi-defacto-v-line')) m.setLayoutProperty('lyr-rsi-defacto-v-line', 'visibility', dfvVis);
 
-    // Attributed OSINT Operational Pockets across 45-country macro: appears when Military + De Facto + Include Unverified Field Claims ON
-    setDataIfChanged(m, 'rsi-pockets-45', String(state.pockets45Geo?.features?.length || 0), () => state.pockets45Geo || { type: 'FeatureCollection', features: [] });
+    // Attributed OSINT Operational Pockets across 45-country macro + attributed-pockets.geojson: Military + De Facto + Include Unverified Field Claims ON
+    setDataIfChanged(
+      m,
+      'rsi-pockets-45',
+      `${state.pockets45Geo?.features?.length || 0}:${state.attributedPocketsGeo?.features?.length || 0}`,
+      buildUnverifiedPockets
+    );
     const showPockets = dim === 'military' && !isSov && Boolean(window.RSI_V2?.state?.showCaution);
     const pVis = showPockets ? 'visible' : 'none';
     if (m.getLayer('lyr-rsi-pockets-45-fill')) m.setLayoutProperty('lyr-rsi-pockets-45-fill', 'visibility', pVis);
     if (m.getLayer('lyr-rsi-pockets-45-line')) m.setLayoutProperty('lyr-rsi-pockets-45-line', 'visibility', pVis);
 
-    // 45-Country Expanded Corridors (standardized classy Harbor Ink palette + luminous active selection across all 4 dimensions!)
+    // 45-Country Expanded Corridors (Harbor Ink muted tactical tones + slim core + wide hit buffer + city zoom fade)
     setDataIfChanged(m, 'rsi-corridors-45', `${dim}:${light}:${state.corridors45Geo?.features?.length || 0}`, () => buildCorridors45(dim));
     const corrVis = state.showCorridors45 ? 'visible' : 'none';
-    for (const lid of ['lyr-rsi-corridors-45-casing', 'lyr-rsi-corridors-45', 'lyr-rsi-corridors-45-active-glow', 'lyr-rsi-corridors-45-active-core']) {
+    for (const lid of ['lyr-rsi-corridors-45-casing', 'lyr-rsi-corridors-45-glow', 'lyr-rsi-corridors-45', 'lyr-rsi-corridors-45-active-glow', 'lyr-rsi-corridors-45-active-core', 'lyr-rsi-corridors-45-hit']) {
       if (m.getLayer(lid)) m.setLayoutProperty(lid, 'visibility', corrVis);
     }
     if (m.getLayer('lyr-rsi-corridors-45-casing')) {
@@ -1401,11 +1544,13 @@ window.RSIGroundline = (() => {
     `;
 
     node.querySelectorAll('[data-fly]').forEach(b => b.onclick = () => {
+      clearCorridorHighlight();
       const preset = THEATER_PRESETS[Number(b.dataset.fly)];
       const m = hook.getMap?.();
       if (preset && m) m.flyTo({ center: preset[1], zoom: preset[2], duration: 900 });
     });
     node.querySelectorAll('[data-cb]').forEach(b => b.onclick = () => {
+      clearCorridorHighlight();
       state.colorBy = b.dataset.cb;
       if (window.RSI_V2?.state) {
         if (state.colorBy === 'sovereign') window.RSI_V2.state.controlMode = 'sovereign';
@@ -1456,10 +1601,30 @@ window.RSIGroundline = (() => {
   const boot = () => {
     mountControls();
     initData();
+    if (!state._escBound) {
+      state._escBound = true;
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (state.selectedCorridorId) {
+            clearCorridorHighlight();
+          } else if (state.popup || window.RSI_POPUP?.close) {
+            window.RSI_POPUP?.close?.();
+            state.popup?.remove?.();
+            state.popup = null;
+          }
+        }
+      });
+    }
     // Re-sync whenever dimension, control mode, or bottom time-scrubber window changes
     document.addEventListener('click', e => {
+      const ctrlBtn = e.target.closest('[data-ctrl]');
       if (e.target.closest('[data-dim],[data-ctrl],#toggleCaution')) {
-        if (e.target.closest('[data-ctrl]')) state.colorBy = window.RSI_V2.state.controlMode;
+        if (ctrlBtn) {
+          const nextCtrl = ctrlBtn.dataset.ctrl || window.RSI_V2?.state?.controlMode || 'defacto';
+          state.colorBy = nextCtrl;
+          if (window.RSI_V2?.state) window.RSI_V2.state.controlMode = nextCtrl;
+        }
+        if (e.target.closest('[data-dim],[data-ctrl]')) clearCorridorHighlight();
         syncLayers();
       }
       const wBtn = e.target.closest('#windows button');
@@ -1562,5 +1727,7 @@ window.RSIGroundline = (() => {
   })();
 
 
-  return { state, open: openAtlasDrawer, sync: syncLayers };
+  const api = { state, open: openAtlasDrawer, sync: syncLayers, clearCorridorHighlight };
+  window.RSI_GROUNDLINE = Object.assign(window.RSI_GROUNDLINE || {}, api);
+  return api;
 })();

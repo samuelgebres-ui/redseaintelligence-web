@@ -134,15 +134,40 @@ window.RSIDimensionTools = (() => {
     }
   };
 
-  const showMapPopup = (lon, lat, html) => {
+  const closeMapPopup = () => {
+    if (window.RSI_POPUP?.close) window.RSI_POPUP.close();
+    activePopup?.remove?.();
+    activePopup = null;
+  };
+
+  const showMapPopup = (lon, lat, html, opts = {}) => {
     const m = getHook().getMap?.();
-    if (!m || !window.maplibregl) return;
-    activePopup?.remove();
-    activePopup = new window.maplibregl.Popup({ maxWidth: '330px' })
+    if (!m || !window.maplibregl) return null;
+    const popOpts = {
+      maxWidth: 'min(340px, calc(100vw - 24px))',
+      closeButton: true,
+      closeOnClick: true,
+      className: 'rsi-ink-popup',
+      ...opts,
+    };
+    if (window.RSI_POPUP?.show) {
+      activePopup = window.RSI_POPUP.show(m, [lon, lat], html, popOpts) || null;
+      return activePopup;
+    }
+    activePopup?.remove?.();
+    activePopup = new window.maplibregl.Popup(popOpts)
       .setLngLat([lon, lat])
       .setHTML(html)
       .addTo(m);
+    return activePopup;
   };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && activePopup) closeMapPopup();
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-dim],[data-ctrl]') && activePopup) closeMapPopup();
+  });
 
   const flyToPoint = (lon, lat, zoom = 6.2, popupHtml = '', toastLabel = '') => {
     const x = Number(lon), y = Number(lat);

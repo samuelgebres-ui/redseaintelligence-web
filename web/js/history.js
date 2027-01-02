@@ -3,15 +3,33 @@ window.RSIHistory=(()=>{
   const H=RSI_DECK_HOOK,V=RSI_V2,T=Terminal, $=id=>document.getElementById(id), {esc}=H;
   const state=H.getState, military=()=>state().dim==='military', params=new URLSearchParams(location.search);
   const first='2019-01-01', day=86400000, iso=n=>new Date(n).toISOString().slice(0,10);
+  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   let last=iso(Date.now());const valid=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&s>=first&&s<=last&&Number.isFinite(Date.parse(s))&&iso(Date.parse(s))===s;
   let end=valid(params.get('date'))?params.get('date'):'', start=end&&valid(params.get('from'))&&params.get('from')<=end?params.get('from'):'';
   let focus=military()&&params.get('focus')==='strikes',weapon='',latest='',ged=null,areas={},previous='',serial=0,installed;
   const title='Strikes Analytics',focused=()=>military()&&focus;
-  const windows={'24h':'24H','7d':'7D','30d':'30D','90d':'90D',all:'All-Time'};
+  const windows={'24h':'24H','7d':'7D','30d':'30D','90d':'90D',all:'ALL'};
   let win=[...Object.keys(windows),'live'].includes(params.get('win'))?params.get('win'):end?'24h':'30d';
   function bounds(){
     const until=end||iso(Date.now()),days=win==='24h'||win==='live'?1:parseInt(win,10);
     return {until,since:start||(win==='all'?'':iso(Date.parse(until)-(days-1)*day))};
+  }
+  function fmtDay(s,withYear=true){
+    if(!s||s.length<10)return '';
+    const y=s.slice(0,4), m=parseInt(s.slice(5,7),10)-1, d=parseInt(s.slice(8,10),10);
+    if(m<0||m>11||!d)return s;
+    return MONTHS[m]+' '+d+(withYear?', '+y:'');
+  }
+  function formatRange(){
+    const r=bounds();
+    if(!end&&!start){
+      if(win==='live')return 'LIVE · Past 1H UTC';
+      if(win==='all')return 'ALL · 2019 – '+fmtDay(r.until,true)+' UTC';
+      return 'LIVE · Last '+windows[win]+' ('+fmtDay(r.since,r.since.slice(0,4)!==r.until.slice(0,4))+' – '+fmtDay(r.until,true)+' UTC)';
+    }
+    if(start)return fmtDay(r.since,r.since.slice(0,4)!==r.until.slice(0,4))+' – '+fmtDay(r.until,true)+' UTC';
+    if(win==='all')return '2019 – '+fmtDay(r.until,true)+' UTC';
+    return fmtDay(r.since,r.since.slice(0,4)!==r.until.slice(0,4))+' – '+fmtDay(r.until,true)+' UTC';
   }
   const key=()=>[win,end||iso(Date.now()),start,focus,weapon,serial].join('/');
   let range=bounds();
@@ -42,13 +60,16 @@ window.RSIHistory=(()=>{
   const point=(coordinates,properties)=>({type:'Feature',geometry:{type:'Point',coordinates},properties:RSILive.ranked(properties)});
   const bar=document.createElement('div');
   bar.className='rail';bar.id='dates';
-  bar.innerHTML=`<div id="modes" role="group" aria-label="Strikes Mode"><button id="normal">All Military</button> <button id="strikeMode">Air &amp; Drone Strikes</button></div>
-    <button id="latestDay">Live</button><div class="filter-pills" id="windows">${Object.entries(windows).map(([k,v])=>`<button data-win="${k}">${v}</button>`).join('')}</div><input type="range"  min="0" max="${(Date.parse(last)-Date.parse(first))/day}" aria-label="Date snapshot" id="snapshot">
-    <label>From <input type="date" min="${first}" max="${last}" id="fromDay"></label>
-    <label>UTC <input type="date" min="${first}" max="${last}" id="toDay"></label>
-    <button id="gedInfo">UCDP</button>`;
+  bar.innerHTML=`<div id="modes" role="group" aria-label="Strikes Mode"><button id="normal">All Military</button><button id="strikeMode">Strikes</button></div>
+    <div id="timePills" role="group" aria-label="Time Window"><button id="latestDay" title="Live feed · past hour UTC">LIVE</button><div class="filter-pills" id="windows">${Object.entries(windows).map(([k,v])=>`<button data-win="${k}" title="${k==='all'?'All-Time (2019–present)':v+' UTC window'}">${v}</button>`).join('')}</div></div>
+    <div id="timeScrubWrap"><span id="timeRangeStamp" class="mono" aria-live="polite"></span><input type="range" min="0" max="${(Date.parse(last)-Date.parse(first))/day}" aria-label="Date snapshot" id="snapshot"></div>
+    <div id="dateInputs"><label><span>From</span><input type="date" min="${first}" max="${last}" id="fromDay" aria-label="From UTC date"></label><label><span>To</span><input type="date" min="${first}" max="${last}" id="toDay" aria-label="To UTC date"></label></div>
+    <button id="gedInfo" title="UCDP Historical Conflict Archive">UCDP</button>`;
   $('tape').before(bar);
-  $('windows').onclick=e=>{if(e.target.dataset.win){win=e.target.dataset.win;start='';apply()}};
+  $('windows').onclick=e=>{
+    const b=e.target.closest('button[data-win]');
+    if(b){win=b.dataset.win;start='';apply();}
+  };
   function write(){
     range=bounds();
     const url=new URL(location.href);
@@ -75,11 +96,32 @@ window.RSIHistory=(()=>{
   };
   function setDate(v){end=valid(v)?v:'';start='';apply()}
   $('toDay').onchange=e=>setDate(e.target.value);
-  let frame;
+  let frame=0, scrubTimer=0, pendingDate=null;
+  function commitScrub(){
+    if(scrubTimer){clearTimeout(scrubTimer);scrubTimer=0;}
+    if(pendingDate!==null){
+      const d=pendingDate;pendingDate=null;
+      setDate(d);
+    }
+  }
   $('snapshot').oninput=e=>{
     const date=iso(Date.parse(first)+day*Number(e.target.value));
-    cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>setDate(date));
+    pendingDate=date;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      end=valid(date)?date:'';start='';range=bounds();
+      const stamp=$('timeRangeStamp');
+      if(stamp)stamp.textContent=formatRange();
+      const toEl=$('toDay');
+      if(toEl)toEl.value=end||last;
+      $('snapshot').setAttribute('aria-valuetext',end?end+' UTC':'Live · today UTC');
+    });
+    clearTimeout(scrubTimer);
+    scrubTimer=setTimeout(commitScrub,120);
   };
+  $('snapshot').onchange=commitScrub;
+  $('snapshot').addEventListener('pointerup',commitScrub);
+  $('snapshot').addEventListener('keyup',commitScrub);
   function selectedGED(){
     return (ged||[]).filter(r=>(!r.candidate||V.state.showCaution)&&overlaps(r.start,r.end)&&T.scoped({xy:r.xy,iso:r.iso,status:'external_dataset'}));
   }
@@ -130,13 +172,15 @@ window.RSIHistory=(()=>{
     $('toDay').max=$('fromDay').max=last;
     for(const b of $('windows').children)b.setAttribute('aria-pressed',String(!start&&b.dataset.win===win));
     $('modes').hidden=!military();
-    $('normal').setAttribute('aria-pressed',!focused());
-    $('strikeMode').setAttribute('aria-pressed',focused());
-    $('latestDay').textContent='Live';
-    $('latestDay').setAttribute('aria-pressed',!end&&win==='live');
+    $('normal').setAttribute('aria-pressed',String(!focused()));
+    $('strikeMode').setAttribute('aria-pressed',String(focused()));
+    $('latestDay').textContent='LIVE';
+    $('latestDay').setAttribute('aria-pressed',String(!end&&win==='live'));
     $('fromDay').value=start;$('toDay').value=end||last;
     $('snapshot').value=(Date.parse(end||last)-Date.parse(first))/day;
-    $('snapshot').setAttribute('aria-valuetext',end||'Live · today UTC');
+    $('snapshot').setAttribute('aria-valuetext',end?end+' UTC':'Live · today UTC');
+    const stamp=$('timeRangeStamp');
+    if(stamp){stamp.textContent=formatRange();stamp.title=formatRange();}
     if(!$('drawer').hidden&&[title,'UCDP history'].includes($('panelName').textContent))T.panel($('panelName').textContent,true);
     if(installed&&installed===H.getMap()){
       const ledger=V.state.cache['events.geojson'];
@@ -236,5 +280,5 @@ window.RSIHistory=(()=>{
     if(focus){H.toggle(false);T.panel(title,true)}
     sync();H.render();
   });
-  write();return {selectedGED,bounds,dated:()=>!!end||win==='all'||win==='90d',install,inspect,overlaps,sync,include,focused,key,refresh};
+  write();return {selectedGED,bounds,formatRange,dated:()=>!!end||win==='all'||win==='90d',install,inspect,overlaps,sync,include,focused,key,refresh};
 })();

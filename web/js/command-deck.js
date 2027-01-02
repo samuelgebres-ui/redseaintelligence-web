@@ -897,13 +897,19 @@
           batch();
         }
       });
-      m.on('moveend', () => { if (m === map) save(); });
-      m.on('dragstart', () => { touched = true; });
+      const tip = el('hover');
+      let isMoving = false, lastHover = 0;
+      m.on('movestart', () => { isMoving = true; tip.hidden = true; });
+      m.on('dragstart', () => { touched = true; isMoving = true; tip.hidden = true; });
+      m.on('dragend', () => { isMoving = false; });
+      m.on('moveend', () => { isMoving = false; if (m === map) save(); });
       m.on('wheel', () => { touched = true; });
 
-      const tip = el('hover');
       m.on('mousemove', e => {
-        if (!mapReady || !window.RSI_V2?.pickFeature) return;
+        if (isMoving || !mapReady || !window.RSI_V2?.pickFeature) return;
+        const now = performance.now();
+        if (now - lastHover < 65) return;
+        lastHover = now;
         const hit = window.RSI_V2.pickFeature(m, e.point);
         if (!hit) {
           tip.hidden = true;
@@ -942,6 +948,10 @@
           msg,
         });
         if (handled) tip.hidden = true;
+        else {
+          window.RSI_POPUP?.closeAll?.();
+          window.RSI_GROUNDLINE?.clearCorridorHighlight?.();
+        }
       });
     } catch {
       if (seq === gen) msg('Local reference atlas active');
@@ -1169,6 +1179,8 @@
   }
   function setDim(v) {
     if (!dims.includes(v)) return;
+    window.RSI_POPUP?.closeAll?.();
+    window.RSI_GROUNDLINE?.clearCorridorHighlight?.();
     clearInspection();window.Terminal?.show(0);S.actor='';pick='';highlightedHinterlandIso='';
     actorFilterMode='all';
     if(v!==S.dim)window.RSI_V2?.state.activeBlocs.clear();
@@ -1266,6 +1278,8 @@
   // Controls & bindings
   el('bm').onchange = () => { S.bm = el('bm').value; save(); basemap(); };
   el('theater').onchange = () => {
+    window.RSI_POPUP?.closeAll?.();
+    window.RSI_GROUNDLINE?.clearCorridorHighlight?.();
     selectedCard = null;
     S.r = el('theater').value;
     clearInspection();pitch=0;
@@ -1322,6 +1336,11 @@
 
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){e.preventDefault();e.stopPropagation();if(!box.open)openSearch();return}
+    if (e.key === 'Escape') {
+      window.RSI_POPUP?.closeAll?.();
+      window.RSI_GROUNDLINE?.clearCorridorHighlight?.();
+      return;
+    }
     if (box.open || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('input,select,textarea')) return;
     if (/^[1-4]$/.test(e.key)) setDim(dims[Number(e.key) - 1]);
     else if (!e.shiftKey && e.key.toLowerCase() === 't') { el('theater').selectedIndex = (el('theater').selectedIndex + 1) % el('theater').length; el('theater').onchange(); }

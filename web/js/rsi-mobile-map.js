@@ -534,6 +534,160 @@ body.deck:not(.embed) .zooms button:hover {
     top: var(--rsi-top-chrome, 110px);
     bottom: 78px;
   }
+  /* Sleek Harbor Ink Desktop Bottom Time Bar (#dates) */
+  body.deck:not(.embed) #dates {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    margin: auto 10px 30px;
+    border-radius: 10px;
+    border: 1px solid var(--rmm-border);
+    box-shadow: var(--rmm-shadow);
+    min-height: 40px;
+    overflow: hidden;
+  }
+  body.deck:not(.embed) #dates #modes,
+  body.deck:not(.embed) #dates #timePills {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 7px;
+    background: var(--rmm-elevated);
+    border: 1px solid var(--rmm-border);
+    flex: 0 0 auto;
+  }
+  body.deck:not(.embed) #dates #modes[hidden] {
+    display: none;
+  }
+  body.deck:not(.embed) #dates #windows {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+  body.deck:not(.embed) #dates #modes button,
+  body.deck:not(.embed) #dates #latestDay,
+  body.deck:not(.embed) #dates #windows button {
+    height: 26px;
+    min-height: 26px;
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--rmm-mute);
+    font: 600 10.5px/1 var(--fm, monospace);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.deck:not(.embed) #dates #latestDay::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rmm-teal);
+    flex: none;
+  }
+  body.deck:not(.embed) #dates #modes button:hover,
+  body.deck:not(.embed) #dates #latestDay:hover,
+  body.deck:not(.embed) #dates #windows button:hover {
+    color: var(--rmm-ink);
+    background: var(--rmm-glass);
+  }
+  body.deck:not(.embed) #dates #modes button[aria-pressed="true"],
+  body.deck:not(.embed) #dates #latestDay[aria-pressed="true"],
+  body.deck:not(.embed) #dates #windows button[aria-pressed="true"] {
+    background: var(--rmm-teal);
+    color: var(--rmm-teal-ink);
+    border-color: var(--rmm-teal);
+    font-weight: 700;
+  }
+  body.deck:not(.embed) #dates #latestDay[aria-pressed="true"]::before {
+    background: var(--rmm-teal-ink);
+  }
+  body.deck:not(.embed) #dates #timeScrubWrap {
+    flex: 1 1 180px;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.deck:not(.embed) #dates #timeRangeStamp {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--rmm-elevated);
+    border: 1px solid var(--rmm-border);
+    color: var(--rmm-ink);
+    font: 600 10.5px/1.1 var(--fm, monospace);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  body.deck:not(.embed) #dates #snapshot {
+    flex: 1 1 80px;
+    min-width: 60px;
+    height: 22px;
+    accent-color: var(--rmm-teal);
+    cursor: pointer;
+  }
+  body.deck:not(.embed) #dates #dateInputs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  body.deck:not(.embed) #dates #dateInputs label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 600 9.5px/1 var(--fm, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--rmm-mute);
+    white-space: nowrap;
+  }
+  body.deck:not(.embed) #dates #dateInputs input[type="date"] {
+    width: 112px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid var(--rmm-border);
+    background: var(--rmm-elevated);
+    color: var(--rmm-ink);
+    font: 500 11px/1 var(--fm, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+  body.deck:not(.embed) #dates #gedInfo {
+    flex: 0 0 auto;
+    height: 28px;
+    min-height: 28px;
+    min-width: 0;
+    padding: 0 9px;
+    border-radius: 6px;
+    border: 1px solid var(--rmm-border);
+    background: var(--rmm-elevated);
+    color: var(--rmm-mute);
+    font: 600 10.5px/1 var(--fm, monospace);
+    white-space: nowrap;
+  }
+  body.deck:not(.embed) #dates #gedInfo:hover {
+    border-color: var(--rmm-teal);
+    color: var(--rmm-teal);
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1220px) {
+  body.deck:not(.embed) #dates #dateInputs {
+    display: none;
+  }
 }
 
 @media (min-width: 861px) and (max-width: 1460px) {
@@ -1078,11 +1232,21 @@ body.deck:not(.embed) .zooms button:hover {
     z-index: 20 !important;
   }
   body.deck:not(.embed) #dates #snapshot,
+  body.deck:not(.embed) #dates #timeScrubWrap,
+  body.deck:not(.embed) #dates #dateInputs,
   body.deck:not(.embed) #dates label,
   body.deck:not(.embed) #dates #gedInfo,
   body.deck:not(.embed) #dates #modes,
   body.deck:not(.embed) #credit {
     display: none !important;
+  }
+  body.deck:not(.embed) #dates #timePills {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
   }
   body.deck:not(.embed) #dates #latestDay {
     display: inline-flex !important;
@@ -2397,9 +2561,9 @@ body.deck:not(.embed) .zooms button:hover {
         return;
       }
       if (btn.dataset.rmmView != null) {
+        dismissTransientChrome({ closeInspector: btn.dataset.rmmView !== '0' });
         clickOriginal(`#workbar [data-view="${btn.dataset.rmmView}"]`);
         setTimeout(syncControlsPopoverState, 40);
-        if (btn.dataset.rmmView !== '0') closeControlsPopover();
         return;
       }
       const tool = btn.dataset.rmmTool;
@@ -2668,6 +2832,30 @@ body.deck:not(.embed) .zooms button:hover {
     }
   }
 
+  // --- Cohesive Transient Chrome Cleanup (Zero Stuck Overlapping Panels) ---
+  function dismissTransientChrome(opts = {}) {
+    try { window.RSI_POPUP?.closeAll?.(); } catch {}
+    try { window.RSI_GROUNDLINE?.clearCorridorHighlight?.(); } catch {}
+    try {
+      document.querySelectorAll('.maplibregl-popup').forEach(p => {
+        const closeBtn = p.querySelector('.maplibregl-popup-close-button');
+        if (closeBtn) closeBtn.click();
+        else p.remove();
+      });
+    } catch {}
+    if (state.toolsOpen) closeToolsPopover();
+    if (state.controlsOpen) closeControlsPopover();
+    const key = $('factions');
+    if (isMobile() && key && key.open) key.open = false;
+    if (opts.closeDrawer) {
+      try { window.Terminal?.panel?.(''); } catch {}
+    }
+    if (opts.closeInspector && isMobile()) {
+      const aside = $('inspector');
+      if (aside && !aside.hidden) closeSheet(false);
+    }
+  }
+
   // --- Global Listeners (outside-click dismiss, Escape, resize, theme, telemetry) ---
   function bindGlobalListeners() {
     // Dismiss Tools/View popovers or open mobile Key chip on outside tap
@@ -2710,10 +2898,20 @@ body.deck:not(.embed) .zooms button:hover {
       }
     });
 
-    // Re-apply Clean View after dimension/control/window clicks
+    // Re-apply Clean View & dismiss overlapping chrome on view/dimension/theater/time transitions
     document.addEventListener('click', e => {
       if (e.target.closest('#plus, #minus, #reset')) {
         state.userInteracted = true;
+      }
+      if (e.target.closest('#workbar [data-view]')) {
+        const viewBtn = e.target.closest('#workbar [data-view]');
+        dismissTransientChrome({ closeDrawer: true, closeInspector: viewBtn?.dataset?.view !== '0' });
+      }
+      if (e.target.closest('[data-dim]')) {
+        dismissTransientChrome({ closeDrawer: true, closeInspector: isMobile() });
+      }
+      if (e.target.closest('#windows button, #latestDay')) {
+        if (isMobile()) dismissTransientChrome({ closeDrawer: false, closeInspector: false });
       }
       if (state.cleanView && e.target.closest('[data-dim], [data-ctrl], #toggleCaution, #windows button, #latestDay, .layer-row input')) {
         setTimeout(() => applyCleanViewToMap(getMap()), 110);
@@ -2723,6 +2921,12 @@ body.deck:not(.embed) .zooms button:hover {
       }
       if (state.toolsOpen && e.target.closest('#workbar')) {
         setTimeout(syncToolsPopoverState, 50);
+      }
+    });
+
+    document.addEventListener('change', e => {
+      if (e.target && (e.target.id === 'theater' || e.target.id === 'mode')) {
+        dismissTransientChrome({ closeDrawer: true, closeInspector: isMobile() });
       }
     });
 
