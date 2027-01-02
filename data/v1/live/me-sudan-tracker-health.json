@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-02T05:43:13Z",
-  "as_of_utc": "2027-01-02T05:43:13Z",
+  "generated_at": "2027-01-02T06:03:26Z",
+  "as_of_utc": "2027-01-02T06:03:26Z",
   "mode": "live",
   "total_countries": 21,
-  "feeds_ok": 38,
+  "feeds_ok": 37,
   "feeds_total": 79,
-  "item_count": 208,
-  "control_map_eligible_items": 202,
+  "item_count": 204,
+  "control_map_eligible_items": 198,
   "claims_only_items": 6,
   "per_country": {
     "IRN": {
@@ -152,9 +152,9 @@
     },
     "SDN": {
       "feeds_total": 5,
-      "feeds_ok": 3,
-      "items": 16,
-      "control_map_eligible_items": 16,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
       "claims_only_items": 0
     }
   }
