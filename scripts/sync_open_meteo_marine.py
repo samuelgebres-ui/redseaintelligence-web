@@ -17,11 +17,15 @@ OUT = Path(__file__).resolve().parents[1] / "data/v1/live/weather-marine.json"
 # Offshore approaches and approximate airport areas. Straits have no single ISO.
 SEA = [
     ("Suez", "EGY", 29.53, 32.58), ("Jeddah", "SAU", 21.41, 38.97),
-    ("Port Sudan", "SDN", 19.62, 37.39), ("Massawa", "ERI", 15.67, 39.68),
-    ("Assab", "ERI", 12.96, 42.91), ("Bab el-Mandeb", None, 12.57, 43.32),
-    ("Djibouti", "DJI", 11.74, 43.27), ("Aden", "YEM", 12.61, 44.96),
-    ("Berbera", "SOM", 10.59, 45.02), ("Mogadishu", "SOM", 1.9, 45.46),
-    ("Strait of Hormuz", None, 26.54, 56.54),
+    ("Yanbu", "SAU", 23.96, 37.92), ("Port Sudan", "SDN", 19.62, 37.39),
+    ("Massawa", "ERI", 15.67, 39.68), ("Assab", "ERI", 12.96, 42.91),
+    ("Bab el-Mandeb", None, 12.57, 43.32), ("Djibouti", "DJI", 11.74, 43.27),
+    ("Aden", "YEM", 12.61, 44.96), ("Berbera", "SOM", 10.59, 45.02),
+    ("Mogadishu", "SOM", 1.9, 45.46), ("Strait of Hormuz", None, 26.54, 56.54),
+    ("Fujairah", "ARE", 25.22, 56.50), ("Ras Laffan", "QAT", 26.02, 51.72),
+    ("Bandar Abbas", "IRN", 27.02, 56.25), ("Chabahar", "IRN", 25.18, 60.58),
+    ("Basra / ABOT", "IRQ", 29.68, 48.81), ("Haifa", "ISR", 32.88, 34.92),
+    ("Karachi", "PAK", 24.75, 66.85), ("Mumbai / JNPT", "IND", 18.88, 72.72),
 ]
 AIR = [
     ("Cairo", "EGY", 30.12, 31.41), ("Jeddah", "SAU", 21.68, 39.16),
@@ -30,6 +34,11 @@ AIR = [
     ("Mogadishu", "SOM", 2.01, 45.3), ("Aden", "YEM", 12.83, 45.03),
     ("Riyadh", "SAU", 24.96, 46.7), ("Baghdad", "IRQ", 33.26, 44.23),
     ("Tehran", "IRN", 35.42, 51.15), ("N'Djamena", "TCD", 12.13, 15.03),
+    ("Tel Aviv", "ISR", 32.01, 34.89), ("Amman", "JOR", 31.72, 35.99),
+    ("Beirut", "LBN", 33.82, 35.49), ("Damascus", "SYR", 33.41, 36.52),
+    ("Doha / Al Udeid", "QAT", 25.27, 51.61), ("Abu Dhabi / Al Dhafra", "ARE", 24.43, 54.65),
+    ("Muscat", "OMN", 23.59, 58.28), ("Baku", "AZE", 40.47, 50.05),
+    ("Karachi", "PAK", 24.91, 67.16),
 ]
 BATCHES = {
     "marine": ("marine-api.open-meteo.com/v1/marine", SEA, {"cell_selection": "sea"},

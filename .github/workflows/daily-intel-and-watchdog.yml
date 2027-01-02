@@ -74,6 +74,7 @@ jobs:
           run_check freshness no python3 scripts/sync_gate.py health
           run_check inputs yes python3 scripts/sync_gate.py geo
           run_check geography no python3 scripts/verify_geo_precision.py
+          run_check osint_registry no python3 scripts/sync_acled_osint_wire.py --validate-only
           run_check firewall no python3 scripts/qa_firewall_audit.py
           if (( ${#failed[@]} )); then
             echo "::error::Failed checks — ${failed[*]}"

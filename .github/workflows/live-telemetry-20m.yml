@@ -51,14 +51,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python3 scripts/sync_frontlines_et.py
-      - name: Refresh ACLED-adapted global strikes & claims OSINT wire
+      - name: Refresh ACLED-adapted & 21-country ME/Sudan OSINT wire
         continue-on-error: true
         timeout-minutes: 2
         run: python3 scripts/sync_acled_osint_wire.py
       - name: Validate publication set
         run: |
           python3 scripts/sync_gate.py stage
-          for extra in data/v1/frontlines-et/*.json data/v1/live/global-strikes-90d.json data/v1/live/global-claims-90d.json data/v1/live/kinetic-events-90d.geojson; do
+          for extra in data/v1/frontlines-et/*.json data/v1/live/global-strikes-90d.json data/v1/live/global-claims-90d.json data/v1/live/kinetic-events-90d.geojson data/v1/live/acled-osint-wire.json data/v1/live/me-sudan-tracker-health.json; do
             if [ -f "$extra" ] && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$extra" 2>/dev/null; then
               git add -- "$extra"
             fi

@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-02T03:59:51Z",
+  "as_of_utc": "2027-01-02T03:59:51Z",
+  "mode": "live",
+  "total_countries": 21,
+  "feeds_ok": 42,
+  "feeds_total": 79,
+  "item_count": 229,
+  "control_map_eligible_items": 226,
+  "claims_only_items": 3,
+  "per_country": {
+    "IRN": {
+      "feeds_total": 5,
+      "feeds_ok": 3,
+      "items": 18,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 0
+    },
+    "ISR": {
+      "feeds_total": 6,
+      "feeds_ok": 3,
+      "items": 18,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 0
+    },
+    "PSE": {
+      "feeds_total": 5,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
+      "claims_only_items": 0
+    },
+    "LBN": {
+      "feeds_total": 5,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "SYR": {
+      "feeds_total": 6,
+      "feeds_ok": 5,
+      "items": 30,
+      "control_map_eligible_items": 30,
+      "claims_only_items": 0
+    },
+    "IRQ": {
+      "feeds_total": 5,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "JOR": {
+      "feeds_total": 5,
+      "feeds_ok": 4,
+      "items": 18,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 0
+    },
+    "SAU": {
+      "feeds_total": 3,
+      "feeds_ok": 3,
+      "items": 18,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 0
+    },
+    "ARE": {
+      "feeds_total": 3,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "QAT": {
+      "feeds_total": 3,
+      "feeds_ok": 2,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "KWT": {
+      "feeds_total": 2,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "BHR": {
+      "feeds_total": 2,
+      "feeds_ok": 1,
+      "items": 0,
+      "control_map_eligible_items": 0,
+      "claims_only_items": 0
+    },
+    "OMN": {
+      "feeds_total": 1,
+      "feeds_ok": 0,
+      "items": 0,
+      "control_map_eligible_items": 0,
+      "claims_only_items": 0
+    },
+    "YEM": {
+      "feeds_total": 3,
+      "feeds_ok": 2,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "TUR": {
+      "feeds_total": 6,
+      "feeds_ok": 5,
+      "items": 21,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 3
+    },
+    "AZE": {
+      "feeds_total": 5,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
+      "claims_only_items": 0
+    },
+    "ARM": {
+      "feeds_total": 6,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
+      "claims_only_items": 0
+    },
+    "PAK": {
+      "feeds_total": 5,
+      "feeds_ok": 4,
+      "items": 24,
+      "control_map_eligible_items": 24,
+      "claims_only_items": 0
+    },
+    "AFG": {
+      "feeds_total": 5,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
+      "claims_only_items": 0
+    },
+    "IND": {
+      "feeds_total": 5,
+      "feeds_ok": 3,
+      "items": 18,
+      "control_map_eligible_items": 18,
+      "claims_only_items": 0
+    },
+    "SDN": {
+      "feeds_total": 5,
+      "feeds_ok": 3,
+      "items": 16,
+      "control_map_eligible_items": 16,
+      "claims_only_items": 0
+    }
+  }
+}
