@@ -3,12 +3,25 @@
   const phone = matchMedia('(max-width:600px)');
   const choices = [...document.querySelectorAll('#theater option,#bm option')];
   const names = choices.map(i => i.textContent);
-  const brief = ['Red Sea', 'Nile Valley', 'Horn of Africa', 'Arabian Peninsula', 'Eastern Med', 'North Africa', '45 Macro', 'Obsidian', 'Satellite', 'Terrain', 'Harbor paper'];
+  const briefByVal = {
+    maritime_red_sea: 'Red Sea Theater 7',
+    horn_substate_conflict: 'Eritrean Region 11',
+    nile_valley_corridor: 'Nile River Valley Corridor',
+    greater_arabian_peninsula: 'Greater Arabian Peninsula',
+    north_africa_sahara: 'North Africa & Saharan Corridor',
+    levant_eastern_med: 'Levant & Eastern Mediterranean',
+    macro39: '45-Country Macro',
+    obsidian_dark: 'Obsidian',
+    esri_satellite: 'Satellite',
+    topo_terrain: 'Terrain',
+    harbor_paper: 'Harbor paper',
+  };
   function optionLabels() {
     choices.forEach((item, i) => {
-      item.setAttribute('aria-label', names[i]);
-      item.title = names[i];
-      item.textContent = phone.matches ? brief[i] : names[i];
+      const full = briefByVal[item.value] && item.parentElement?.id === 'theater' ? briefByVal[item.value] : names[i];
+      item.setAttribute('aria-label', full);
+      item.title = full;
+      item.textContent = phone.matches ? (briefByVal[item.value] || full) : full;
     });
   }
   optionLabels();
@@ -102,10 +115,12 @@
   }
 
   function zoomTierLabel(z) {
-    if (z < 4.5) return 'Macro z2.0–4.5';
-    if (z < 6.5) return 'Operational z4.5–6.5';
-    if (z < 8.5) return 'Tactical z6.5–8.5';
-    return 'Site Precision z8.5+';
+    const zv = Number.isFinite(z) ? z.toFixed(1) : '4.6';
+    if (z < 3.8) return `Strategic Global (z${zv})`;
+    if (z < 6.2) return `Operational Theater (z${zv})`;
+    if (z < 8.0) return `Tactical Corridor (z${zv})`;
+    if (z < 12.5) return `Local Terrain HD (z${zv})`;
+    return `Local Street & POI HD (z${zv})`;
   }
 
   function registerDeckIcons(m) {
@@ -138,6 +153,50 @@
       if(!claim && Object.values(RSILive.types).some(name=>id==='rsi-'+name))RSILive.legend[id]=c.toDataURL();
       m.addImage(id,g.getImageData(0,0,64,64),{pixelRatio:2});
       if(!m.hasImage(id))throw new Error('Missing map icon '+id);
+    }
+    // Global OSINT-grade Civic/Strategic + Commercial POI category badges (2x retina Harbor Ink)
+    const poiLight = S.bm === 'harbor_paper' || S.bm === 'topo_terrain';
+    const poiRing = poiLight ? '#FBF9F6' : '#0B0F14';
+    const poiSpecs = [
+      ['poi-civic', '#2DD4BF', 'diamond'],
+      ['poi-transit', '#38BDF8', 'bar'],
+      ['poi-health', '#AE3929', 'cross'],
+      ['poi-finance', '#64748B', 'dot'],
+      ['poi-food', '#B48A5A', 'dot'],
+      ['poi-shop', '#9A7B68', 'dot'],
+      ['poi-lodging', '#5E8C7F', 'dot'],
+      ['poi-general', '#7C8A9A', 'dot'],
+    ];
+    for (const [pid, fillCol, glyph] of poiSpecs) {
+      const fullId = 'rsi-' + pid;
+      if (m.hasImage(fullId)) continue;
+      const pc = document.createElement('canvas');
+      pc.width = pc.height = 20;
+      const pg = pc.getContext('2d');
+      if (!pg) continue;
+      pg.beginPath();
+      pg.arc(10, 10, 7.5, 0, Math.PI * 2);
+      pg.fillStyle = fillCol;
+      pg.fill();
+      pg.lineWidth = 2;
+      pg.strokeStyle = poiRing;
+      pg.stroke();
+      pg.fillStyle = glyph === 'cross' ? '#FDE8E8' : (poiLight ? '#FBF9F6' : '#0B0F14');
+      if (glyph === 'cross') {
+        pg.fillRect(8.8, 5.5, 2.4, 9);
+        pg.fillRect(5.5, 8.8, 9, 2.4);
+      } else if (glyph === 'diamond') {
+        pg.beginPath();
+        pg.moveTo(10, 5.8); pg.lineTo(14.2, 10); pg.lineTo(10, 14.2); pg.lineTo(5.8, 10);
+        pg.closePath(); pg.fill();
+      } else if (glyph === 'bar') {
+        pg.fillRect(6.2, 8.6, 7.6, 2.8);
+      } else {
+        pg.beginPath();
+        pg.arc(10, 10, 2.2, 0, Math.PI * 2);
+        pg.fill();
+      }
+      m.addImage(fullId, pg.getImageData(0, 0, 20, 20), { pixelRatio: 2 });
     }
     icon('facility',()=>draw('M6 6H58V58H6Z M17 19H47V26H17Z M20 31H26V46H20Z M38 31H44V46H38Z','#233041','#38BDF8',3));
     function facility(id,runway,naval) {
@@ -285,7 +344,7 @@
   function move(ease = false) {
     lon = clip(lon, -180, 180);
     lat = clip(lat, -80, 80);
-    zoom = clip(zoom, 0.4, 13);
+    zoom = clip(zoom, 0.4, 18.5);
     if (map) {
       if (ease) map.easeTo({ center: [lon, lat], zoom, pitch, duration: 420 });
       else map.jumpTo({ center: [lon, lat], zoom, pitch });
@@ -420,14 +479,25 @@
       if (seq !== gen) return;
       provider = (sat ? 'Esri · Maxar · ' : '') + 'OpenFreeMap · OpenMapTiles · © OpenStreetMap' + (topo ? ' · Terrarium DEM' : '');
 
-      // Remove upstream disputed/boundary/unrecognized-country clutter so our verified One-Somalia & Admin-1 boundaries govern
-      style.layers = style.layers.filter(a => a['source-layer'] !== 'boundary' && !/boundary|state|disputed|country/i.test(a.id));
+      const isMobLod = Boolean(window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches || window.innerWidth <= 960);
 
-      // Enforce global text-allow-overlap: false + text-padding: 4 across ALL base symbol layers
+      // Remove upstream disputed/boundary/unrecognized-country, duplicate poi_* & building-3d so our unified One-Somalia & global local-zoom layers govern
+      style.layers = style.layers.filter(a =>
+        a['source-layer'] !== 'boundary' &&
+        a['source-layer'] !== 'poi' &&
+        a.id !== 'building-3d' &&
+        !/boundary|state|disputed|country/i.test(a.id)
+      );
+
+      // Enforce global text-allow-overlap: false + high-contrast Harbor Ink typography across base vector symbol layers
       for (const a of style.layers) {
         if (a.type === 'symbol') {
-          if (a.layout?.['text-field'] && a['source-layer']==='place') {
-            a.paint={...a.paint,'text-color':dark||sat?'#c7d8e6':'#334155','text-halo-color':dark||sat?'#091524':'#fffaf4','text-halo-width':1.5};
+          if (a.layout?.['text-field'] && a['source-layer'] === 'place') {
+            a.paint = { ...a.paint, 'text-color': dark || sat ? '#E2ECF5' : '#1E293B', 'text-halo-color': dark || sat ? '#091524' : '#FBF9F6', 'text-halo-width': 1.8 };
+          } else if (a['source-layer'] === 'transportation_name') {
+            a.paint = { ...a.paint, 'text-color': dark || sat ? '#CBD5E1' : '#334155', 'text-halo-color': dark || sat ? '#0B0F14' : '#FBF9F6', 'text-halo-width': 1.5 };
+          } else if (a['source-layer'] === 'water_name') {
+            a.paint = { ...a.paint, 'text-color': dark || sat ? '#7DD3FC' : '#1D5C82', 'text-halo-color': dark || sat ? '#091524' : '#FBF9F6', 'text-halo-width': 1.5 };
           }
           a.layout = a.layout || {};
           a.layout['text-allow-overlap'] = false;
@@ -435,10 +505,11 @@
           a.layout['text-padding'] = Math.max(a.layout['text-padding'] || 0, 4);
           if (a.layout['icon-image'] === 'circle-11') delete a.layout['icon-image'];
           if (/country/i.test(a.id)) {
-            a.minzoom = 2.0;
+            a.minzoom = 1.0;
             a.maxzoom = 6.8;
           } else if (a['source-layer'] === 'place') {
-            a.minzoom = Math.max(a.minzoom || 0, 6.5);
+            const isMicroPlace = /village|suburb|other|hamlet|neighbourhood/i.test(a.id);
+            a.minzoom = Math.max(a.minzoom || 0, isMicroPlace ? 7.5 : 6.2);
           }
         }
       }
@@ -461,15 +532,238 @@
       }
       RSILive.relief(style,dark||sat);
 
+      // Global Planet GPU-Native Local/Tactical Vector Layers (Admin-1/2/3, Landuse/Parks, Railways, Runways, 3D Buildings, Street Names & OSINT/Business POIs)
+      const buildGlobalLocalDefs = () => {
+        const isDarkTheme = dark || sat;
+        const nameExpr = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+        const nonEmptyName = ['!=', ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name'], ''], ''];
+        const strategicClasses = [
+          'hospital', 'clinic', 'emergency', 'fire_station',
+          'embassy', 'town_hall', 'courthouse', 'police', 'government', 'prison', 'military',
+          'university', 'college', 'library', 'museum', 'monument', 'castle', 'place_of_worship',
+          'airport', 'aerodrome', 'ferry_terminal', 'harbor', 'port', 'rail', 'railway', 'bus', 'station', 'subway', 'tram_stop', 'marina'
+        ];
+        const strategicSubclasses = [
+          'hospital', 'clinic', 'embassy', 'consulate', 'diplomatic', 'government', 'ministry', 'parliament',
+          'townhall', 'courthouse', 'police', 'fire_station', 'university', 'college',
+          'station', 'subway', 'bus_station', 'ferry_terminal', 'aerodrome', 'port', 'harbor', 'marina', 'military'
+        ];
+        const isStrategicPoi = ['any',
+          ['match', ['coalesce', ['get', 'class'], ''], strategicClasses, true, false],
+          ['match', ['coalesce', ['get', 'subclass'], ''], strategicSubclasses, true, false],
+          ['all', ['<=', ['coalesce', ['get', 'rank'], 99], 6], ['match', ['coalesce', ['get', 'class'], ''], ['lodging', 'hotel', 'bank', 'stadium', 'park', 'attraction'], true, false]]
+        ];
+        const poiIconExpr = [
+          'match', ['coalesce', ['get', 'class'], ''],
+          ['hospital', 'clinic', 'emergency', 'fire_station', 'doctors'], 'rsi-poi-health',
+          ['airport', 'aerodrome', 'ferry_terminal', 'harbor', 'port', 'rail', 'railway', 'bus', 'station', 'subway', 'tram_stop', 'marina'], 'rsi-poi-transit',
+          ['embassy', 'town_hall', 'courthouse', 'police', 'government', 'prison', 'military', 'university', 'college', 'school', 'library', 'museum', 'monument', 'castle', 'place_of_worship'], 'rsi-poi-civic',
+          ['bank', 'atm', 'office', 'commercial', 'post'], 'rsi-poi-finance',
+          ['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'bakery', 'food', 'ice_cream', 'biergarten'], 'rsi-poi-food',
+          ['shop', 'supermarket', 'grocery', 'mall', 'department_store', 'convenience', 'marketplace', 'clothing', 'electronics', 'fuel', 'pharmacy', 'hardware', 'retail', 'car'], 'rsi-poi-shop',
+          ['hotel', 'lodging', 'hostel', 'motel', 'guest_house', 'park', 'garden', 'stadium', 'attraction', 'theatre', 'cinema', 'zoo'], 'rsi-poi-lodging',
+          [
+            'match', ['coalesce', ['get', 'subclass'], ''],
+            ['hospital', 'clinic', 'pharmacy', 'doctors', 'fire_station'], 'rsi-poi-health',
+            ['station', 'subway', 'bus_station', 'ferry_terminal', 'aerodrome', 'port', 'harbor', 'marina'], 'rsi-poi-transit',
+            ['embassy', 'consulate', 'diplomatic', 'government', 'ministry', 'parliament', 'townhall', 'courthouse', 'police', 'university', 'college', 'military'], 'rsi-poi-civic',
+            ['bank', 'atm', 'post_office', 'office'], 'rsi-poi-finance',
+            ['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'bakery'], 'rsi-poi-food',
+            ['supermarket', 'mall', 'department_store', 'convenience', 'marketplace', 'fuel'], 'rsi-poi-shop',
+            ['hotel', 'hostel', 'motel', 'guest_house', 'park', 'stadium'], 'rsi-poi-lodging',
+            'rsi-poi-general'
+          ]
+        ];
+        const surface = [];
+        if (!sat) {
+          surface.push(
+            {
+              id: 'rsi-omt-landuse-industrial', type: 'fill', source: 'openmaptiles', 'source-layer': 'landuse', minzoom: 10,
+              filter: ['match', ['coalesce', ['get', 'class'], ''], ['industrial', 'commercial', 'railway', 'quarry'], true, false],
+              paint: { 'fill-color': dark ? '#1E293B' : '#CBD5E1', 'fill-opacity': dark ? 0.24 : 0.18 },
+            },
+            {
+              id: 'rsi-omt-park-global', type: 'fill', source: 'openmaptiles', 'source-layer': 'park', minzoom: 9,
+              paint: { 'fill-color': dark ? '#113832' : '#B7D7C2', 'fill-opacity': dark ? 0.28 : 0.30 },
+            }
+          );
+        }
+        surface.push(
+          {
+            id: 'rsi-omt-rail-global', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 9.5,
+            filter: ['all', ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false], ['match', ['coalesce', ['get', 'class'], ''], ['rail', 'transit'], true, false]],
+            paint: {
+              'line-color': isDarkTheme ? '#7C93AA' : '#64748B',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9.5, 0.75, 14, 1.6],
+              'line-opacity': isDarkTheme ? 0.62 : 0.58,
+              'line-dasharray': [4, 2.5],
+            },
+          },
+          {
+            id: 'rsi-omt-aeroway-runway', type: 'line', source: 'openmaptiles', 'source-layer': 'aeroway', minzoom: 10.5,
+            filter: ['all', ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false], ['==', ['get', 'class'], 'runway']],
+            paint: {
+              'line-color': isDarkTheme ? '#94A3B8' : '#475569',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 10.5, 1.8, 14, 6.5, 16, 12],
+              'line-opacity': 0.82,
+            },
+          },
+          {
+            id: 'rsi-omt-aeroway-taxiway', type: 'line', source: 'openmaptiles', 'source-layer': 'aeroway', minzoom: 12,
+            filter: ['all', ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false], ['==', ['get', 'class'], 'taxiway']],
+            paint: {
+              'line-color': isDarkTheme ? '#64748B' : '#94A3B8',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.9, 15, 3.0],
+              'line-opacity': 0.72,
+            },
+          },
+          {
+            id: 'rsi-omt-building-footprint', type: 'fill', source: 'openmaptiles', 'source-layer': 'building', minzoom: 13,
+            paint: {
+              'fill-color': sat ? 'rgba(27,37,51,0.14)' : (dark ? '#162030' : '#DDD6C9'),
+              'fill-outline-color': isDarkTheme ? '#2B3D54' : '#C2B9A8',
+              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.25, 14, sat ? 0.25 : 0.72],
+            },
+          },
+          {
+            id: 'rsi-omt-building-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14.5,
+            filter: ['!', ['has', 'hide_3d']],
+            paint: {
+              'fill-extrusion-color': isDarkTheme ? '#1b2533' : '#d6cfc2',
+              'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14.5, 0, 15.0, ['coalesce', ['get', 'render_height'], 10]],
+              'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+              'fill-extrusion-opacity': sat ? 0.32 : 0.55,
+            },
+          },
+          {
+            id: 'rsi-omt-admin1-boundary', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', minzoom: isMobLod ? 5.2 : 4.5,
+            filter: ['all', ['==', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1], ['!', ['has', 'claimed_by']]],
+            paint: {
+              'line-color': isDarkTheme ? '#7A96B2' : '#64748B',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 4.5, 0.55, 8, 1.15, 12, 1.5],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 4.5, 0.22, 6.5, 0.48, 9, 0.62],
+            },
+          },
+          {
+            id: 'rsi-omt-admin2-boundary', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', minzoom: isMobLod ? 5.8 : 5.2,
+            filter: ['all', ['==', ['typeof', ['get', 'admin_level']], 'number'], ['>=', ['get', 'admin_level'], 5], ['<=', ['get', 'admin_level'], 6], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1], ['!', ['has', 'claimed_by']]],
+            paint: {
+              'line-color': isDarkTheme ? '#93B4D1' : '#475569',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 5.2, 0.55, 7.5, 1.05, 10, 1.45],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 5.2, 0.26, 6.4, 0.58, 7.8, 0.78],
+              'line-dasharray': [4, 2],
+            },
+          },
+          {
+            id: 'rsi-omt-admin3-boundary', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', minzoom: isMobLod ? 6.8 : 6.2,
+            filter: ['all', ['==', ['typeof', ['get', 'admin_level']], 'number'], ['>=', ['get', 'admin_level'], 7], ['<=', ['get', 'admin_level'], 9], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1], ['!', ['has', 'claimed_by']]],
+            paint: {
+              'line-color': isDarkTheme ? '#7DD3FC' : '#334155',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 6.2, 0.45, 8.2, 0.85, 11, 1.25],
+              'line-opacity': ['interpolate', ['linear'], ['zoom'], 6.2, 0.22, 7.6, 0.55, 9.0, 0.72],
+              'line-dasharray': [2, 2],
+            },
+          }
+        );
+        const symbols = [
+          {
+            id: 'rsi-omt-street-names', type: 'symbol', source: 'openmaptiles', 'source-layer': 'transportation_name', minzoom: 13.5,
+            filter: ['all', ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false], nonEmptyName],
+            layout: {
+              'symbol-placement': 'line', 'symbol-spacing': 320,
+              'text-field': nameExpr, 'text-font': ['Noto Sans Regular'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 10, 16, 12],
+              'text-rotation-alignment': 'map', 'text-max-angle': 30,
+              'text-allow-overlap': false, 'text-padding': 4,
+            },
+            paint: {
+              'text-color': isDarkTheme ? '#CBD5E1' : '#334155',
+              'text-halo-color': isDarkTheme ? '#0B0F14' : '#FBF9F6',
+              'text-halo-width': 1.5,
+            },
+          },
+          {
+            id: 'rsi-omt-housenumber', type: 'symbol', source: 'openmaptiles', 'source-layer': 'housenumber', minzoom: 16.5,
+            layout: {
+              'text-field': ['to-string', ['get', 'housenumber']], 'text-font': ['Noto Sans Regular'],
+              'text-size': 9, 'text-allow-overlap': false, 'text-padding': 3,
+            },
+            paint: {
+              'text-color': isDarkTheme ? '#64748B' : '#94A3B8',
+              'text-halo-color': isDarkTheme ? '#0B0F14' : '#FBF9F6',
+              'text-halo-width': 1.0,
+            },
+          },
+          {
+            id: 'rsi-omt-aerodrome-label', type: 'symbol', source: 'openmaptiles', 'source-layer': 'aerodrome_label', minzoom: 10,
+            filter: nonEmptyName,
+            layout: {
+              'icon-image': 'rsi-poi-transit', 'icon-size': 0.9, 'icon-allow-overlap': false,
+              'text-field': ['case', ['has', 'iata'], ['concat', nameExpr, ' (', ['get', 'iata'], ')'], nameExpr],
+              'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 10, 10, 14, 12],
+              'text-anchor': 'left', 'text-offset': [0.85, 0], 'text-max-width': 11,
+              'text-allow-overlap': false, 'text-padding': 4,
+            },
+            paint: {
+              'text-color': isDarkTheme ? '#7DD3FC' : '#0369A1',
+              'text-halo-color': isDarkTheme ? '#0B0F14' : '#FBF9F6',
+              'text-halo-width': 1.7,
+            },
+          },
+          {
+            id: 'rsi-omt-poi-strategic', type: 'symbol', source: 'openmaptiles', 'source-layer': 'poi', minzoom: 12.5,
+            filter: ['all', ['==', ['geometry-type'], 'Point'], nonEmptyName, isStrategicPoi],
+            layout: {
+              'icon-image': poiIconExpr, 'icon-size': ['interpolate', ['linear'], ['zoom'], 12.5, 0.85, 15.5, 1.0],
+              'icon-allow-overlap': false,
+              'text-field': nameExpr, 'text-font': ['Noto Sans Regular'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 12.5, 10, 15.5, 11.5],
+              'text-anchor': 'left', 'text-offset': [0.8, 0], 'text-max-width': 10,
+              'symbol-sort-key': ['coalesce', ['get', 'rank'], 25],
+              'text-allow-overlap': false, 'text-padding': 3,
+            },
+            paint: {
+              'text-color': isDarkTheme ? '#E2F5F2' : '#0F172A',
+              'text-halo-color': isDarkTheme ? '#0B0F14' : '#FBF9F6',
+              'text-halo-width': 1.6,
+            },
+          },
+          {
+            id: 'rsi-omt-poi-businesses', type: 'symbol', source: 'openmaptiles', 'source-layer': 'poi', minzoom: 14.2,
+            filter: ['all', ['==', ['geometry-type'], 'Point'], nonEmptyName, ['!', isStrategicPoi]],
+            layout: {
+              'icon-image': poiIconExpr, 'icon-size': ['interpolate', ['linear'], ['zoom'], 14.2, 0.72, 16.5, 0.88],
+              'icon-allow-overlap': false,
+              'text-field': nameExpr, 'text-font': ['Noto Sans Regular'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 14.2, 9.5, 16.5, 11],
+              'text-anchor': 'left', 'text-offset': [0.75, 0], 'text-max-width': 9,
+              'symbol-sort-key': ['coalesce', ['get', 'rank'], 50],
+              'text-allow-overlap': false, 'text-padding': 3,
+            },
+            paint: {
+              'text-color': isDarkTheme ? '#C8D3DF' : '#475569',
+              'text-halo-color': isDarkTheme ? '#0B0F14' : '#FBF9F6',
+              'text-halo-width': 1.5,
+            },
+          }
+        ];
+        return { surface, symbols };
+      };
+      const globalDefs = style.sources?.openmaptiles ? buildGlobalLocalDefs() : null;
+
       // Sovereign border layer (One-Somalia unified via D.land)
       style.sources.sovereign = { type: 'geojson', data: { type: 'FeatureCollection', features: land } };
       const firstSym = Math.max(1, style.layers.findIndex(a => a.type === 'symbol'));
-      style.layers.splice(firstSym, 0, {
-        id: 'sovereign-edge',
-        type: 'line',
-        source: 'sovereign',
-        paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.9, 6, 1.5, 10, 2.2], 'line-color': dark ? '#586E84' : sat ? '#F6E9D4' : '#7C7267' },
-      });
+      style.layers.splice(firstSym, 0,
+        ...(globalDefs ? globalDefs.surface : []),
+        {
+          id: 'sovereign-edge',
+          type: 'line',
+          source: 'sovereign',
+          paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.9, 6, 1.5, 10, 2.2], 'line-color': dark ? '#586E84' : sat ? '#F6E9D4' : '#7C7267' },
+        }
+      );
+      if (globalDefs) style.layers.push(...globalDefs.symbols);
 
       // Macro sovereign country labels (z2.0-6.5, strictly One-Somalia ISO: SOM)
       const countryPts = [
@@ -502,8 +796,8 @@
         id: 'rsi-macro-country-labels',
         type: 'symbol',
         source: 'rsi-macro-labels',
-        minzoom: 2.0,
-        maxzoom: 6.4,
+        minzoom: 1.0,
+        maxzoom: 6.8,
         layout: {
           'text-field': ['get', 'name'],
           'text-font': ['Noto Sans Regular'],
@@ -526,7 +820,7 @@
         zoom,
         pitch,
         minZoom: 0.4,
-        maxZoom: 13,
+        maxZoom: 18.5,
         maxPitch: 55,
         attributionControl: false,
         renderWorldCopies: false,
@@ -563,11 +857,20 @@
         });
       }
       m.on('load',settle);
+      const ensureGlobalLocalOnMap = () => {
+        if (m !== map || !globalDefs || !m.getSource('openmaptiles') || m.getLayer('rsi-omt-poi-strategic')) return;
+        registerDeckIcons(m);
+        const beforeSym = m.getLayer('sovereign-edge') ? 'sovereign-edge' : m.getStyle()?.layers?.find(l => l.type === 'symbol')?.id;
+        for (const def of globalDefs.surface) { if (!m.getLayer(def.id)) try { m.addLayer(def, beforeSym); } catch {} }
+        for (const def of globalDefs.symbols) { if (!m.getLayer(def.id)) try { m.addLayer(def); } catch {} }
+      };
+      m.on('styledata', ensureGlobalLocalOnMap);
       m.on('style.load', () => {
         if (m !== map || m.getSource('ships')) return;
         m.setProjection({type:'globe'});
         m.setSky({'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]});
         registerDeckIcons(m);
+        ensureGlobalLocalOnMap();
         RSILive.install(m);
         mapReady=true;
         el('map').classList.add('ready');

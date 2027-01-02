@@ -5,11 +5,11 @@ window.Scope=(()=>{
   // Presets are editorial views. Membership is independent of camera bounds and political blocs.
   const views={
     maritime_red_sea:[sea,'012','Red Sea Theater 7'],
-    nile_valley_corridor:['EGY SDN SSD ETH ERI UGA KEN RWA BDI TZA COD','012','Nile Valley'],
     horn_substate_conflict:[horn,'012','Eritrean Region 11'],
-    greater_arabian_peninsula:['SAU YEM OMN ARE QAT BHR KWT IRQ IRN JOR','013','Arabian Peninsula'],
+    nile_valley_corridor:['EGY SDN SSD ETH ERI UGA KEN RWA BDI TZA COD','012','Nile River Valley Corridor'],
+    greater_arabian_peninsula:['SAU YEM OMN ARE QAT BHR KWT IRQ IRN JOR','013','Greater Arabian Peninsula'],
+    north_africa_sahara:['MAR DZA TUN LBY EGY SDN MRT MLI NER TCD BFA NGA TGO BEN','042','North Africa & Saharan Corridor'],
     levant_eastern_med:['PSE ISR JOR LBN SYR TUR EGY IRQ','045','Levant & Eastern Mediterranean'],
-    north_africa_sahara:['MAR DZA TUN LBY EGY SDN MRT MLI NER TCD BFA NGA TGO BEN','042','North Africa & Sahara'],
     macro39:[horn+' AFG ARE ARM AZE BDI BEN BFA BHR CAF COD DZA IRN IRQ ISR JOR KWT LBN LBY MAR MLI MRT NER NGA OMN PAK PSE QAT RWA SYR TCD TGO TUN TUR TZA','01234567','45-Country Macro']
   };
   for(const [key,v] of Object.entries(views)){

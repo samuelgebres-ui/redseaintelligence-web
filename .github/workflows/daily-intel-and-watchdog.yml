@@ -80,3 +80,24 @@ jobs:
             echo "::error::Failed checks — ${failed[*]}"
             exit 1
           fi
+      - name: Commit validated daily maritime updates
+        run: |
+          for f in data/v1/maritime/portwatch-tonnage.json data/v1/maritime/portwatch-ports-live.json; do
+            if [ -f "$f" ] && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" 2>/dev/null; then
+              git add -- "$f"
+            fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          python3 scripts/qa_firewall_audit.py data/v1/maritime
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(daily): PortWatch maritime sync [skip ci]'
+          git checkout -- .
+          git clean -fd
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          exit 1

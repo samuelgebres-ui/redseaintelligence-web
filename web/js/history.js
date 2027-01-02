@@ -151,12 +151,14 @@ window.RSIHistory=(()=>{
     if(m.getSource('woredas'))return;
     installed=m;
     m.addSource('woredas',{type:'geojson',data:fc([]),tolerance:0,attribution:'<a href="https://frontlines.et/en/methodology/">Frontlines.et</a> · OCHA COD-AB Ethiopia · CC BY-IGO'});
-    m.addLayer({id:'woreda-fill',source:'woredas',type:'fill',minzoom:6.5,paint:{'fill-color':'#45988e','fill-opacity':.18}},'relief');
+    const mob=window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches||window.innerWidth<=960;
+    const adm2Min=mob?5.8:5.2, adm3Min=mob?6.8:6.2;
+    m.addLayer({id:'woreda-fill',source:'woredas',type:'fill',minzoom:adm3Min,paint:{'fill-color':'#45988e','fill-opacity':.18}},'relief');
     V.installDistricts(m);
     m.addSource('priority',{type:'geojson',data:fc([]),tolerance:0,attribution:'OCHA COD-AB · CC BY-IGO'});
-    m.addLayer({id:'priority-fill',source:'priority',type:'fill',minzoom:6,paint:{'fill-color':'#429D9B','fill-opacity':.18}},'relief');
+    m.addLayer({id:'priority-fill',source:'priority',type:'fill',minzoom:adm2Min,paint:{'fill-color':'#429D9B','fill-opacity':.18}},'relief');
     function loadPriority(){
-      if(m.getZoom()<6||!m.getSource('priority'))return;
+      if(m.getZoom()<(adm2Min-0.2)||!m.getSource('priority'))return;
       m.off('zoom',loadPriority);
       m.getSource('priority').setData('/data/v1/geo/priority-subunits.geojson');
     }
@@ -164,8 +166,8 @@ window.RSIHistory=(()=>{
     loadPriority();
     RSILive.tint();
     const before=m.getStyle().layers.find(l=>l.type==='symbol')?.id;
-    m.addLayer({id:'woreda-line',source:'woredas',type:'line',minzoom:6.5,paint:{'line-color':document.documentElement.dataset.theme==='dark'?'#9ce2d6':'#165a55','line-width':.8}},before);
-    m.addLayer({id:'priority-line',source:'priority',type:'line',minzoom:6,paint:{
+    m.addLayer({id:'woreda-line',source:'woredas',type:'line',minzoom:adm3Min,paint:{'line-color':document.documentElement.dataset.theme==='dark'?'#9ce2d6':'#165a55','line-width':.8}},before);
+    m.addLayer({id:'priority-line',source:'priority',type:'line',minzoom:adm2Min,paint:{
       'line-color':document.documentElement.dataset.theme==='dark'?'#8FE1D3':'#186455','line-width':.85}},before);
     for(const id of ['ged-points','strike-points'])m.addSource(id,{type:'geojson',data:fc([]),cluster:id==='ged-points',clusterProperties:id==='ged-points'?{recency_rank:['max',['get','recency_rank']],age_days:['min',['get','age_days']]}:undefined,clusterMaxZoom:3,clusterRadius:36});
     m.addLayer({id:'ged-history',type:'symbol',source:'ged-points',layout:{'icon-image':'rsi-ged','symbol-sort-key':RSILive.order,'icon-size':RSILive.size(.6),'icon-allow-overlap':true},paint:{'icon-opacity':RSILive.solid}});

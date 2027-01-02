@@ -434,6 +434,79 @@ window.RSIGroundline = (() => {
     return canvas;
   };
 
+  // --- High-IQ 4-Tier GPU-Native Strategic Zoom LOD Curves (Desktop & Mobile, zero per-frame JS!) ---
+  const isMobileLod = () => Boolean(window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches || window.innerWidth <= 960);
+  const FLAG_OPACITY_STD = ['interpolate', ['linear'], ['zoom'], 1, 0.36, 4.5, 0.32, 6.2, 0.14, 7.8, 0.0];
+  const FLAG_OPACITY_SOC = ['interpolate', ['linear'], ['zoom'], 1, 0.14, 4.5, 0.12, 6.2, 0.04, 7.8, 0.0];
+  const ECON_MONO_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.85, 5.2, 0.72, 7.2, 0.28, 9.0, 0.06];
+  const SOV_MONO_OPACITY = light => ['interpolate', ['linear'], ['zoom'], 1, light ? 0.65 : 0.72, 5.2, light ? 0.54 : 0.60, 7.2, 0.20, 9.0, 0.04];
+  const meFillOpacityAt = mult => ['match', ['get', 'kind'],
+    'control', +(0.32 * mult).toFixed(3),
+    'claim', +(0.14 * mult).toFixed(3),
+    'strike', +(0.45 * mult).toFixed(3),
+    ['case', ['==', ['get', 'admin_level'], 'Oslo'], +(0.17 * mult).toFixed(3), 0]
+  ];
+  const ME_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'],
+    1, meFillOpacityAt(1),
+    6.2, meFillOpacityAt(0.85),
+    7.5, meFillOpacityAt(0.44),
+    9.5, meFillOpacityAt(0.19)
+  ];
+  const EXT_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'],
+    1, ['get', '_op'],
+    6.2, ['*', ['get', '_op'], 0.85],
+    7.5, ['*', ['get', '_op'], 0.45],
+    9.5, ['*', ['get', '_op'], 0.20]
+  ];
+  const POCKET_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.36, 6.2, 0.28, 7.5, 0.14, 9.5, 0.06];
+  const DEFACTO_V_FILL_OPACITY = ['interpolate', ['linear'], ['zoom'], 1, 0.34, 6.2, 0.26, 7.5, 0.14, 9.5, 0.06];
+
+  const formatZoomTier = z => {
+    const zv = Number.isFinite(z) ? z.toFixed(1) : '4.6';
+    if (z < 3.8) return `Strategic Global (z${zv})`;
+    if (z < 6.2) return `Operational Theater (z${zv})`;
+    if (z < 8.0) return `Tactical Corridor (z${zv})`;
+    if (z < 12.5) return `Local Terrain HD (z${zv})`;
+    return `Local Street & POI HD (z${zv})`;
+  };
+
+  const updateZoomTierStamp = m => {
+    const elZ = $('ztier');
+    if (elZ && m && typeof m.getZoom === 'function') {
+      elZ.textContent = formatZoomTier(m.getZoom());
+    }
+  };
+
+  const applyStrategicZoomRanges = m => {
+    if (!m || typeof m.setLayerZoomRange !== 'function') return;
+    const mob = isMobileLod();
+    const ranges = [
+      ['lyr-rsi-roads-afro', mob ? 5.8 : 5.0, 12.8],
+      ['lyr-rsi-admin1-labels', mob ? 5.4 : 4.6, 10.8],
+      ['lyr-rsi-admin1-afro', mob ? 4.4 : 3.6, 24],
+      ['lyr-rsi-ports-airports', mob ? 4.0 : 3.4, 24],
+      ['lyr-rsi-resources', mob ? 4.0 : 3.4, 24],
+      ['lyr-admin1-line', mob ? 4.4 : 3.6, 24],
+      ['lyr-admin1-labels', mob ? 5.4 : 4.6, 10.8],
+      ['core-control-line', mob ? 5.8 : 5.2, 24],
+      ['core-control-claim', mob ? 5.8 : 5.2, 24],
+      ['priority-fill', mob ? 5.8 : 5.2, 24],
+      ['priority-line', mob ? 5.8 : 5.2, 24],
+      ['woreda-fill', mob ? 6.8 : 6.2, 24],
+      ['woreda-line', mob ? 6.8 : 6.2, 24],
+      ['eth-control-outline', mob ? 6.8 : 6.2, 24],
+      ['eth-contested', mob ? 6.8 : 6.2, 24],
+      ['rsi-omt-admin1-boundary', mob ? 5.2 : 4.5, 24],
+      ['rsi-omt-admin2-boundary', mob ? 5.8 : 5.2, 24],
+      ['rsi-omt-admin3-boundary', mob ? 6.8 : 6.2, 24],
+    ];
+    for (const [id, minz, maxz] of ranges) {
+      if (m.getLayer(id)) {
+        try { m.setLayerZoomRange(id, minz, maxz); } catch (_) {}
+      }
+    }
+  };
+
   const ensureAfroFlagAtlas = m => {
     if (!m || m.getSource('rsi-afro-flag-atlas') || !state.monochromeEconGeo?.features?.length || !state.flagsGeo?.features?.length) return;
     if (!flagAtlasPromise) flagAtlasPromise = buildAfroFlagAtlas();
@@ -441,7 +514,7 @@ window.RSIGroundline = (() => {
       if (!canvas || m !== hook.getMap?.() || m.getSource('rsi-afro-flag-atlas')) return;
       m.addSource('rsi-afro-flag-atlas', { type: 'canvas', canvas, animate: false, coordinates: FLAG_BOUNDS });
       const beforeId = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
-      m.addLayer({ id: 'lyr-rsi-afro-flag-atlas', type: 'raster', source: 'rsi-afro-flag-atlas', layout: { visibility: 'none' }, paint: { 'raster-opacity': 0.34, 'raster-fade-duration': 0 } }, beforeId);
+      m.addLayer({ id: 'lyr-rsi-afro-flag-atlas', type: 'raster', source: 'rsi-afro-flag-atlas', layout: { visibility: 'none' }, paint: { 'raster-opacity': FLAG_OPACITY_STD, 'raster-fade-duration': 0 } }, beforeId);
       syncLayers();
     });
   };
@@ -625,38 +698,39 @@ window.RSIGroundline = (() => {
     registerBrandIcons(m);
     const before = m.getLayer('lyr-events-verified') ? 'lyr-events-verified' : undefined;
     const dim = getDim();
+    const mob = isMobileLod();
 
     if (!m.getSource('rsi-ext-control')) {
       m.addSource('rsi-ext-control', { type: 'geojson', data: buildExtendedStyled(dim) });
-      m.addLayer({ id: 'lyr-rsi-ext-fill', type: 'fill', source: 'rsi-ext-control', paint: { 'fill-color': ['get', '_fill'], 'fill-opacity': ['get', '_op'] } }, before);
+      m.addLayer({ id: 'lyr-rsi-ext-fill', type: 'fill', source: 'rsi-ext-control', paint: { 'fill-color': ['get', '_fill'], 'fill-opacity': EXT_FILL_OPACITY } }, before);
       m.addLayer({ id: 'lyr-rsi-ext-line', type: 'line', source: 'rsi-ext-control', paint: { 'line-color': ['get', '_fill'], 'line-width': 0.9, 'line-opacity': 0.48 } }, before);
     }
     if (!m.getSource('rsi-ext-labels')) {
       m.addSource('rsi-ext-labels', { type: 'geojson', data: buildLabelGeo() });
       m.addLayer({
-        id: 'lyr-rsi-ext-labels', type: 'symbol', source: 'rsi-ext-labels', minzoom: 2.3,
-        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 2.3, 9.5, 5, 11.5], 'text-letter-spacing': 0.12 },
+        id: 'lyr-rsi-ext-labels', type: 'symbol', source: 'rsi-ext-labels', minzoom: 1.0, maxzoom: 7.8,
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 1.0, 8.5, 2.5, 9.5, 5, 11.5], 'text-letter-spacing': 0.12 },
         paint: { 'text-color': '#CBD5E1', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.6, 'text-opacity': 0.85 },
       });
     }
     if (!m.getSource('rsi-soc-global')) {
       m.addSource('rsi-soc-global', { type: 'geojson', data: state.socGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-soc-corridors', type: 'line', source: 'rsi-soc-global', minzoom: 2.4, filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#2DD4BF', 'line-width': 2.2, 'line-opacity': 0.72, 'line-dasharray': [4, 2] } }, before);
+      m.addLayer({ id: 'lyr-rsi-soc-corridors', type: 'line', source: 'rsi-soc-global', minzoom: 1.0, filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': '#2DD4BF', 'line-width': 2.2, 'line-opacity': 0.72, 'line-dasharray': [4, 2] } }, before);
       m.addLayer({ id: 'lyr-rsi-soc-hubs', type: 'symbol', source: 'rsi-soc-global', minzoom: 3.4, filter: ['==', ['geometry-type'], 'Point'], layout: { 'icon-image': 'rsi-refugee', 'icon-size': 0.82, 'icon-allow-overlap': true } });
     }
     if (!m.getSource('rsi-resources')) {
       m.addSource('rsi-resources', { type: 'geojson', data: buildResourcesFiltered() });
-      m.addLayer({ id: 'lyr-rsi-resources', type: 'symbol', source: 'rsi-resources', minzoom: 3.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.82, 'icon-allow-overlap': false } });
+      m.addLayer({ id: 'lyr-rsi-resources', type: 'symbol', source: 'rsi-resources', minzoom: mob ? 4.0 : 3.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.82, 'icon-allow-overlap': false } });
     }
     if (!m.getSource('rsi-ports-airports')) {
       m.addSource('rsi-ports-airports', { type: 'geojson', data: buildPortsAirports() });
-      m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: 3.5, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
+      m.addLayer({ id: 'lyr-rsi-ports-airports', type: 'symbol', source: 'rsi-ports-airports', minzoom: mob ? 4.0 : 3.4, layout: { 'icon-image': ['get', '_icon'], 'icon-size': 0.78, 'icon-allow-overlap': false } });
     }
     ensureAfroFlagAtlas(m);
     const monoBefore = m.getLayer('lyr-admin1-line') ? 'lyr-admin1-line' : (m.getLayer('lyr-nile') ? 'lyr-nile' : before);
     if (!m.getSource('rsi-monochrome-econ')) {
       m.addSource('rsi-monochrome-econ', { type: 'geojson', data: state.monochromeEconGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-mono-econ-fill', type: 'fill', source: 'rsi-monochrome-econ', paint: { 'fill-color': '#0F172A', 'fill-opacity': 0.82 } }, monoBefore);
+      m.addLayer({ id: 'lyr-rsi-mono-econ-fill', type: 'fill', source: 'rsi-monochrome-econ', paint: { 'fill-color': '#0F172A', 'fill-opacity': ECON_MONO_OPACITY } }, monoBefore);
       m.addLayer({ id: 'lyr-rsi-mono-econ-line', type: 'line', source: 'rsi-monochrome-econ', paint: { 'line-color': '#334155', 'line-width': 0.9, 'line-opacity': 0.65 } }, monoBefore);
     }
     if (!m.getSource('rsi-capitals')) {
@@ -665,7 +739,7 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-pockets-45')) {
       m.addSource('rsi-pockets-45', { type: 'geojson', data: state.pockets45Geo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': 0.36 } }, before);
+      m.addLayer({ id: 'lyr-rsi-pockets-45-fill', type: 'fill', source: 'rsi-pockets-45', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#F59E0B'], 'fill-opacity': POCKET_FILL_OPACITY } }, before);
       m.addLayer({ id: 'lyr-rsi-pockets-45-line', type: 'line', source: 'rsi-pockets-45', paint: { 'line-color': '#F59E0B', 'line-width': 2.2, 'line-dasharray': [3, 2], 'line-opacity': 0.92 } }, before);
     }
     if (!m.getSource('rsi-me')) {
@@ -674,7 +748,7 @@ window.RSIGroundline = (() => {
       const common = { source: 'rsi-me', layout: { visibility: 'none' } };
       m.addLayer({ ...common, id: 'lyr-rsi-me-fill', type: 'fill', paint: {
         'fill-color': ['get', 'color'],
-        'fill-opacity': ['match', ['get', 'kind'], 'control', 0.32, 'claim', 0.14, 'strike', 0.45, ['case', ['==', ['get', 'admin_level'], 'Oslo'], 0.17, 0]]
+        'fill-opacity': ME_FILL_OPACITY
       } }, before);
       for (const kind of ['reference', 'control', 'claim', 'strike']) {
         m.addLayer({ ...common, id: 'lyr-rsi-me-' + kind, type: 'line',
@@ -687,43 +761,47 @@ window.RSIGroundline = (() => {
 
     if (!m.getSource('rsi-defacto-verified')) {
       m.addSource('rsi-defacto-verified', { type: 'geojson', data: state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-defacto-v-fill', type: 'fill', source: 'rsi-defacto-verified', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': 0.34 } }, before);
+      m.addLayer({ id: 'lyr-rsi-defacto-v-fill', type: 'fill', source: 'rsi-defacto-verified', paint: { 'fill-color': ['coalesce', ['get', 'color'], '#EF4444'], 'fill-opacity': DEFACTO_V_FILL_OPACITY } }, before);
       m.addLayer({ id: 'lyr-rsi-defacto-v-line', type: 'line', source: 'rsi-defacto-verified', paint: { 'line-color': ['coalesce', ['get', 'color'], '#F8FAFC'], 'line-width': 1.3, 'line-opacity': 0.78 } }, before);
     }
     if (!m.getSource('rsi-admin1-afro')) {
       m.addSource('rsi-admin1-afro', { type: 'geojson', data: state.admin1AfroGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: 3.0, paint: { 'line-color': '#94A3B8', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.0, 0.6, 5.5, 1.1], 'line-opacity': 0.55 } }, 'lyr-rsi-ext-labels');
+      m.addLayer({ id: 'lyr-rsi-admin1-afro', type: 'line', source: 'rsi-admin1-afro', minzoom: mob ? 4.4 : 3.6, paint: { 'line-color': '#94A3B8', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.6, 0.55, 6.0, 1.1, 10, 1.45], 'line-opacity': 0.58 } }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-roads-afro')) {
       m.addSource('rsi-roads-afro', { type: 'geojson', data: state.roadsAfroGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({
-        id: 'lyr-rsi-roads-afro', type: 'line', source: 'rsi-roads-afro', minzoom: 3.4,
+        id: 'lyr-rsi-roads-afro', type: 'line', source: 'rsi-roads-afro', minzoom: mob ? 5.8 : 5.0, maxzoom: 12.8,
         paint: {
           'line-color': ['case', ['==', ['get', 't'], 'M'], '#D97706', '#64748B'],
-          'line-width': ['interpolate', ['linear'], ['zoom'], 3.4, ['case', ['==', ['get', 't'], 'M'], 0.85, 0.45], 6.0, ['case', ['==', ['get', 't'], 'M'], 1.6, 0.95]],
-          'line-opacity': ['case', ['==', ['get', 't'], 'M'], 0.62, 0.42],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 5.0, ['case', ['==', ['get', 't'], 'M'], 0.95, 0.5], 8.0, ['case', ['==', ['get', 't'], 'M'], 1.7, 1.0]],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'],
+            5.0, ['case', ['==', ['get', 't'], 'M'], 0.62, 0.42],
+            10.5, ['case', ['==', ['get', 't'], 'M'], 0.54, 0.34],
+            12.5, 0.0
+          ],
         },
       }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-admin1-labels')) {
       m.addSource('rsi-admin1-labels', { type: 'geojson', data: state.admin1LabelsGeo || { type: 'FeatureCollection', features: [] } });
       m.addLayer({
-        id: 'lyr-rsi-admin1-labels', type: 'symbol', source: 'rsi-admin1-labels', minzoom: 4.4,
-        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 4.4, 8.5, 6.5, 10.5], 'text-max-width': 8 },
+        id: 'lyr-rsi-admin1-labels', type: 'symbol', source: 'rsi-admin1-labels', minzoom: mob ? 5.4 : 4.6, maxzoom: 10.8,
+        layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 4.6, 8.5, 7.0, 10.5], 'text-max-width': 8 },
         paint: { 'text-color': '#94A3B8', 'text-halo-color': '#0B0F14', 'text-halo-width': 1.3, 'text-opacity': 0.82 },
       }, 'lyr-rsi-ext-labels');
     }
     if (!m.getSource('rsi-corridors-45')) {
       m.addSource('rsi-corridors-45', { type: 'geojson', data: buildCorridors45(dim) });
       m.addLayer({
-        id: 'lyr-rsi-corridors-45-casing', type: 'line', source: 'rsi-corridors-45', minzoom: 2.6,
+        id: 'lyr-rsi-corridors-45-casing', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': isLight() ? '#F4EFE6' : '#0B0F14', 'line-width': ['interpolate', ['linear'], ['zoom'], 2.6, 3.4, 6, 5.2], 'line-opacity': 0.52 },
+        paint: { 'line-color': isLight() ? '#F4EFE6' : '#0B0F14', 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 2.8, 6, 5.2], 'line-opacity': 0.52 },
       }, before);
       m.addLayer({
-        id: 'lyr-rsi-corridors-45', type: 'line', source: 'rsi-corridors-45', minzoom: 2.6,
+        id: 'lyr-rsi-corridors-45', type: 'line', source: 'rsi-corridors-45', minzoom: 1.0,
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': ['get', '_col'], 'line-width': ['interpolate', ['linear'], ['zoom'], 2.6, 1.5, 6, 2.6], 'line-opacity': 0.78 },
+        paint: { 'line-color': ['get', '_col'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1.0, 1.2, 6, 2.6], 'line-opacity': 0.78 },
       }, before);
       m.addLayer({
         id: 'lyr-rsi-corridors-45-active-glow', type: 'line', source: 'rsi-corridors-45',
@@ -744,7 +822,7 @@ window.RSIGroundline = (() => {
     }
     if (!m.getSource('rsi-chokepoints')) {
       m.addSource('rsi-chokepoints', { type: 'geojson', data: state.chokepointsGeo || { type: 'FeatureCollection', features: [] } });
-      m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'symbol', source: 'rsi-chokepoints', minzoom: 2.6, layout: { 'icon-image': 'rsi-chokepoint', 'icon-size': 0.85, 'icon-allow-overlap': true } });
+      m.addLayer({ id: 'lyr-rsi-chokepoints', type: 'symbol', source: 'rsi-chokepoints', minzoom: 1.0, layout: { 'icon-image': 'rsi-chokepoint', 'icon-size': 0.85, 'icon-allow-overlap': true } });
     }
     if (!m.getSource('rsi-disputed')) {
       m.addSource('rsi-disputed', { type: 'geojson', data: state.disputedGeo || { type: 'FeatureCollection', features: [] } });
@@ -769,7 +847,11 @@ window.RSIGroundline = (() => {
     if (!m || state.boundMap === m) return;
     state.boundMap = m;
     m.on('style.load', () => { srcSigs.clear(); ensureLayers(m); syncLayers(); });
-    m.on('zoomend', () => { if (!zoomDetailLoaded && m.getZoom() >= 3.0) loadZoomDetails(); });
+    m.on('zoomend', () => {
+      updateZoomTierStamp(m);
+      if (!zoomDetailLoaded && m.getZoom() >= 3.0) loadZoomDetails();
+    });
+    updateZoomTierStamp(m);
 
     const showPop = (lngLat, html) => {
       state.popup?.remove();
@@ -1077,7 +1159,7 @@ window.RSIGroundline = (() => {
     if (m.getLayer('lyr-rsi-mono-econ-fill')) {
       m.setLayoutProperty('lyr-rsi-mono-econ-fill', 'visibility', monoVis);
       m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-color', light ? '#EAE4D8' : '#0F172A');
-      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', dim === 'economic' ? (light ? 0.78 : 0.82) : (light ? 0.65 : 0.72));
+      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', dim === 'economic' ? ECON_MONO_OPACITY : SOV_MONO_OPACITY(light));
     }
     if (m.getLayer('lyr-rsi-mono-econ-line')) {
       m.setLayoutProperty('lyr-rsi-mono-econ-line', 'visibility', monoVis);
@@ -1146,7 +1228,7 @@ window.RSIGroundline = (() => {
     if (m.getLayer('lyr-rsi-afro-flag-atlas')) {
       m.setLayoutProperty('lyr-rsi-afro-flag-atlas', 'visibility', flagVis);
       const socChoroOn = dim === 'sociological' && m.getLayer('lyr-human-terrain-fill') && m.getLayoutProperty('lyr-human-terrain-fill', 'visibility') !== 'none';
-      m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socChoroOn ? 0.14 : 0.34);
+      m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socChoroOn ? FLAG_OPACITY_SOC : FLAG_OPACITY_STD);
       if (socChoroOn) {
         const anchor = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
         try {
@@ -1171,6 +1253,9 @@ window.RSIGroundline = (() => {
         m.setLayoutProperty('lyr-rsi-me-' + part, 'visibility', mode ? 'visible' : 'none');
       }
     }
+
+    applyStrategicZoomRanges(m);
+    updateZoomTierStamp(m);
 
     // Verified De Facto Operational Pockets: IMMEDIATELY visible on Military -> De Facto
     setDataIfChanged(m, 'rsi-defacto-verified', String(state.defactoVerifiedGeo?.features?.length || 0), () => state.defactoVerifiedGeo || { type: 'FeatureCollection', features: [] });
@@ -1417,6 +1502,14 @@ window.RSIGroundline = (() => {
       setTimeout(syncLayers, 700);
       setTimeout(syncLayers, 1600);
     };
+    let lodResizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(lodResizeTimer);
+      lodResizeTimer = setTimeout(() => {
+        const m = hook.getMap?.();
+        if (m) applyStrategicZoomRanges(m);
+      }, 180);
+    }, { passive: true });
     window.addEventListener('rsi:themechange', onThemeSwap);
     new MutationObserver(onThemeSwap).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     // Stamp exact Live Alerts sync timestamp when Live Alerts drawer opens
@@ -1438,6 +1531,36 @@ window.RSIGroundline = (() => {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* ===== SUBTLE COLLAPSIBLE HARBOR INK QUICK GUIDE ON /map/ COMMAND DECK ===== */
+  (function mountMapQuickGuide() {
+    function inject() {
+      if (document.getElementById('rsi-map-quick-guide')) return;
+      const insp = document.getElementById('inspector');
+      if (!insp) return;
+      const tabs = insp.querySelector('.deck-tabs, .tabs, nav');
+      const target = tabs ? tabs.nextSibling : insp.firstChild;
+      const det = document.createElement('details');
+      det.id = 'rsi-map-quick-guide';
+      det.style.cssText = 'margin:6px 12px 2px;border:1px solid var(--rule,rgba(148,163,184,.25));border-left:2px solid var(--teal,#0f675f);border-radius:6px;background:var(--surface,var(--panel,transparent));font-family:var(--fu,sans-serif);';
+      det.innerHTML =
+        '<summary style="cursor:pointer;list-style:none;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--ink,#F4EFE6);">' +
+          '<span><span style="color:var(--teal,#2DD4BF);margin-right:5px;">◆</span>New here? How to read this map</span>' +
+          '<span style="font-family:var(--fm,monospace);font-size:10px;color:var(--mute,#94A3B8);">Guide ▾</span>' +
+        '</summary>' +
+        '<div style="padding:6px 10px 9px;border-top:1px solid var(--rule,rgba(148,163,184,.18));font-size:11.5px;line-height:1.45;color:var(--mute,#94A3B8);display:flex;flex-direction:column;gap:6px;">' +
+          '<div><strong style="color:var(--ink,#F4EFE6);">4 Lenses (Top):</strong> <em>Military</em> = fronts &amp; strikes · <em>Economic &amp; Trade</em> = ports, shipping &amp; live weather · <em>Political</em> = borders &amp; alliances · <em>Sociological</em> = displacement &amp; food risk.</div>' +
+          '<div><strong style="color:var(--ink,#F4EFE6);">De Jure vs. De Facto:</strong> <em>De Jure</em> shows official country flags; <em>De Facto</em> shows who actually controls towns &amp; districts on the ground today.</div>' +
+          '<div><strong style="color:var(--ink,#F4EFE6);">Zoom In Like Google Maps:</strong> Flags fade cleanly as you zoom in so real terrain, local districts, roads, ports, embassies &amp; businesses appear.</div>' +
+          '<div><strong style="color:var(--ink,#F4EFE6);">Live Timeline &amp; AI:</strong> Use the bottom time bar (24H–90D) for recent updates, or tap <em>✦ AI Assistant</em> to ask any question in plain English.</div>' +
+        '</div>';
+      insp.insertBefore(det, target);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject, { once: true });
+    else inject();
+    setTimeout(inject, 900);
+  })();
+
 
   return { state, open: openAtlasDrawer, sync: syncLayers };
 })();

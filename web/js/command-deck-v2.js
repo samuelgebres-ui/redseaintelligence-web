@@ -453,11 +453,12 @@
       }
     }
 
+    const isMobLod = Boolean(window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches || window.innerWidth <= 960);
     const beforeEdge = m.getLayer('sovereign-edge') ? 'sovereign-edge' : undefined;
     const addL = (def, before) => { if (!m.getLayer(def.id)) m.addLayer(def, before); };
 
-    // --- POLYGON UNDERLAYS (Below sovereign borders) ---
-    // Sociological Human-Terrain Choropleth
+    // --- POLYGON UNDERLAYS (Below sovereign borders; GPU-native Strategic Zoom LOD fade) ---
+    // Sociological Human-Terrain Choropleth (fades cleanly at local terrain zoom while keeping borders razor-sharp)
     addL({
       id: 'lyr-human-terrain-fill',
       type: 'fill',
@@ -465,7 +466,7 @@
       meta: { dim: 'sociological', key: 'human-terrain' },
       paint: {
         'fill-color': ['interpolate', ['linear'], ['to-number', ['get', 'idps'], 0], 0, '#1E3A5F', 250000, '#0F766E', 1500000, '#14B8A6', 4000000, '#F59E0B', 8500000, '#DC2626'],
-        'fill-opacity': light ? 0.66 : 0.76,
+        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 1, light ? 0.66 : 0.76, 5.5, light ? 0.50 : 0.60, 7.5, 0.22, 9.2, 0.06],
       },
     }, 'relief');
     addL({
@@ -487,7 +488,7 @@
         ['any',['==',['get','country_iso'],'ERI'],['all',
           ['!',['in',['get','country_iso'],['literal',['ETH','SDN']]]],
           ['==',['get','fill_style'],'solid']],['==',['get','feature_kind'],'pocket']]],
-        paint:{'fill-color':source==='src-military-control'&&window.Factions?Factions.ink:['get','color'],'fill-opacity':.22}},'relief');
+        paint:{'fill-color':source==='src-military-control'&&window.Factions?Factions.ink:['get','color'],'fill-opacity':['interpolate',['linear'],['zoom'],1,.22,6.2,.20,7.5,.14,9.5,.06]}},'relief');
     }
 
     // Geopolitical Bloc Highlight Ring (works across Political, Military & Economic when any bloc chip is active)
@@ -499,15 +500,15 @@
       paint: { 'line-color': '#38BDF8', 'line-width': 2.8, 'line-opacity': 0.92 },
     });
 
-    // Admin-1 Sub-National Boundaries & Collision-Free Labels (Political & Sociological)
+    // Admin-1 Sub-National Boundaries & Collision-Free Labels (Political & Sociological; zoom-gated desktop/mobile)
     addL({
       id: 'lyr-admin1-line',
       type: 'line',
       source: 'src-admin1',
-      minzoom: 3.2,
+      minzoom: isMobLod ? 4.4 : 3.6,
       paint: {
         'line-color': ['case', ['==', ['get', 'country_iso'], 'ERI'], (light ? '#AE3929' : '#2DD4BF'), (light ? '#64748B' : '#64829E')],
-        'line-width': ['interpolate', ['linear'], ['zoom'], 3.2, 0.55, 6, 1.15, 9, 1.7],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 3.6, 0.55, 6, 1.15, 9, 1.7],
         'line-opacity': 0.82,
       },
     });
@@ -515,7 +516,8 @@
       id: 'lyr-admin1-labels',
       type: 'symbol',
       source: 'src-admin1-labels',
-      minzoom: 5.5,
+      minzoom: isMobLod ? 5.4 : 4.6,
+      maxzoom: 10.8,
       filter: ['<=', ['get', 'priority'], 3],
       layout: {
         'text-field': ['get', 'name'],
@@ -706,9 +708,9 @@
     });
     for(const [id,ink,arrow] of [['economic-corridors','#2DD4BF','verified'],['military-corridors','#F59E0B','ghost'],['sociological-corridors',light?'#075B83':'#38BDF8','verified']]){
       const source='src-'+id;
-      addL({id:id+'-casing',type:'line',source,minzoom:2,paint:{'line-color':'#0B0F14','line-width':['interpolate',['linear'],['zoom'],2,5,7,7],'line-opacity':.8}});
-      addL({id,type:'line',source,minzoom:2,paint:{'line-color':ink,'line-width':['interpolate',['linear'],['zoom'],2,2.4,7,4],'line-dasharray':[5,2]}});
-      addL({id:id+'-direction',type:'symbol',source,minzoom:2,layout:{'symbol-placement':'line','symbol-spacing':88,
+      addL({id:id+'-casing',type:'line',source,minzoom:1,paint:{'line-color':'#0B0F14','line-width':['interpolate',['linear'],['zoom'],1,4.2,7,7],'line-opacity':.8}});
+      addL({id,type:'line',source,minzoom:1,paint:{'line-color':ink,'line-width':['interpolate',['linear'],['zoom'],1,2.0,7,4],'line-dasharray':[5,2]}});
+      addL({id:id+'-direction',type:'symbol',source,minzoom:1,layout:{'symbol-placement':'line','symbol-spacing':88,
         'icon-image':'rsi-arrow-'+arrow,'icon-size':.63,'icon-rotation-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}});
     }
     for(const kind of ['verified','ghost']){
@@ -904,11 +906,14 @@
         : state.socMetric === 'ipc'
         ? ['interpolate', ['linear'], numVal, 0, '#1E6078', 15, '#0D9488', 35, '#F59E0B', 55, '#DC2626']
         : ['interpolate', ['linear'], numVal, 0, '#1E3A5F', 250000, '#0F766E', 1500000, '#14B8A6', 4000000, '#F59E0B', 8500000, '#DC2626'];
+      const isLightNow = document.documentElement.dataset.theme === 'light';
       m.setPaintProperty('lyr-human-terrain-fill', 'fill-color', ['case', ['==', ['typeof', ['get', field]], 'number'], expr, '#334155']);
-      m.setPaintProperty('lyr-human-terrain-fill', 'fill-opacity', document.documentElement.dataset.theme === 'light' ? 0.66 : 0.76);
+      m.setPaintProperty('lyr-human-terrain-fill', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 1, isLightNow ? 0.66 : 0.76, 5.5, isLightNow ? 0.50 : 0.60, 7.5, 0.22, 9.2, 0.06]);
       const socVis = S.dim === 'sociological' && m.getLayoutProperty('lyr-human-terrain-fill', 'visibility') !== 'none';
       if (m.getLayer('lyr-rsi-afro-flag-atlas')) {
-        m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socVis ? 0.14 : 0.34);
+        m.setPaintProperty('lyr-rsi-afro-flag-atlas', 'raster-opacity', socVis
+          ? ['interpolate', ['linear'], ['zoom'], 1, 0.14, 4.5, 0.12, 6.2, 0.04, 7.8, 0.0]
+          : ['interpolate', ['linear'], ['zoom'], 1, 0.36, 4.5, 0.32, 6.2, 0.14, 7.8, 0.0]);
         if (socVis) {
           const anchor = m.getLayer('lyr-rsi-admin1-afro') ? 'lyr-rsi-admin1-afro' : (m.getLayer('lyr-rsi-ext-labels') ? 'lyr-rsi-ext-labels' : undefined);
           try { if (anchor) { m.moveLayer('lyr-human-terrain-fill', anchor); if (m.getLayer('lyr-human-terrain-line')) m.moveLayer('lyr-human-terrain-line', anchor); } } catch (_) {}
@@ -924,15 +929,20 @@
     m.addSource('core-admin2',{type:'geojson',data:{type:'FeatureCollection',features:[]},
       tolerance:0,attribution:'OCHA COD-AB · CC BY-IGO · RSI dated assessments'});
     const layer={source:'core-admin2',layout:{visibility:'none'}};
+    const adm2Min=(window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches||window.innerWidth<=960)?5.8:5.2;
     m.addLayer({...layer,id:'core-control-fill',type:'fill',paint:{
       'fill-color':['coalesce',['get','color'],['get','baselineColor'],'#38BDF8'],
-      'fill-opacity':['case',['==',['get','corroboration_status'],'attributed_osint'],.14,.22],
+      'fill-opacity':['interpolate',['linear'],['zoom'],
+        1,['case',['==',['get','corroboration_status'],'attributed_osint'],.14,.22],
+        6.2,['case',['==',['get','corroboration_status'],'attributed_osint'],.12,.20],
+        7.5,['case',['==',['get','corroboration_status'],'attributed_osint'],.08,.14],
+        9.5,['case',['==',['get','corroboration_status'],'attributed_osint'],.04,.06]],
       'fill-antialias':false}},'relief');
-    m.addLayer({...layer,id:'core-control-line',type:'line',minzoom:4,paint:{
+    m.addLayer({...layer,id:'core-control-line',type:'line',minzoom:adm2Min,paint:{
       'line-color':['coalesce',['get','color'],'#94A3B8'],
       'line-opacity':['case',['==',['get','corroboration_status'],'verified_multi_source'],.9,.32],
-      'line-width':['interpolate',['linear'],['zoom'],4,.5,8,1.35]}},'relief');
-    m.addLayer({...layer,id:'core-control-claim',type:'line',
+      'line-width':['interpolate',['linear'],['zoom'],5.2,.55,8,1.35]}},'relief');
+    m.addLayer({...layer,id:'core-control-claim',type:'line',minzoom:adm2Min,
       filter:['==',['get','corroboration_status'],'attributed_osint'],
       paint:{'line-color':'#F59E0B','line-dasharray':[4,3],'line-opacity':.45,'line-width':1.6}},'relief');
     try{
@@ -998,15 +1008,20 @@
   async function installDistricts(m){
     installCore(m);
     const hidden={visibility:'none'};
+    const adm3Min=(window.matchMedia?.('(max-width: 960px), (pointer: coarse)')?.matches||window.innerWidth<=960)?6.8:6.2;
     m.addLayer({id:'eth-control-fill',type:'fill',source:'woredas',layout:hidden,
       paint:{'fill-color':['coalesce',['get','color'],Factions.incumbent('ETH')?.color||'#FF805D'],
-        'fill-opacity':['case',['==',['get','inferred'],true],.14,.22],
+        'fill-opacity':['interpolate',['linear'],['zoom'],
+          1,['case',['==',['get','inferred'],true],.14,.22],
+          6.2,['case',['==',['get','inferred'],true],.12,.20],
+          7.5,['case',['==',['get','inferred'],true],.08,.14],
+          9.5,['case',['==',['get','inferred'],true],.04,.06]],
         'fill-antialias':false}},'relief');
     m.addLayer({id:'eth-control-outline',type:'line',source:'woredas',layout:hidden,
-      minzoom:4,paint:{'line-color':['coalesce',['get','color'],'#94A3B8'],
+      minzoom:adm3Min,paint:{'line-color':['coalesce',['get','color'],'#94A3B8'],
       'line-opacity':['case',['has','grade'],.84,.25],
-      'line-width':['interpolate',['linear'],['zoom'],4,.4,8,1.15]}},'relief');
-    m.addLayer({id:'eth-contested',type:'line',source:'woredas',layout:hidden,
+      'line-width':['interpolate',['linear'],['zoom'],6.2,.5,8.5,1.15]}},'relief');
+    m.addLayer({id:'eth-contested',type:'line',source:'woredas',layout:hidden,minzoom:adm3Min,
       filter:['==',['get','status'],'contested'],
       paint:{'line-color':'#FFD487','line-width':2,'line-dasharray':[2,2]}},'relief');
     async function read(path){

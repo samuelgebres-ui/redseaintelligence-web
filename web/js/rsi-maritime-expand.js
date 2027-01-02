@@ -708,7 +708,194 @@
     paintRows();
   }
 
+
+  /* ===== LIVE IMF PORTWATCH + AIS + WIRE HYDRATION (ZERO CSS ADDED) ===== */
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function fmtShort(iso) {
+    const p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return `${parseInt(p[2], 10)} ${MONTHS_SHORT[parseInt(p[1], 10) - 1] || p[1]}`;
+  }
+  function fmtFull(iso) {
+    const p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return `${parseInt(p[2], 10)} ${MONTHS_LONG[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}`;
+  }
+  function fmtStamp(iso) {
+    const p = String(iso || '').split('-');
+    if (p.length !== 3) return iso || '';
+    return `${parseInt(p[2], 10)} ${MONTHS_SHORT[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}`;
+  }
+  function buildSparkSvg(daily, maxY, title, calls, prior) {
+    const n = Math.max(1, daily.length);
+    const scaleY = Math.max(1, maxY);
+    const pts = daily.map((v, i) => {
+      const x = Math.round(3 + (i / Math.max(1, n - 1)) * 174);
+      const y = Math.round(39 - (v / scaleY) * 35);
+      return [x, y];
+    });
+    const ptStr = pts.map(([x, y]) => `${x},${y}`).join(' ');
+    const area = `M3 39 L${ptStr} L${pts[pts.length - 1][0]} 39Z`;
+    const last = pts[pts.length - 1];
+    const hi = Math.max(...daily, 0);
+    const lbl = `${title} had ${calls} port calls, compared with ${prior} in the previous 30 days. Daily range 0 to ${hi}.`;
+    return `<svg role="img" aria-label="${esc(lbl)}" width="100%" viewBox="0 0 180 44"><title>${esc(lbl)}</title><path stroke="#d8d1c9" d="M0 39h180 M0 4h180" stroke-width=".75"/><path fill="#0f675f" opacity=".10" d="${area}"/><polyline fill="none" stroke="#0f675f" stroke-width="2.3" stroke-linejoin="round" points="${ptStr}"/><circle cx="${last[0]}" cy="${last[1]}" r="2.7" fill="#0f675f"/></svg>`;
+  }
+  function buildPassagePlot(suez, bam) {
+    const n = Math.min(suez.length, bam.length);
+    if (n < 2) return null;
+    const allV = suez.slice(0, n).map(r => r.n_total).concat(bam.slice(0, n).map(r => r.n_total));
+    const maxV = Math.max(40, Math.ceil(Math.max(...allV) / 20) * 20);
+    const yTick = (val) => Math.round(144 - (val / maxV) * 120);
+    const toPts = (arr) => arr.slice(0, n).map((r, i) => {
+      const x = Math.round(28 + (i / Math.max(1, n - 1)) * 290);
+      const y = yTick(r.n_total);
+      return `${x},${y}`;
+    }).join(' ');
+    const ticks = [0, Math.round(maxV * 0.33), Math.round(maxV * 0.66), maxV];
+    const grid = ticks.map(v => {
+      const y = yTick(v);
+      return `<path stroke="#d8d1c9" d="M28 ${y}H318"/><text x="3" y="${y + 4}">${v}</text>`;
+    }).join('');
+    const d0 = fmtShort(suez[0].date);
+    const dm = fmtShort(suez[Math.floor(n / 2)].date);
+    const d1 = fmtShort(suez[n - 1].date);
+    return `<text x="28" y="11" fill="#ae3929">Suez Canal</text><text x="170" y="11" fill="#0f675f">Bab el-Mandeb</text>${grid}<polyline fill="none" stroke="#ae3929" stroke-width="2.2" stroke-linejoin="round" points="${toPts(suez)}"/><polyline fill="none" stroke="#0f675f" stroke-width="2.2" stroke-dasharray="4 3" stroke-linejoin="round" points="${toPts(bam)}"/><text x="28" y="162">${esc(d0)}</text><text x="154" y="162">${esc(dm)}</text><text x="287" y="162">${esc(d1)}</text>`;
+  }
+
+  async function hydrateLiveMaritimeTelemetry() {
+    const [portsLive, tonnage, shipsLive, rapidWire] = await Promise.all([
+      fetchFirstJson(['/data/v1/maritime/portwatch-ports-live.json', ROOT + 'data/v1/maritime/portwatch-ports-live.json']),
+      fetchFirstJson(['/data/v1/maritime/portwatch-tonnage.json', ROOT + 'data/v1/maritime/portwatch-tonnage.json']),
+      fetchFirstJson(['/data/v1/live/ships-live.geojson', ROOT + 'data/v1/live/ships-live.geojson']),
+      fetchFirstJson(['/data/v1/live/rapid-wire.json', ROOT + 'data/v1/live/rapid-wire.json']),
+    ]);
+
+    // 1. Hero stamp, lead copy, and 4 KPI numbers + Section 01 Nine-Port Matrix
+    if (portsLive && Array.isArray(portsLive.ports) && portsLive.ports.length) {
+      const latestIso = (tonnage && tonnage.latest_complete_utc) || portsLive.latest_complete_utc;
+      const heroStamp = document.querySelector('#main > .bar .stamp');
+      if (heroStamp && latestIso) heroStamp.textContent = `${fmtStamp(latestIso)} · LIVE`;
+
+      const obsPorts = portsLive.ports.filter(p => p.observed);
+      const rose = obsPorts.filter(p => (p.delta_30d || 0) > 0);
+      const fell = obsPorts.filter(p => (p.delta_30d || 0) < 0);
+      const biggestDrop = fell.slice().sort((a, b) => a.delta_30d - b.delta_30d)[0];
+      const biggestRise = rose.slice().sort((a, b) => b.delta_30d - a.delta_30d)[0];
+      const leadEl = document.querySelector('#main > .cover p.lead');
+      if (leadEl && obsPorts.length) {
+        const dirWord = 'rose';
+        const dSign = portsLive.total_delta_30d >= 0 ? `+${portsLive.total_delta_30d}` : `${portsLive.total_delta_30d}`;
+        let tail = '';
+        if (biggestDrop) tail = ` ${biggestDrop.short} posted the largest decline (${biggestDrop.prior_30d} to ${biggestDrop.calls_30d} calls).`;
+        else if (biggestRise) tail = ` ${biggestRise.short} led gains (${biggestRise.prior_30d} to ${biggestRise.calls_30d} calls).`;
+        leadEl.textContent = `Live IMF PortWatch 30-day totals (${fmtShort(portsLive.window_start)} – ${fmtShort(portsLive.window_end)}): ${portsLive.total_calls_30d.toLocaleString()} calls (${dSign} vs. prior 30d); ${rose.length} of ${obsPorts.length} observed ports ${dirWord}.${tail}`;
+      }
+
+      const nums = document.querySelectorAll('#main > .numbers > span');
+      if (nums.length >= 4) {
+        const sign = portsLive.total_delta_30d >= 0 ? `+${portsLive.total_delta_30d}` : `${portsLive.total_delta_30d}`;
+        nums[0].innerHTML = `<b>${portsLive.total_calls_30d.toLocaleString()}</b>Port calls`;
+        nums[1].innerHTML = `<b>${esc(sign)}</b>Change`;
+        nums[2].innerHTML = `<b>${portsLive.observed_ports}/${portsLive.total_ports}</b>Coverage`;
+        nums[3].innerHTML = `<b>${portsLive.days}</b>Days`;
+      }
+
+      const portSec = document.getElementById('ports');
+      if (portSec) {
+        const eyes = portSec.querySelectorAll('.bar .eyebrow');
+        if (eyes[0]) eyes[0].textContent = `01\u3000/\u3000${fmtShort(portsLive.window_start)} – ${fmtStamp(portsLive.window_end)}`;
+        if (eyes[1]) eyes[1].textContent = `IMF PortWatch · Latest complete UTC day: ${portsLive.latest_complete_utc}`;
+        const leadP = portSec.querySelector(':scope > p');
+        if (leadP) leadP.textContent = `Each line shows daily calls on the same live scale, from zero to ${portsLive.max_daily}. The change below each total compares the preceding 30 days. Select a port to open its map.`;
+
+        const rows = portSec.querySelectorAll(':scope > .wrap tbody tr');
+        const byShort = new Map(portsLive.ports.map(p => [p.short.toLowerCase(), p]));
+        rows.forEach((tr, idx) => {
+          const thText = (tr.querySelector('th a')?.textContent || '').trim().toLowerCase();
+          const pData = portsLive.ports[idx] || byShort.get(thText);
+          if (!pData || !pData.observed) return;
+          const tds = tr.querySelectorAll('td');
+          if (tds[0]) tds[0].innerHTML = buildSparkSvg(pData.daily_30d, portsLive.max_daily, pData.short, pData.calls_30d, pData.prior_30d);
+          if (tds[1]) {
+            const dStr = pData.delta_30d >= 0 ? `+${pData.delta_30d}` : `${pData.delta_30d}`;
+            tds[1].innerHTML = `<b>${pData.calls_30d}</b><br><span class="mono">${esc(dStr)}</span>`;
+          }
+        });
+
+        // Update expandable daily matrix table + audit trail
+        const det = portSec.querySelector('details');
+        if (det && Array.isArray(portsLive.dates_30d)) {
+          const dtbody = det.querySelector('tbody');
+          if (dtbody) {
+            dtbody.innerHTML = portsLive.dates_30d.map((d, di) => {
+              const cells = obsPorts.map(p => `<td>${p.daily_30d[di] ?? 0}</td>`).join('');
+              return `<tr><th scope="row">${esc(fmtShort(d))}</th>${cells}</tr>`;
+            }).join('');
+          }
+          const trail = det.querySelector('.trail');
+          if (trail) {
+            trail.innerHTML = `Retrieved <bdi>${esc(portsLive.generated_at)}</bdi><br>SHA-256 of the response<br>${esc(portsLive.source_sha256 || '')}`;
+          }
+        }
+      }
+    }
+
+    // 2. Section 02 Canal and Strait Transits (live from portwatch-tonnage.json)
+    if (tonnage && Array.isArray(tonnage.suez) && tonnage.suez.length && Array.isArray(tonnage.bab_el_mandeb)) {
+      const passSec = document.getElementById('passages');
+      if (passSec) {
+        const sSum = tonnage.suez.reduce((a, r) => a + (Number(r.n_total) || 0), 0);
+        const bSum = tonnage.bab_el_mandeb.reduce((a, r) => a + (Number(r.n_total) || 0), 0);
+        const pEl = passSec.querySelector(':scope > p');
+        if (pEl) {
+          pEl.innerHTML = `From ${esc(fmtFull(tonnage.suez[0].date))} to ${esc(fmtFull(tonnage.suez[tonnage.suez.length - 1].date))}, Suez recorded <b>${sSum.toLocaleString()}</b> transits and Bab el-Mandeb recorded <b>${bSum.toLocaleString()}</b>. The same vessel can cross both passages.`;
+        }
+        const plotSvg = passSec.querySelector('svg.plot');
+        const svgInner = buildPassagePlot(tonnage.suez, tonnage.bab_el_mandeb);
+        if (plotSvg && svgInner) plotSvg.innerHTML = svgInner;
+      }
+    }
+
+    // 3. Section 03 Shipping Advisories live AIS + Wire sync notice
+    const advSec = document.getElementById('advisories');
+    if (advSec && (shipsLive || rapidWire)) {
+      const shipCount = Array.isArray(shipsLive?.features) ? shipsLive.features.length : 0;
+      const syncIso = (rapidWire && rapidWire.generated_at) || (shipsLive && shipsLive.generated_at) || '';
+      const pEl = advSec.querySelector(':scope > p');
+      if (pEl && syncIso) {
+        const cleanUtc = syncIso.replace('T', ' ').replace('Z', ' UTC').slice(0, 20);
+        pEl.textContent = `Live telemetry synced ${cleanUtc}${shipCount ? ` · ${shipCount.toLocaleString()} active AIS tracks in monitored corridors` : ''}. Check issuing authorities for real-time navigation revisions.`;
+      }
+    }
+  }
+
+
+  function mountMaritimeQuickGuide() {
+    if (document.getElementById('rsi-maritime-quick-guide')) return;
+    const anchor = document.querySelector('#main > .numbers');
+    if (!anchor || !anchor.parentNode) return;
+    const det = document.createElement('details');
+    det.id = 'rsi-maritime-quick-guide';
+    det.style.cssText = 'margin:10px 0 14px;border:1px solid var(--rule);border-left:3px solid var(--ox);border-radius:6px;background:var(--surface,var(--panel,transparent));font-family:var(--fu,sans-serif);';
+    det.innerHTML =
+      '<summary style="cursor:pointer;list-style:none;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);">' +
+        '<span><span style="color:var(--ox);margin-right:6px;">◆</span>Quick Guide · New here? What you are looking at</span>' +
+        '<span style="font-family:var(--fm,monospace);font-size:11px;color:var(--mute);font-weight:500;">Tap to read ▾</span>' +
+      '</summary>' +
+      '<div style="padding:2px 14px 14px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:12.5px;line-height:1.48;color:var(--mute);">' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">1 · Why the Red Sea Matters</strong>Roughly a tenth of world trade squeezes past Eritrea, Djibouti, and Yemen through the Bab el-Mandeb strait. When ships get attacked, cargo detours around Africa—raising shipping costs globally.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">2 · Diversion Mirror (Below)</strong>Compares live ships still taking the short Suez route versus ships detouring around the Cape of Good Hope, updated automatically from IMF satellite port data.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">3 · 3D Corridor Wheel</strong>Each glowing arc links two countries by a real military base, port lease, or trade corridor. Tap <em>Red Sea Theater 7</em> or <em>Eritrean Region 11</em> to focus on the Horn &amp; Red Sea.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">4 · Live Port Watch &amp; Sea State</strong>Tracks daily vessel arrivals at 9 Red Sea ports (including Massawa, Assab, Djibouti, Port Sudan &amp; Jeddah) alongside live wind and wave conditions at 14 chokepoints.</div>' +
+      '</div>';
+    anchor.parentNode.insertBefore(det, anchor.nextSibling);
+  }
+
   async function init() {
+    mountMaritimeQuickGuide();
+    hydrateLiveMaritimeTelemetry().catch(() => {});
     const host = document.querySelector('main article') || document.querySelector('main');
     if (!host || document.getElementById('rsi-maritime-expand')) return;
 

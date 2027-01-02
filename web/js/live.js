@@ -119,13 +119,29 @@ window.RSILive = (() => {
       'hillshade-highlight-color':dark?'#93b4c9':'#fffef4','hillshade-shadow-color':dark?'#020814':'#526472','hillshade-accent-color':dark?'#101c2a':'#adaca5'
     }});
   }
+  function humanTerrainOpacityExpr() {
+    const light = document.documentElement.dataset.theme === 'light';
+    const scale = opacity <= 22 ? opacity / 22 : 1 + ((opacity - 22) / 33) * 0.25;
+    const sc = (v, cap = 0.92) => +Math.min(cap, Math.max(0, v * scale)).toFixed(3);
+    return ['interpolate', ['linear'], ['zoom'],
+      1, sc(light ? 0.66 : 0.76, 0.92),
+      5.5, sc(light ? 0.50 : 0.60, 0.78),
+      7.5, sc(0.22, 0.30),
+      9.2, sc(0.06, 0.10)
+    ];
+  }
   function tint() {
     const a=opacity/100, b=Math.min(.18,a*.72);
     for(const id of ['woreda-fill','priority-fill'])if(map.getLayer(id))map.setPaintProperty(id,'fill-opacity',0);
     for (const id of fills) {
-      if(id==='lyr-military-control-solid'||id==='lyr-control-defacto-fill')continue;
+      if(!map.getLayer(id))continue;
+      if(id==='lyr-military-control-solid'||id==='lyr-control-defacto-fill'||id.startsWith('lyr-rsi-'))continue;
+      if(id==='lyr-human-terrain-fill'){
+        map.setPaintProperty(id,'fill-opacity',humanTerrainOpacityExpr());
+        continue;
+      }
       const value=id.includes('hatch')?b*.35:id.includes('defacto')?b*.65:/gnss|dark-zone/.test(id)?b:a;
-      map.setPaintProperty(id,'fill-opacity',id==='lyr-human-terrain-fill'?Math.min(.88,a*2.15):/control/.test(id)?.22:value);
+      map.setPaintProperty(id,'fill-opacity',/control/.test(id)?['interpolate',['linear'],['zoom'],1,.22,6.2,.20,7.5,.14,9.5,.06]:value);
     }
   }
   function dock() {

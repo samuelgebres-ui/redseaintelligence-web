@@ -522,7 +522,15 @@ window.ArcLayers=(()=>{
     // Keep Economic monochrome overlay responsive to slider without turning ugly gray/black
     const m = map();
     if (m && getState().dim === 'economic' && m.getLayer('lyr-rsi-mono-econ-fill')) {
-      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', 0.62 + currentOpacity * 0.24);
+      const z1 = +(0.62 + currentOpacity * 0.24).toFixed(3);
+      const ratio = z1 / 0.85;
+      m.setPaintProperty('lyr-rsi-mono-econ-fill', 'fill-opacity', [
+        'interpolate', ['linear'], ['zoom'],
+        1, z1,
+        5.2, +(0.72 * ratio).toFixed(3),
+        7.2, +(0.28 * ratio).toFixed(3),
+        9.0, +(0.06 * ratio).toFixed(3),
+      ]);
     }
     if (active) draw();
   }

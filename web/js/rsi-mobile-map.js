@@ -2444,15 +2444,52 @@ body.deck:not(.embed) .zooms button:hover {
         if (MODE_FULL_LABELS[opt.value]) opt.textContent = MODE_FULL_LABELS[opt.value];
       }
     }
+    const THEATER_PRIORITY_ORDER = [
+      ['maritime_red_sea', 'Red Sea Theater 7'],
+      ['horn_substate_conflict', 'Eritrean Region 11'],
+      ['nile_valley_corridor', 'Nile River Valley Corridor'],
+      ['greater_arabian_peninsula', 'Greater Arabian Peninsula'],
+      ['north_africa_sahara', 'North Africa & Saharan Corridor'],
+      ['levant_eastern_med', 'Levant & Eastern Mediterranean'],
+      ['macro39', '45-Country Macro'],
+    ];
     const theater = $('theater');
     if (theater) {
-      for (const opt of theater.options) {
+      const currentVal = theater.value;
+      const byVal = new Map();
+      const extras = [];
+      const orderVals = new Set(THEATER_PRIORITY_ORDER.map(([v]) => v));
+      for (const opt of Array.from(theater.options)) {
+        if (orderVals.has(opt.value)) byVal.set(opt.value, opt);
+        else extras.push(opt);
+      }
+      const desired = [];
+      for (const [val, label] of THEATER_PRIORITY_ORDER) {
+        const opt = byVal.get(val);
+        if (opt) {
+          state.desktopTheaterLabels.set(val, label);
+          if (opt.textContent !== label) opt.textContent = label;
+          opt.setAttribute('aria-label', label);
+          opt.title = label;
+          desired.push(opt);
+        }
+      }
+      for (const opt of extras) {
         if (!state.desktopTheaterLabels.has(opt.value)) {
           state.desktopTheaterLabels.set(opt.value, opt.getAttribute('aria-label') || opt.title || opt.textContent);
         } else {
           const orig = state.desktopTheaterLabels.get(opt.value);
           if (orig) opt.textContent = orig;
         }
+        desired.push(opt);
+      }
+      const curOpts = Array.from(theater.options);
+      const needsReorder = curOpts.length !== desired.length || desired.some((o, i) => curOpts[i] !== o);
+      if (needsReorder) {
+        const frag = document.createDocumentFragment();
+        for (const opt of desired) frag.appendChild(opt);
+        theater.appendChild(frag);
+        if (currentVal) theater.value = currentVal;
       }
     }
     const allBtn = document.querySelector('#windows button[data-win="all"]');

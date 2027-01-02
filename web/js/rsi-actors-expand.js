@@ -610,7 +610,104 @@
     applyFilters();
   }
 
+
+  /* ===== LIVE 20m OSINT + FRONTLINES + CONSTELLATION COHERENCE HYDRATION ===== */
+  async function hydrateLiveActorsTelemetry() {
+    const fetchSafe = async (u) => {
+      try {
+        const r = await fetch(u, { credentials: 'same-origin' });
+        return r.ok ? await r.json() : null;
+      } catch (_) { return null; }
+    };
+    const [c3, acled, strikes90, flCtrl] = await Promise.all([
+      fetchSafe('/data/v1.3/constellation-entities-v3.json'),
+      fetchSafe('/data/v1/live/acled-osint-wire.json'),
+      fetchSafe('/data/v1/live/global-strikes-90d.json'),
+      fetchSafe('/data/v1/frontlines-et/control.json'),
+    ]);
+
+    // 1. Update top "Baseline index" stamp to real live 20m OSINT UTC timestamp
+    const latestIso = (acled && (acled.generated_at || acled.as_of_utc)) || (strikes90 && strikes90.generated_at) || '';
+    const topStamp = document.querySelector('#main article > .bar .stamp');
+    if (topStamp && latestIso) {
+      topStamp.textContent = `LIVE SYNC · ${latestIso.replace('T', ' ').replace('Z', '').slice(0, 16)} UTC`;
+    }
+
+    // 2. Reconcile exact .numbers KPIs dynamically from live datasets
+    const bar = document.querySelector('.numbers');
+    if (bar) {
+      const spans = bar.querySelectorAll(':scope > span');
+      const dossierCount = document.querySelectorAll('a.card[href$="/index.html"]').length;
+      if (c3 && Array.isArray(c3.entities) && Array.isArray(c3.edges)) {
+        const clsCount = new Set(c3.entities.map(e => e.entity_class || e.class).filter(Boolean)).size;
+        const relCount = new Set(c3.edges.map(e => e.rel_type || e.relation).filter(Boolean)).size;
+        if (spans[0]) spans[0].innerHTML = `<b class="tabnum">${c3.entities.length.toLocaleString()}</b>Constellation Entities`;
+        if (spans[1] && dossierCount) spans[1].innerHTML = `<b class="tabnum">${dossierCount.toLocaleString()}</b>Deep Dossiers`;
+        if (spans[2] && clsCount) spans[2].innerHTML = `<b class="tabnum">${clsCount}</b>Entity Classes`;
+        if (spans[3] && relCount) spans[3].innerHTML = `<b class="tabnum">${relCount}</b>Relation Types`;
+      }
+      const evTotal = (strikes90 && Array.isArray(strikes90.strikes) ? strikes90.strikes.length : 0) + (acled && Array.isArray(acled.items) ? acled.items.length : 0);
+      if (evTotal > 0) {
+        let evNode = document.getElementById('rsi-ae-live-events-stat');
+        if (!evNode) {
+          evNode = document.createElement('span');
+          evNode.id = 'rsi-ae-live-events-stat';
+          bar.appendChild(evNode);
+        }
+        evNode.innerHTML = `<b class="tabnum">${evTotal.toLocaleString()}</b>Live 90d Tracked Events`;
+      }
+    }
+
+    // 3. Annotate matching deep dossier cards with live 20m Frontlines.et woreda counts
+    if (flCtrl && typeof flCtrl === 'object') {
+      const wCounts = {};
+      Object.values(flCtrl).forEach(entry => {
+        const cur = Array.isArray(entry) ? (entry.find(x => x && x.end == null) || entry[entry.length - 1]) : entry;
+        if (!cur || cur.status !== 'controlled') return;
+        const ids = Array.isArray(cur.actor_ids) ? cur.actor_ids : (cur.actor_code ? [String(cur.actor_code).toLowerCase()] : []);
+        ids.forEach(id => {
+          const k = String(id || '').toLowerCase().trim();
+          if (k) wCounts[k] = (wCounts[k] || 0) + 1;
+        });
+      });
+      document.querySelectorAll('a.card[href$="/index.html"]').forEach(card => {
+        const slug = (card.getAttribute('href') || '').toLowerCase().split('/')[0];
+        const cnt = wCounts[slug] || 0;
+        if (cnt > 0) {
+          const sm = card.querySelector('small');
+          if (sm && !sm.textContent.includes('woredas')) {
+            sm.textContent = `${sm.textContent} · ${cnt} live woredas`;
+          }
+        }
+      });
+    }
+  }
+
+
+  function mountActorsQuickGuide() {
+    if (document.getElementById('rsi-actors-quick-guide')) return;
+    const anchor = document.querySelector('#main .numbers');
+    if (!anchor || !anchor.parentNode) return;
+    const det = document.createElement('details');
+    det.id = 'rsi-actors-quick-guide';
+    det.style.cssText = 'margin:10px 0 16px;border:1px solid var(--rule);border-left:3px solid var(--teal,#0f675f);border-radius:6px;background:var(--surface,var(--panel,transparent));font-family:var(--fu,sans-serif);';
+    det.innerHTML =
+      '<summary style="cursor:pointer;list-style:none;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);">' +
+        '<span><span style="color:var(--teal,#0f675f);margin-right:6px;">◆</span>Quick Guide · Who are these Actors &amp; how to read the 3D Web</span>' +
+        '<span style="font-family:var(--fm,monospace);font-size:11px;color:var(--mute);font-weight:500;">Tap to read ▾</span>' +
+      '</summary>' +
+      '<div style="padding:2px 14px 14px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;font-size:12.5px;line-height:1.48;color:var(--mute);">' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">1 · What is an &ldquo;Actor&rdquo;?</strong>Any national military, regional faction, political coalition, port operator, or foreign base shaping events across the Red Sea, Horn of Africa, and wider Afro-Eurasia.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">2 · The 3D Constellation Above</strong>Drag to spin the network. Each dot is an organization; glowing lines show who is allied, who funds whom, and who is in conflict. Tap any dot to inspect its real sources.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">3 · Verified vs. Claimed</strong>We follow the Berkeley Protocol: confirmed multi-source facts are marked <em>Verified</em>, while single-party claims are kept clearly labeled so rumors never mix with facts.</div>' +
+        '<div style="padding-top:8px;"><strong style="display:block;color:var(--ink);margin-bottom:3px;">4 · Fast Country Lookup</strong>Tap any country pill below (Eritrea, Ethiopia, Sudan, Somalia, Yemen) or use the search bar to read plain-language dossiers on over 1,400 regional actors.</div>' +
+      '</div>';
+    anchor.parentNode.insertBefore(det, anchor.nextSibling);
+  }
+
   async function init() {
+    mountActorsQuickGuide();
+    hydrateLiveActorsTelemetry().catch(() => {});
     try {
       const { actors, countryCount } = await loadAllActors();
       if (actors.length > 0) {
