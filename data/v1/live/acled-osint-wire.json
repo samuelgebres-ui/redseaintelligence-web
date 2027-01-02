@@ -1,12 +1,12 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2027-01-02T15:23:20Z",
-  "as_of_utc": "2027-01-02T15:23:20Z",
+  "generated_at": "2027-01-02T15:43:29Z",
+  "as_of_utc": "2027-01-02T15:43:29Z",
   "mode": "live",
-  "feeds_ok": 38,
+  "feeds_ok": 39,
   "feeds_total": 79,
-  "item_count": 209,
-  "control_map_eligible_items": 203,
+  "item_count": 215,
+  "control_map_eligible_items": 209,
   "claims_only_items": 6,
   "countries_covered": [
     "IRN",
@@ -35,7 +35,7 @@
     "AFG": 6,
     "ARE": 6,
     "ARM": 12,
-    "AZE": 6,
+    "AZE": 12,
     "IND": 12,
     "IRN": 18,
     "IRQ": 6,
@@ -182,234 +182,6 @@
       "published": "2027-01-02T07:30:33-0500"
     },
     {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "What we know about US and Israel's latest strikes on Iran",
-      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 02 Jan 2027 14:05:09 GMT"
-    },
-    {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 02 Jan 2027 06:53:12 GMT"
-    },
-    {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
-      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 01 Jan 2027 22:20:53 GMT"
-    },
-    {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 02 Jan 2027 12:43:59 GMT"
-    },
-    {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-      "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 26 Dec 2026 19:03:59 GMT"
-    },
-    {
-      "source_id": "intl-bbc-mideast",
-      "source": "BBC Middle East",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Britons detained in Iran sign joint letter by Europeans appealing for help",
-      "url": "https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&at_campaign=rss",
-      "published": "Mon, 28 Dec 2026 18:24:06 GMT"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Bahram Chirehnejad Arrested by Security Forces in Behbahan",
-      "url": "https://www.en-hrana.org/bahram-chirehnejad-arrested-by-security-forces-in-behbahan/",
-      "published": "Fri, 01 Jan 2027 17:18:07 +0000"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Seven Citizens Arrested in Esfarayen Over Online Activities",
-      "url": "https://www.en-hrana.org/seven-citizens-arrested-in-esfarayen-over-online-activities/",
-      "published": "Fri, 01 Jan 2027 17:09:43 +0000"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Monthly Report – December 2026: Human Rights Situation in Iran",
-      "url": "https://www.en-hrana.org/monthly-report-december-2026-human-rights-situation-in-iran/",
-      "published": "Fri, 01 Jan 2027 14:17:17 +0000"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Hossein Alizadeh Azar Sentenced to Prison",
-      "url": "https://www.en-hrana.org/hossein-alizadeh-azar-sentenced-to-prison/",
-      "published": "Fri, 01 Jan 2027 10:44:29 +0000"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Bahá’í Citizen Rashin Misaghi Sentenced to Seven Years in Prison",
-      "url": "https://www.en-hrana.org/bahai-citizen-rashin-misaghi-sentenced-to-seven-years-in-prison/",
-      "published": "Fri, 01 Jan 2027 09:55:34 +0000"
-    },
-    {
-      "source_id": "lev-hengaw-hrana",
-      "source": "HRANA & Hengaw Organization for Human Rights",
-      "country_iso": "IRN",
-      "country_isos": [
-        "IRN"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Babak Roshan-Zamir and Mohammad Ali Khalili Arrested in Likak",
-      "url": "https://www.en-hrana.org/babak-roshan-zamir-and-mohammad-ali-khalili-arrested-in-likak/",
-      "published": "Thu, 31 Dec 2026 16:26:51 +0000"
-    },
-    {
       "source_id": "lev-iran-intl",
       "source": "Iran International",
       "country_iso": "IRN",
@@ -526,13 +298,13 @@
       "published": "Sat, 02 Jan 2027 10:29:30 GMT"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -540,18 +312,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Somalia: Two MPs Leave Hudur After Failing to Enter Ethiopian Military Base",
-      "url": "https://www.garoweonline.com/en/news/somalia/south-west-state/somalia-two-mps-leave-hudur-after-failing-to-enter-ethiopian-military-base",
-      "published": "Sat, 02 Jan 2027 12:07:02 +0000"
+      "headline": "Bahram Chirehnejad Arrested by Security Forces in Behbahan",
+      "url": "https://www.en-hrana.org/bahram-chirehnejad-arrested-by-security-forces-in-behbahan/",
+      "published": "Fri, 01 Jan 2027 17:18:07 +0000"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -559,18 +331,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Somalia: Nearly 90% of Remittances Used for Basic Needs, Study Finds",
-      "url": "https://www.garoweonline.com/en/business/economy/somalia-nearly-90-percent-of-remittances-used-for-basic-needs-study-finds",
-      "published": "Sat, 02 Jan 2027 08:40:59 +0000"
+      "headline": "Seven Citizens Arrested in Esfarayen Over Online Activities",
+      "url": "https://www.en-hrana.org/seven-citizens-arrested-in-esfarayen-over-online-activities/",
+      "published": "Fri, 01 Jan 2027 17:09:43 +0000"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -578,18 +350,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Morning Brief: U.S. and Israel Launch New Strikes on Iran",
-      "url": "https://www.garoweonline.com/en/news/somalia/morning-brief-us-and-israel-launch-new-strikes-on-iran",
-      "published": "Sat, 02 Jan 2027 06:21:19 +0000"
+      "headline": "Monthly Report – December 2026: Human Rights Situation in Iran",
+      "url": "https://www.en-hrana.org/monthly-report-december-2026-human-rights-situation-in-iran/",
+      "published": "Fri, 01 Jan 2027 14:17:17 +0000"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -597,18 +369,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Somalia: South West Darawish Forces Capture Hudur After Heavy Fighting",
-      "url": "https://www.garoweonline.com/en/news/somalia/south-west-state/somalia-south-west-darawish-forces-capture-hudur-after-heavy-fighting",
-      "published": "Sat, 02 Jan 2027 06:17:47 +0000"
+      "headline": "Hossein Alizadeh Azar Sentenced to Prison",
+      "url": "https://www.en-hrana.org/hossein-alizadeh-azar-sentenced-to-prison/",
+      "published": "Fri, 01 Jan 2027 10:44:29 +0000"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -616,18 +388,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "U.S. Drops 'Mother of All Bombs' on Iranian Island Used by Revolutionary Guards",
-      "url": "https://www.garoweonline.com/en/news/world/middle-east/us-drops-mother-of-all-bombs-on-iranian-island-used-by-revolutionary-guards",
-      "published": "Sat, 02 Jan 2027 04:42:40 +0000"
+      "headline": "Bahá’í Citizen Rashin Misaghi Sentenced to Seven Years in Prison",
+      "url": "https://www.en-hrana.org/bahai-citizen-rashin-misaghi-sentenced-to-seven-years-in-prison/",
+      "published": "Fri, 01 Jan 2027 09:55:34 +0000"
     },
     {
-      "source_id": "som-garowe",
-      "source": "Garowe Online",
-      "country_iso": "SOM",
+      "source_id": "lev-hengaw-hrana",
+      "source": "HRANA & Hengaw Organization for Human Rights",
+      "country_iso": "IRN",
       "country_isos": [
-        "SOM"
+        "IRN"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -635,357 +407,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Senior Adviser Saeed Jalili Killed as U.S., Israel Launch New Strikes on Iran",
-      "url": "https://www.garoweonline.com/en/news/world/middle-east/senior-adviser-saeed-jalili-killed-as-us-israel-launch-new-strikes-on-iran",
-      "published": "Sat, 02 Jan 2027 04:38:11 +0000"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Israel strikes Iran's Natanz nuclear facility, IAEA confirms attacks on Isfahan and Fordow",
-      "url": "https://www.jpost.com/middle-east/iran-news/article-920108",
-      "published": "Sat, 02 Jan 2027 11:16:35 GMT"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Trump reveals Iran targeted American politicians, considered striking G7 summit",
-      "url": "https://www.jpost.com/american-politics/article-920116",
-      "published": "Sat, 02 Jan 2027 14:25:39 GMT"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Eisenkot says Israel aims to wrap Iran war in 'shortest possible time,' but situation could change",
-      "url": "https://www.jpost.com/israel-news/defense-news/article-920112",
-      "published": "Sat, 02 Jan 2027 13:03:07 GMT"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Trump decided when to strike Iran, but Israel spent months preparing the operation - analysis",
-      "url": "https://www.jpost.com/middle-east/iran-news/article-920110",
-      "published": "Sat, 02 Jan 2027 11:31:11 GMT"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Can Eisenkot meet Netanyahu's demands on Iran while easing rising IDF reserve burden? - analysis",
-      "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-920114",
-      "published": "Sat, 02 Jan 2027 13:59:12 GMT"
-    },
-    {
-      "source_id": "lev-jpost",
-      "source": "The Jerusalem Post",
-      "country_iso": "ISR",
-      "country_isos": [
-        "ISR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Secretive security council would rule Iran if Mojtaba Khamenei is confirmed dead, sources say",
-      "url": "https://www.jpost.com/middle-east/iran-news/article-920113",
-      "published": "Sat, 02 Jan 2027 13:22:29 GMT"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "The curious case of India’s lost property detective",
-      "url": "https://www.aljazeera.com/features/longform/2027/1/2/the-curious-case-of-indias-lost-property-detective?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:49:25 +0000"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Eisenkot says joint US-Israel campaign against Iran was long planned",
-      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-clip-eisenkot-us-israel-joint-campaign-iran-planned?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:48:19 +0000"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Israeli strike on vehicle in Gaza City kills two Palestinian",
-      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-01-clip-palestinians-killed-in-gazacity?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:48:11 +0000"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Trump touts scale of Iran strikes during Mar-a-Lago press conference",
-      "url": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:43:40 +0000"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Iraq’s US embassy targeted in Iranian drone attacks",
-      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:35:18 +0000"
-    },
-    {
-      "source_id": "lev-aljazeera",
-      "source": "Al Jazeera (Arabic & English)",
-      "country_iso": "PSE",
-      "country_isos": [
-        "PSE",
-        "QAT"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Jerusalem Daily: Israel kills people in Gaza and Iran",
-      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/jerusalem-daily-israel-kills-people-in-gaza-and-iran?traffic_source=rss",
-      "published": "Sat, 02 Jan 2027 14:29:26 +0000"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "South Africans turn to drones to help tackle sky-high crime rate",
-      "url": "https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 01 Jan 2027 00:38:44 GMT"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Mamelodi Sundowns striker Sales, 24, dies after suffering head injury in training",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 01 Jan 2027 19:08:26 GMT"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 31 Dec 2026 10:52:37 GMT"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Former Liberia vice-president ordered back to prison over drug charges",
-      "url": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 31 Dec 2026 06:48:52 GMT"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Nigerian singer surrenders to police after concert no-show sparks deadly rampage",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 31 Dec 2026 10:26:02 GMT"
-    },
-    {
-      "source_id": "intl-bbc-africa",
-      "source": "BBC Africa",
-      "country_iso": "REG",
-      "country_isos": [
-        "REG"
-      ],
-      "tier": 5,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Bishop says more than 30 Christians beheaded in Mozambique",
-      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 31 Dec 2026 01:16:09 GMT"
+      "headline": "Babak Roshan-Zamir and Mohammad Ali Khalili Arrested in Likak",
+      "url": "https://www.en-hrana.org/babak-roshan-zamir-and-mohammad-ali-khalili-arrested-in-likak/",
+      "published": "Thu, 31 Dec 2026 16:26:51 +0000"
     },
     {
       "source_id": "lev-airwars",
@@ -1114,6 +538,487 @@
       "published": "Thu, 01 Oct 2026 15:08:50 GMT"
     },
     {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Brighton beat Manchester United 4-2 to move second in Premier League",
+      "url": "https://www.aljazeera.com/sports/2027/1/2/brighton-beat-manchester-united-4-2-to-move-second-in-premier-league?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 15:29:46 +0000"
+    },
+    {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Qatar condemns Iranian drone attack on learning disabilities school in Doha",
+      "url": "https://www.aljazeera.com/news/2027/1/2/qatar-condemns-iranian-drone-attack-on-learning-disabilities-school-in-doha?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 15:14:25 +0000"
+    },
+    {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Falling Iranian missile debris kills several across the Middle East",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/falling-iranian-missile-debris-kills-several-across-the-middle-east?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 15:08:54 +0000"
+    },
+    {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "The curious case of India’s lost property detective",
+      "url": "https://www.aljazeera.com/features/longform/2027/1/2/the-curious-case-of-indias-lost-property-detective?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 14:49:25 +0000"
+    },
+    {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Eisenkot says joint US-Israel campaign against Iran was long planned",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-clip-eisenkot-us-israel-joint-campaign-iran-planned?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 14:48:19 +0000"
+    },
+    {
+      "source_id": "lev-aljazeera",
+      "source": "Al Jazeera (Arabic & English)",
+      "country_iso": "PSE",
+      "country_isos": [
+        "PSE",
+        "QAT"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Israeli strike on vehicle in Gaza City kills two Palestinian",
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-01-clip-palestinians-killed-in-gazacity?traffic_source=rss",
+      "published": "Sat, 02 Jan 2027 14:48:11 +0000"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "South Africans turn to drones to help tackle sky-high crime rate",
+      "url": "https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 01 Jan 2027 00:38:44 GMT"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Mamelodi Sundowns striker Sales, 24, dies after suffering head injury in training",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 01 Jan 2027 19:08:26 GMT"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 10:52:37 GMT"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Former Liberia vice-president ordered back to prison over drug charges",
+      "url": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 06:48:52 GMT"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Nigerian singer surrenders to police after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 10:26:02 GMT"
+    },
+    {
+      "source_id": "intl-bbc-africa",
+      "source": "BBC Africa",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Bishop says more than 30 Christians beheaded in Mozambique",
+      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 31 Dec 2026 01:16:09 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Trump reveals Iran targeted American politicians, considered striking G7 summit",
+      "url": "https://www.jpost.com/american-politics/article-920116",
+      "published": "Sat, 02 Jan 2027 14:25:39 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Israel strikes Iran's Natanz nuclear facility, IAEA confirms attacks on Isfahan and Fordow",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-920108",
+      "published": "Sat, 02 Jan 2027 11:16:35 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Eisenkot says Israel aims to wrap Iran war in 'shortest possible time,' but situation could change",
+      "url": "https://www.jpost.com/israel-news/defense-news/article-920112",
+      "published": "Sat, 02 Jan 2027 13:03:07 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Trump decided when to strike Iran, but Israel spent months preparing the operation - analysis",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-920110",
+      "published": "Sat, 02 Jan 2027 11:31:11 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Can Eisenkot meet Netanyahu's demands on Iran while easing rising IDF reserve burden? - analysis",
+      "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-920114",
+      "published": "Sat, 02 Jan 2027 13:59:12 GMT"
+    },
+    {
+      "source_id": "lev-jpost",
+      "source": "The Jerusalem Post",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Secretive security council would rule Iran if Mojtaba Khamenei is confirmed dead, sources say",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-920113",
+      "published": "Sat, 02 Jan 2027 13:22:29 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "What we know about US and Israel's latest strikes on Iran",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 02 Jan 2027 14:05:09 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 02 Jan 2027 06:53:12 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 01 Jan 2027 22:20:53 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 02 Jan 2027 12:43:59 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+      "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 26 Dec 2026 19:03:59 GMT"
+    },
+    {
+      "source_id": "intl-bbc-mideast",
+      "source": "BBC Middle East",
+      "country_iso": "REG",
+      "country_isos": [
+        "REG"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Britons detained in Iran sign joint letter by Europeans appealing for help",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&at_campaign=rss",
+      "published": "Mon, 28 Dec 2026 18:24:06 GMT"
+    },
+    {
+      "source_id": "lev-haaretz",
+      "source": "Haaretz",
+      "country_iso": "ISR",
+      "country_isos": [
+        "ISR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "IDF officials: Israel has air superiority in parts of Iran, flying still risky",
+      "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article/.premium/idf-officials-israel-has-air-superiority-in-parts-of-iran-flying-still-risky/000001a2-d6df-d295-a7ef-dedf88ae0000",
+      "published": "Sat, 02 Jan 2027 17:16:40 +0200"
+    },
+    {
       "source_id": "lev-haaretz",
       "source": "Haaretz",
       "country_iso": "ISR",
@@ -1209,11 +1114,11 @@
       "published": "Sat, 02 Jan 2027 14:39:32 +0200"
     },
     {
-      "source_id": "lev-haaretz",
-      "source": "Haaretz",
-      "country_iso": "ISR",
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
       "country_isos": [
-        "ISR"
+        "SOM"
       ],
       "tier": 3,
       "grade": "B",
@@ -1223,9 +1128,104 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Iran reportedly says Mojtaba Khamenei is alive, conflicting with Israeli assessment",
-      "url": "https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article/israel-assesses-irans-supreme-leader-mojtaba-khamenei-was-killed-in-strike/000001a2-d5d6-d607-a7ff-ffdfb3940000",
-      "published": "Sat, 02 Jan 2027 12:05:51 +0200"
+      "headline": "Somalia: Two MPs Leave Hudur After Failing to Enter Ethiopian Military Base",
+      "url": "https://www.garoweonline.com/en/news/somalia/south-west-state/somalia-two-mps-leave-hudur-after-failing-to-enter-ethiopian-military-base",
+      "published": "Sat, 02 Jan 2027 12:07:02 +0000"
+    },
+    {
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
+      "country_isos": [
+        "SOM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Somalia: Nearly 90% of Remittances Used for Basic Needs, Study Finds",
+      "url": "https://www.garoweonline.com/en/business/economy/somalia-nearly-90-percent-of-remittances-used-for-basic-needs-study-finds",
+      "published": "Sat, 02 Jan 2027 08:40:59 +0000"
+    },
+    {
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
+      "country_isos": [
+        "SOM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Morning Brief: U.S. and Israel Launch New Strikes on Iran",
+      "url": "https://www.garoweonline.com/en/news/somalia/morning-brief-us-and-israel-launch-new-strikes-on-iran",
+      "published": "Sat, 02 Jan 2027 06:21:19 +0000"
+    },
+    {
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
+      "country_isos": [
+        "SOM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Somalia: South West Darawish Forces Capture Hudur After Heavy Fighting",
+      "url": "https://www.garoweonline.com/en/news/somalia/south-west-state/somalia-south-west-darawish-forces-capture-hudur-after-heavy-fighting",
+      "published": "Sat, 02 Jan 2027 06:17:47 +0000"
+    },
+    {
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
+      "country_isos": [
+        "SOM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "U.S. Drops 'Mother of All Bombs' on Iranian Island Used by Revolutionary Guards",
+      "url": "https://www.garoweonline.com/en/news/world/middle-east/us-drops-mother-of-all-bombs-on-iranian-island-used-by-revolutionary-guards",
+      "published": "Sat, 02 Jan 2027 04:42:40 +0000"
+    },
+    {
+      "source_id": "som-garowe",
+      "source": "Garowe Online",
+      "country_iso": "SOM",
+      "country_isos": [
+        "SOM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Senior Adviser Saeed Jalili Killed as U.S., Israel Launch New Strikes on Iran",
+      "url": "https://www.garoweonline.com/en/news/world/middle-east/senior-adviser-saeed-jalili-killed-as-us-israel-launch-new-strikes-on-iran",
+      "published": "Sat, 02 Jan 2027 04:38:11 +0000"
     },
     {
       "source_id": "lev-ocha-opt",
@@ -1340,234 +1340,6 @@
       "headline": "Lebanon — Mobility Snapshot — Round 121 (22 December 2026)",
       "url": "https://reliefweb.int/report/lebanon/lebanon-mobility-snapshot-round-121-22-december-2026",
       "published": "Tue, 22 Dec 2026 14:04:42 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Druze in Syria’s Suwayda call for self-determination, independence",
-      "url": "https://npasyria.com/en/145103/",
-      "published": "Sat, 02 Jan 2027 09:12:39 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Israel believes Iran’s Supreme Leader Mojtaba Khamenei killed in strike",
-      "url": "https://npasyria.com/en/145100/",
-      "published": "Sat, 02 Jan 2027 08:51:41 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Mother of All Bombs",
-      "url": "https://npasyria.com/en/145096/",
-      "published": "Sat, 02 Jan 2027 08:09:02 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Aircraft flying over Syria’s Suwayda amid renewed U.S.-Israeli attacks on Iran",
-      "url": "https://npasyria.com/en/145090/",
-      "published": "Sat, 02 Jan 2027 07:44:25 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Airstrikes target PMF sites across Iraq, killing 10 members",
-      "url": "https://npasyria.com/en/145087/",
-      "published": "Sat, 02 Jan 2027 06:52:25 +0000"
-    },
-    {
-      "source_id": "lev-npasyria",
-      "source": "North Press Agency (NPA Syria)",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 2,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "U.S., Israel launch new strikes on Iran, Tehran retaliates",
-      "url": "https://npasyria.com/en/145084/",
-      "published": "Sat, 02 Jan 2027 06:04:04 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia",
-      "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
-      "published": "Sat, 02 Jan 2027 08:31:22 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Hemedti denies Ethiopian involvement in Sudan conflict and rejects Tigrayan fighters",
-      "url": "https://www.dabangasudan.org/en/all-news/article/hemedti-denies-ethiopian-involvement-in-sudan-conflict-and-rejects-tigrayan-fighters",
-      "published": "Sat, 02 Jan 2027 08:25:13 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Ethiopian PM Abiy urges Arab League to conduct independent assessment of Sudan crisis",
-      "url": "https://www.dabangasudan.org/en/all-news/article/ethiopian-pm-abiy-urges-arab-league-to-conduct-independent-assessment-of-sudan-crisis",
-      "published": "Sat, 02 Jan 2027 08:16:34 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Security restrictions imposed in Nyala and Kalma camp in South Darfur",
-      "url": "https://www.dabangasudan.org/en/all-news/article/security-restrictions-imposed-in-nyala-and-kalma-camp-in-south-darfur",
-      "published": "Sat, 02 Jan 2027 08:11:16 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "36 journalists killed since Sudan war began",
-      "url": "https://www.dabangasudan.org/en/all-news/article/36-journalists-killed-since-sudan-war-began",
-      "published": "Fri, 01 Jan 2027 22:02:00 +0000"
-    },
-    {
-      "source_id": "sdn-dabanga",
-      "source": "Radio Dabanga",
-      "country_iso": "SDN",
-      "country_isos": [
-        "SDN"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "960 more people displaced from Basunda locality in Sudan’s El Gedaref state",
-      "url": "https://www.dabangasudan.org/en/all-news/article/960-more-people-displaced-from-basunda-locality-in-sudans-el-gedaref-state",
-      "published": "Fri, 01 Jan 2027 21:57:00 +0000"
     },
     {
       "source_id": "lev-syria-direct",
@@ -1690,6 +1462,481 @@
       "published": "Fri, 11 Dec 2026 11:43:18 +0000"
     },
     {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Druze in Syria’s Suwayda call for self-determination, independence",
+      "url": "https://npasyria.com/en/145103/",
+      "published": "Sat, 02 Jan 2027 09:12:39 +0000"
+    },
+    {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Israel believes Iran’s Supreme Leader Mojtaba Khamenei killed in strike",
+      "url": "https://npasyria.com/en/145100/",
+      "published": "Sat, 02 Jan 2027 08:51:41 +0000"
+    },
+    {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Mother of All Bombs",
+      "url": "https://npasyria.com/en/145096/",
+      "published": "Sat, 02 Jan 2027 08:09:02 +0000"
+    },
+    {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Aircraft flying over Syria’s Suwayda amid renewed U.S.-Israeli attacks on Iran",
+      "url": "https://npasyria.com/en/145090/",
+      "published": "Sat, 02 Jan 2027 07:44:25 +0000"
+    },
+    {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Airstrikes target PMF sites across Iraq, killing 10 members",
+      "url": "https://npasyria.com/en/145087/",
+      "published": "Sat, 02 Jan 2027 06:52:25 +0000"
+    },
+    {
+      "source_id": "lev-npasyria",
+      "source": "North Press Agency (NPA Syria)",
+      "country_iso": "SYR",
+      "country_isos": [
+        "SYR"
+      ],
+      "tier": 2,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "U.S., Israel launch new strikes on Iran, Tehran retaliates",
+      "url": "https://npasyria.com/en/145084/",
+      "published": "Sat, 02 Jan 2027 06:04:04 +0000"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Death toll from heavy snowfall, avalanches in Indian Kashmir rises to 84",
+      "url": "https://saudigazette.com.sa/article/667406/world/death-toll-from-heavy-snowfall-avalanches-in-indian-kashmir-rises-to-84",
+      "published": "Sat, 02 Jan 2027 18:17:19 +0300"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "EU warns Middle East escalation threatens global stability, urges &#039;maximum restraint&#039;",
+      "url": "https://saudigazette.com.sa/article/667405/saudi-arabia/eu-warns-middle-east-escalation-threatens-global-stability-urges-maximum-restraint",
+      "published": "Sat, 02 Jan 2027 18:06:36 +0300"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "British PM: We do not support strikes on Iran",
+      "url": "https://saudigazette.com.sa/article/667404/saudi-arabia/british-pm-we-do-not-support-strikes-on-iran",
+      "published": "Sat, 02 Jan 2027 18:02:42 +0300"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Saudi, French and Pakistan foreign ministers discuss regional developments",
+      "url": "https://saudigazette.com.sa/article/667403/saudi-arabia/saudi-french-and-pakistan-foreign-ministers-discuss-regional-developments",
+      "published": "Sat, 02 Jan 2027 16:41:48 +0300"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Trump shares map showing reported strikes on 159 targets across Iran",
+      "url": "https://saudigazette.com.sa/article/667402/world/trump-shares-map-showing-reported-strikes-on-159-targets-across-iran",
+      "published": "Sat, 02 Jan 2027 15:29:38 +0300"
+    },
+    {
+      "source_id": "gcc-saudi-gazette",
+      "source": "Saudi Gazette",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "12 killed, 13 injured by debris from intercepted Iranian missiles in Riyadh",
+      "url": "https://saudigazette.com.sa/article/667401/saudi-arabia/12-killed-13-injured-by-debris-from-intercepted-iranian-missiles-in-riyadh",
+      "published": "Sat, 02 Jan 2027 15:21:09 +0300"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Field Marshal El Burhan says Sudan has evidence attacks on El Gedaref and Blue Nile came from Ethiopia",
+      "url": "https://www.dabangasudan.org/en/all-news/article/field-marshal-el-burhan-says-sudan-has-evidence-attacks-on-el-gedaref-and-blue-nile-came-from-ethiopia",
+      "published": "Sat, 02 Jan 2027 08:31:22 +0000"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Hemedti denies Ethiopian involvement in Sudan conflict and rejects Tigrayan fighters",
+      "url": "https://www.dabangasudan.org/en/all-news/article/hemedti-denies-ethiopian-involvement-in-sudan-conflict-and-rejects-tigrayan-fighters",
+      "published": "Sat, 02 Jan 2027 08:25:13 +0000"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Ethiopian PM Abiy urges Arab League to conduct independent assessment of Sudan crisis",
+      "url": "https://www.dabangasudan.org/en/all-news/article/ethiopian-pm-abiy-urges-arab-league-to-conduct-independent-assessment-of-sudan-crisis",
+      "published": "Sat, 02 Jan 2027 08:16:34 +0000"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Security restrictions imposed in Nyala and Kalma camp in South Darfur",
+      "url": "https://www.dabangasudan.org/en/all-news/article/security-restrictions-imposed-in-nyala-and-kalma-camp-in-south-darfur",
+      "published": "Sat, 02 Jan 2027 08:11:16 +0000"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "36 journalists killed since Sudan war began",
+      "url": "https://www.dabangasudan.org/en/all-news/article/36-journalists-killed-since-sudan-war-began",
+      "published": "Fri, 01 Jan 2027 22:02:00 +0000"
+    },
+    {
+      "source_id": "sdn-dabanga",
+      "source": "Radio Dabanga",
+      "country_iso": "SDN",
+      "country_isos": [
+        "SDN"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "960 more people displaced from Basunda locality in Sudan’s El Gedaref state",
+      "url": "https://www.dabangasudan.org/en/all-news/article/960-more-people-displaced-from-basunda-locality-in-sudans-el-gedaref-state",
+      "published": "Fri, 01 Jan 2027 21:57:00 +0000"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "الاستخبارات الأمريكية: برامج إيران الكيميائية والبيولوجية دفعت ترمب للتحرك.. ولا مؤشرات على تخليها عن النووي",
+      "url": "https://royanews.tv/news/405229",
+      "published": "2027-01-02T18:38:04+03:00"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "قائد الجيش الأمريكي: بدأنا العملية بهجمات سيبرانية وعمليات فضائية لتعطيل الاتصالات الإيرانية",
+      "url": "https://royanews.tv/news/405228",
+      "published": "2027-01-02T18:20:00+03:00"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "بِسَبَبِ التَّصْعِيدِ فِي الْمِنْطَقَةِ.. تَأْجِيلُ مُوَاجَهَتَيْنِ فِي الْجَوْلَةِ الـ 17 مِنَ الدَّوْرِيِّ السُّعُودِيِّ لِلْمُحْتَرِفِينَ",
+      "url": "https://royanews.tv/news/405227",
+      "published": "2027-01-02T18:16:47+03:00"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "صَنْ دَاوْنْز يَفْقِدُ ثَانِيَ لَاعِبِيهِ فِي غُضُونِ أَشْهُرٍ.. وَفَاةِ الْبَرَازِيلِيِّ آرْتُور سَالِيس مُتَأَثِّراً بِضَرْبَةٍ قَوِيَّةٍ فِي الرَّأْسِ",
+      "url": "https://royanews.tv/news/405226",
+      "published": "2027-01-02T18:04:46+03:00"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "الصفدي ونظيره الإماراتي يدينان الاعتداءات الإيرانية على الأردن والإمارات ودول الخليج",
+      "url": "https://royanews.tv/news/405225",
+      "published": "2027-01-02T18:04:27+03:00"
+    },
+    {
+      "source_id": "lev-roya-news",
+      "source": "Roya News (Jordan)",
+      "country_iso": "JOR",
+      "country_isos": [
+        "JOR"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "روبيو: إيران تقف وراء هجمات الحوثيين وزعزعة استقرار الشرق الأوسط",
+      "url": "https://royanews.tv/news/405224",
+      "published": "2027-01-02T18:03:33+03:00"
+    },
+    {
+      "source_id": "lev-asharq",
+      "source": "Asharq Al-Awsat",
+      "country_iso": "SAU",
+      "country_isos": [
+        "SAU"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Lebanese Officials Say Country Should avoid New War, in Message Meant for Hezbollah",
+      "url": "https://english.aawsat.com/node/5359545",
+      "published": "Sat, 02 Jan 2027 15:36:14 +0000"
+    },
+    {
       "source_id": "lev-asharq",
       "source": "Asharq Al-Awsat",
       "country_iso": "SAU",
@@ -1785,13 +2032,13 @@
       "published": "Sat, 02 Jan 2027 14:14:59 +0000"
     },
     {
-      "source_id": "lev-asharq",
-      "source": "Asharq Al-Awsat",
-      "country_iso": "SAU",
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
       "country_isos": [
-        "SAU"
+        "ARE"
       ],
-      "tier": 4,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -1799,9 +2046,104 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Saeed Jalili: The Hardline Negotiator Who Opposed Rapprochement With the West",
-      "url": "https://english.aawsat.com/node/5359506",
-      "published": "Sat, 02 Jan 2027 13:44:57 +0000"
+      "headline": "Dubai confirms sounds heard in various areas result of successful interceptions",
+      "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-2-2027",
+      "published": "Sat, 02 Jan 2027 00:33:46 +0000"
+    },
+    {
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
+      "country_isos": [
+        "ARE"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "UAE strongly condemns unprovoked Iranian aggression, says it reserves right to respond",
+      "url": "https://www.khaleejtimes.com/world/mena/uae-condemns-unprovoked-iranian-aggression-january-2-2027",
+      "published": "Sat, 02 Jan 2027 10:08:58 +0000"
+    },
+    {
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
+      "country_isos": [
+        "ARE"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "UAE schools notify parents of online learning plans, timetables from Jan 4",
+      "url": "https://www.khaleejtimes.com/uae/education/uae-schools-notify-parents-online-learning-plans-timetables-jan-4",
+      "published": "Sat, 02 Jan 2027 14:27:26 +0000"
+    },
+    {
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
+      "country_isos": [
+        "ARE"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "US embassies in Qatar, Saudi Arabia and Iraq targeted in latest Iranian attacks",
+      "url": "https://www.khaleejtimes.com/world/mena/us-embassies-qatar-saudi-arabia-iraq-iranian-attacks",
+      "published": "Sat, 02 Jan 2027 14:23:07 +0000"
+    },
+    {
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
+      "country_isos": [
+        "ARE"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "UAE weather tomorrow: Partly cloudy skies expected; Sharjah temperatures to dip to 15°C",
+      "url": "https://www.khaleejtimes.com/uae/weather/january-3-2027",
+      "published": "Sat, 02 Jan 2027 14:09:46 +0000"
+    },
+    {
+      "source_id": "gcc-khaleej-times",
+      "source": "Khaleej Times",
+      "country_iso": "ARE",
+      "country_isos": [
+        "ARE"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Saudi civil defence says 12 killed, 13 injured in Iranian attacks in Riyadh on Jan 2",
+      "url": "https://www.khaleejtimes.com/world/gulf/saudi-civil-defence-killed-injured-iranian-attacks-in-riyadh-jan-2",
+      "published": "Sat, 02 Jan 2027 13:41:49 +0000"
     },
     {
       "source_id": "lev-snhr",
@@ -1918,13 +2260,13 @@
       "published": "Mon, 28 Dec 2026 11:37:27 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -1932,18 +2274,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "قائد الجيش الأمريكي: بدأنا العملية بهجمات سيبرانية وعمليات فضائية لتعطيل الاتصالات الإيرانية",
-      "url": "https://royanews.tv/news/405228",
-      "published": "2027-01-02T18:20:00+03:00"
+      "headline": "Saudi Arabia’s Regularization of Yemeni Workers Offers an Opportunity for Strategic Economic Integration",
+      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28910",
+      "published": "Thu, 10 Dec 2026 15:16:06 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -1951,18 +2293,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "بِسَبَبِ التَّصْعِيدِ فِي الْمِنْطَقَةِ.. تَأْجِيلُ مُوَاجَهَتَيْنِ فِي الْجَوْلَةِ الـ 17 مِنَ الدَّوْرِيِّ السُّعُودِيِّ لِلْمُحْتَرِفِينَ",
-      "url": "https://royanews.tv/news/405227",
-      "published": "2027-01-02T18:16:47+03:00"
+      "headline": "Yemen’s Judicial Authority: Division and the Struggle for Independence",
+      "url": "https://sanaacenter.org/publications/policy-research/28783",
+      "published": "Mon, 16 Nov 2026 13:35:14 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -1970,18 +2312,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "صَنْ دَاوْنْز يَفْقِدُ ثَانِيَ لَاعِبِيهِ فِي غُضُونِ أَشْهُرٍ.. وَفَاةِ الْبَرَازِيلِيِّ آرْتُور سَالِيس مُتَأَثِّراً بِضَرْبَةٍ قَوِيَّةٍ فِي الرَّأْسِ",
-      "url": "https://royanews.tv/news/405226",
-      "published": "2027-01-02T18:04:46+03:00"
+      "headline": "Teaching a New Generation to Fear the Other: Conspiratorial Rhetoric in Houthi Education",
+      "url": "https://sanaacenter.org/publications/policy-research/28738",
+      "published": "Fri, 13 Nov 2026 09:38:52 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -1989,18 +2331,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "الصفدي ونظيره الإماراتي يدينان الاعتداءات الإيرانية على الأردن والإمارات ودول الخليج",
-      "url": "https://royanews.tv/news/405225",
-      "published": "2027-01-02T18:04:27+03:00"
+      "headline": "How the Houthis’ Image Took Shape and What It Obscured",
+      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28680",
+      "published": "Thu, 05 Nov 2026 17:18:29 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -2008,18 +2350,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "روبيو: إيران تقف وراء هجمات الحوثيين وزعزعة استقرار الشرق الأوسط",
-      "url": "https://royanews.tv/news/405224",
-      "published": "2027-01-02T18:03:33+03:00"
+      "headline": "Customary Law and Transitional Justice Pathways in Yemen",
+      "url": "https://sanaacenter.org/publications/policy-research/28664",
+      "published": "Tue, 03 Nov 2026 13:47:03 +0000"
     },
     {
-      "source_id": "lev-roya-news",
-      "source": "Roya News (Jordan)",
-      "country_iso": "JOR",
+      "source_id": "yem-sanaa-center",
+      "source": "Sana'a Center for Strategic Studies",
+      "country_iso": "YEM",
       "country_isos": [
-        "JOR"
+        "YEM"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -2027,465 +2369,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "هيئة الإعلام تؤكد منع نشر مقاطع أو معلومات حول العمليات الدفاعية دون ترخيص",
-      "url": "https://royanews.tv/news/405223",
-      "published": "2027-01-02T17:59:40+03:00"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Saudi, French and Pakistan foreign ministers discuss regional developments",
-      "url": "https://saudigazette.com.sa/article/667403/saudi-arabia/saudi-french-and-pakistan-foreign-ministers-discuss-regional-developments",
-      "published": "Sat, 02 Jan 2027 16:41:48 +0300"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Trump shares map showing reported strikes on 159 targets across Iran",
-      "url": "https://saudigazette.com.sa/article/667402/world/trump-shares-map-showing-reported-strikes-on-159-targets-across-iran",
-      "published": "Sat, 02 Jan 2027 15:29:38 +0300"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "12 killed, 13 injured by debris from intercepted Iranian missiles in Riyadh",
-      "url": "https://saudigazette.com.sa/article/667401/saudi-arabia/12-killed-13-injured-by-debris-from-intercepted-iranian-missiles-in-riyadh",
-      "published": "Sat, 02 Jan 2027 15:21:09 +0300"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Iranian drones strike US Embassy in Riyadh, no casualties reported",
-      "url": "https://saudigazette.com.sa/article/667400/saudi-arabia/iranian-drones-strike-us-embassy-in-riyadh-saudi-defense-ministry-confirms",
-      "published": "Sat, 02 Jan 2027 14:54:40 +0300"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Saudi Arabia and other Arab countries reaffirm mutual solidarity in addressing regional challenges",
-      "url": "https://saudigazette.com.sa/article/667399/saudi-arabia/saudi-arabia-and-other-arab-countries-reaffirm-mutual-solidarity-in-addressing-regional-challenges",
-      "published": "Sat, 02 Jan 2027 14:48:02 +0300"
-    },
-    {
-      "source_id": "gcc-saudi-gazette",
-      "source": "Saudi Gazette",
-      "country_iso": "SAU",
-      "country_isos": [
-        "SAU"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Saudi Arabia slams Iranian aggression on UAE, Bahrain, Qatar, Kuwait, and Jordan",
-      "url": "https://saudigazette.com.sa/article/667398/saudi-arabia/saudi-arabia-slams-iranian-aggression-on-uae-bahrain-qatar-kuwait-and-jordan",
-      "published": "Sat, 02 Jan 2027 14:26:08 +0300"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Al-Hijri Returns to Suwayda’s al-Karama Square for First Time Since July 2025 Violence",
-      "url": "https://english.enabbaladi.net/archives/2027/01/al-hijri-returns-to-suwaydas-al-karama-square-for-first-time-since-july-2025-violence/",
-      "published": "Sat, 02 Jan 2027 13:51:55 +0000"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Military Debris Falls in Syria as Damascus Condemns Attacks on Arab States",
-      "url": "https://english.enabbaladi.net/archives/2027/01/military-debris-falls-in-syria-as-damascus-condemns-attacks-on-arab-states/",
-      "published": "Sat, 02 Jan 2027 12:43:53 +0000"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "US and Israel Strike Iran, Syria Issues Warnings in South",
-      "url": "https://english.enabbaladi.net/archives/2027/01/us-and-israel-strike-iran-syria-issues-warnings-in-south/",
-      "published": "Sat, 02 Jan 2027 12:16:48 +0000"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Darayya’s 2027 Hopes: Better Services and Homes of Their Own",
-      "url": "https://english.enabbaladi.net/archives/2027/01/darayyas-2027-hopes-better-services-and-homes-of-their-own/",
-      "published": "Sat, 02 Jan 2027 11:58:17 +0000"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "New Flag Draws Objections in Suwayda, Bashan Council Plans Removal",
-      "url": "https://english.enabbaladi.net/archives/2027/01/new-flag-draws-objections-in-suwayda-bashan-council-plans-removal/",
-      "published": "Sat, 02 Jan 2027 06:50:07 +0000"
-    },
-    {
-      "source_id": "lev-enab-baladi",
-      "source": "Enab Baladi",
-      "country_iso": "SYR",
-      "country_isos": [
-        "SYR"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Syrian Pound Rule Raises Fears of Monopolies and Manipulation",
-      "url": "https://english.enabbaladi.net/archives/2027/01/syrian-pound-rule-raises-fears-of-monopolies-and-manipulation/",
-      "published": "Fri, 01 Jan 2027 18:38:29 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "US says struck over 1,000 targets in Iran; attacks continue",
-      "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-2-2027",
-      "published": "Sat, 02 Jan 2027 00:33:46 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "UAE strongly condemns unprovoked Iranian aggression, says it reserves right to respond",
-      "url": "https://www.khaleejtimes.com/world/mena/uae-condemns-unprovoked-iranian-aggression-january-2-2027",
-      "published": "Sat, 02 Jan 2027 10:08:58 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "UAE schools notify parents of online learning plans, timetables from Jan 4",
-      "url": "https://www.khaleejtimes.com/uae/education/uae-schools-notify-parents-online-learning-plans-timetables-jan-4",
-      "published": "Sat, 02 Jan 2027 14:27:26 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "US embassies in Qatar, Saudi Arabia and Iraq targeted in latest Iranian attacks",
-      "url": "https://www.khaleejtimes.com/world/mena/us-embassies-qatar-saudi-arabia-iraq-iranian-attacks",
-      "published": "Sat, 02 Jan 2027 14:23:07 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "UAE weather tomorrow: Partly cloudy skies expected; Sharjah temperatures to dip to 15°C",
-      "url": "https://www.khaleejtimes.com/uae/weather/january-3-2027",
-      "published": "Sat, 02 Jan 2027 14:09:46 +0000"
-    },
-    {
-      "source_id": "gcc-khaleej-times",
-      "source": "Khaleej Times",
-      "country_iso": "ARE",
-      "country_isos": [
-        "ARE"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Saudi civil defence says 12 killed, 13 injured in Iranian attacks in Riyadh on Jan 2",
-      "url": "https://www.khaleejtimes.com/world/gulf/saudi-civil-defence-killed-injured-iranian-attacks-in-riyadh-jan-2",
-      "published": "Sat, 02 Jan 2027 13:41:49 +0000"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "An open letter to protest Google's ‘destructive’ algorithm for independent news outlets in Turkey",
-      "url": "https://www.duvarenglish.com/an-open-letter-to-protest-googles-destructive-algorithm-for-independent-news-outlets-in-turkey-news-65789",
-      "published": "Thu, 13 Mar 2025 22:04:00 +0300"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "The last brick in the ‘wall’ as a farewell",
-      "url": "https://www.duvarenglish.com/the-last-brick-in-the-wall-as-a-farewell-article-65788",
-      "published": "Thu, 13 Mar 2025 18:24:00 +0300"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Goodbye",
-      "url": "https://www.duvarenglish.com/goodbye-article-65787",
-      "published": "Thu, 13 Mar 2025 18:03:00 +0300"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Farewell to Duvar",
-      "url": "https://www.duvarenglish.com/farewell-to-duvar-article-65786",
-      "published": "Wed, 12 Mar 2025 15:31:00 +0300"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "It’s time to say farewell to Duvar…",
-      "url": "https://www.duvarenglish.com/its-time-to-say-farewell-to-duvar-article-65785",
-      "published": "Wed, 12 Mar 2025 15:07:00 +0300"
-    },
-    {
-      "source_id": "tc-duvar-turkishminute",
-      "source": "Duvar English & Turkish Minute",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 4,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "34 detained in operation against CHP-run Istanbul district municipalities",
-      "url": "https://www.duvarenglish.com/34-detained-in-operation-against-chp-run-istanbul-district-municipalities-news-65782",
-      "published": "Wed, 12 Mar 2025 10:44:00 +0300"
+      "headline": "How Have the Houthis Become So Dangerous?",
+      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28567",
+      "published": "Wed, 14 Oct 2026 15:06:21 +0000"
     },
     {
       "source_id": "tc-bianet",
@@ -2602,126 +2488,11 @@
       "published": "Thu, 31 Dec 2026 14:06:00 +0300"
     },
     {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Saudi Arabia’s Regularization of Yemeni Workers Offers an Opportunity for Strategic Economic Integration",
-      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28910",
-      "published": "Thu, 10 Dec 2026 15:16:06 +0000"
-    },
-    {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
-      "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Yemen’s Judicial Authority: Division and the Struggle for Independence",
-      "url": "https://sanaacenter.org/publications/policy-research/28783",
-      "published": "Mon, 16 Nov 2026 13:35:14 +0000"
-    },
-    {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
-      "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Teaching a New Generation to Fear the Other: Conspiratorial Rhetoric in Houthi Education",
-      "url": "https://sanaacenter.org/publications/policy-research/28738",
-      "published": "Fri, 13 Nov 2026 09:38:52 +0000"
-    },
-    {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
-      "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "How the Houthis’ Image Took Shape and What It Obscured",
-      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28680",
-      "published": "Thu, 05 Nov 2026 17:18:29 +0000"
-    },
-    {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
-      "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Customary Law and Transitional Justice Pathways in Yemen",
-      "url": "https://sanaacenter.org/publications/policy-research/28664",
-      "published": "Tue, 03 Nov 2026 13:47:03 +0000"
-    },
-    {
-      "source_id": "yem-sanaa-center",
-      "source": "Sana'a Center for Strategic Studies",
-      "country_iso": "YEM",
-      "country_isos": [
-        "YEM"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "How Have the Houthis Become So Dangerous?",
-      "url": "https://sanaacenter.org/publications/perspectives-and-analyses/28567",
-      "published": "Wed, 14 Oct 2026 15:06:21 +0000"
-    },
-    {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
-      "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2731,17 +2502,16 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "How the Soviets stole Christmas — and replaced it with New Year",
-      "url": "https://oc-media.org/how-the-soviets-stole-christmas-and-replaced-it-with-new-year/",
-      "published": "Thu, 31 Dec 2026 18:42:36 +0000"
+      "headline": "An open letter to protest Google's ‘destructive’ algorithm for independent news outlets in Turkey",
+      "url": "https://www.duvarenglish.com/an-open-letter-to-protest-googles-destructive-algorithm-for-independent-news-outlets-in-turkey-news-65789",
+      "published": "Thu, 13 Mar 2025 22:04:00 +0300"
     },
     {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2751,17 +2521,16 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Georgia pardons 296 prisoners for New Year with police convicted of protest violence eligible",
-      "url": "https://oc-media.org/georgia-pardons-296-prisoners-for-new-year-with-police-convicted-of-protest-violence-eligible/",
-      "published": "Thu, 31 Dec 2026 14:53:27 +0000"
+      "headline": "The last brick in the ‘wall’ as a farewell",
+      "url": "https://www.duvarenglish.com/the-last-brick-in-the-wall-as-a-farewell-article-65788",
+      "published": "Thu, 13 Mar 2025 18:24:00 +0300"
     },
     {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2771,17 +2540,16 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Relatives of Kabarda–Balkaria terrorism suspects claim officials planted phones, fabricated evidence",
-      "url": "https://oc-media.org/relatives-of-kabarda-balkaria-terrorism-suspects-claim-officials-planted-phones-fabricated-evidence/",
-      "published": "Thu, 31 Dec 2026 13:05:47 +0000"
+      "headline": "Goodbye",
+      "url": "https://www.duvarenglish.com/goodbye-article-65787",
+      "published": "Thu, 13 Mar 2025 18:03:00 +0300"
     },
     {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2791,17 +2559,16 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Health of detained Meydan TV editor Aynur Elgunash deteriorates",
-      "url": "https://oc-media.org/health-of-detained-meydan-tv-editor-aynur-elgunash-deteriorates/",
-      "published": "Thu, 31 Dec 2026 12:53:52 +0000"
+      "headline": "Farewell to Duvar",
+      "url": "https://www.duvarenglish.com/farewell-to-duvar-article-65786",
+      "published": "Wed, 12 Mar 2025 15:31:00 +0300"
     },
     {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2811,17 +2578,16 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Armenians prepare for New Year amid snowfall and rolling blackouts",
-      "url": "https://oc-media.org/armenians-prepare-for-new-year-amid-snowfall-and-rolling-blackouts/",
-      "published": "Thu, 31 Dec 2026 12:51:09 +0000"
+      "headline": "It’s time to say farewell to Duvar…",
+      "url": "https://www.duvarenglish.com/its-time-to-say-farewell-to-duvar-article-65785",
+      "published": "Wed, 12 Mar 2025 15:07:00 +0300"
     },
     {
-      "source_id": "tc-oc-media",
-      "source": "OC Media (Open Caucasus Media)",
-      "country_iso": "AZE",
+      "source_id": "tc-duvar-turkishminute",
+      "source": "Duvar English & Turkish Minute",
+      "country_iso": "TUR",
       "country_isos": [
-        "AZE",
-        "ARM"
+        "TUR"
       ],
       "tier": 4,
       "grade": "B",
@@ -2831,9 +2597,237 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Georgia’s economy growth hits 7.5% in 2026",
-      "url": "https://oc-media.org/georgias-economy-growth-hits-7-5-in-2026/",
-      "published": "Thu, 31 Dec 2026 12:41:03 +0000"
+      "headline": "34 detained in operation against CHP-run Istanbul district municipalities",
+      "url": "https://www.duvarenglish.com/34-detained-in-operation-against-chp-run-istanbul-district-municipalities-news-65782",
+      "published": "Wed, 12 Mar 2025 10:44:00 +0300"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "We have lost Natig Javadli: the tragic cost of silence and impunity",
+      "url": "https://www.meydan.tv/en/article/our-colleague-natig-javadli-died-this-week-of-a-heart-attack-while-still-in-pre-trial-detention-he-was-only-55-years-old/",
+      "published": "Wed, 23 Dec 2026 18:05:29 +0000"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Meydan TV journalist Natig Javadli’s death in custody draws international media attention",
+      "url": "https://www.meydan.tv/en/article/meydan-tv-journalist-natig-javadlis-death-in-custody-draws-international-media-attention/",
+      "published": "Tue, 22 Dec 2026 18:02:28 +0000"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Azerbaijani civil society organizations urge international action following journalist Natig Javadli’s death in custody",
+      "url": "https://www.meydan.tv/en/article/azerbaijani-civil-society-organizations-urge-international-action-following-journalist-natig-javadlis-death-in-custody/",
+      "published": "Tue, 22 Dec 2026 13:55:38 +0000"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "International organizations call for investigation into Meydan TV journalist Natig Javadli’s death in custody",
+      "url": "https://www.meydan.tv/en/article/international-organizations-call-for-investigation-into-meydan-tv-journalist-natig-javadlis-death-in-custody/",
+      "published": "Tue, 22 Dec 2026 10:13:56 +0000"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Azerbaijani independent media hold president Aliyev responsible for journalist Natig Javadli’s death in custody",
+      "url": "https://www.meydan.tv/en/article/azerbaijani-independent-media-hold-president-aliyev-responsible-for-journalist-natig-javadlis-death-in-custody/",
+      "published": "Mon, 21 Dec 2026 18:04:30 +0000"
+    },
+    {
+      "source_id": "tc-meydan-azadliq",
+      "source": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE"
+      ],
+      "tier": 5,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Meydan TV journalist Natig Javadli dies in custody in Baku",
+      "url": "https://www.meydan.tv/en/article/meydan-tv-journalist-natig-javadli-dies-in-custody-in-baku/",
+      "published": "Mon, 21 Dec 2026 15:40:32 +0000"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "US, Israel launch new strikes on Iran, restarting conflict after months-long lull",
+      "url": "https://www.dawn.com/news/2055445/us-israel-launch-new-strikes-on-iran-restarting-conflict-after-months-long-lull",
+      "published": "Sat, 02 Jan 2027 20:42:02 +0500"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "PIA temporarily suspends flight operations to UAE, Dammam and Riyadh amid renewed hostilities in Middle East",
+      "url": "https://www.dawn.com/news/2055522/pia-temporarily-suspends-flight-operations-to-uae-dammam-and-riyadh-amid-renewed-hostilities-in-middle-east",
+      "published": "Sat, 02 Jan 2027 15:36:08 +0500"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Embassy advises Pakistanis in Saudi Arabia to stay alert, avoid sharing unverified reports",
+      "url": "https://www.dawn.com/news/2055576/embassy-advises-pakistanis-in-saudi-arabia-to-stay-alert-avoid-sharing-unverified-reports",
+      "published": "Sat, 02 Jan 2027 19:05:51 +0500"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Pakistan condemns fresh escalation in Middle East following US-Israeli strikes, urges all to resume diplomacy",
+      "url": "https://www.dawn.com/news/2055511/pakistan-condemns-fresh-escalation-in-middle-east-following-us-israeli-strikes-urges-all-to-resume-diplomacy",
+      "published": "Sat, 02 Jan 2027 16:35:15 +0500"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Oil price seen surging towards $100 after US attacks on Iran",
+      "url": "https://www.dawn.com/news/2055556/oil-price-seen-surging-towards-100-after-us-attacks-on-iran",
+      "published": "Sat, 02 Jan 2027 18:00:25 +0500"
+    },
+    {
+      "source_id": "asia-dawn",
+      "source": "Dawn Pakistan",
+      "country_iso": "PAK",
+      "country_isos": [
+        "PAK"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "30 terrorists killed in operations in Khyber Pakhtunkhwa: ISPR",
+      "url": "https://www.dawn.com/news/2055489/30-terrorists-killed-in-operations-in-khyber-pakhtunkhwa-ispr",
+      "published": "Sat, 02 Jan 2027 14:21:04 +0500"
     },
     {
       "source_id": "sa-pips",
@@ -2950,13 +2944,13 @@
       "published": "Mon, 05 Oct 2026 09:52:52 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -2964,18 +2958,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Pakistan condemns fresh escalation in Middle East following US-Israeli strikes, urges all to resume diplomacy",
-      "url": "https://www.dawn.com/news/2055511/pakistan-condemns-fresh-escalation-in-middle-east-following-us-israeli-strikes-urges-all-to-resume-diplomacy",
-      "published": "Sat, 02 Jan 2027 16:35:15 +0500"
+      "headline": "Is Pakistan’s Establishment on Board with Its Strategy Toward Afghanistan, or Concerned About the Fallout?",
+      "url": "https://crss.pk/is-pakistans-establishment-on-board-with-its-strategy-toward-afghanistan-or-concerned-about-the-fallout/",
+      "published": "Wed, 30 Dec 2026 08:02:50 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -2983,18 +2977,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "PIA temporarily suspends flight operations to UAE, Dammam and Riyadh amid renewed hostilities in Middle East",
-      "url": "https://www.dawn.com/news/2055522/pia-temporarily-suspends-flight-operations-to-uae-dammam-and-riyadh-amid-renewed-hostilities-in-middle-east",
-      "published": "Sat, 02 Jan 2027 15:36:08 +0500"
+      "headline": "Pakistan Records Deadliest Year Since 2015, Sixth Consecutive Year of Rising Violence",
+      "url": "https://crss.pk/pakistan-records-deadliest-year-since-2015-sixth-consecutive-year-of-rising-violence/",
+      "published": "Mon, 28 Dec 2026 06:39:15 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3002,18 +2996,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Embassy advises Pakistanis in Saudi Arabia to stay alert, avoid sharing unverified reports",
-      "url": "https://www.dawn.com/news/2055576/embassy-advises-pakistanis-in-saudi-arabia-to-stay-alert-avoid-sharing-unverified-reports",
-      "published": "Sat, 02 Jan 2027 19:05:51 +0500"
+      "headline": "Why Pakistan’s Tit-for-Tat Strategy Is Not Working",
+      "url": "https://crss.pk/why-pakistans-tit-for-tat-strategy-not-working/",
+      "published": "Thu, 24 Dec 2026 12:21:32 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3021,18 +3015,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Oil price seen surging towards $100 after US attacks on Iran",
-      "url": "https://www.dawn.com/news/2055556/oil-price-seen-surging-towards-100-after-us-attacks-on-iran",
-      "published": "Sat, 02 Jan 2027 18:00:25 +0500"
+      "headline": "Uzbekistan’s Lessons: Religion, Security, Accountability and Development",
+      "url": "https://crss.pk/uzbekistans-lessons-religion-security-accountability-and-development/",
+      "published": "Tue, 22 Dec 2026 17:04:01 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3040,18 +3034,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "30 terrorists killed in operations in Khyber Pakhtunkhwa: ISPR",
-      "url": "https://www.dawn.com/news/2055489/30-terrorists-killed-in-operations-in-khyber-pakhtunkhwa-ispr",
-      "published": "Sat, 02 Jan 2027 14:21:04 +0500"
+      "headline": "Tarbela 5th Extension Final Investigation Report",
+      "url": "https://crss.pk/tarbela-5th-extension-final-investigation-report/",
+      "published": "Tue, 01 Dec 2026 08:45:25 +0000"
     },
     {
-      "source_id": "asia-dawn",
-      "source": "Dawn Pakistan",
+      "source_id": "sa-crss",
+      "source": "Center for Research and Security Studies (CRSS Pakistan)",
       "country_iso": "PAK",
       "country_isos": [
         "PAK"
       ],
-      "tier": 3,
+      "tier": 7,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3059,123 +3053,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "US, Israel launch new strikes on Iran, restarting conflict after months-long lull",
-      "url": "https://www.dawn.com/news/2055445/us-israel-launch-new-strikes-on-iran-restarting-conflict-after-months-long-lull",
-      "published": "Sat, 02 Jan 2027 13:30:12 +0500"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Catholicos Aram I Calls for Spiritual Renewal and National Unity in 2027 Message",
-      "url": "https://hetq.am/en/article/186665",
-      "published": "Sat, 02 Jan 2027 17:56:55 +0400"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "From Havana to Yerevan: How Trump’s Imperial Revival Threatens Small Nations",
-      "url": "https://hetq.am/en/article/186664",
-      "published": "Sat, 02 Jan 2027 17:45:51 +0400"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Catholicos Karekin II Calls for National Unity, Unhindered Religious Mission in New Year Message",
-      "url": "https://hetq.am/en/article/186644",
-      "published": "Fri, 01 Jan 2027 19:38:47 +0400"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Pashinyan Touts Border Calm and Return Migration, Calls 2027 a 'Turning-Point Year'",
-      "url": "https://hetq.am/en/article/186642",
-      "published": "Fri, 01 Jan 2027 19:36:01 +0400"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Unclaimed Legacies: How Armenia’s Government Quietly Absorbs Deceased Citizens’ Pension Savings",
-      "url": "https://hetq.am/en/article/185146",
-      "published": "Thu, 31 Dec 2026 18:38:19 +0400"
-    },
-    {
-      "source_id": "tc-hetq",
-      "source": "Hetq Investigative Journalists (Armenia)",
-      "country_iso": "ARM",
-      "country_isos": [
-        "ARM"
-      ],
-      "tier": 3,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Armenia Backs Two-Year Residency Rule for Ethnic Armenians Seeking Citizenship",
-      "url": "https://hetq.am/en/article/186641",
-      "published": "Thu, 31 Dec 2026 16:00:35 +0400"
+      "headline": "Pakistan’s Renewed Diplomatic Relevance Offers Opportunities in an Emerging Multipolar World: Experts",
+      "url": "https://crss.pk/pakistans-renewed-diplomatic-relevance-offers-opportunities-in-an-emerging-multipolar-world-experts/",
+      "published": "Thu, 26 Nov 2026 05:40:12 +0000"
     },
     {
       "source_id": "sa-express-tribune",
@@ -3306,6 +3186,25 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
+      "headline": "Amu TV 6pm News 2 January 2027",
+      "url": "https://amu.tv/260305/",
+      "published": "Sat, 02 Jan 2027 15:40:17 +0000"
+    },
+    {
+      "source_id": "asia-amu-tv",
+      "source": "Amu TV",
+      "country_iso": "AFG",
+      "country_isos": [
+        "AFG"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
       "headline": "Countries urge restraint as Middle East tensions rise",
       "url": "https://amu.tv/260283/",
       "published": "Sat, 02 Jan 2027 10:00:37 +0000"
@@ -3387,11 +3286,12 @@
       "published": "Thu, 31 Dec 2026 13:33:51 +0000"
     },
     {
-      "source_id": "asia-amu-tv",
-      "source": "Amu TV",
-      "country_iso": "AFG",
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
       "country_isos": [
-        "AFG"
+        "AZE",
+        "ARM"
       ],
       "tier": 4,
       "grade": "B",
@@ -3401,9 +3301,109 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Afghanistan’s economy in 2026: Growth slows, Taliban revenue rises",
-      "url": "https://amu.tv/260178/",
-      "published": "Thu, 31 Dec 2026 10:49:14 +0000"
+      "headline": "How the Soviets stole Christmas — and replaced it with New Year",
+      "url": "https://oc-media.org/how-the-soviets-stole-christmas-and-replaced-it-with-new-year/",
+      "published": "Thu, 31 Dec 2026 18:42:36 +0000"
+    },
+    {
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE",
+        "ARM"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Georgia pardons 296 prisoners for New Year with police convicted of protest violence eligible",
+      "url": "https://oc-media.org/georgia-pardons-296-prisoners-for-new-year-with-police-convicted-of-protest-violence-eligible/",
+      "published": "Thu, 31 Dec 2026 14:53:27 +0000"
+    },
+    {
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE",
+        "ARM"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Relatives of Kabarda–Balkaria terrorism suspects claim officials planted phones, fabricated evidence",
+      "url": "https://oc-media.org/relatives-of-kabarda-balkaria-terrorism-suspects-claim-officials-planted-phones-fabricated-evidence/",
+      "published": "Thu, 31 Dec 2026 13:05:47 +0000"
+    },
+    {
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE",
+        "ARM"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Health of detained Meydan TV editor Aynur Elgunash deteriorates",
+      "url": "https://oc-media.org/health-of-detained-meydan-tv-editor-aynur-elgunash-deteriorates/",
+      "published": "Thu, 31 Dec 2026 12:53:52 +0000"
+    },
+    {
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE",
+        "ARM"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Armenians prepare for New Year amid snowfall and rolling blackouts",
+      "url": "https://oc-media.org/armenians-prepare-for-new-year-amid-snowfall-and-rolling-blackouts/",
+      "published": "Thu, 31 Dec 2026 12:51:09 +0000"
+    },
+    {
+      "source_id": "tc-oc-media",
+      "source": "OC Media (Open Caucasus Media)",
+      "country_iso": "AZE",
+      "country_isos": [
+        "AZE",
+        "ARM"
+      ],
+      "tier": 4,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Georgia’s economy growth hits 7.5% in 2026",
+      "url": "https://oc-media.org/georgias-economy-growth-hits-7-5-in-2026/",
+      "published": "Thu, 31 Dec 2026 12:41:03 +0000"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3420,9 +3420,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Uttam asks officials to expedite 4 proposed bridge-cum-barrages on Krishna, Bhima",
-      "url": "https://www.thehindu.com/news/national/telangana/uttam-asks-officials-to-expedite-4-proposed-bridge-cum-barrages-on-krishna-bhima/article71883937.ece",
-      "published": "Sat, 02 Jan 2027 20:45:29 +0530"
+      "headline": "Manisha Manohi takes charge as DCP (Law and Order)",
+      "url": "https://www.thehindu.com/news/national/karnataka/manisha-manohi-takes-charge-as-dcp-law-and-order/article71883910.ece",
+      "published": "Sat, 02 Jan 2027 21:06:33 +0530"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3439,9 +3439,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "1,000 buses from Nilakkal, extra parking facility among measures to ensure smooth Sabarimala pilgrimage: Chennithala",
-      "url": "https://www.thehindu.com/news/national/kerala/1000-buses-from-nilakkal-extra-parking-facility-among-measures-to-ensure-smooth-sabarimala-pilgrimage-chennithala/article71884064.ece",
-      "published": "Sat, 02 Jan 2027 20:44:58 +0530"
+      "headline": "Murder convict who escaped from open jail in Keralam arrested in Tamil Nadu",
+      "url": "https://www.thehindu.com/news/national/kerala/murder-convict-who-escaped-from-open-jail-in-keralam-arrested-in-tamil-nadu/article71884273.ece",
+      "published": "Sat, 02 Jan 2027 21:06:25 +0530"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3458,9 +3458,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Five held at OU New Year gathering; drug supplier among two absconding",
-      "url": "https://www.thehindu.com/news/national/telangana/five-held-at-ou-new-year-gathering-drug-supplier-among-two-absconding/article71883686.ece",
-      "published": "Sat, 02 Jan 2027 20:43:57 +0530"
+      "headline": "KSRTC bus rams shelter in Wayanad; conductor killed",
+      "url": "https://www.thehindu.com/news/national/kerala/ksrtc-bus-rams-shelter-in-wayanad-conductor-killed/article71884111.ece",
+      "published": "Sat, 02 Jan 2027 21:02:18 +0530"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3477,9 +3477,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Trade agreements to create more jobs, says PM Modi at Rozgar Mela",
-      "url": "https://www.thehindu.com/news/national/indias-trade-deals-mean-markets-abroad-jobs-at-home-pm-modi/article71882824.ece",
-      "published": "Sat, 02 Jan 2027 20:42:50 +0530"
+      "headline": "Fake e-challan link costs Hyderabad man ₹60,000",
+      "url": "https://www.thehindu.com/news/national/telangana/fake-e-challan-link-costs-hyderabad-man-60000/article71884138.ece",
+      "published": "Sat, 02 Jan 2027 21:00:41 +0530"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3496,9 +3496,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Recurring bird flu outbreaks in Keralam call for targeted approach, strengthening of One Health platforms",
-      "url": "https://www.thehindu.com/news/national/kerala/recurring-bird-flu-outbreaks-in-keralam-call-for-targeted-approach-strengthening-of-one-health-platforms/article71883568.ece",
-      "published": "Sat, 02 Jan 2027 20:41:08 +0530"
+      "headline": "Kharge’s remark on federal system politically motivated, says Joshi",
+      "url": "https://www.thehindu.com/news/national/karnataka/kharges-remark-on-federal-system-politically-motivated-says-joshi/article71883605.ece",
+      "published": "Sat, 02 Jan 2027 21:00:18 +0530"
     },
     {
       "source_id": "sa-the-hindu",
@@ -3515,9 +3515,144 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Nellore Rural set for infra upgrade with 630 development works worth ₹109 crore",
-      "url": "https://www.thehindu.com/news/national/andhra-pradesh/nellore-rural-set-for-infra-upgrade-with-630-development-works-worth-109-crore/article71883870.ece",
-      "published": "Sat, 02 Jan 2027 20:40:53 +0530"
+      "headline": "Night-time curbs on Kozhikode beach relaxed",
+      "url": "https://www.thehindu.com/news/national/kerala/night-time-curbs-on-kozhikode-beach-relaxed/article71884191.ece",
+      "published": "Sat, 02 Jan 2027 20:59:18 +0530"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Catholicos Aram I Calls for Spiritual Renewal and National Unity in 2027 Message",
+      "url": "https://hetq.am/en/article/186665",
+      "published": "Sat, 02 Jan 2027 17:56:55 +0400"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "From Havana to Yerevan: How Trump’s Imperial Revival Threatens Small Nations",
+      "url": "https://hetq.am/en/article/186664",
+      "published": "Sat, 02 Jan 2027 17:45:51 +0400"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Catholicos Karekin II Calls for National Unity, Unhindered Religious Mission in New Year Message",
+      "url": "https://hetq.am/en/article/186644",
+      "published": "Fri, 01 Jan 2027 19:38:47 +0400"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Pashinyan Touts Border Calm and Return Migration, Calls 2027 a 'Turning-Point Year'",
+      "url": "https://hetq.am/en/article/186642",
+      "published": "Fri, 01 Jan 2027 19:36:01 +0400"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Unclaimed Legacies: How Armenia’s Government Quietly Absorbs Deceased Citizens’ Pension Savings",
+      "url": "https://hetq.am/en/article/185146",
+      "published": "Thu, 31 Dec 2026 18:38:19 +0400"
+    },
+    {
+      "source_id": "tc-hetq",
+      "source": "Hetq Investigative Journalists (Armenia)",
+      "country_iso": "ARM",
+      "country_isos": [
+        "ARM"
+      ],
+      "tier": 3,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Armenia Backs Two-Year Residency Rule for Ethnic Armenians Seeking Citizenship",
+      "url": "https://hetq.am/en/article/186641",
+      "published": "Thu, 31 Dec 2026 16:00:35 +0400"
+    },
+    {
+      "source_id": "sa-india-today-osint",
+      "source": "India Today OSINT",
+      "country_iso": "IND",
+      "country_isos": [
+        "IND"
+      ],
+      "tier": 7,
+      "grade": "B",
+      "control_map_eligible": true,
+      "claims_only": false,
+      "propaganda_watch": false,
+      "corroboration_status": "attributed_osint",
+      "counts_in_totals": false,
+      "chokepoints": [
+        "Hormuz"
+      ],
+      "headline": "Hormuz shut, Khamenei's fate unclear, Gulf airspace paralysed: Iran war spirals",
+      "url": "https://www.indiatoday.in/world/story/us-israel-iran-war-strait-of-hormuz-closure-gulf-flight-disruptions-3074089-2027-01-02?utm_source=rss",
+      "published": "Sat, 02 Jan 2027 21:10:56 +0530"
     },
     {
       "source_id": "sa-india-today-osint",
@@ -3591,25 +3726,6 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "They had me targetted, but I don't care: Donald Trump after fresh strikes on Iran",
-      "url": "https://www.indiatoday.in/world/story/they-had-me-targeted-but-i-dont-care-donald-trump-after-fresh-strikes-on-iran-3074075-2027-01-02?utm_source=rss",
-      "published": "Sat, 02 Jan 2027 20:11:48 +0530"
-    },
-    {
-      "source_id": "sa-india-today-osint",
-      "source": "India Today OSINT",
-      "country_iso": "IND",
-      "country_isos": [
-        "IND"
-      ],
-      "tier": 7,
-      "grade": "B",
-      "control_map_eligible": true,
-      "claims_only": false,
-      "propaganda_watch": false,
-      "corroboration_status": "attributed_osint",
-      "counts_in_totals": false,
-      "chokepoints": [],
       "headline": "It's time to act: Imran Masood after Congress meet amid tussle with SP over seats",
       "url": "https://www.indiatoday.in/elections/assembly/story/uttar-pradesh-assembly-elections-imran-masood-congress-sp-seat-sharing-deadlock-3073900-2027-01-02?utm_source=rss",
       "published": "Sat, 02 Jan 2027 17:02:15 +0530"
@@ -3629,9 +3745,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Video: Missile strikes behind Iraqi reporter as she speaks on camera in Karbala",
-      "url": "https://www.indiatoday.in/world/story/iraq-karbala-airstrike-injures-tv-crew-amid-us-israel-strikes-on-iran-3073910-2027-01-02?utm_source=rss",
-      "published": "Sat, 02 Jan 2027 17:44:43 +0530"
+      "headline": "NCPI's Saayoni Ghosh beats BJP MP in Jute Board polls, thanks PM Modi, HM Shah",
+      "url": "https://www.indiatoday.in/india/story/ncpi-saayoni-ghosh-jute-board-election-bjp-saumitra-khan-defeat-modi-amit-shah-bengal-politics-itspc-3073211-2027-01-02?utm_source=rss",
+      "published": "Sat, 02 Jan 2027 08:00:00 +0530"
     },
     {
       "source_id": "sdn-ocha-unhcr",
@@ -3748,13 +3864,13 @@
       "published": "Wed, 30 Dec 2026 09:04:56 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3762,18 +3878,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Is Pakistan’s Establishment on Board with Its Strategy Toward Afghanistan, or Concerned About the Fallout?",
-      "url": "https://crss.pk/is-pakistans-establishment-on-board-with-its-strategy-toward-afghanistan-or-concerned-about-the-fallout/",
-      "published": "Wed, 30 Dec 2026 08:02:50 +0000"
+      "headline": "Al-Hijri Returns to Suwayda’s al-Karama Square for First Time Since July 2025 Violence",
+      "url": "https://english.enabbaladi.net/archives/2027/01/al-hijri-returns-to-suwaydas-al-karama-square-for-first-time-since-july-2025-violence/",
+      "published": "Sat, 02 Jan 2027 13:51:55 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3781,18 +3897,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Pakistan Records Deadliest Year Since 2015, Sixth Consecutive Year of Rising Violence",
-      "url": "https://crss.pk/pakistan-records-deadliest-year-since-2015-sixth-consecutive-year-of-rising-violence/",
-      "published": "Mon, 28 Dec 2026 06:39:15 +0000"
+      "headline": "Military Debris Falls in Syria as Damascus Condemns Attacks on Arab States",
+      "url": "https://english.enabbaladi.net/archives/2027/01/military-debris-falls-in-syria-as-damascus-condemns-attacks-on-arab-states/",
+      "published": "Sat, 02 Jan 2027 12:43:53 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3800,18 +3916,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Why Pakistan’s Tit-for-Tat Strategy Is Not Working",
-      "url": "https://crss.pk/why-pakistans-tit-for-tat-strategy-not-working/",
-      "published": "Thu, 24 Dec 2026 12:21:32 +0000"
+      "headline": "US and Israel Strike Iran, Syria Issues Warnings in South",
+      "url": "https://english.enabbaladi.net/archives/2027/01/us-and-israel-strike-iran-syria-issues-warnings-in-south/",
+      "published": "Sat, 02 Jan 2027 12:16:48 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3819,18 +3935,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Uzbekistan’s Lessons: Religion, Security, Accountability and Development",
-      "url": "https://crss.pk/uzbekistans-lessons-religion-security-accountability-and-development/",
-      "published": "Tue, 22 Dec 2026 17:04:01 +0000"
+      "headline": "Darayya’s 2027 Hopes: Better Services and Homes of Their Own",
+      "url": "https://english.enabbaladi.net/archives/2027/01/darayyas-2027-hopes-better-services-and-homes-of-their-own/",
+      "published": "Sat, 02 Jan 2027 11:58:17 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3838,18 +3954,18 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Tarbela 5th Extension Final Investigation Report",
-      "url": "https://crss.pk/tarbela-5th-extension-final-investigation-report/",
-      "published": "Tue, 01 Dec 2026 08:45:25 +0000"
+      "headline": "New Flag Draws Objections in Suwayda, Bashan Council Plans Removal",
+      "url": "https://english.enabbaladi.net/archives/2027/01/new-flag-draws-objections-in-suwayda-bashan-council-plans-removal/",
+      "published": "Sat, 02 Jan 2027 06:50:07 +0000"
     },
     {
-      "source_id": "sa-crss",
-      "source": "Center for Research and Security Studies (CRSS Pakistan)",
-      "country_iso": "PAK",
+      "source_id": "lev-enab-baladi",
+      "source": "Enab Baladi",
+      "country_iso": "SYR",
       "country_isos": [
-        "PAK"
+        "SYR"
       ],
-      "tier": 7,
+      "tier": 3,
       "grade": "B",
       "control_map_eligible": true,
       "claims_only": false,
@@ -3857,9 +3973,9 @@
       "corroboration_status": "attributed_osint",
       "counts_in_totals": false,
       "chokepoints": [],
-      "headline": "Pakistan’s Renewed Diplomatic Relevance Offers Opportunities in an Emerging Multipolar World: Experts",
-      "url": "https://crss.pk/pakistans-renewed-diplomatic-relevance-offers-opportunities-in-an-emerging-multipolar-world-experts/",
-      "published": "Thu, 26 Nov 2026 05:40:12 +0000"
+      "headline": "Syrian Pound Rule Raises Fears of Monopolies and Manipulation",
+      "url": "https://english.enabbaladi.net/archives/2027/01/syrian-pound-rule-raises-fears-of-monopolies-and-manipulation/",
+      "published": "Fri, 01 Jan 2027 18:38:29 +0000"
     },
     {
       "source_id": "sdn-ayin",
@@ -3971,104 +4087,104 @@
       "corroboration_status": "single_source_unverified",
       "counts_in_totals": false,
       "chokepoints": [],
+      "headline": "EU foreign ministers to hold emergency meeting Sunday over Middle East escalation",
+      "url": "https://www.aa.com.tr/en/europe/eu-foreign-ministers-to-hold-emergency-meeting-sunday-over-middle-east-escalation/4180443",
+      "published": "Sat, 02 Jan 2027 18:38:33 +0300"
+    },
+    {
+      "source_id": "tc-anadolu-sabah",
+      "source": "Anadolu Agency & Daily Sabah",
+      "country_iso": "TUR",
+      "country_isos": [
+        "TUR"
+      ],
+      "tier": 3,
+      "grade": "C",
+      "control_map_eligible": false,
+      "claims_only": true,
+      "propaganda_watch": true,
+      "corroboration_status": "single_source_unverified",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "UK says it was ‘not involved’ in US, Israeli strikes on Iran, does not support them",
+      "url": "https://www.aa.com.tr/en/world/uk-says-it-was-not-involved-in-us-israeli-strikes-on-iran-does-not-support-them/4180430",
+      "published": "Sat, 02 Jan 2027 18:29:30 +0300"
+    },
+    {
+      "source_id": "tc-anadolu-sabah",
+      "source": "Anadolu Agency & Daily Sabah",
+      "country_iso": "TUR",
+      "country_isos": [
+        "TUR"
+      ],
+      "tier": 3,
+      "grade": "C",
+      "control_map_eligible": false,
+      "claims_only": true,
+      "propaganda_watch": true,
+      "corroboration_status": "single_source_unverified",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Zelenskyy thanks Trump for mediating prisoner swaps, holiday ceasefires with Russia",
+      "url": "https://www.aa.com.tr/en/world/zelenskyy-thanks-trump-for-mediating-prisoner-swaps-holiday-ceasefires-with-russia/4180429",
+      "published": "Sat, 02 Jan 2027 18:29:16 +0300"
+    },
+    {
+      "source_id": "tc-anadolu-sabah",
+      "source": "Anadolu Agency & Daily Sabah",
+      "country_iso": "TUR",
+      "country_isos": [
+        "TUR"
+      ],
+      "tier": 3,
+      "grade": "C",
+      "control_map_eligible": false,
+      "claims_only": true,
+      "propaganda_watch": true,
+      "corroboration_status": "single_source_unverified",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Turkish foreign minister holds emergency meeting with R4 counterparts on regional developments",
+      "url": "https://www.aa.com.tr/en/turkiye/turkish-foreign-minister-holds-emergency-meeting-with-r4-counterparts-on-regional-developments/4180419",
+      "published": "Sat, 02 Jan 2027 18:23:48 +0300"
+    },
+    {
+      "source_id": "tc-anadolu-sabah",
+      "source": "Anadolu Agency & Daily Sabah",
+      "country_iso": "TUR",
+      "country_isos": [
+        "TUR"
+      ],
+      "tier": 3,
+      "grade": "C",
+      "control_map_eligible": false,
+      "claims_only": true,
+      "propaganda_watch": true,
+      "corroboration_status": "single_source_unverified",
+      "counts_in_totals": false,
+      "chokepoints": [],
+      "headline": "Spanish politicians condemn renewed US-Israeli strikes on Iran, urge respect for int'l law",
+      "url": "https://www.aa.com.tr/en/europe/spanish-politicians-condemn-renewed-us-israeli-strikes-on-iran-urge-respect-for-intl-law/4180420",
+      "published": "Sat, 02 Jan 2027 18:24:05 +0300"
+    },
+    {
+      "source_id": "tc-anadolu-sabah",
+      "source": "Anadolu Agency & Daily Sabah",
+      "country_iso": "TUR",
+      "country_isos": [
+        "TUR"
+      ],
+      "tier": 3,
+      "grade": "C",
+      "control_map_eligible": false,
+      "claims_only": true,
+      "propaganda_watch": true,
+      "corroboration_status": "single_source_unverified",
+      "counts_in_totals": false,
+      "chokepoints": [],
       "headline": "German Chancellor Merz calls for ‘immediate end to hostilities’ amid fresh US, Israeli strikes on Iran",
       "url": "https://www.aa.com.tr/en/europe/german-chancellor-merz-calls-for-immediate-end-to-hostilities-amid-fresh-us-israeli-strikes-on-iran/4180385",
       "published": "Sat, 02 Jan 2027 18:08:23 +0300"
-    },
-    {
-      "source_id": "tc-anadolu-sabah",
-      "source": "Anadolu Agency & Daily Sabah",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 3,
-      "grade": "C",
-      "control_map_eligible": false,
-      "claims_only": true,
-      "propaganda_watch": true,
-      "corroboration_status": "single_source_unverified",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Trump says US launched ‘massive and devastating’ strikes on Iran",
-      "url": "https://www.aa.com.tr/en/americas/trump-says-us-launched-massive-and-devastating-strikes-on-iran/4180339",
-      "published": "Sat, 02 Jan 2027 17:47:26 +0300"
-    },
-    {
-      "source_id": "tc-anadolu-sabah",
-      "source": "Anadolu Agency & Daily Sabah",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 3,
-      "grade": "C",
-      "control_map_eligible": false,
-      "claims_only": true,
-      "propaganda_watch": true,
-      "corroboration_status": "single_source_unverified",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Iran’s top diplomat says he's confident Supreme Leader Khamenei is ‘fine’ amid US-Israeli strikes",
-      "url": "https://www.aa.com.tr/en/middle-east/iran-s-top-diplomat-says-hes-confident-supreme-leader-khamenei-is-fine-amid-us-israeli-strikes/4180307",
-      "published": "Sat, 02 Jan 2027 17:37:54 +0300"
-    },
-    {
-      "source_id": "tc-anadolu-sabah",
-      "source": "Anadolu Agency & Daily Sabah",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 3,
-      "grade": "C",
-      "control_map_eligible": false,
-      "claims_only": true,
-      "propaganda_watch": true,
-      "corroboration_status": "single_source_unverified",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "9 killed, 25 injured in Bangladesh as joint forces raid Hasina’s hometown: Police",
-      "url": "https://www.aa.com.tr/en/asia-pacific/9-killed-25-injured-in-bangladesh-as-joint-forces-raid-hasina-s-hometown-police/4180303",
-      "published": "Sat, 02 Jan 2027 17:33:48 +0300"
-    },
-    {
-      "source_id": "tc-anadolu-sabah",
-      "source": "Anadolu Agency & Daily Sabah",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 3,
-      "grade": "C",
-      "control_map_eligible": false,
-      "claims_only": true,
-      "propaganda_watch": true,
-      "corroboration_status": "single_source_unverified",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "Macron says US-Israeli strikes on Iran deepen regional instability, calls for halt",
-      "url": "https://www.aa.com.tr/en/europe/macron-says-us-israeli-strikes-on-iran-deepen-regional-instability-calls-for-halt/4180281",
-      "published": "Sat, 02 Jan 2027 17:18:17 +0300"
-    },
-    {
-      "source_id": "tc-anadolu-sabah",
-      "source": "Anadolu Agency & Daily Sabah",
-      "country_iso": "TUR",
-      "country_isos": [
-        "TUR"
-      ],
-      "tier": 3,
-      "grade": "C",
-      "control_map_eligible": false,
-      "claims_only": true,
-      "propaganda_watch": true,
-      "corroboration_status": "single_source_unverified",
-      "counts_in_totals": false,
-      "chokepoints": [],
-      "headline": "UN human rights chief deplores renewed escalation following US-Israeli strikes on Iran",
-      "url": "https://www.aa.com.tr/en/europe/un-human-rights-chief-deplores-renewed-escalation-following-us-israeli-strikes-on-iran/4180273",
-      "published": "Sat, 02 Jan 2027 17:14:04 +0300"
     }
   ]
 }
