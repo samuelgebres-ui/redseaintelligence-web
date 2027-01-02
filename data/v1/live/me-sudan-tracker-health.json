@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-02T05:03:21Z",
-  "as_of_utc": "2027-01-02T05:03:21Z",
+  "generated_at": "2027-01-02T05:23:13Z",
+  "as_of_utc": "2027-01-02T05:23:13Z",
   "mode": "live",
   "total_countries": 21,
   "feeds_ok": 37,
@@ -54,9 +54,9 @@
     },
     "JOR": {
       "feeds_total": 5,
-      "feeds_ok": 4,
-      "items": 18,
-      "control_map_eligible_items": 18,
+      "feeds_ok": 3,
+      "items": 12,
+      "control_map_eligible_items": 12,
       "claims_only_items": 0
     },
     "SAU": {
