@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-02T07:43:27Z",
-  "as_of_utc": "2027-01-02T07:43:27Z",
+  "generated_at": "2027-01-02T08:03:12Z",
+  "as_of_utc": "2027-01-02T08:03:12Z",
   "mode": "live",
   "total_countries": 21,
-  "feeds_ok": 39,
+  "feeds_ok": 38,
   "feeds_total": 79,
-  "item_count": 214,
-  "control_map_eligible_items": 208,
+  "item_count": 208,
+  "control_map_eligible_items": 202,
   "claims_only_items": 6,
   "per_country": {
     "IRN": {
@@ -117,9 +117,9 @@
     },
     "AZE": {
       "feeds_total": 5,
-      "feeds_ok": 2,
-      "items": 12,
-      "control_map_eligible_items": 12,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
       "claims_only_items": 0
     },
     "ARM": {
