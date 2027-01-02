@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-02T11:43:07Z",
-  "as_of_utc": "2027-01-02T11:43:07Z",
+  "generated_at": "2027-01-02T12:03:25Z",
+  "as_of_utc": "2027-01-02T12:03:25Z",
   "mode": "live",
   "total_countries": 21,
-  "feeds_ok": 37,
+  "feeds_ok": 38,
   "feeds_total": 79,
-  "item_count": 202,
-  "control_map_eligible_items": 196,
+  "item_count": 209,
+  "control_map_eligible_items": 203,
   "claims_only_items": 6,
   "per_country": {
     "IRN": {
@@ -40,9 +40,9 @@
     },
     "SYR": {
       "feeds_total": 6,
-      "feeds_ok": 4,
-      "items": 24,
-      "control_map_eligible_items": 24,
+      "feeds_ok": 5,
+      "items": 30,
+      "control_map_eligible_items": 30,
       "claims_only_items": 0
     },
     "IRQ": {
@@ -153,8 +153,8 @@
     "SDN": {
       "feeds_total": 5,
       "feeds_ok": 3,
-      "items": 16,
-      "control_map_eligible_items": 16,
+      "items": 17,
+      "control_map_eligible_items": 17,
       "claims_only_items": 0
     }
   }
