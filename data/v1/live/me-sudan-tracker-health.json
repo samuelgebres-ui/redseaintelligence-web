@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-02T11:23:23Z",
-  "as_of_utc": "2027-01-02T11:23:23Z",
+  "generated_at": "2027-01-02T11:43:07Z",
+  "as_of_utc": "2027-01-02T11:43:07Z",
   "mode": "live",
   "total_countries": 21,
-  "feeds_ok": 35,
+  "feeds_ok": 37,
   "feeds_total": 79,
-  "item_count": 190,
-  "control_map_eligible_items": 184,
+  "item_count": 202,
+  "control_map_eligible_items": 196,
   "claims_only_items": 6,
   "per_country": {
     "IRN": {
@@ -33,9 +33,9 @@
     },
     "LBN": {
       "feeds_total": 5,
-      "feeds_ok": 0,
-      "items": 0,
-      "control_map_eligible_items": 0,
+      "feeds_ok": 1,
+      "items": 6,
+      "control_map_eligible_items": 6,
       "claims_only_items": 0
     },
     "SYR": {
@@ -54,16 +54,16 @@
     },
     "JOR": {
       "feeds_total": 5,
-      "feeds_ok": 3,
-      "items": 12,
-      "control_map_eligible_items": 12,
+      "feeds_ok": 4,
+      "items": 18,
+      "control_map_eligible_items": 18,
       "claims_only_items": 0
     },
     "SAU": {
       "feeds_total": 3,
-      "feeds_ok": 3,
-      "items": 18,
-      "control_map_eligible_items": 18,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
       "claims_only_items": 0
     },
     "ARE": {
@@ -82,9 +82,9 @@
     },
     "KWT": {
       "feeds_total": 2,
-      "feeds_ok": 1,
-      "items": 6,
-      "control_map_eligible_items": 6,
+      "feeds_ok": 0,
+      "items": 0,
+      "control_map_eligible_items": 0,
       "claims_only_items": 0
     },
     "BHR": {
@@ -131,9 +131,9 @@
     },
     "PAK": {
       "feeds_total": 5,
-      "feeds_ok": 2,
-      "items": 12,
-      "control_map_eligible_items": 12,
+      "feeds_ok": 4,
+      "items": 24,
+      "control_map_eligible_items": 24,
       "claims_only_items": 0
     },
     "AFG": {
@@ -145,16 +145,16 @@
     },
     "IND": {
       "feeds_total": 5,
-      "feeds_ok": 3,
-      "items": 18,
-      "control_map_eligible_items": 18,
+      "feeds_ok": 2,
+      "items": 12,
+      "control_map_eligible_items": 12,
       "claims_only_items": 0
     },
     "SDN": {
       "feeds_total": 5,
-      "feeds_ok": 2,
-      "items": 10,
-      "control_map_eligible_items": 10,
+      "feeds_ok": 3,
+      "items": 16,
+      "control_map_eligible_items": 16,
       "claims_only_items": 0
     }
   }
