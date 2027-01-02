@@ -1,0 +1,2972 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Red Sea Intelligence — Middle East, Gulf, Levant, Caucasus, South Asia & Sudan Verified OSINT Tracker Registry (21 Countries)",
+  "as_of_utc": "2027-01-01T00:00:00Z",
+  "directory_ref": "data/v1/sources/acled-adapted-directory.json",
+  "methodology": {
+    "framework": "Berkeley Protocol on Digital Open Source Investigations + ACLED 7-Tier Source Scale",
+    "de_facto_control_map_rule": "Only Grade A (Multi-Source / Geolocated / Satellite-Verified) and Grade B (Single Credible Independent Monitor / UN / Press) trackers have control_map_eligible=true.",
+    "claims_only_rule": "All combatant channels, partisan militias, and state military wires are Grade C (claims_only=true, control_map_eligible=false, propaganda_watch=true); raw unverified social leads are Grade D (claims_only=true)."
+  },
+  "summary": {
+    "total_countries": 21,
+    "countries_covered": [
+      "IRN",
+      "ISR",
+      "PSE",
+      "LBN",
+      "SYR",
+      "IRQ",
+      "JOR",
+      "SAU",
+      "ARE",
+      "QAT",
+      "KWT",
+      "BHR",
+      "OMN",
+      "YEM",
+      "TUR",
+      "AZE",
+      "ARM",
+      "PAK",
+      "AFG",
+      "IND",
+      "SDN"
+    ],
+    "total_country_tracker_mappings": 136,
+    "unique_sources_mapped": 106,
+    "control_map_eligible_mappings": 113,
+    "claims_only_mappings": 23,
+    "active_rss_or_api_endpoints": 91
+  },
+  "countries": {
+    "IRN": {
+      "country_name": "Iran",
+      "iso3": "IRN",
+      "subregion": "Iran & Persian Gulf",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [
+        "Hormuz",
+        "Gulf of Oman"
+      ],
+      "osint_blind_spots": "Closed domestic military installations, missile production sites, and restricted border security zones.",
+      "trackers": [
+        {
+          "source_id": "lev-isw-ctp",
+          "name": "ISW & Critical Threats Project (Iran Update / Middle East)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.understandingwar.org/backgrounder/iran-update",
+          "feed_endpoint": "https://www.understandingwar.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Daily open-source operational assessments across Iran, Israel, Gaza, Lebanon, Syria, Iraq, and Yemen"
+        },
+        {
+          "source_id": "lev-iran-intl",
+          "name": "Iran International",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "fa",
+            "en"
+          ],
+          "url": "https://www.iranintl.com/en",
+          "feed_endpoint": "https://www.iranintl.com/en/feed",
+          "feed_type": "rss",
+          "focus": "Independent Persian and English reporting on Iran domestic security, IRGC activity, and regional strikes"
+        },
+        {
+          "source_id": "lev-hengaw-hrana",
+          "name": "HRANA & Hengaw Organization for Human Rights",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "human_rights",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "fa",
+            "ku",
+            "en"
+          ],
+          "url": "https://www.en-hrana.org/",
+          "feed_endpoint": "https://www.en-hrana.org/feed/",
+          "feed_type": "rss",
+          "focus": "Verified human rights, border security, and internal unrest documentation inside Iran"
+        },
+        {
+          "source_id": "gcc-tankertrackers",
+          "name": "TankerTrackers.com & Maritime AIS OSINT",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://tankertrackers.com/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Satellite-corroborated crude tanker movements, AIS spoofing detection, and Hormuz/Gulf anchorage monitoring"
+        },
+        {
+          "source_id": "lev-al-monitor",
+          "name": "Al-Monitor",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.al-monitor.com/iran",
+          "feed_endpoint": "https://www.al-monitor.com/rss",
+          "feed_type": "rss",
+          "focus": "Cross-regional Middle East security, Gulf diplomacy, Levant frontlines, and Iran-Turkey analysis"
+        },
+        {
+          "source_id": "lev-tasnim-irna",
+          "name": "Tasnim News Agency & IRNA (Iran State Media)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "fa",
+            "en",
+            "ar"
+          ],
+          "url": "https://www.tasnimnews.com/en",
+          "feed_endpoint": "https://www.tasnimnews.com/en/rss/feed/0/0/8/1/TopStories",
+          "feed_type": "rss",
+          "focus": "Official Iranian state and IRGC-affiliated military statements (strictly Grade C claim only)"
+        },
+        {
+          "source_id": "lev-fars-presstv",
+          "name": "Fars News Agency & Press TV",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "fa",
+            "en"
+          ],
+          "url": "https://www.presstv.ir/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Iranian state-aligned security narratives and missile/naval claims (Propaganda Watch)"
+        }
+      ]
+    },
+    "ISR": {
+      "country_name": "Israel",
+      "iso3": "ISR",
+      "subregion": "Levant",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [
+        "Suez"
+      ],
+      "osint_blind_spots": "Military censorship on air-defense impact coordinates, covert operations, and northern closed military zones.",
+      "trackers": [
+        {
+          "source_id": "lev-isw-ctp",
+          "name": "ISW & Critical Threats Project (Iran Update / Middle East)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.understandingwar.org/",
+          "feed_endpoint": "https://www.understandingwar.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Daily open-source operational assessments across Iran, Israel, Gaza, Lebanon, Syria, Iraq, and Yemen"
+        },
+        {
+          "source_id": "lev-alma-center",
+          "name": "Alma Research & Education Center",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "he"
+          ],
+          "url": "https://israel-alma.org/",
+          "feed_endpoint": "https://israel-alma.org/feed/",
+          "feed_type": "rss",
+          "focus": "Northern Israel, southern Lebanon, and Syrian border security and rocket/UAV threat mapping"
+        },
+        {
+          "source_id": "lev-haaretz",
+          "name": "Haaretz",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "he",
+            "en"
+          ],
+          "url": "https://www.haaretz.com/",
+          "feed_endpoint": "https://www.haaretz.com/srv/haaretz-latest-headlines",
+          "feed_type": "rss",
+          "focus": "Independent Israeli security, defense, and Gaza/Lebanon investigative journalism"
+        },
+        {
+          "source_id": "lev-times-of-israel",
+          "name": "The Times of Israel",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "he"
+          ],
+          "url": "https://www.timesofisrael.com/",
+          "feed_endpoint": "https://www.timesofisrael.com/feed/",
+          "feed_type": "rss",
+          "focus": "Real-time Israeli security, rocket/missile alerts, and regional defense coverage"
+        },
+        {
+          "source_id": "lev-jpost",
+          "name": "The Jerusalem Post",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.jpost.com/",
+          "feed_endpoint": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx",
+          "feed_type": "rss",
+          "focus": "Israeli defense, regional security, and Middle East diplomatic reporting"
+        },
+        {
+          "source_id": "lev-972mag",
+          "name": "+972 Magazine",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.972mag.com/",
+          "feed_endpoint": "https://www.972mag.com/feed/",
+          "feed_type": "rss",
+          "focus": "Independent Israeli-Palestinian investigative journalism covering Gaza, West Bank, and security policy"
+        },
+        {
+          "source_id": "lev-idf-irgc-state",
+          "name": "IDF Spokesperson & IRGC / IRNA / Tasnim Official Feeds",
+          "theater_key": "LEVANT_GULF",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "he",
+            "fa",
+            "en",
+            "ar"
+          ],
+          "url": "https://www.idf.il/en/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Official Israeli and Iranian military strike claims and missile/air-defense statements (Propaganda Watch)"
+        }
+      ]
+    },
+    "PSE": {
+      "country_name": "Palestine (Gaza & West Bank)",
+      "iso3": "PSE",
+      "subregion": "Levant",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "Telecom blackouts, active combat corridors in Gaza, and restricted access for international press.",
+      "trackers": [
+        {
+          "source_id": "lev-airwars",
+          "name": "Airwars",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://airwars.org/",
+          "feed_endpoint": "https://airwars.org/feed/",
+          "feed_type": "rss",
+          "focus": "Forensic civilian harm and airstrike/munitions attribution across Levant and Iraq"
+        },
+        {
+          "source_id": "lev-forensic-arch",
+          "name": "Forensic Architecture (Levant & Gaza Unit)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://forensic-architecture.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Spatial, architectural, and satellite-verified kinetic incident reconstruction"
+        },
+        {
+          "source_id": "lev-ocha-opt",
+          "name": "UN OCHA oPt, Lebanon & Syria",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://www.ochaopt.org/",
+          "feed_endpoint": "https://www.ochaopt.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Verified humanitarian flash updates, displacement, and infrastructure impact"
+        },
+        {
+          "source_id": "lev-btselem-alhaq",
+          "name": "B'Tselem & Al-Haq Field Documentation",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "human_rights",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "he",
+            "ar"
+          ],
+          "url": "https://www.btselem.org/",
+          "feed_endpoint": "https://www.btselem.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Field-verified human rights and civilian harm documentation in Israel, West Bank, and Gaza"
+        },
+        {
+          "source_id": "lev-maan-news",
+          "name": "Ma'an News Agency",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.maannews.net/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Independent Palestinian news agency covering West Bank and Gaza incidents"
+        },
+        {
+          "source_id": "lev-aljazeera",
+          "name": "Al Jazeera (Arabic & English)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.aljazeera.com/middle-east/",
+          "feed_endpoint": "https://www.aljazeera.com/xml/rss/all.xml",
+          "feed_type": "rss",
+          "focus": "Pan-MENA field reporting across Gaza, Lebanon, Syria, Iraq, and Gulf"
+        },
+        {
+          "source_id": "lev-wafa",
+          "name": "WAFA Palestinian News & Info Agency",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://english.wafa.ps/",
+          "feed_endpoint": "https://english.wafa.ps/Rss.aspx",
+          "feed_type": "rss",
+          "focus": "Official Palestinian Authority news wire (Propaganda Watch / Grade C claim until corroborated)"
+        },
+        {
+          "source_id": "lev-axis-channels",
+          "name": "Hezbollah (Al-Manar), Hamas & Iraqi PMF Resistance Channels",
+          "theater_key": "LEVANT_GULF",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Non-state rocket, UAV, and cross-border attack claims (strictly quarantined Grade C)"
+        }
+      ]
+    },
+    "LBN": {
+      "country_name": "Lebanon",
+      "iso3": "LBN",
+      "subregion": "Levant",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "Restricted southern border villages along the Blue Line and Bekaa Valley strike sites.",
+      "trackers": [
+        {
+          "source_id": "lev-unifil-undof",
+          "name": "UNIFIL & UNDOF Peacekeeping Mission Reports",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://unifil.unmissions.org/",
+          "feed_endpoint": "https://unifil.unmissions.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Verified Blue Line (Lebanon-Israel) and Golan separation zone ceasefire violation reports"
+        },
+        {
+          "source_id": "lev-lorient",
+          "name": "L'Orient Today (L'Orient-Le Jour)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "url": "https://today.lorientlejour.com/",
+          "feed_endpoint": "https://today.lorientlejour.com/rss",
+          "feed_type": "rss",
+          "focus": "Independent Lebanese reporting on Blue Line clashes, Beirut, and regional escalation"
+        },
+        {
+          "source_id": "lev-naharnet",
+          "name": "Naharnet",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://www.naharnet.com/",
+          "feed_endpoint": "https://www.naharnet.com/feed",
+          "feed_type": "rss",
+          "focus": "Real-time Lebanese political, Blue Line security, and Beirut news portal"
+        },
+        {
+          "source_id": "lev-alma-center",
+          "name": "Alma Research & Education Center",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "he"
+          ],
+          "url": "https://israel-alma.org/",
+          "feed_endpoint": "https://israel-alma.org/feed/",
+          "feed_type": "rss",
+          "focus": "Northern Israel, southern Lebanon, and Syrian border security and rocket/UAV threat mapping"
+        },
+        {
+          "source_id": "lev-ocha-opt",
+          "name": "UN OCHA oPt, Lebanon & Syria",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://www.unocha.org/lebanon",
+          "feed_endpoint": "https://reliefweb.int/updates/rss.xml?advanced-search=(PC137)",
+          "feed_type": "rss",
+          "focus": "Verified humanitarian flash updates, displacement, and infrastructure impact"
+        },
+        {
+          "source_id": "lev-axis-channels",
+          "name": "Hezbollah (Al-Manar), Hamas & Iraqi PMF Resistance Channels",
+          "theater_key": "LEVANT_GULF",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Non-state rocket, UAV, and cross-border attack claims (strictly quarantined Grade C)"
+        }
+      ]
+    },
+    "SYR": {
+      "country_name": "Syria",
+      "iso3": "SYR",
+      "subregion": "Levant",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "Eastern Badiya desert, Iranian-backed militia logistics corridors, and restricted northern border pockets.",
+      "trackers": [
+        {
+          "source_id": "lev-carter-syria",
+          "name": "Carter Center Syria Conflict Mapping Project",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.cartercenter.org/peace/conflict_resolution/syria-conflict-resolution.html",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Geolocated weekly territorial control maps and kinetic event tracking across Syria"
+        },
+        {
+          "source_id": "lev-airwars",
+          "name": "Airwars",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://airwars.org/conflict/us-forces-in-iraq-and-syria/",
+          "feed_endpoint": "https://airwars.org/feed/",
+          "feed_type": "rss",
+          "focus": "Forensic civilian harm and airstrike/munitions attribution across Levant and Iraq"
+        },
+        {
+          "source_id": "lev-sohr",
+          "name": "Syrian Observatory for Human Rights (SOHR)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.syriahr.com/en/",
+          "feed_endpoint": "https://www.syriahr.com/en/feed/",
+          "feed_type": "rss",
+          "focus": "Daily Syrian airstrike, shelling, and casualty tracking"
+        },
+        {
+          "source_id": "lev-snhr",
+          "name": "Syrian Network for Human Rights (SNHR)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "human_rights",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://snhr.org/",
+          "feed_endpoint": "https://snhr.org/feed/",
+          "feed_type": "rss",
+          "focus": "Verified civilian casualty, detention, and munition documentation across Syria"
+        },
+        {
+          "source_id": "lev-enab-baladi",
+          "name": "Enab Baladi",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://english.enabbaladi.net/",
+          "feed_endpoint": "https://english.enabbaladi.net/feed/",
+          "feed_type": "rss",
+          "focus": "Independent Syrian conflict, governance, and airstrike reporting"
+        },
+        {
+          "source_id": "lev-syria-direct",
+          "name": "Syria Direct",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://syriadirect.org/",
+          "feed_endpoint": "https://syriadirect.org/feed/",
+          "feed_type": "rss",
+          "focus": "Independent investigative reporting on southern Syria, Jordan border, and northeast frontlines"
+        },
+        {
+          "source_id": "lev-npasyria",
+          "name": "North Press Agency (NPA Syria)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 2,
+          "berkeley_tier": "Tier 2",
+          "kind": "subnational_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en",
+            "ku"
+          ],
+          "url": "https://npasyria.com/en/",
+          "feed_endpoint": "https://npasyria.com/en/feed/",
+          "feed_type": "rss",
+          "focus": "Northeast Syria, Euphrates valley, and Turkish-Syrian border security reporting"
+        }
+      ]
+    },
+    "IRQ": {
+      "country_name": "Iraq",
+      "iso3": "IRQ",
+      "subregion": "Levant & Mesopotamia",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [
+        "Hormuz"
+      ],
+      "osint_blind_spots": "Western Anbar desert, Sinjar border corridors, and covert PMF drone launch sites.",
+      "trackers": [
+        {
+          "source_id": "lev-airwars",
+          "name": "Airwars",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://airwars.org/",
+          "feed_endpoint": "https://airwars.org/feed/",
+          "feed_type": "rss",
+          "focus": "Forensic civilian harm and airstrike/munitions attribution across Levant and Iraq"
+        },
+        {
+          "source_id": "lev-iraq-body-count",
+          "name": "Iraq Body Count (IBC)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "dataset",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.iraqbodycount.org/",
+          "feed_endpoint": "https://www.iraqbodycount.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Long-running open-source database of violent civilian deaths in Iraq"
+        },
+        {
+          "source_id": "lev-shafaq",
+          "name": "Shafaq News",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en",
+            "ku"
+          ],
+          "url": "https://shafaq.com/en",
+          "feed_endpoint": "https://shafaq.com/en/rss",
+          "feed_type": "rss",
+          "focus": "Iraqi federal and Kurdistan Region security, drone attacks, and oil infrastructure"
+        },
+        {
+          "source_id": "lev-rudaw",
+          "name": "Rudaw Media Network",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ku",
+            "en",
+            "ar"
+          ],
+          "url": "https://www.rudaw.net/english",
+          "feed_endpoint": "https://www.rudaw.net/english/rss",
+          "feed_type": "rss",
+          "focus": "Northern Iraq, Erbil, northeastern Syria, and Turkey-PKK border strikes"
+        },
+        {
+          "source_id": "lev-kurdistan24",
+          "name": "Kurdistan 24",
+          "theater_key": "LEVANT_GULF",
+          "tier": 2,
+          "berkeley_tier": "Tier 2",
+          "kind": "subnational_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ku",
+            "en",
+            "ar"
+          ],
+          "url": "https://www.kurdistan24.net/en",
+          "feed_endpoint": "https://www.kurdistan24.net/en/rss",
+          "feed_type": "rss",
+          "focus": "Iraqi Kurdistan, Erbil, Sinjar, and cross-border drone/artillery incident reporting"
+        },
+        {
+          "source_id": "lev-ina-iraq",
+          "name": "Iraqi News Agency (INA)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://ina.iq/eng/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Iraqi federal government and security forces communiques (Propaganda Watch)"
+        },
+        {
+          "source_id": "lev-axis-channels",
+          "name": "Hezbollah (Al-Manar), Hamas & Iraqi PMF Resistance Channels",
+          "theater_key": "LEVANT_GULF",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Non-state rocket, UAV, and cross-border attack claims (strictly quarantined Grade C)"
+        }
+      ]
+    },
+    "JOR": {
+      "country_name": "Jordan",
+      "iso3": "JOR",
+      "subregion": "Levant",
+      "theater_key": "LEVANT_GULF",
+      "maritime_chokepoints": [
+        "Suez"
+      ],
+      "osint_blind_spots": "Restricted northern border anti-smuggling military zones (Rukban/Suwayda frontier).",
+      "trackers": [
+        {
+          "source_id": "lev-roya-news",
+          "name": "Roya News (Jordan)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://en.royanews.tv/",
+          "feed_endpoint": "https://en.royanews.tv/rss",
+          "feed_type": "rss",
+          "focus": "Jordanian national security, border air-defense alerts, and Levant regional coverage"
+        },
+        {
+          "source_id": "lev-jordan-times",
+          "name": "The Jordan Times & Petra News Agency",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://www.jordantimes.com/",
+          "feed_endpoint": "https://www.jordantimes.com/rss.xml",
+          "feed_type": "rss",
+          "focus": "Jordanian official diplomacy, Syria/Iraq border anti-smuggling operations, and regional security"
+        },
+        {
+          "source_id": "lev-al-monitor",
+          "name": "Al-Monitor",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.al-monitor.com/jordan",
+          "feed_endpoint": "https://www.al-monitor.com/rss",
+          "feed_type": "rss",
+          "focus": "Cross-regional Middle East security, Gulf diplomacy, Levant frontlines, and Iran-Turkey analysis"
+        },
+        {
+          "source_id": "lev-syria-direct",
+          "name": "Syria Direct",
+          "theater_key": "LEVANT_GULF",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://syriadirect.org/",
+          "feed_endpoint": "https://syriadirect.org/feed/",
+          "feed_type": "rss",
+          "focus": "Independent investigative reporting on southern Syria, Jordan border, and northeast frontlines"
+        },
+        {
+          "source_id": "gcc-centcom",
+          "name": "U.S. Central Command (CENTCOM) Official Releases",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "official_defense_release",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.centcom.mil/MEDIA/PRESS-RELEASES/",
+          "feed_endpoint": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=808&max=20",
+          "feed_type": "rss",
+          "focus": "Attributed kinetic strike disclosures, naval interceptions, and counter-UAS/missile defense reports across CENTCOM AOR"
+        }
+      ]
+    },
+    "SAU": {
+      "country_name": "Saudi Arabia",
+      "iso3": "SAU",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Jeddah",
+        "Yanbu",
+        "Hormuz",
+        "Bab al-Mandab"
+      ],
+      "osint_blind_spots": "Southern Najran/Jizan border security zones and classified air-defense interception telemetry.",
+      "trackers": [
+        {
+          "source_id": "gcc-ukmto",
+          "name": "UK Maritime Trade Operations (UKMTO)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.ukmto.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Real-time merchant vessel attack warnings, advisories, and suspicious approaches across Red Sea, Gulf of Aden, Gulf of Oman, and Hormuz"
+        },
+        {
+          "source_id": "gcc-jmic",
+          "name": "Joint Maritime Information Center (JMIC / CMF Bahrain)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://combinedmaritimeforces.com/jmic/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Verified naval coalition incident bulletins, bridge-to-bridge attribution, and chokepoint transit risk advisories"
+        },
+        {
+          "source_id": "gcc-arab-news",
+          "name": "Arab News",
+          "theater_key": "GULF_GCC",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.arabnews.com/",
+          "feed_endpoint": "https://www.arabnews.com/rss.xml",
+          "feed_type": "rss",
+          "focus": "Saudi and Gulf regional security, energy infrastructure, and Red Sea diplomacy coverage"
+        },
+        {
+          "source_id": "gcc-saudi-gazette",
+          "name": "Saudi Gazette",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://saudigazette.com.sa/",
+          "feed_endpoint": "https://saudigazette.com.sa/rssFeed/0",
+          "feed_type": "rss",
+          "focus": "Saudi domestic security, civil defense alerts, and Red Sea port operations"
+        },
+        {
+          "source_id": "lev-asharq",
+          "name": "Asharq Al-Awsat",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://english.aawsat.com/",
+          "feed_endpoint": "https://english.aawsat.com/feed",
+          "feed_type": "rss",
+          "focus": "Gulf, Saudi, Levant, and Iran regional political-security reporting"
+        },
+        {
+          "source_id": "gcc-spa",
+          "name": "Saudi Press Agency (SPA)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.spa.gov.sa/en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Saudi royal court, MoD air-defense interceptions, and border security communiques (Propaganda Watch)"
+        }
+      ]
+    },
+    "ARE": {
+      "country_name": "United Arab Emirates",
+      "iso3": "ARE",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Hormuz",
+        "Gulf of Oman"
+      ],
+      "osint_blind_spots": "Classified defense deployments, Fujairah offshore anchorage security logs, and regional logistics.",
+      "trackers": [
+        {
+          "source_id": "gcc-ukmto",
+          "name": "UK Maritime Trade Operations (UKMTO)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.ukmto.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Real-time merchant vessel attack warnings, advisories, and suspicious approaches across Red Sea, Gulf of Aden, Gulf of Oman, and Hormuz"
+        },
+        {
+          "source_id": "gcc-tankertrackers",
+          "name": "TankerTrackers.com & Maritime AIS OSINT",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://tankertrackers.com/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Satellite-corroborated crude tanker movements, AIS spoofing detection, and Hormuz/Gulf anchorage monitoring"
+        },
+        {
+          "source_id": "gcc-the-national",
+          "name": "The National (UAE)",
+          "theater_key": "GULF_GCC",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.thenationalnews.com/",
+          "feed_endpoint": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml",
+          "feed_type": "rss",
+          "focus": "Abu Dhabi-based regional security, Gulf maritime, and Levant/Red Sea reporting"
+        },
+        {
+          "source_id": "gcc-gulf-news",
+          "name": "Gulf News (UAE)",
+          "theater_key": "GULF_GCC",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://gulfnews.com/",
+          "feed_endpoint": "https://gulfnews.com/rss",
+          "feed_type": "rss",
+          "focus": "Dubai-based Gulf shipping, aviation, and regional security reporting"
+        },
+        {
+          "source_id": "gcc-khaleej-times",
+          "name": "Khaleej Times",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.khaleejtimes.com/",
+          "feed_endpoint": "https://www.khaleejtimes.com/stories.rss",
+          "feed_type": "rss",
+          "focus": "UAE national news, maritime logistics, and Gulf security alerts"
+        },
+        {
+          "source_id": "gcc-wam-uae",
+          "name": "Emirates News Agency (WAM)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.wam.ae/en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official UAE federal government and MoD statements (Propaganda Watch)"
+        }
+      ]
+    },
+    "QAT": {
+      "country_name": "Qatar",
+      "iso3": "QAT",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Hormuz"
+      ],
+      "osint_blind_spots": "Al Udeid operational air-tasking details and private diplomatic mediation channels.",
+      "trackers": [
+        {
+          "source_id": "gcc-centcom",
+          "name": "U.S. Central Command (CENTCOM) Official Releases",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "official_defense_release",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.centcom.mil/MEDIA/PRESS-RELEASES/",
+          "feed_endpoint": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=808&max=20",
+          "feed_type": "rss",
+          "focus": "Attributed kinetic strike disclosures, naval interceptions, and counter-UAS/missile defense reports across CENTCOM AOR"
+        },
+        {
+          "source_id": "lev-aljazeera",
+          "name": "Al Jazeera (Arabic & English)",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.aljazeera.com/",
+          "feed_endpoint": "https://www.aljazeera.com/xml/rss/all.xml",
+          "feed_type": "rss",
+          "focus": "Pan-MENA field reporting across Gaza, Lebanon, Syria, Iraq, and Gulf"
+        },
+        {
+          "source_id": "gcc-gulf-times",
+          "name": "Gulf Times & The Peninsula Qatar",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.gulf-times.com/",
+          "feed_endpoint": "https://www.gulf-times.com/rss",
+          "feed_type": "rss",
+          "focus": "Qatari national news, LNG maritime export security, and regional mediation updates"
+        },
+        {
+          "source_id": "gcc-tankertrackers",
+          "name": "TankerTrackers.com & Maritime AIS OSINT",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://tankertrackers.com/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Satellite-corroborated crude tanker movements, AIS spoofing detection, and Hormuz/Gulf anchorage monitoring"
+        },
+        {
+          "source_id": "gcc-qna",
+          "name": "Qatar News Agency (QNA)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.qna.org.qa/en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Qatari state diplomacy, ceasefire mediation, and defense announcements (Propaganda Watch)"
+        }
+      ]
+    },
+    "KWT": {
+      "country_name": "Kuwait",
+      "iso3": "KWT",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Hormuz"
+      ],
+      "osint_blind_spots": "Northern Gulf maritime demarcation zone (Durra/Arash) and military logistics bases.",
+      "trackers": [
+        {
+          "source_id": "gcc-jmic",
+          "name": "Joint Maritime Information Center (JMIC / CMF Bahrain)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://combinedmaritimeforces.com/jmic/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Verified naval coalition incident bulletins, bridge-to-bridge attribution, and chokepoint transit risk advisories"
+        },
+        {
+          "source_id": "gcc-kuwait-times",
+          "name": "Kuwait Times",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://kuwaittimes.com/",
+          "feed_endpoint": "https://kuwaittimes.com/feed/",
+          "feed_type": "rss",
+          "focus": "Kuwaiti national security, energy export terminals, and GCC regional reporting"
+        },
+        {
+          "source_id": "gcc-arab-news",
+          "name": "Arab News",
+          "theater_key": "GULF_GCC",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.arabnews.com/",
+          "feed_endpoint": "https://www.arabnews.com/rss.xml",
+          "feed_type": "rss",
+          "focus": "Saudi and Gulf regional security, energy infrastructure, and Red Sea diplomacy coverage"
+        },
+        {
+          "source_id": "gcc-kuna",
+          "name": "Kuwait News Agency (KUNA)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.kuna.net.kw/Default.aspx?language=en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Kuwaiti state security, northern Gulf maritime border, and defense releases (Propaganda Watch)"
+        }
+      ]
+    },
+    "BHR": {
+      "country_name": "Bahrain",
+      "iso3": "BHR",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Hormuz"
+      ],
+      "osint_blind_spots": "Classified CMF/US 5th Fleet operational deployments and domestic security restrictions.",
+      "trackers": [
+        {
+          "source_id": "gcc-jmic",
+          "name": "Joint Maritime Information Center (JMIC / CMF Bahrain)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://combinedmaritimeforces.com/jmic/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Verified naval coalition incident bulletins, bridge-to-bridge attribution, and chokepoint transit risk advisories"
+        },
+        {
+          "source_id": "gcc-ukmto",
+          "name": "UK Maritime Trade Operations (UKMTO)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.ukmto.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Real-time merchant vessel attack warnings, advisories, and suspicious approaches across Red Sea, Gulf of Aden, Gulf of Oman, and Hormuz"
+        },
+        {
+          "source_id": "gcc-centcom",
+          "name": "U.S. Central Command (CENTCOM) Official Releases",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "official_defense_release",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.centcom.mil/MEDIA/PRESS-RELEASES/",
+          "feed_endpoint": "https://www.centcom.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=808&max=20",
+          "feed_type": "rss",
+          "focus": "Attributed kinetic strike disclosures, naval interceptions, and counter-UAS/missile defense reports across CENTCOM AOR"
+        },
+        {
+          "source_id": "gcc-gdnonline",
+          "name": "Gulf Daily News (GDN Bahrain)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.gdnonline.com/",
+          "feed_endpoint": "https://www.gdnonline.com/Rss.aspx",
+          "feed_type": "rss",
+          "focus": "Bahraini national news, Manama maritime security conferences, and Gulf shipping"
+        },
+        {
+          "source_id": "gcc-bna",
+          "name": "Bahrain News Agency (BNA)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://www.bna.bh/en/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Bahraini state statements, US 5th Fleet host-nation security, and Gulf maritime alerts (Propaganda Watch)"
+        }
+      ]
+    },
+    "OMN": {
+      "country_name": "Oman",
+      "iso3": "OMN",
+      "subregion": "Gulf Cooperation Council",
+      "theater_key": "GULF_GCC",
+      "maritime_chokepoints": [
+        "Hormuz",
+        "Gulf of Oman"
+      ],
+      "osint_blind_spots": "Musandam naval traffic control logs and quiet back-channel diplomatic talks.",
+      "trackers": [
+        {
+          "source_id": "gcc-ukmto",
+          "name": "UK Maritime Trade Operations (UKMTO)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.ukmto.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Real-time merchant vessel attack warnings, advisories, and suspicious approaches across Red Sea, Gulf of Aden, Gulf of Oman, and Hormuz"
+        },
+        {
+          "source_id": "gcc-jmic",
+          "name": "Joint Maritime Information Center (JMIC / CMF Bahrain)",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://combinedmaritimeforces.com/jmic/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Verified naval coalition incident bulletins, bridge-to-bridge attribution, and chokepoint transit risk advisories"
+        },
+        {
+          "source_id": "gcc-tankertrackers",
+          "name": "TankerTrackers.com & Maritime AIS OSINT",
+          "theater_key": "GULF_GCC",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://tankertrackers.com/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Satellite-corroborated crude tanker movements, AIS spoofing detection, and Hormuz/Gulf anchorage monitoring"
+        },
+        {
+          "source_id": "gcc-times-of-oman",
+          "name": "Times of Oman & Oman Daily Observer",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://timesofoman.com/",
+          "feed_endpoint": "https://timesofoman.com/rss",
+          "feed_type": "rss",
+          "focus": "Omani national coverage of Gulf of Oman shipping, Musandam/Hormuz transit, and regional diplomacy"
+        },
+        {
+          "source_id": "gcc-ona",
+          "name": "Oman News Agency (ONA)",
+          "theater_key": "GULF_GCC",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://omannews.gov.om/english",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Omani state releases on Strait of Hormuz maritime safety, Duqm/Salalah ports, and mediation (Propaganda Watch)"
+        }
+      ]
+    },
+    "YEM": {
+      "country_name": "Yemen",
+      "iso3": "YEM",
+      "subregion": "Red Sea & Arabian Peninsula",
+      "theater_key": "YEM",
+      "maritime_chokepoints": [
+        "Bab al-Mandab",
+        "Hodeidah",
+        "Mocha",
+        "Aden"
+      ],
+      "osint_blind_spots": "Restricted northern Houthi-controlled military zones, covert Red Sea launch sites, and rural eastern deserts.",
+      "trackers": [
+        {
+          "source_id": "yem-ukmto-jmic",
+          "name": "UKMTO & Joint Maritime Information Center (JMIC)",
+          "theater_key": "YEM",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "maritime_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.ukmto.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Verified Red Sea & Gulf of Aden merchant vessel attacks, UAV/USV/ASBM advisories"
+        },
+        {
+          "source_id": "yem-mwatana",
+          "name": "Mwatana for Human Rights",
+          "theater_key": "YEM",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "human_rights",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://mwatana.org/en/",
+          "feed_endpoint": "https://mwatana.org/en/feed/",
+          "feed_type": "rss",
+          "focus": "Field-verified civilian casualties, airstrikes, landmines, and detention documentation across Yemen"
+        },
+        {
+          "source_id": "yem-ydp",
+          "name": "Yemen Data Project (YDP)",
+          "theater_key": "YEM",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "dataset",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://yemendataproject.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Airstrikes, naval bombardments, civilian impact"
+        },
+        {
+          "source_id": "yem-cimp",
+          "name": "Civilian Impact Monitoring Project (CIMP)",
+          "theater_key": "YEM",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://civilianimpactmonitoring.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "UN-linked armed violence affecting civilians"
+        },
+        {
+          "source_id": "yem-sanaa-center",
+          "name": "Sana'a Center for Strategic Studies",
+          "theater_key": "YEM",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://sanaacenter.org/",
+          "feed_endpoint": "https://sanaacenter.org/feed",
+          "feed_type": "rss",
+          "focus": "Independent Yemeni political, military, and Red Sea economic-security research"
+        },
+        {
+          "source_id": "yem-almasdar",
+          "name": "Al-Masdar Online",
+          "theater_key": "YEM",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://al-masdaronline.net/",
+          "feed_endpoint": "https://al-masdaronline.net/rss",
+          "feed_type": "rss",
+          "focus": "Independent national conflict and governance"
+        },
+        {
+          "source_id": "yem-yahya-saree",
+          "name": "Ansar Allah Military Spokesperson (Yahya Saree)",
+          "theater_key": "YEM",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Red Sea shipping/naval attack claims"
+        },
+        {
+          "source_id": "yem-almasirah",
+          "name": "Al-Masirah TV & Ansar Allah Media Center",
+          "theater_key": "YEM",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://english.masirahtv.net/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Ansar Allah (Houthi) broadcast claims on maritime strikes and northern frontlines (Propaganda Watch)"
+        }
+      ]
+    },
+    "TUR": {
+      "country_name": "Turkey",
+      "iso3": "TUR",
+      "subregion": "Anatolia & Black Sea",
+      "theater_key": "TURKEY_CAUCASUS",
+      "maritime_chokepoints": [
+        "Bosporus"
+      ],
+      "osint_blind_spots": "Cross-border counter-PKK military zones in northern Iraq/Syria and classified UAV sortie logs.",
+      "trackers": [
+        {
+          "source_id": "tc-icg-turkey-caucasus",
+          "name": "International Crisis Group (Turkey & South Caucasus)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.crisisgroup.org/europe-central-asia/western-europemediterranean/turkiye",
+          "feed_endpoint": "https://www.crisisgroup.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Field-verified tracking of Turkey-PKK clashes and Armenia-Azerbaijan border escalation dynamics"
+        },
+        {
+          "source_id": "tc-hurriyet-daily",
+          "name": "Hurriyet Daily News",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "tr"
+          ],
+          "url": "https://www.hurriyetdailynews.com/",
+          "feed_endpoint": "https://www.hurriyetdailynews.com/rss",
+          "feed_type": "rss",
+          "focus": "Turkish national security, Black Sea/Bosporus maritime transit, and foreign policy coverage"
+        },
+        {
+          "source_id": "tc-bianet",
+          "name": "Bianet (Independent Communication Network)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "tr",
+            "en",
+            "ku"
+          ],
+          "url": "https://bianet.org/english",
+          "feed_endpoint": "https://bianet.org/english.rss",
+          "feed_type": "rss",
+          "focus": "Independent Turkish human rights, southeastern security, and civil liberties reporting"
+        },
+        {
+          "source_id": "tc-duvar-turkishminute",
+          "name": "Duvar English & Turkish Minute",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "tr"
+          ],
+          "url": "https://www.duvarenglish.com/",
+          "feed_endpoint": "https://www.duvarenglish.com/export/rss",
+          "feed_type": "rss",
+          "focus": "Independent Turkish political-security and cross-border military reporting"
+        },
+        {
+          "source_id": "lev-al-monitor",
+          "name": "Al-Monitor",
+          "theater_key": "LEVANT_GULF",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.al-monitor.com/turkey",
+          "feed_endpoint": "https://www.al-monitor.com/rss",
+          "feed_type": "rss",
+          "focus": "Cross-regional Middle East security, Gulf diplomacy, Levant frontlines, and Iran-Turkey analysis"
+        },
+        {
+          "source_id": "tc-anadolu-sabah",
+          "name": "Anadolu Agency & Daily Sabah",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "tr",
+            "en",
+            "ar"
+          ],
+          "url": "https://www.aa.com.tr/en",
+          "feed_endpoint": "https://www.aa.com.tr/en/rss/default?cat=live",
+          "feed_type": "rss",
+          "focus": "Official Turkish state wire and pro-government defense/cross-border operation claims (Propaganda Watch)"
+        }
+      ]
+    },
+    "AZE": {
+      "country_name": "Azerbaijan",
+      "iso3": "AZE",
+      "subregion": "South Caucasus",
+      "theater_key": "TURKEY_CAUCASUS",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "Restricted military zones along the Armenia-Azerbaijan border, Karabakh reconstruction zones, and Nakhchivan.",
+      "trackers": [
+        {
+          "source_id": "tc-icg-turkey-caucasus",
+          "name": "International Crisis Group (Turkey & South Caucasus)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.crisisgroup.org/europe-central-asia/caucasus",
+          "feed_endpoint": "https://www.crisisgroup.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Field-verified tracking of Turkey-PKK clashes and Armenia-Azerbaijan border escalation dynamics"
+        },
+        {
+          "source_id": "tc-oc-media",
+          "name": "OC Media (Open Caucasus Media)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "url": "https://oc-media.org/",
+          "feed_endpoint": "https://oc-media.org/feed/",
+          "feed_type": "rss",
+          "focus": "Premier independent South Caucasus newsroom covering Armenia-Azerbaijan border clashes and governance"
+        },
+        {
+          "source_id": "tc-eurasianet",
+          "name": "Eurasianet (Caucasus & Turkey Desk)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "url": "https://eurasianet.org/region/azerbaijan",
+          "feed_endpoint": "https://eurasianet.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Independent regional reporting on Azerbaijan, Armenia, Turkey, energy pipelines, and border demarcation"
+        },
+        {
+          "source_id": "tc-turan-az",
+          "name": "Turan Information Agency (Azerbaijan)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "url": "https://turan.az/en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Independent Azerbaijani news agency covering security, energy corridors, and South Caucasus diplomacy"
+        },
+        {
+          "source_id": "tc-meydan-azadliq",
+          "name": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 5,
+          "berkeley_tier": "Tier 5",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "url": "https://www.meydan.tv/en/",
+          "feed_endpoint": "https://www.meydan.tv/en/feed/",
+          "feed_type": "rss",
+          "focus": "Independent Azerbaijani exiled and international service reporting on domestic security and border events"
+        },
+        {
+          "source_id": "tc-caliber-az",
+          "name": "Caliber.az & APA (Azerbaijan Defense Media)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "url": "https://caliber.az/en",
+          "feed_endpoint": "https://caliber.az/en/rss",
+          "feed_type": "rss",
+          "focus": "Azerbaijani defense-aligned reporting and border skirmish claims (strictly Grade C Propaganda Watch)"
+        }
+      ]
+    },
+    "ARM": {
+      "country_name": "Armenia",
+      "iso3": "ARM",
+      "subregion": "South Caucasus",
+      "theater_key": "TURKEY_CAUCASUS",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "High-altitude Syunik and Gegharkunik military outposts along the demarcation line.",
+      "trackers": [
+        {
+          "source_id": "tc-euma",
+          "name": "EU Mission in Armenia (EUMA) Border Monitoring",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "regional_org",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.eeas.europa.eu/euma_en",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Unarmed international civilian patrols verifying ceasefire compliance along the Armenia-Azerbaijan border"
+        },
+        {
+          "source_id": "tc-icg-turkey-caucasus",
+          "name": "International Crisis Group (Turkey & South Caucasus)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.crisisgroup.org/europe-central-asia/caucasus",
+          "feed_endpoint": "https://www.crisisgroup.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Field-verified tracking of Turkey-PKK clashes and Armenia-Azerbaijan border escalation dynamics"
+        },
+        {
+          "source_id": "tc-oc-media",
+          "name": "OC Media (Open Caucasus Media)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "url": "https://oc-media.org/",
+          "feed_endpoint": "https://oc-media.org/feed/",
+          "feed_type": "rss",
+          "focus": "Premier independent South Caucasus newsroom covering Armenia-Azerbaijan border clashes and governance"
+        },
+        {
+          "source_id": "tc-civilnet",
+          "name": "CivilNet (Armenia)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "hy",
+            "en",
+            "ru"
+          ],
+          "url": "https://www.civilnet.am/en/",
+          "feed_endpoint": "https://www.civilnet.am/en/feed/",
+          "feed_type": "rss",
+          "focus": "Independent Armenian investigative security, border monitoring, and regional diplomacy reporting"
+        },
+        {
+          "source_id": "tc-hetq",
+          "name": "Hetq Investigative Journalists (Armenia)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "hy",
+            "en"
+          ],
+          "url": "https://hetq.am/en",
+          "feed_endpoint": "https://hetq.am/en/rss",
+          "feed_type": "rss",
+          "focus": "Armenian investigative reporting on defense, border incidents, and displacement"
+        },
+        {
+          "source_id": "tc-azatutyun-armenpress",
+          "name": "Azatutyun (RFE/RL Armenian Service)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 5,
+          "berkeley_tier": "Tier 5",
+          "kind": "international_service",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "hy",
+            "en"
+          ],
+          "url": "https://www.azatutyun.am/",
+          "feed_endpoint": "https://www.azatutyun.am/api/z$q_pe_q_p",
+          "feed_type": "rss",
+          "focus": "Verified breaking security and diplomatic reporting across Armenia and border provinces"
+        },
+        {
+          "source_id": "tc-eurasianet",
+          "name": "Eurasianet (Caucasus & Turkey Desk)",
+          "theater_key": "TURKEY_CAUCASUS",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "regional_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "url": "https://eurasianet.org/region/armenia",
+          "feed_endpoint": "https://eurasianet.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Independent regional reporting on Azerbaijan, Armenia, Turkey, energy pipelines, and border demarcation"
+        }
+      ]
+    },
+    "PAK": {
+      "country_name": "Pakistan",
+      "iso3": "PAK",
+      "subregion": "South Asia",
+      "theater_key": "SOUTH_ASIA",
+      "maritime_chokepoints": [
+        "Gulf of Oman"
+      ],
+      "osint_blind_spots": "Former FATA/Khyber Pakhtunkhwa frontier districts and remote Balochistan counter-insurgency zones.",
+      "trackers": [
+        {
+          "source_id": "sa-pips",
+          "name": "Pak Institute for Peace Studies (PIPS)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ur"
+          ],
+          "url": "https://www.pakpips.com/",
+          "feed_endpoint": "https://www.pakpips.com/feed",
+          "feed_type": "rss",
+          "focus": "Monthly and annual empirical tracking of militant attacks and counter-terrorism operations in Pakistan"
+        },
+        {
+          "source_id": "sa-satp",
+          "name": "South Asia Terrorism Portal (SATP)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "dataset",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.satp.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Structured open-source incident and fatality database covering India, Pakistan, and South Asian insurgencies"
+        },
+        {
+          "source_id": "sa-crss",
+          "name": "Center for Research and Security Studies (CRSS Pakistan)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://crss.pk/",
+          "feed_endpoint": "https://crss.pk/feed/",
+          "feed_type": "rss",
+          "focus": "Quarterly security violence tracking across Khyber Pakhtunkhwa, Balochistan, and Sindh"
+        },
+        {
+          "source_id": "asia-khorasan-diary",
+          "name": "The Khorasan Diary",
+          "theater_key": "ASIA_MACRO",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://thekhorasandiary.com/",
+          "feed_endpoint": "https://thekhorasandiary.com/rss",
+          "feed_type": "rss",
+          "focus": "Specialist OSINT tracking of Durand Line, TTP, IS-K, and Baloch insurgency incidents"
+        },
+        {
+          "source_id": "asia-dawn",
+          "name": "Dawn Pakistan",
+          "theater_key": "ASIA_MACRO",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.dawn.com/",
+          "feed_endpoint": "https://www.dawn.com/feeds/home",
+          "feed_type": "rss",
+          "focus": "Pakistan national security, Khyber Pakhtunkhwa, Balochistan, and regional defense"
+        },
+        {
+          "source_id": "sa-express-tribune",
+          "name": "The Express Tribune & Geo News (Pakistan)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ur"
+          ],
+          "url": "https://tribune.com.pk/",
+          "feed_endpoint": "https://tribune.com.pk/feed/home",
+          "feed_type": "rss",
+          "focus": "Pakistani national security, Balochistan/Gwadar maritime corridor, and AfPak border reporting"
+        },
+        {
+          "source_id": "sa-ispr-pib",
+          "name": "ISPR (Pakistan Military) & PIB Defence (India) Releases",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "en",
+            "ur",
+            "hi"
+          ],
+          "url": "https://ispr.gov.pk/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Pakistani and Indian military operation and border-skirmish claims (Propaganda Watch)"
+        }
+      ]
+    },
+    "AFG": {
+      "country_name": "Afghanistan",
+      "iso3": "AFG",
+      "subregion": "South & Central Asia",
+      "theater_key": "SOUTH_ASIA",
+      "maritime_chokepoints": [],
+      "osint_blind_spots": "Severe domestic press restrictions, rural insurgent pockets, and restricted Durand Line border incidents.",
+      "trackers": [
+        {
+          "source_id": "sa-afghan-witness",
+          "name": "Afghan Witness (Centre for Information Resilience)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.afghanwitness.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Forensic geolocated verification of strikes, IS-K bombings, and human rights abuses in Afghanistan"
+        },
+        {
+          "source_id": "asia-ocha-unama",
+          "name": "UN OCHA Asia-Pacific & UNAMA",
+          "theater_key": "ASIA_MACRO",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://unama.unmissions.org/",
+          "feed_endpoint": "https://unama.unmissions.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Verified civilian protection and humanitarian impact reports in Afghanistan and Myanmar"
+        },
+        {
+          "source_id": "asia-khorasan-diary",
+          "name": "The Khorasan Diary",
+          "theater_key": "ASIA_MACRO",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://thekhorasandiary.com/",
+          "feed_endpoint": "https://thekhorasandiary.com/rss",
+          "feed_type": "rss",
+          "focus": "Specialist OSINT tracking of Durand Line, TTP, IS-K, and Baloch insurgency incidents"
+        },
+        {
+          "source_id": "asia-tolonews",
+          "name": "TOLOnews",
+          "theater_key": "ASIA_MACRO",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "fa",
+            "ps",
+            "en"
+          ],
+          "url": "https://tolonews.com/",
+          "feed_endpoint": "https://tolonews.com/rss.xml",
+          "feed_type": "rss",
+          "focus": "Afghanistan national news and border security developments"
+        },
+        {
+          "source_id": "asia-amu-tv",
+          "name": "Amu TV",
+          "theater_key": "ASIA_MACRO",
+          "tier": 4,
+          "berkeley_tier": "Tier 4",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "fa",
+            "ps",
+            "en"
+          ],
+          "url": "https://amu.tv/",
+          "feed_endpoint": "https://amu.tv/feed/",
+          "feed_type": "rss",
+          "focus": "Independent exiled Afghan reporting on security incidents, border clashes, and Taliban governance"
+        },
+        {
+          "source_id": "sa-pajhwok",
+          "name": "Pajhwok Afghan News",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "fa",
+            "ps"
+          ],
+          "url": "https://pajhwok.com/",
+          "feed_endpoint": "https://pajhwok.com/feed/",
+          "feed_type": "rss",
+          "focus": "Afghanistan provincial news agency tracking security incidents and cross-border clashes"
+        },
+        {
+          "source_id": "asia-combatant-channels",
+          "name": "IEA/Taliban, IS-K (Al-Azaim), TTP & Myanmar SAC State Media (GNLM)",
+          "theater_key": "ASIA_MACRO",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ps",
+            "fa",
+            "ur",
+            "my",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Combatant and junta operational claims across AfPak and Myanmar (strictly quarantined Grade C)"
+        }
+      ]
+    },
+    "IND": {
+      "country_name": "India",
+      "iso3": "IND",
+      "subregion": "South Asia & Indian Ocean",
+      "theater_key": "SOUTH_ASIA",
+      "maritime_chokepoints": [
+        "Malacca",
+        "Hormuz"
+      ],
+      "osint_blind_spots": "Restricted Line of Control (LoC) and Line of Actual Control (LAC) forward military sectors.",
+      "trackers": [
+        {
+          "source_id": "sa-icg-south-asia",
+          "name": "International Crisis Group (South Asia)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "research_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.crisisgroup.org/asia/south-asia/india",
+          "feed_endpoint": "https://www.crisisgroup.org/rss.xml",
+          "feed_type": "rss",
+          "focus": "Field research on Afghanistan-Pakistan border tensions, Balochistan, and India-Pakistan crisis stability"
+        },
+        {
+          "source_id": "sa-satp",
+          "name": "South Asia Terrorism Portal (SATP)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "dataset",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.satp.org/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Structured open-source incident and fatality database covering India, Pakistan, and South Asian insurgencies"
+        },
+        {
+          "source_id": "sa-india-today-osint",
+          "name": "India Today OSINT",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.indiatoday.in/osint",
+          "feed_endpoint": "https://www.indiatoday.in/rss/home",
+          "feed_type": "rss",
+          "focus": "Satellite imagery, geolocation, and naval/border open-source intelligence across South Asia and Indian Ocean"
+        },
+        {
+          "source_id": "sa-the-hindu",
+          "name": "The Hindu",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.thehindu.com/",
+          "feed_endpoint": "https://www.thehindu.com/news/national/feeder/default.rss",
+          "feed_type": "rss",
+          "focus": "Premier Indian national daily covering defense, maritime security in the Arabian Sea, and border developments"
+        },
+        {
+          "source_id": "sa-indian-express",
+          "name": "The Indian Express",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "national_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://indianexpress.com/",
+          "feed_endpoint": "https://indianexpress.com/feed/",
+          "feed_type": "rss",
+          "focus": "Investigative Indian defense, Kashmir/LAC security, and regional foreign policy reporting"
+        },
+        {
+          "source_id": "sa-the-wire",
+          "name": "The Wire (India)",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://thewire.in/",
+          "feed_endpoint": "https://thewire.in/feed",
+          "feed_type": "rss",
+          "focus": "Independent Indian investigative reporting on defense, border tensions, and internal security"
+        },
+        {
+          "source_id": "sa-ispr-pib",
+          "name": "ISPR (Pakistan Military) & PIB Defence (India) Releases",
+          "theater_key": "SOUTH_ASIA",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_state_media",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "en",
+            "ur",
+            "hi"
+          ],
+          "url": "https://pib.gov.in/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Official Pakistani and Indian military operation and border-skirmish claims (Propaganda Watch)"
+        }
+      ]
+    },
+    "SDN": {
+      "country_name": "Sudan",
+      "iso3": "SDN",
+      "subregion": "Red Sea & Northeast Africa",
+      "theater_key": "SDN",
+      "maritime_chokepoints": [
+        "Port Sudan"
+      ],
+      "osint_blind_spots": "Telecom blackouts in Darfur, Kordofan, and Khartoum; siege zones around El Fasher and rural Gezira.",
+      "trackers": [
+        {
+          "source_id": "sdn-yale-hrl",
+          "name": "Yale Humanitarian Research Lab (HRL)",
+          "theater_key": "SDN",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://medicine.yale.edu/lab/khoshnood/publications/",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Satellite imagery corroboration of razing, artillery craters, and airbase deployments"
+        },
+        {
+          "source_id": "sdn-iom-dtm",
+          "name": "IOM Sudan Displacement Tracking Matrix (DTM)",
+          "theater_key": "SDN",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "A",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://dtm.iom.int/sudan",
+          "feed_endpoint": null,
+          "feed_type": "web_advisory",
+          "focus": "Weekly verified state-by-state displacement, conflict flash alerts, and cross-border flows"
+        },
+        {
+          "source_id": "sdn-warmonitor",
+          "name": "Sudan War Monitor",
+          "theater_key": "SDN",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "osint_tracker",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://sudanwarmonitor.com/",
+          "feed_endpoint": "https://sudanwarmonitor.com/feed",
+          "feed_type": "rss",
+          "focus": "OSINT frontline mapping and kinetic analysis"
+        },
+        {
+          "source_id": "sdn-dabanga",
+          "name": "Radio Dabanga",
+          "theater_key": "SDN",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://www.dabangasudan.org/en",
+          "feed_endpoint": "https://www.dabangasudan.org/en/feed",
+          "feed_type": "rss",
+          "focus": "Darfur, Kordofan, grassroots rural conflict reporting"
+        },
+        {
+          "source_id": "sdn-ayin",
+          "name": "Ayin Network",
+          "theater_key": "SDN",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "investigative_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "url": "https://3ayin.com/en/",
+          "feed_endpoint": "https://3ayin.com/en/feed/",
+          "feed_type": "rss",
+          "focus": "Investigative reporting from inside active conflict zones"
+        },
+        {
+          "source_id": "sdn-tribune",
+          "name": "Sudan Tribune",
+          "theater_key": "SDN",
+          "tier": 3,
+          "berkeley_tier": "Tier 3",
+          "kind": "exiled_press",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://sudantribune.com/",
+          "feed_endpoint": "https://sudantribune.com/feed/",
+          "feed_type": "rss",
+          "focus": "National military, political, and diplomatic coverage"
+        },
+        {
+          "source_id": "sdn-errs",
+          "name": "Emergency Response Rooms (ERRs)",
+          "theater_key": "SDN",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "civil_defense",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "Real-time neighborhood shelling, airstrike, and casualty reports (Khartoum, Darfur)"
+        },
+        {
+          "source_id": "sdn-ocha-unhcr",
+          "name": "UN OCHA Sudan & UNHCR",
+          "theater_key": "SDN",
+          "tier": 7,
+          "berkeley_tier": "Tier 7",
+          "kind": "un_agency",
+          "verification_grade": "B",
+          "control_map_eligible": true,
+          "claims_only": false,
+          "propaganda_watch": false,
+          "languages": [
+            "en"
+          ],
+          "url": "https://www.unocha.org/sudan",
+          "feed_endpoint": "https://reliefweb.int/updates/rss.xml?advanced-search=(PC220)",
+          "feed_type": "rss",
+          "focus": "Flash updates, displacement, humanitarian access"
+        },
+        {
+          "source_id": "sdn-saf-official",
+          "name": "SAF Official Telegram & X Channels",
+          "theater_key": "SDN",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "SAF operational claims, drone defense, Port Sudan security alerts"
+        },
+        {
+          "source_id": "sdn-rsf-official",
+          "name": "RSF Official Telegram & X Channels",
+          "theater_key": "SDN",
+          "tier": 6,
+          "berkeley_tier": "Tier 6",
+          "kind": "combatant_channel",
+          "verification_grade": "C",
+          "control_map_eligible": false,
+          "claims_only": true,
+          "propaganda_watch": true,
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "url": "https://t.me/",
+          "feed_endpoint": null,
+          "feed_type": "social_channel",
+          "focus": "RSF territorial claims and drone strike statements"
+        }
+      ]
+    }
+  }
+}

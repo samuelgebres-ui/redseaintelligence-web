@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "title": "Red Sea Intelligence — Global Multi-Theater Strikes Ledger (Up to 2027-01-01)",
-  "as_of_utc": "2027-01-01T11:16:18Z",
-  "anchor_date": "2027-01-01",
+  "title": "Red Sea Intelligence — Global Multi-Theater Strikes Ledger (Up to 2027-01-02)",
+  "as_of_utc": "2027-01-02T03:50:00Z",
+  "anchor_date": "2027-01-02",
   "inputs": [
     "data/v1/frontlines-et/strikes.json",
     "data/v1/frontlines-et/unverified-reports.json",
@@ -12,37 +12,731 @@
     "data/v1/geo/osint-leads.geojson"
   ],
   "buckets": {
-    "24h": 13,
-    "7d": 31,
-    "30d": 43,
-    "90d": 146,
-    "all": 213
+    "24h": 33,
+    "7d": 53,
+    "30d": 71,
+    "90d": 168,
+    "all": 241
   },
   "grade_counts": {
-    "A": 38,
-    "B": 47,
+    "A": 52,
+    "B": 61,
     "C": 128
   },
-  "verified_in_totals": 85,
+  "verified_in_totals": 113,
   "theater_counts": {
     "ASIA_MACRO": 1,
     "ETH": 192,
-    "LEVANT_GULF": 3,
+    "LEVANT_GULF": 29,
     "MAGHREB_LBY": 1,
     "REG": 2,
     "SDN": 6,
-    "YEM": 8
+    "YEM": 10
   },
   "type_counts": {
-    "airstrike": 34,
+    "airstrike": 45,
     "attack_on_civilians": 1,
     "battle": 2,
-    "drone_strike": 124,
-    "missile_strike": 10,
+    "drone_strike": 126,
+    "maritime_strike": 2,
+    "missile_strike": 23,
     "shelling": 41,
     "strike": 1
   },
   "strikes": [
+    {
+      "id": "ME27-IRN-TEHRAN-MEHRABAD",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Tehran (Mehrabad Airport / District 21), Iran",
+      "type": "airstrike",
+      "weapons": [
+        "cruise_missile",
+        "strike_aircraft",
+        "b1_bomber"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli joint airstrikes (Operation True Alliance) struck Tehran's Mehrabad Airport, District 21, and northwestern Tehran military targets.",
+      "source": "Reuters / AP / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 35.6892,
+      "lon": 51.3134
+    },
+    {
+      "id": "ME27-IRN-MASHHAD-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Mashhad, Razavi Khorasan, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "cruise_missile",
+        "strike_aircraft"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 2,
+      "summary": "Repeated US-Israeli airstrikes hit Mashhad, Mashhad Airport, and rail links (forcing train suspensions); at least 2 killed and 20 injured per Fars News, Reuters, and IDF confirmation.",
+      "source": "Reuters / NYT / Fars News / @OfficialRNIntel",
+      "source_url": "https://www.thehindu.com/",
+      "lat": 36.2352,
+      "lon": 59.641
+    },
+    {
+      "id": "ME27-IRN-ISFAHAN-NATANZ",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Natanz / Isfahan, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Heavy US-Israeli fighter presence and strikes over Isfahan and Natanz nuclear facilities; power outages reported in Natanz and Ardestani (WSJ / Reuters / @OfficialRNIntel).",
+      "source": "WSJ / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.i24news.tv/",
+      "lat": 33.7244,
+      "lon": 51.7272
+    },
+    {
+      "id": "ME27-IRN-SHIRAZ-AIRPORT",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Shiraz, Fars, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Over 10 US-Israeli airstrikes hit Shiraz and Shiraz Airport in rapid succession, followed by Iranian ballistic missile launches from Shiraz.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.britannica.com/",
+      "lat": 29.5392,
+      "lon": 52.5898
+    },
+    {
+      "id": "ME27-IRN-BUSHEHR-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Bushehr, Bushehr, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli airstrikes targeted military and coastal defense sites in Bushehr, southern Iran.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.britannica.com/",
+      "lat": 28.9234,
+      "lon": 50.8203
+    },
+    {
+      "id": "ME27-IRN-TABRIZ-AD",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Tabriz, East Azerbaijan, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "air_defense",
+        "strike_aircraft",
+        "ballistic_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iranian air defenses engaged US-Israeli aircraft over Tabriz after ballistic missile launches; IRIB confirmed destruction of the Tabriz-Urmia bridge and a strike in Marzdaran.",
+      "source": "IRIB / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 38.08,
+      "lon": 46.2919
+    },
+    {
+      "id": "ME27-IRN-AHVAZ-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Ahvaz, Khuzestan, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "cruise_missile",
+        "strike_aircraft"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli airstrikes hit Ahvaz in southwestern Iran; Iranian Red Crescent confirmed 27 of Iran's 31 provinces came under attack.",
+      "source": "Iranian Red Crescent / @OfficialRNIntel",
+      "source_url": "https://www.thestatesman.com/",
+      "lat": 31.3183,
+      "lon": 48.6706
+    },
+    {
+      "id": "ME27-IRN-KERMANSHAH-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Kermanshah, Kermanshah, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli airstrikes struck military and missile sites in Kermanshah, western Iran.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 34.3142,
+      "lon": 47.065
+    },
+    {
+      "id": "ME27-IRN-KARAJ-BIDGANEH",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Bidganeh / Malard / Karaj / Qazvin, Iran",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli airstrikes hit IRGC missile complexes in Bidganeh and Malard as well as targets in Karaj and Qazvin west of Tehran.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 35.6231,
+      "lon": 50.8842
+    },
+    {
+      "id": "ME27-IRN-QESHM-INTERCEPT",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Qeshm Island / Bandar Abbas, Iran",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "United States"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "An Iranian ballistic missile launched from Qeshm Island was intercepted minutes after launch amid US-Israeli strikes on Bandar Abbas coastal sites.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.britannica.com/",
+      "lat": 26.85,
+      "lon": 55.9
+    },
+    {
+      "id": "ME27-IRN-KASHAN-LAUNCH",
+      "date": "2027-01-02",
+      "country_iso": "IRN",
+      "theater": "LEVANT_GULF",
+      "region": "Kashan, Isfahan, Iran",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile"
+      ],
+      "actors": [
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Four Iranian ballistic missiles launched from Kashan, central Iran, during retaliatory salvos.",
+      "source": "@OfficialRNIntel / Regional OSINT",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 33.985,
+      "lon": 51.41
+    },
+    {
+      "id": "ME27-ISR-TELAVIV-BARRAGE",
+      "date": "2027-01-02",
+      "country_iso": "ISR",
+      "theater": "LEVANT_GULF",
+      "region": "Tel Aviv / Central Israel",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "Israel"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": 0,
+      "summary": "Iran launched 30+ ballistic missiles at Israel (Channel 12 / Times of Israel); heavy interceptions over Tel Aviv (including a cluster warhead reported), at least one confirmed impact, and 59 Israelis injured en route to shelters.",
+      "source": "Times of Israel / Channel 12 / Tzofar / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 32.0853,
+      "lon": 34.7818
+    },
+    {
+      "id": "ME27-ISR-HAIFA-PORT",
+      "date": "2027-01-02",
+      "country_iso": "ISR",
+      "theater": "LEVANT_GULF",
+      "region": "Haifa Port / Northern Israel",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "Israel"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iran launched five waves of ballistic missile attacks toward northern Israel focused on Haifa Port (Galei Tzahal / Tzofar red alerts across Haifa, Acre, and Jezreel Valley).",
+      "source": "Galei Tzahal / Tzofar / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 32.8191,
+      "lon": 34.9983
+    },
+    {
+      "id": "ME27-ISR-JERUSALEM-AD",
+      "date": "2027-01-02",
+      "country_iso": "ISR",
+      "theater": "LEVANT_GULF",
+      "region": "Jerusalem / Central Highlands, Israel",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "Israel"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "IDF Home Front Command red alerts and missile defense interceptions across Jerusalem, Modi'in, and Jordan Valley approaches (02:25–04:21 GMT+2).",
+      "source": "IDF Home Front Command / Tzofar / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 31.7683,
+      "lon": 35.2137
+    },
+    {
+      "id": "ME27-ISR-ASHDOD-IMPACT",
+      "date": "2027-01-02",
+      "country_iso": "ISR",
+      "theater": "LEVANT_GULF",
+      "region": "Ashdod, Southern Israel",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile"
+      ],
+      "actors": [
+        "Iran",
+        "Israel"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Visual confirmation of a fire in Ashdod, southern Israel, during Iranian ballistic missile salvos.",
+      "source": "@OfficialRNIntel / Regional OSINT",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 31.8044,
+      "lon": 34.6553
+    },
+    {
+      "id": "ME27-QAT-AL-UDEID",
+      "date": "2027-01-02",
+      "country_iso": "QAT",
+      "theater": "LEVANT_GULF",
+      "region": "Al Udeid Air Base, Qatar",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "United States",
+        "Qatar"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iranian projectiles targeted Al Udeid Air Base (CENTCOM forward HQ) in Qatar, triggering air defense engagements and nationwide security alerts.",
+      "source": "AP / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 25.1173,
+      "lon": 51.315
+    },
+    {
+      "id": "ME27-JOR-MUWAFFAQ-SALTI",
+      "date": "2027-01-02",
+      "country_iso": "JOR",
+      "theater": "LEVANT_GULF",
+      "region": "Muwaffaq Salti Air Base / Amman, Jordan",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "United States",
+        "Jordan"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iranian ballistic missiles targeted Muwaffaq Salti Air Base in eastern Jordan; air raid sirens sounded across eastern Jordan and loud explosions were heard in Amman.",
+      "source": "AP / Times of Israel / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 31.8264,
+      "lon": 36.7822
+    },
+    {
+      "id": "ME27-BHR-MANAMA-NAVAL",
+      "date": "2027-01-02",
+      "country_iso": "BHR",
+      "theater": "LEVANT_GULF",
+      "region": "Manama / NSA Bahrain",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "United States",
+        "Bahrain"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iranian ballistic missiles launched toward Bahrain (host to US 5th Fleet / NSA Bahrain), triggering air raid alarms and loud explosions across Manama.",
+      "source": "AP / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 26.2089,
+      "lon": 50.6083
+    },
+    {
+      "id": "ME27-KWT-BUEHRING-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "KWT",
+      "theater": "LEVANT_GULF",
+      "region": "Camp Buehring, Northern Kuwait",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "drone"
+      ],
+      "actors": [
+        "Iran",
+        "United States",
+        "Kuwait"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Three waves of air raid sirens in Kuwait with visual confirmation of direct impact, fire, and emergency ambulance response in northern Kuwait near Camp Buehring.",
+      "source": "AP / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 29.6961,
+      "lon": 47.3769
+    },
+    {
+      "id": "ME27-ARE-DUBAI-ABUDHABI-AD",
+      "date": "2027-01-02",
+      "country_iso": "ARE",
+      "theater": "LEVANT_GULF",
+      "region": "Abu Dhabi / Dubai (Al Dhafra), UAE",
+      "type": "missile_strike",
+      "weapons": [
+        "air_defense",
+        "ballistic_missile",
+        "drone"
+      ],
+      "actors": [
+        "Iran",
+        "United Arab Emirates",
+        "United States"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "UAE Ministry of Defense confirmed air defenses intercepted aerial threats amid Iranian launches toward US bases in UAE; alerts in Dubai and Abu Dhabi and US Level 4 travel warning issued.",
+      "source": "UAE MoD / US State Dept / @OfficialRNIntel",
+      "source_url": "https://www.gulfnews.com/",
+      "lat": 24.2482,
+      "lon": 54.5477
+    },
+    {
+      "id": "ME27-IRQ-ERBIL-CONSULATE",
+      "date": "2027-01-02",
+      "country_iso": "IRQ",
+      "theater": "LEVANT_GULF",
+      "region": "Erbil, Iraqi Kurdistan, Iraq",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "United States",
+        "Iraq"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Air raid sirens activated at the US Consulate in Erbil with multiple blasts and air defense interceptions reported across Erbil.",
+      "source": "AP / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.iranintl.com/",
+      "lat": 36.2376,
+      "lon": 43.9632
+    },
+    {
+      "id": "ME27-IRQ-RUTBA-PMF",
+      "date": "2027-01-02",
+      "country_iso": "IRQ",
+      "theater": "LEVANT_GULF",
+      "region": "Rutba, Anbar, Iraq",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "PMF"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": 2,
+      "summary": "US-Israeli airstrike hit the Iranian-backed PMF 19th Brigade headquarters in Rutba, Anbar province, killing 2 and wounding 6.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.thehindu.com/",
+      "lat": 33.0381,
+      "lon": 40.2848
+    },
+    {
+      "id": "ME27-IRQ-WASIT-PMF",
+      "date": "2027-01-02",
+      "country_iso": "IRQ",
+      "theater": "LEVANT_GULF",
+      "region": "Wasit (al-Suwaira) / Qa'im / Dhi Qar, Iraq",
+      "type": "airstrike",
+      "weapons": [
+        "strike_aircraft",
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "PMF"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "US-Israeli airstrikes hit three PMF positions in Iraq including Taj al-Din (al-Suwaira, Wasit) and al-Bashair airfield, alongside strikes in Qa'im, Dhi Qar, and Karbala.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.thehindu.com/",
+      "lat": 32.9256,
+      "lon": 44.7758
+    },
+    {
+      "id": "ME27-IRQ-AIRSPACE-CRUISE",
+      "date": "2027-01-01",
+      "country_iso": "IRQ",
+      "theater": "LEVANT_GULF",
+      "region": "Anbar / Central Iraq Airspace",
+      "type": "missile_strike",
+      "weapons": [
+        "cruise_missile"
+      ],
+      "actors": [
+        "United States",
+        "Israel",
+        "Iran"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Initial wave of US and Israeli cruise missiles visually documented transiting Iraqi airspace eastward toward targets in Iran.",
+      "source": "Reuters / @OfficialRNIntel",
+      "source_url": "https://www.timesofisrael.com/",
+      "lat": 33.42,
+      "lon": 43.3
+    },
+    {
+      "id": "ME27-SAU-RIYADH-ALERT",
+      "date": "2027-01-02",
+      "country_iso": "SAU",
+      "theater": "LEVANT_GULF",
+      "region": "Riyadh, Saudi Arabia",
+      "type": "missile_strike",
+      "weapons": [
+        "ballistic_missile",
+        "air_defense"
+      ],
+      "actors": [
+        "Iran",
+        "Saudi Arabia",
+        "United States"
+      ],
+      "grade": "B",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Iranian ballistic missiles launched toward Saudi Arabia; US State Department issued Level 4 'Do Not Travel' travel advisories for Saudi Arabia and Oman.",
+      "source": "US State Dept / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.gulfnews.com/",
+      "lat": 24.7136,
+      "lon": 46.6753
+    },
+    {
+      "id": "ME27-HORMUZ-TANKER-DISRUPTION",
+      "date": "2027-01-02",
+      "country_iso": "OMN",
+      "theater": "LEVANT_GULF",
+      "region": "Strait of Hormuz",
+      "type": "maritime_strike",
+      "weapons": [
+        "usv",
+        "naval_mine",
+        "anti_ship_missile"
+      ],
+      "actors": [
+        "IRGC Navy",
+        "United States Navy"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Severe Strait of Hormuz tanker disruptions amid US naval interceptions of IRGC mine-laying unmanned surface vessels and projectile incidents near commercial shipping off Oman (UKMTO / Reuters).",
+      "source": "UKMTO / Reuters / AP",
+      "source_url": "https://www.ukmto.org/",
+      "lat": 26.5667,
+      "lon": 56.25
+    },
+    {
+      "id": "ME27-YEM-REDSEA-MINES",
+      "date": "2027-01-02",
+      "country_iso": "YEM",
+      "theater": "YEM",
+      "region": "Southern Red Sea (off Al Hudaydah, Yemen)",
+      "type": "maritime_strike",
+      "weapons": [
+        "naval_mine",
+        "ballistic_missile",
+        "usv",
+        "drone"
+      ],
+      "actors": [
+        "Ansar Allah (Houthis)",
+        "Coalition Maritime Forces"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Yemen's Ansar Allah (Houthis) launched ballistic missiles and deployed drifting naval mines in the southern Red Sea; coalition forces intercepted waves of cruise missiles, drones, and USVs (UKMTO / Reuters).",
+      "source": "UKMTO / Reuters / @OfficialRNIntel",
+      "source_url": "https://www.ukmto.org/",
+      "lat": 14.8,
+      "lon": 42.35
+    },
+    {
+      "id": "ME27-SAU-JIZAN-STRIKE",
+      "date": "2027-01-02",
+      "country_iso": "SAU",
+      "theater": "YEM",
+      "region": "Jizan Port / Refinery, Saudi Arabia",
+      "type": "drone_strike",
+      "weapons": [
+        "drone",
+        "ballistic_missile"
+      ],
+      "actors": [
+        "Ansar Allah (Houthis)",
+        "Saudi Arabia"
+      ],
+      "grade": "A",
+      "counts_in_totals": true,
+      "fatalities_min": null,
+      "summary": "Houthi cross-border drone and missile strikes targeted energy and port infrastructure near Jizan following Houthi evacuation warnings for Saudi Red Sea ports including Jizan and Yanbu (UKMTO / Reuters).",
+      "source": "UKMTO / Reuters / OilPrice",
+      "source_url": "https://www.ukmto.org/",
+      "lat": 16.8892,
+      "lon": 42.5511
+    },
     {
       "id": "STRIKE-GDELT-1340554551",
       "date": "2027-01-01",
@@ -4614,5 +5308,6 @@
       "lat": 14.3598,
       "lon": 38.7645
     }
-  ]
+  ],
+  "generated_at": "2027-01-02T03:50:00Z"
 }

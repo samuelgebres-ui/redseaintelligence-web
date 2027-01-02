@@ -1,43 +1,133 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "title": "Red Sea Intelligence — ACLED-Adapted 7-Tier Global & Afro-Eurasian OSINT Source Directory",
   "as_of_utc": "2027-01-01T00:00:00Z",
   "summary": {
-    "total_theaters": 10,
-    "total_sources": 138,
+    "total_theaters": 13,
+    "total_sources": 222,
     "original_core_sources_preserved": 52,
-    "propaganda_watch_sources": 23,
+    "previous_directory_sources_preserved": 138,
+    "new_me_sudan_sources_added": 84,
+    "propaganda_watch_sources": 38,
+    "target_21_countries_covered": [
+      "IRN",
+      "ISR",
+      "PSE",
+      "LBN",
+      "SYR",
+      "IRQ",
+      "JOR",
+      "SAU",
+      "ARE",
+      "QAT",
+      "KWT",
+      "BHR",
+      "OMN",
+      "YEM",
+      "TUR",
+      "AZE",
+      "ARM",
+      "PAK",
+      "AFG",
+      "IND",
+      "SDN"
+    ],
     "theater_counts": {
-      "YEM": 16,
-      "SDN": 13,
+      "YEM": 22,
+      "SDN": 19,
       "ETH": 16,
       "SOM": 15,
       "ERI_HORN": 13,
       "SAHEL_WAFRICA": 13,
       "MAGHREB_LBY": 12,
-      "LEVANT_GULF": 14,
+      "LEVANT_GULF": 38,
       "BLACKSEA_EUR": 13,
-      "ASIA_MACRO": 13
+      "ASIA_MACRO": 13,
+      "GULF_GCC": 19,
+      "TURKEY_CAUCASUS": 15,
+      "SOUTH_ASIA": 14
     }
   },
   "methodology": {
     "reference_framework": "Adapted from Armed Conflict Location & Event Data Project (ACLED) 7-Tier Source Scale + Berkeley Protocol evidentiary separation",
     "source_tiers": [
-      { "tier": 1, "code": "local_partner", "label": "Local Partner (Non-OSINT Blind Spot)", "osint_replicable": false, "note": "Confidential ground networks anonymized in public datasets; RSI tracks open-source equivalents and flags blind spots explicitly." },
-      { "tier": 2, "code": "subnational_media", "label": "Subnational Media", "osint_replicable": true, "note": "Provincial/local newspapers, radio stations, and municipal portals." },
-      { "tier": 3, "code": "national_media", "label": "National Media", "osint_replicable": true, "note": "Country-wide news portals and state broadcasters." },
-      { "tier": 4, "code": "regional_media", "label": "Regional Media", "osint_replicable": true, "note": "Cross-border Gulf, Horn of Africa, Sahel, Maghreb, Levant, Black Sea, and Asian outlets." },
-      { "tier": 5, "code": "international_media", "label": "International Media & Language Services", "osint_replicable": true, "note": "Global wires (Reuters, AFP, AP) and regional language services (BBC, VOA, DW, RFI, RFA)." },
-      { "tier": 6, "code": "new_media", "label": "New Media (Vetted X / Telegram / Facebook)", "osint_replicable": true, "note": "Local journalists, civil defense groups, Emergency Response Rooms, and combatant spokespeople." },
-      { "tier": 7, "code": "specialized_other", "label": "Specialized Trackers, UN & NGOs", "osint_replicable": true, "note": "UN OCHA, UNHCR, UCDP, Yemen Data Project, CIMP, Frontlines.et, UKMTO, ISW, Oryx, AMTI, human rights monitors." }
+      {
+        "tier": 1,
+        "code": "local_partner",
+        "label": "Local Partner (Non-OSINT Blind Spot)",
+        "osint_replicable": false,
+        "note": "Confidential ground networks anonymized in public datasets; RSI tracks open-source equivalents and flags blind spots explicitly."
+      },
+      {
+        "tier": 2,
+        "code": "subnational_media",
+        "label": "Subnational Media",
+        "osint_replicable": true,
+        "note": "Provincial/local newspapers, radio stations, and municipal portals."
+      },
+      {
+        "tier": 3,
+        "code": "national_media",
+        "label": "National Media",
+        "osint_replicable": true,
+        "note": "Country-wide news portals and state broadcasters."
+      },
+      {
+        "tier": 4,
+        "code": "regional_media",
+        "label": "Regional Media",
+        "osint_replicable": true,
+        "note": "Cross-border Gulf, Horn of Africa, Sahel, Maghreb, Levant, Black Sea, and Asian outlets."
+      },
+      {
+        "tier": 5,
+        "code": "international_media",
+        "label": "International Media & Language Services",
+        "osint_replicable": true,
+        "note": "Global wires (Reuters, AFP, AP) and regional language services (BBC, VOA, DW, RFI, RFA)."
+      },
+      {
+        "tier": 6,
+        "code": "new_media",
+        "label": "New Media (Vetted X / Telegram / Facebook)",
+        "osint_replicable": true,
+        "note": "Local journalists, civil defense groups, Emergency Response Rooms, and combatant spokespeople."
+      },
+      {
+        "tier": 7,
+        "code": "specialized_other",
+        "label": "Specialized Trackers, UN & NGOs",
+        "osint_replicable": true,
+        "note": "UN OCHA, UNHCR, UCDP, Yemen Data Project, CIMP, Frontlines.et, UKMTO, ISW, Oryx, AMTI, human rights monitors."
+      }
     ],
     "verification_grades": {
-      "A": { "label": "Verified (Multi-Source / Geolocated)", "updates_control_map": true, "counts_in_totals": true, "rule": "At least two independent sources (min. one non-combatant) or verified geolocated visual/telemetry evidence." },
-      "B": { "label": "Verified (Single Credible Independent)", "updates_control_map": true, "counts_in_totals": true, "rule": "One credible independent wire, UN/UCDP/HRW report, or geolocated OSINT/flight-tracking record." },
-      "C": { "label": "Claimed (Single Combatant / Partisan)", "updates_control_map": false, "counts_in_totals": false, "rule": "Official state media or armed-actor channel claim; logged in Claims/Propaganda Watch only until independently corroborated." },
-      "D": { "label": "Unverified (Rumor / Raw Social Lead)", "updates_control_map": false, "counts_in_totals": false, "rule": "Unconfirmed social posts or volunteer maps; quarantined to Unverified layer." }
+      "A": {
+        "label": "Verified (Multi-Source / Geolocated)",
+        "updates_control_map": true,
+        "counts_in_totals": true,
+        "rule": "At least two independent sources (min. one non-combatant) or verified geolocated visual/telemetry evidence."
+      },
+      "B": {
+        "label": "Verified (Single Credible Independent)",
+        "updates_control_map": true,
+        "counts_in_totals": true,
+        "rule": "One credible independent wire, UN/UCDP/HRW report, or geolocated OSINT/flight-tracking record."
+      },
+      "C": {
+        "label": "Claimed (Single Combatant / Partisan)",
+        "updates_control_map": false,
+        "counts_in_totals": false,
+        "rule": "Official state media or armed-actor channel claim; logged in Claims/Propaganda Watch only until independently corroborated."
+      },
+      "D": {
+        "label": "Unverified (Rumor / Raw Social Lead)",
+        "updates_control_map": false,
+        "counts_in_totals": false,
+        "rule": "Unconfirmed social posts or volunteer maps; quarantined to Unverified layer."
+      }
     },
-    "combatant_vetting_rule": "Combatant and state-military statements across all 10 theaters (Ansar Allah, SAF, RSF, ENDF, TDF, Fano, OLA, al-Shabaab, AQAP, JNIM, ISGS/ISWAP, LNA/GNU, IDF/IRGC/Hezbollah/Hamas/PMF, Ukrainian General Staff, Russian MoD, Taliban/IEA, IS-K, SAC/Tatmadaw) are ingested for remote skirmish detection, strictly quarantined as Grade C (Claimed, propaganda_watch=true) until independently corroborated, and never alter territorial control polygons on their own.",
+    "combatant_vetting_rule": "Combatant and state-military statements across all 13 theaters (Ansar Allah, SAF, RSF, ENDF, TDF, Fano, OLA, al-Shabaab, AQAP, JNIM, ISGS/ISWAP, LNA/GNU, IDF/IRGC/Hezbollah/Hamas/PMF, GCC/Iran/Turkey/Azerbaijan/Armenia/India/Pakistan state wires, Ukrainian General Staff, Russian MoD, Taliban/IEA, IS-K, SAC/Tatmadaw) are ingested for remote skirmish detection, strictly quarantined as Grade C (Claimed, propaganda_watch=true) until independently corroborated, and never alter territorial control polygons on their own.",
     "maritime_chokepoint_filters": [
       "Bab al-Mandab",
       "Hodeidah",
@@ -80,7 +170,13 @@
         "alliances": "https://frontlines.et/data/alliances.json",
         "unverified": "https://frontlines.et/data/unverified-reports.json"
       },
-      "modules": ["woreda_control", "events", "strikes", "actors_alliances", "propaganda_watch"]
+      "modules": [
+        "woreda_control",
+        "events",
+        "strikes",
+        "actors_alliances",
+        "propaganda_watch"
+      ]
     }
   ],
   "theaters": {
@@ -90,22 +186,352 @@
       "osint_coverage_note": "Over 90% of ACLED Yemen coverage derives from Yemeni media and open-source trackers.",
       "non_osint_blind_spot": "Undisclosed local partner incident logs.",
       "sources": [
-        { "id": "yem-ydp", "name": "Yemen Data Project (YDP)", "tier": 7, "kind": "dataset", "languages": ["en"], "focus": "Airstrikes, naval bombardments, civilian impact", "default_grade": "B", "chokepoints": ["Hodeidah", "Bab al-Mandab", "Aden"] },
-        { "id": "yem-cimp", "name": "Civilian Impact Monitoring Project (CIMP)", "tier": 7, "kind": "un_tracker", "languages": ["en"], "focus": "UN-linked armed violence affecting civilians", "default_grade": "B", "chokepoints": ["Hodeidah", "Mocha", "Aden"] },
-        { "id": "yem-aden-alghad", "name": "Aden Al-Ghad", "tier": 2, "kind": "subnational_press", "languages": ["ar"], "focus": "Southern Yemen, Aden, STC/PLC security", "default_grade": "B", "chokepoints": ["Aden", "Bab al-Mandab"] },
-        { "id": "yem-almasdar", "name": "Al-Masdar Online", "tier": 3, "kind": "national_press", "languages": ["ar", "en"], "focus": "Independent national conflict and governance", "default_grade": "B", "chokepoints": ["Hodeidah", "Aden", "Mocha"] },
-        { "id": "yem-marib-press", "name": "Marib Press", "tier": 2, "kind": "subnational_press", "languages": ["ar"], "focus": "Northern and eastern frontlines (Marib, Shabwah, Al-Jawf)", "default_grade": "B", "chokepoints": [] },
-        { "id": "yem-shabab", "name": "Yemen Shabab", "tier": 3, "kind": "national_press", "languages": ["ar"], "focus": "Independent conflict and governance reporting", "default_grade": "B", "chokepoints": ["Hodeidah", "Mocha"] },
-        { "id": "yem-almushahid", "name": "Al-Mushahid", "tier": 3, "kind": "national_press", "languages": ["ar"], "focus": "Independent Yemen conflict & humanitarian reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "yem-saba-sanaa", "name": "Saba News Agency (Sanaa Feed)", "tier": 3, "kind": "combatant_state_media", "languages": ["ar", "en"], "focus": "Ansar Allah (Houthi) official statements", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Hodeidah", "Bab al-Mandab"] },
-        { "id": "yem-saba-aden", "name": "Saba News Agency (Aden Feed)", "tier": 3, "kind": "combatant_state_media", "languages": ["ar", "en"], "focus": "Internationally recognized PLC government statements", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Aden", "Mocha"] },
-        { "id": "yem-alarabiya", "name": "Al Arabiya", "tier": 4, "kind": "regional_press", "languages": ["ar", "en"], "focus": "Saudi-Yemen border clashes (Hajjah, Saada) and maritime security", "default_grade": "B", "chokepoints": ["Bab al-Mandab", "Jeddah"] },
-        { "id": "yem-thenational", "name": "The National", "tier": 4, "kind": "regional_press", "languages": ["en"], "focus": "Red Sea coastal dynamics (Hodeidah, Taizz, Aden)", "default_grade": "B", "chokepoints": ["Hodeidah", "Mocha", "Aden"] },
-        { "id": "yem-gulfnews", "name": "Gulf News", "tier": 4, "kind": "regional_press", "languages": ["en"], "focus": "Red Sea shipping & Gulf coastal reporting", "default_grade": "B", "chokepoints": ["Bab al-Mandab", "Aden"] },
-        { "id": "yem-yahya-saree", "name": "Ansar Allah Military Spokesperson (Yahya Saree)", "tier": 6, "kind": "combatant_channel", "languages": ["ar", "en"], "focus": "Red Sea shipping/naval attack claims", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Bab al-Mandab", "Hodeidah", "Aden"] },
-        { "id": "yem-aqap-is", "name": "AQAP & IS-Yemen Telegram Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar"], "focus": "Remote eastern governorates (Shabwah, Abyan, Hadramawt) claim monitoring only", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "yem-ukmto-jmic", "name": "UKMTO & Joint Maritime Information Center (JMIC)", "tier": 7, "kind": "maritime_tracker", "languages": ["en"], "focus": "Verified Red Sea & Gulf of Aden merchant vessel attacks, UAV/USV/ASBM advisories", "default_grade": "A", "chokepoints": ["Bab al-Mandab", "Hodeidah", "Mocha", "Aden"] },
-        { "id": "yem-ocha-unhcr", "name": "UN OCHA Yemen & UNMHA Hodeidah", "tier": 7, "kind": "un_agency", "languages": ["en", "ar"], "focus": "Humanitarian flash updates, port import volumes, Hodeidah ceasefire monitoring", "default_grade": "B", "chokepoints": ["Hodeidah", "Aden"] }
+        {
+          "id": "yem-ydp",
+          "name": "Yemen Data Project (YDP)",
+          "tier": 7,
+          "kind": "dataset",
+          "languages": [
+            "en"
+          ],
+          "focus": "Airstrikes, naval bombardments, civilian impact",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Bab al-Mandab",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-cimp",
+          "name": "Civilian Impact Monitoring Project (CIMP)",
+          "tier": 7,
+          "kind": "un_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "UN-linked armed violence affecting civilians",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Mocha",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-aden-alghad",
+          "name": "Aden Al-Ghad",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Southern Yemen, Aden, STC/PLC security",
+          "default_grade": "B",
+          "chokepoints": [
+            "Aden",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "yem-almasdar",
+          "name": "Al-Masdar Online",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Independent national conflict and governance",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Aden",
+            "Mocha"
+          ]
+        },
+        {
+          "id": "yem-marib-press",
+          "name": "Marib Press",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Northern and eastern frontlines (Marib, Shabwah, Al-Jawf)",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "yem-shabab",
+          "name": "Yemen Shabab",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Independent conflict and governance reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Mocha"
+          ]
+        },
+        {
+          "id": "yem-almushahid",
+          "name": "Al-Mushahid",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Independent Yemen conflict & humanitarian reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "yem-saba-sanaa",
+          "name": "Saba News Agency (Sanaa Feed)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Ansar Allah (Houthi) official statements",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hodeidah",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "yem-saba-aden",
+          "name": "Saba News Agency (Aden Feed)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Internationally recognized PLC government statements",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Aden",
+            "Mocha"
+          ]
+        },
+        {
+          "id": "yem-alarabiya",
+          "name": "Al Arabiya",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Saudi-Yemen border clashes (Hajjah, Saada) and maritime security",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Jeddah"
+          ]
+        },
+        {
+          "id": "yem-thenational",
+          "name": "The National",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Red Sea coastal dynamics (Hodeidah, Taizz, Aden)",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Mocha",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-gulfnews",
+          "name": "Gulf News",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Red Sea shipping & Gulf coastal reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-yahya-saree",
+          "name": "Ansar Allah Military Spokesperson (Yahya Saree)",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Red Sea shipping/naval attack claims",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Hodeidah",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-aqap-is",
+          "name": "AQAP & IS-Yemen Telegram Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Remote eastern governorates (Shabwah, Abyan, Hadramawt) claim monitoring only",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "yem-ukmto-jmic",
+          "name": "UKMTO & Joint Maritime Information Center (JMIC)",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Verified Red Sea & Gulf of Aden merchant vessel attacks, UAV/USV/ASBM advisories",
+          "default_grade": "A",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Hodeidah",
+            "Mocha",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-ocha-unhcr",
+          "name": "UN OCHA Yemen & UNMHA Hodeidah",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Humanitarian flash updates, port import volumes, Hodeidah ceasefire monitoring",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-sanaa-center",
+          "name": "Sana'a Center for Strategic Studies",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Independent Yemeni political, military, and Red Sea economic-security research",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Hodeidah",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-mwatana",
+          "name": "Mwatana for Human Rights",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Field-verified civilian casualties, airstrikes, landmines, and detention documentation across Yemen",
+          "default_grade": "A",
+          "chokepoints": [
+            "Hodeidah",
+            "Aden"
+          ]
+        },
+        {
+          "id": "yem-acaps",
+          "name": "ACAPS Yemen Analysis Hub",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Humanitarian access, port import bottlenecks, and frontline displacement monitoring",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hodeidah",
+            "Aden",
+            "Mocha"
+          ]
+        },
+        {
+          "id": "yem-south24",
+          "name": "South24 Center for News and Studies",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Southern Yemen, Aden, Shabwah, Abyan, and Gulf of Aden security monitoring",
+          "default_grade": "B",
+          "chokepoints": [
+            "Aden",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "yem-sheba-intel",
+          "name": "Sheba Intelligence",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Investigative Yemeni reporting on maritime smuggling, Red Sea military posture, and regional diplomacy",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Hodeidah",
+            "Mocha"
+          ]
+        },
+        {
+          "id": "yem-almasirah",
+          "name": "Al-Masirah TV & Ansar Allah Media Center",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Ansar Allah (Houthi) broadcast claims on maritime strikes and northern frontlines (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Hodeidah"
+          ]
+        }
       ]
     },
     "SDN": {
@@ -114,19 +540,271 @@
       "osint_coverage_note": "Heavy reliance on exiled newsrooms, OSINT trackers, and neighborhood Emergency Response Rooms due to telecom blackouts.",
       "non_osint_blind_spot": "Private partner incident logs (e.g., Insights) and confidential ground contacts.",
       "sources": [
-        { "id": "sdn-dabanga", "name": "Radio Dabanga", "tier": 3, "kind": "exiled_press", "languages": ["en", "ar"], "focus": "Darfur, Kordofan, grassroots rural conflict reporting", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-tribune", "name": "Sudan Tribune", "tier": 3, "kind": "exiled_press", "languages": ["en"], "focus": "National military, political, and diplomatic coverage", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-ayin", "name": "Ayin Network", "tier": 3, "kind": "investigative_press", "languages": ["en", "ar"], "focus": "Investigative reporting from inside active conflict zones", "default_grade": "B", "chokepoints": [] },
-        { "id": "sdn-alrakoba", "name": "Al-Rakoba", "tier": 3, "kind": "national_press", "languages": ["ar"], "focus": "Broad Sudanese news aggregation", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-alsudani", "name": "Al-Sudani", "tier": 3, "kind": "national_press", "languages": ["ar"], "focus": "Sudanese national news and security alerts", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-warmonitor", "name": "Sudan War Monitor", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "OSINT frontline mapping and kinetic analysis", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-conflictmap", "name": "Sudan Armed Conflict Map", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Crowdsourced/OSINT incident tracking", "default_grade": "B", "chokepoints": [] },
-        { "id": "sdn-errs", "name": "Emergency Response Rooms (ERRs)", "tier": 6, "kind": "civil_defense", "languages": ["ar", "en"], "focus": "Real-time neighborhood shelling, airstrike, and casualty reports (Khartoum, Darfur)", "default_grade": "B", "chokepoints": [] },
-        { "id": "sdn-ocha-unhcr", "name": "UN OCHA Sudan & UNHCR", "tier": 7, "kind": "un_agency", "languages": ["en"], "focus": "Flash updates, displacement, humanitarian access", "default_grade": "B", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-saf-official", "name": "SAF Official Telegram & X Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar"], "focus": "SAF operational claims, drone defense, Port Sudan security alerts", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-rsf-official", "name": "RSF Official Telegram & X Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar", "en"], "focus": "RSF territorial claims and drone strike statements", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "sdn-yale-hrl", "name": "Yale Humanitarian Research Lab (HRL)", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Satellite imagery corroboration of razing, artillery craters, and airbase deployments", "default_grade": "A", "chokepoints": ["Port Sudan"] },
-        { "id": "sdn-acjps", "name": "African Centre for Justice and Peace Studies (ACJPS)", "tier": 7, "kind": "human_rights", "languages": ["en", "ar"], "focus": "Detention, civilian casualty, and atrocity documentation across Sudan", "default_grade": "B", "chokepoints": [] }
+        {
+          "id": "sdn-dabanga",
+          "name": "Radio Dabanga",
+          "tier": 3,
+          "kind": "exiled_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Darfur, Kordofan, grassroots rural conflict reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-tribune",
+          "name": "Sudan Tribune",
+          "tier": 3,
+          "kind": "exiled_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "National military, political, and diplomatic coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-ayin",
+          "name": "Ayin Network",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Investigative reporting from inside active conflict zones",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-alrakoba",
+          "name": "Al-Rakoba",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Broad Sudanese news aggregation",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-alsudani",
+          "name": "Al-Sudani",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Sudanese national news and security alerts",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-warmonitor",
+          "name": "Sudan War Monitor",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "OSINT frontline mapping and kinetic analysis",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-conflictmap",
+          "name": "Sudan Armed Conflict Map",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Crowdsourced/OSINT incident tracking",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-errs",
+          "name": "Emergency Response Rooms (ERRs)",
+          "tier": 6,
+          "kind": "civil_defense",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Real-time neighborhood shelling, airstrike, and casualty reports (Khartoum, Darfur)",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-ocha-unhcr",
+          "name": "UN OCHA Sudan & UNHCR",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Flash updates, displacement, humanitarian access",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-saf-official",
+          "name": "SAF Official Telegram & X Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar"
+          ],
+          "focus": "SAF operational claims, drone defense, Port Sudan security alerts",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-rsf-official",
+          "name": "RSF Official Telegram & X Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "RSF territorial claims and drone strike statements",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-yale-hrl",
+          "name": "Yale Humanitarian Research Lab (HRL)",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Satellite imagery corroboration of razing, artillery craters, and airbase deployments",
+          "default_grade": "A",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-acjps",
+          "name": "African Centre for Justice and Peace Studies (ACJPS)",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Detention, civilian casualty, and atrocity documentation across Sudan",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-darfur24",
+          "name": "Darfur24",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Field reporting from El Fasher, Nyala, Geneina, and Darfur-Chad border corridors",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-altaghyeer",
+          "name": "Al-Taghyeer Newspaper",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Independent Sudanese reporting on Khartoum, Gezira, Kordofan, and civil society",
+          "default_grade": "B",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-nuba-reports",
+          "name": "Nuba Reports",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "South Kordofan, Blue Nile, and SPLM-N frontline conflict monitoring",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sdn-iom-dtm",
+          "name": "IOM Sudan Displacement Tracking Matrix (DTM)",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Weekly verified state-by-state displacement, conflict flash alerts, and cross-border flows",
+          "default_grade": "A",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-suna",
+          "name": "Sudan News Agency (SUNA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Port Sudan Sovereign Council and SAF official state communiques (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "sdn-hrw-amnesty",
+          "name": "Human Rights Watch & Amnesty International (Sudan Desk)",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Forensic satellite and witness-corroborated atrocity, arms-flow, and airstrike reporting",
+          "default_grade": "A",
+          "chokepoints": [
+            "Port Sudan"
+          ]
+        }
       ]
     },
     "ETH": {
@@ -135,22 +813,232 @@
       "osint_coverage_note": "Monitors English, Amharic, Afaan Oromo, and Tigrinya feeds; diaspora outlets account for ~1/3 of open-source coverage.",
       "non_osint_blind_spot": "Subnational rural reporting networks in Amhara, Oromia, and Tigray.",
       "sources": [
-        { "id": "eth-frontlines", "name": "Frontlines.et Open API", "tier": 7, "kind": "osint_tracker", "languages": ["en", "am", "om", "ti"], "focus": "Admin-3 woreda control, strikes, events, actors, propaganda watch", "default_grade": "B", "chokepoints": ["Djibouti"] },
-        { "id": "eth-addis-standard", "name": "Addis Standard", "tier": 3, "kind": "national_press", "languages": ["en", "am"], "focus": "Premier independent national security & regional conflict reporting", "default_grade": "B", "chokepoints": ["Djibouti"] },
-        { "id": "eth-insider", "name": "Ethiopia Insider", "tier": 3, "kind": "national_press", "languages": ["am", "en"], "focus": "Independent digital investigative reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "eth-reporter", "name": "The Reporter Ethiopia", "tier": 3, "kind": "national_press", "languages": ["en", "am"], "focus": "National politics, trade corridors, security", "default_grade": "B", "chokepoints": ["Djibouti", "Berbera"] },
-        { "id": "eth-ebc-fana", "name": "EBC, Fana Media Corp & ENA", "tier": 3, "kind": "combatant_state_media", "languages": ["am", "en", "om", "ti"], "focus": "Official federal government & ENDF statements", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "eth-omn", "name": "Oromiya Media Network (OMN)", "tier": 4, "kind": "diaspora_media", "languages": ["om", "en"], "focus": "Oromia region conflict and OLA coverage", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "eth-esat", "name": "Ethiopian Satellite Television (ESAT)", "tier": 4, "kind": "diaspora_media", "languages": ["am", "en"], "focus": "Amhara region and Fano conflict coverage", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "eth-zehabesha", "name": "Zehabesha", "tier": 4, "kind": "diaspora_media", "languages": ["am", "en"], "focus": "Amhara/Fano and diaspora political reporting", "default_grade": "C", "chokepoints": [] },
-        { "id": "eth-borkena", "name": "Borkena", "tier": 4, "kind": "diaspora_media", "languages": ["en"], "focus": "English-language Ethiopian security and political portal", "default_grade": "C", "chokepoints": [] },
-        { "id": "eth-bbc-horn", "name": "BBC Amharic / Afaan Oromo / Tigrinya", "tier": 5, "kind": "international_service", "languages": ["am", "om", "ti"], "focus": "Verified regional language reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "eth-voa-horn", "name": "VOA Horn of Africa (Amharic / Oromo / Tigrinya)", "tier": 5, "kind": "international_service", "languages": ["am", "om", "ti"], "focus": "Verified Horn of Africa field reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "eth-dw-amharic", "name": "DW Amharic", "tier": 5, "kind": "international_service", "languages": ["am"], "focus": "Independent international Amharic coverage", "default_grade": "B", "chokepoints": [] },
-        { "id": "eth-ehrc-hrw", "name": "EHRC, Ethiopia Human Rights Project, HRW & Amnesty", "tier": 7, "kind": "human_rights", "languages": ["en", "am"], "focus": "Verified civilian harm and atrocity documentation", "default_grade": "B", "chokepoints": [] },
-        { "id": "eth-faction-channels", "name": "AFNM/Fano, TPLF/TDF & OLA Official Channels", "tier": 6, "kind": "combatant_channel", "languages": ["am", "ti", "om", "en"], "focus": "Insurgent battlefield claims (Propaganda Watch only)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "eth-ocha", "name": "UN OCHA Ethiopia", "tier": 7, "kind": "un_agency", "languages": ["en"], "focus": "Situation reports on Amhara, Tigray, Oromia, Afar displacement and access", "default_grade": "B", "chokepoints": ["Djibouti"] },
-        { "id": "eth-wazema", "name": "Wazema Radio", "tier": 3, "kind": "investigative_press", "languages": ["am", "en"], "focus": "Independent Amharic investigative security and political reporting", "default_grade": "B", "chokepoints": [] }
+        {
+          "id": "eth-frontlines",
+          "name": "Frontlines.et Open API",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en",
+            "am",
+            "om",
+            "ti"
+          ],
+          "focus": "Admin-3 woreda control, strikes, events, actors, propaganda watch",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti"
+          ]
+        },
+        {
+          "id": "eth-addis-standard",
+          "name": "Addis Standard",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "am"
+          ],
+          "focus": "Premier independent national security & regional conflict reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti"
+          ]
+        },
+        {
+          "id": "eth-insider",
+          "name": "Ethiopia Insider",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "am",
+            "en"
+          ],
+          "focus": "Independent digital investigative reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-reporter",
+          "name": "The Reporter Ethiopia",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "am"
+          ],
+          "focus": "National politics, trade corridors, security",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti",
+            "Berbera"
+          ]
+        },
+        {
+          "id": "eth-ebc-fana",
+          "name": "EBC, Fana Media Corp & ENA",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "am",
+            "en",
+            "om",
+            "ti"
+          ],
+          "focus": "Official federal government & ENDF statements",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "eth-omn",
+          "name": "Oromiya Media Network (OMN)",
+          "tier": 4,
+          "kind": "diaspora_media",
+          "languages": [
+            "om",
+            "en"
+          ],
+          "focus": "Oromia region conflict and OLA coverage",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "eth-esat",
+          "name": "Ethiopian Satellite Television (ESAT)",
+          "tier": 4,
+          "kind": "diaspora_media",
+          "languages": [
+            "am",
+            "en"
+          ],
+          "focus": "Amhara region and Fano conflict coverage",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "eth-zehabesha",
+          "name": "Zehabesha",
+          "tier": 4,
+          "kind": "diaspora_media",
+          "languages": [
+            "am",
+            "en"
+          ],
+          "focus": "Amhara/Fano and diaspora political reporting",
+          "default_grade": "C",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-borkena",
+          "name": "Borkena",
+          "tier": 4,
+          "kind": "diaspora_media",
+          "languages": [
+            "en"
+          ],
+          "focus": "English-language Ethiopian security and political portal",
+          "default_grade": "C",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-bbc-horn",
+          "name": "BBC Amharic / Afaan Oromo / Tigrinya",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "am",
+            "om",
+            "ti"
+          ],
+          "focus": "Verified regional language reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-voa-horn",
+          "name": "VOA Horn of Africa (Amharic / Oromo / Tigrinya)",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "am",
+            "om",
+            "ti"
+          ],
+          "focus": "Verified Horn of Africa field reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-dw-amharic",
+          "name": "DW Amharic",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "am"
+          ],
+          "focus": "Independent international Amharic coverage",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-ehrc-hrw",
+          "name": "EHRC, Ethiopia Human Rights Project, HRW & Amnesty",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "am"
+          ],
+          "focus": "Verified civilian harm and atrocity documentation",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "eth-faction-channels",
+          "name": "AFNM/Fano, TPLF/TDF & OLA Official Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "am",
+            "ti",
+            "om",
+            "en"
+          ],
+          "focus": "Insurgent battlefield claims (Propaganda Watch only)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "eth-ocha",
+          "name": "UN OCHA Ethiopia",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Situation reports on Amhara, Tigray, Oromia, Afar displacement and access",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti"
+          ]
+        },
+        {
+          "id": "eth-wazema",
+          "name": "Wazema Radio",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "am",
+            "en"
+          ],
+          "focus": "Independent Amharic investigative security and political reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        }
       ]
     },
     "SOM": {
@@ -159,21 +1047,220 @@
       "osint_coverage_note": "~50% of ACLED Somalia comes from confidential local networks; remaining ~50% is captured via open Somali press and international services.",
       "non_osint_blind_spot": "Confidential subnational ground networks (~50% of ACLED dataset).",
       "sources": [
-        { "id": "som-hiiraan", "name": "Hiiraan Online", "tier": 3, "kind": "national_press", "languages": ["en", "so"], "focus": "Major Somali aggregator and original security reporting", "default_grade": "B", "chokepoints": ["Berbera", "Bosaso"] },
-        { "id": "som-garowe", "name": "Garowe Online", "tier": 3, "kind": "national_press", "languages": ["en", "so"], "focus": "Puntland, federal politics, counter-terrorism", "default_grade": "B", "chokepoints": ["Bosaso"] },
-        { "id": "som-shabelle", "name": "Shabelle Media Network", "tier": 2, "kind": "subnational_press", "languages": ["so", "en"], "focus": "Mogadishu and south-central Somalia", "default_grade": "B", "chokepoints": [] },
-        { "id": "som-caasimada", "name": "Caasimada Online", "tier": 3, "kind": "national_press", "languages": ["so"], "focus": "Mogadishu political and security news", "default_grade": "B", "chokepoints": [] },
-        { "id": "som-jowhar", "name": "Jowhar.com", "tier": 2, "kind": "subnational_press", "languages": ["so"], "focus": "Hirshabelle and Middle Shabelle frontlines", "default_grade": "B", "chokepoints": [] },
-        { "id": "som-goobjoog", "name": "Goobjoog News", "tier": 3, "kind": "national_press", "languages": ["so", "en"], "focus": "South-central Somalia and federal governance", "default_grade": "B", "chokepoints": [] },
-        { "id": "som-radio-mogadishu", "name": "Radio Mogadishu", "tier": 3, "kind": "combatant_state_media", "languages": ["so", "en"], "focus": "Federal state media & SNA operations", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "som-sl-standard", "name": "Somaliland Standard", "tier": 2, "kind": "subnational_press", "languages": ["en"], "focus": "Berbera port, northern coast, regional diplomacy (within ISO: SOM)", "default_grade": "B", "chokepoints": ["Berbera", "Bab al-Mandab"] },
-        { "id": "som-horseed", "name": "Horseed Media", "tier": 2, "kind": "subnational_press", "languages": ["so", "en"], "focus": "Bosaso port, Gulf of Aden maritime security, IS-Somalia in Bari", "default_grade": "B", "chokepoints": ["Bosaso"] },
-        { "id": "som-puntland-post", "name": "Puntland Post", "tier": 2, "kind": "subnational_press", "languages": ["so", "en"], "focus": "Puntland security, SSC-Khatumo, Bari maritime corridor", "default_grade": "B", "chokepoints": ["Bosaso"] },
-        { "id": "som-voa-bbc", "name": "VOA Somali & BBC Somali", "tier": 5, "kind": "international_service", "languages": ["so"], "focus": "High-credibility rural incident verification", "default_grade": "B", "chokepoints": ["Berbera", "Bosaso"] },
-        { "id": "som-reuters-afp", "name": "Reuters & AFP", "tier": 5, "kind": "international_wire", "languages": ["en"], "focus": "Global wire verification", "default_grade": "A", "chokepoints": ["Berbera", "Bosaso"] },
-        { "id": "som-shahada-andalus", "name": "Shahada News Agency & Radio Andalus", "tier": 6, "kind": "combatant_channel", "languages": ["so", "ar", "en"], "focus": "al-Shabaab claims in Shabelle/Hiiraan/Galgaduud (strictly quarantined Grade C)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "som-unsom-ocha", "name": "UNSOM & UN OCHA Somalia", "tier": 7, "kind": "un_agency", "languages": ["en"], "focus": "AUSSOM/ATMIS security transitions, civilian harm, humanitarian corridors", "default_grade": "B", "chokepoints": ["Berbera", "Bosaso"] },
-        { "id": "som-africom", "name": "US AFRICOM Public Strike Releases", "tier": 7, "kind": "official_defense_release", "languages": ["en"], "focus": "Attributed counter-terrorism airstrike disclosures in Somalia", "default_grade": "B", "chokepoints": ["Bosaso"] }
+        {
+          "id": "som-hiiraan",
+          "name": "Hiiraan Online",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "so"
+          ],
+          "focus": "Major Somali aggregator and original security reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Berbera",
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-garowe",
+          "name": "Garowe Online",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "so"
+          ],
+          "focus": "Puntland, federal politics, counter-terrorism",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-shabelle",
+          "name": "Shabelle Media Network",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "so",
+            "en"
+          ],
+          "focus": "Mogadishu and south-central Somalia",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "som-caasimada",
+          "name": "Caasimada Online",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "so"
+          ],
+          "focus": "Mogadishu political and security news",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "som-jowhar",
+          "name": "Jowhar.com",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "so"
+          ],
+          "focus": "Hirshabelle and Middle Shabelle frontlines",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "som-goobjoog",
+          "name": "Goobjoog News",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "so",
+            "en"
+          ],
+          "focus": "South-central Somalia and federal governance",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "som-radio-mogadishu",
+          "name": "Radio Mogadishu",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "so",
+            "en"
+          ],
+          "focus": "Federal state media & SNA operations",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "som-sl-standard",
+          "name": "Somaliland Standard",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Berbera port, northern coast, regional diplomacy (within ISO: SOM)",
+          "default_grade": "B",
+          "chokepoints": [
+            "Berbera",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "som-horseed",
+          "name": "Horseed Media",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "so",
+            "en"
+          ],
+          "focus": "Bosaso port, Gulf of Aden maritime security, IS-Somalia in Bari",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-puntland-post",
+          "name": "Puntland Post",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "so",
+            "en"
+          ],
+          "focus": "Puntland security, SSC-Khatumo, Bari maritime corridor",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-voa-bbc",
+          "name": "VOA Somali & BBC Somali",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "so"
+          ],
+          "focus": "High-credibility rural incident verification",
+          "default_grade": "B",
+          "chokepoints": [
+            "Berbera",
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-reuters-afp",
+          "name": "Reuters & AFP",
+          "tier": 5,
+          "kind": "international_wire",
+          "languages": [
+            "en"
+          ],
+          "focus": "Global wire verification",
+          "default_grade": "A",
+          "chokepoints": [
+            "Berbera",
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-shahada-andalus",
+          "name": "Shahada News Agency & Radio Andalus",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "so",
+            "ar",
+            "en"
+          ],
+          "focus": "al-Shabaab claims in Shabelle/Hiiraan/Galgaduud (strictly quarantined Grade C)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "som-unsom-ocha",
+          "name": "UNSOM & UN OCHA Somalia",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "AUSSOM/ATMIS security transitions, civilian harm, humanitarian corridors",
+          "default_grade": "B",
+          "chokepoints": [
+            "Berbera",
+            "Bosaso"
+          ]
+        },
+        {
+          "id": "som-africom",
+          "name": "US AFRICOM Public Strike Releases",
+          "tier": 7,
+          "kind": "official_defense_release",
+          "languages": [
+            "en"
+          ],
+          "focus": "Attributed counter-terrorism airstrike disclosures in Somalia",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosaso"
+          ]
+        }
       ]
     },
     "ERI_HORN": {
@@ -182,19 +1269,212 @@
       "osint_coverage_note": "Eritrea has no independent domestic press; coverage combines exiled Eritrean media, Djiboutian/East African regional press, maritime trackers, and UN/IGAD reports.",
       "non_osint_blind_spot": "Closed domestic reporting environment inside Eritrea and restricted military zones around Assab/Massawa.",
       "sources": [
-        { "id": "eri-shabait", "name": "Shabait & Eri-TV (Ministry of Information)", "tier": 3, "kind": "combatant_state_media", "languages": ["en", "ti", "ar"], "focus": "Official Eritrean government & EDF statements (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Massawa", "Assab"] },
-        { "id": "eri-radio-erena", "name": "Radio Erena", "tier": 4, "kind": "exiled_press", "languages": ["ti", "ar", "en"], "focus": "Paris-based independent Eritrean news on domestic security, border mobilization, and Red Sea ports", "default_grade": "B", "chokepoints": ["Massawa", "Assab"] },
-        { "id": "eri-assenna", "name": "Assenna Media", "tier": 4, "kind": "diaspora_media", "languages": ["ti", "en"], "focus": "Eritrean diaspora security and political reporting", "default_grade": "C", "chokepoints": ["Massawa", "Assab"] },
-        { "id": "dji-lanation", "name": "La Nation Djibouti & ADI", "tier": 3, "kind": "combatant_state_media", "languages": ["fr", "ar", "en"], "focus": "Official Djiboutian state press covering Doraleh port, Bab al-Mandab, and foreign base diplomacy", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Djibouti", "Doraleh", "Bab al-Mandab"] },
-        { "id": "horn-eastafrican", "name": "The EastAfrican", "tier": 4, "kind": "regional_press", "languages": ["en"], "focus": "Cross-border Horn and East Africa security, trade corridors, and IGAD diplomacy", "default_grade": "B", "chokepoints": ["Djibouti", "Berbera"] },
-        { "id": "horn-nation-africa", "name": "Nation Africa (Daily Nation)", "tier": 3, "kind": "national_press", "languages": ["en"], "focus": "Kenya, Somalia border security (Lamu/Mandera), and regional diplomacy", "default_grade": "B", "chokepoints": [] },
-        { "id": "horn-eye-radio", "name": "Eye Radio & Radio Tamazuj", "tier": 3, "kind": "national_press", "languages": ["en", "ar"], "focus": "South Sudan security, Abyei/Upper Nile clashes, and Sudan border spillover", "default_grade": "B", "chokepoints": [] },
-        { "id": "horn-bbc-africa", "name": "BBC Focus on Africa & Africa Live", "tier": 5, "kind": "international_service", "languages": ["en", "sw", "fr"], "focus": "Verified breaking news across Eritrea, Djibouti, Kenya, and South Sudan", "default_grade": "B", "chokepoints": ["Djibouti", "Bab al-Mandab"] },
-        { "id": "horn-igad-cewarn", "name": "IGAD CEWARN (Conflict Early Warning)", "tier": 7, "kind": "regional_org", "languages": ["en"], "focus": "Cross-border pastoralist, border, and regional security early warnings", "default_grade": "B", "chokepoints": ["Djibouti"] },
-        { "id": "horn-ocha-rosea", "name": "UN OCHA ROSEA & UNMISS", "tier": 7, "kind": "un_agency", "languages": ["en"], "focus": "Eastern/Horn of Africa displacement, border closures, and peacekeeping situation reports", "default_grade": "B", "chokepoints": ["Djibouti", "Port Sudan"] },
-        { "id": "horn-aspides", "name": "EUNAVFOR Operation ASPIDES & CMF", "tier": 7, "kind": "maritime_tracker", "languages": ["en"], "focus": "Red Sea naval escort interceptions, Bab al-Mandab threat assessments, Djibouti logistics", "default_grade": "A", "chokepoints": ["Bab al-Mandab", "Djibouti", "Aden"] },
-        { "id": "horn-icg", "name": "International Crisis Group (Horn of Africa)", "tier": 7, "kind": "research_tracker", "languages": ["en"], "focus": "In-depth field assessments of Eritrea-Ethiopia-Sudan-Red Sea escalation dynamics", "default_grade": "B", "chokepoints": ["Assab", "Massawa", "Djibouti"] },
-        { "id": "horn-africaintelligence", "name": "Africa Intelligence (Horn & Red Sea Desk)", "tier": 4, "kind": "regional_press", "languages": ["en", "fr"], "focus": "Port concessions, defense procurement, and diplomatic intelligence in the Horn", "default_grade": "B", "chokepoints": ["Djibouti", "Doraleh", "Assab", "Berbera"] }
+        {
+          "id": "eri-shabait",
+          "name": "Shabait & Eri-TV (Ministry of Information)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "en",
+            "ti",
+            "ar"
+          ],
+          "focus": "Official Eritrean government & EDF statements (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Massawa",
+            "Assab"
+          ]
+        },
+        {
+          "id": "eri-radio-erena",
+          "name": "Radio Erena",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "ti",
+            "ar",
+            "en"
+          ],
+          "focus": "Paris-based independent Eritrean news on domestic security, border mobilization, and Red Sea ports",
+          "default_grade": "B",
+          "chokepoints": [
+            "Massawa",
+            "Assab"
+          ]
+        },
+        {
+          "id": "eri-assenna",
+          "name": "Assenna Media",
+          "tier": 4,
+          "kind": "diaspora_media",
+          "languages": [
+            "ti",
+            "en"
+          ],
+          "focus": "Eritrean diaspora security and political reporting",
+          "default_grade": "C",
+          "chokepoints": [
+            "Massawa",
+            "Assab"
+          ]
+        },
+        {
+          "id": "dji-lanation",
+          "name": "La Nation Djibouti & ADI",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "fr",
+            "ar",
+            "en"
+          ],
+          "focus": "Official Djiboutian state press covering Doraleh port, Bab al-Mandab, and foreign base diplomacy",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Djibouti",
+            "Doraleh",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "horn-eastafrican",
+          "name": "The EastAfrican",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Cross-border Horn and East Africa security, trade corridors, and IGAD diplomacy",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti",
+            "Berbera"
+          ]
+        },
+        {
+          "id": "horn-nation-africa",
+          "name": "Nation Africa (Daily Nation)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Kenya, Somalia border security (Lamu/Mandera), and regional diplomacy",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "horn-eye-radio",
+          "name": "Eye Radio & Radio Tamazuj",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "South Sudan security, Abyei/Upper Nile clashes, and Sudan border spillover",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "horn-bbc-africa",
+          "name": "BBC Focus on Africa & Africa Live",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "en",
+            "sw",
+            "fr"
+          ],
+          "focus": "Verified breaking news across Eritrea, Djibouti, Kenya, and South Sudan",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "horn-igad-cewarn",
+          "name": "IGAD CEWARN (Conflict Early Warning)",
+          "tier": 7,
+          "kind": "regional_org",
+          "languages": [
+            "en"
+          ],
+          "focus": "Cross-border pastoralist, border, and regional security early warnings",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti"
+          ]
+        },
+        {
+          "id": "horn-ocha-rosea",
+          "name": "UN OCHA ROSEA & UNMISS",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Eastern/Horn of Africa displacement, border closures, and peacekeeping situation reports",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti",
+            "Port Sudan"
+          ]
+        },
+        {
+          "id": "horn-aspides",
+          "name": "EUNAVFOR Operation ASPIDES & CMF",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Red Sea naval escort interceptions, Bab al-Mandab threat assessments, Djibouti logistics",
+          "default_grade": "A",
+          "chokepoints": [
+            "Bab al-Mandab",
+            "Djibouti",
+            "Aden"
+          ]
+        },
+        {
+          "id": "horn-icg",
+          "name": "International Crisis Group (Horn of Africa)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "In-depth field assessments of Eritrea-Ethiopia-Sudan-Red Sea escalation dynamics",
+          "default_grade": "B",
+          "chokepoints": [
+            "Assab",
+            "Massawa",
+            "Djibouti"
+          ]
+        },
+        {
+          "id": "horn-africaintelligence",
+          "name": "Africa Intelligence (Horn & Red Sea Desk)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "focus": "Port concessions, defense procurement, and diplomatic intelligence in the Horn",
+          "default_grade": "B",
+          "chokepoints": [
+            "Djibouti",
+            "Doraleh",
+            "Assab",
+            "Berbera"
+          ]
+        }
       ]
     },
     "SAHEL_WAFRICA": {
@@ -203,19 +1483,170 @@
       "osint_coverage_note": "Combines Nigerian/Sahelian independent outlets, French international services, UN OCHA ROWCA, and quarantined insurgent/junta state channels.",
       "non_osint_blind_spot": "Rural northern Mali, northern Burkina Faso, and eastern Niger telecom dead zones.",
       "sources": [
-        { "id": "sah-humangle", "name": "HumAngle", "tier": 3, "kind": "investigative_press", "languages": ["en"], "focus": "Dedicated Lake Chad Basin, Sahel insurgency, and humanitarian security reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-premium-times", "name": "Premium Times Nigeria", "tier": 3, "kind": "national_press", "languages": ["en"], "focus": "Independent investigative coverage of Borno, Zamfara, and Nigerian Armed Forces airstrikes", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-studio-tamani", "name": "Studio Tamani (Fondation Hirondelle)", "tier": 2, "kind": "subnational_press", "languages": ["fr", "bm"], "focus": "Mali local radio network covering Mopti, Gao, Timbuktu, and Kidal security", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-lefaso", "name": "Lefaso.net", "tier": 3, "kind": "national_press", "languages": ["fr"], "focus": "Burkina Faso national security, displacement, and governance reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-actuniger", "name": "ActuNiger", "tier": 3, "kind": "national_press", "languages": ["fr"], "focus": "Nigerien national security, Tillaberi/Diffa frontlines, and border corridors", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-maliweb", "name": "Maliweb", "tier": 3, "kind": "national_press", "languages": ["fr"], "focus": "Malian news aggregation covering Bamako and northern regions", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-rfi-afrique", "name": "RFI Afrique", "tier": 5, "kind": "international_service", "languages": ["fr"], "focus": "Primary Francophone international broadcast verification across the Sahel", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-france24-af", "name": "France 24 Africa & The Observers", "tier": 5, "kind": "international_service", "languages": ["fr", "en"], "focus": "Geolocated visual verification and Sahel conflict reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-jeune-afrique", "name": "Jeune Afrique", "tier": 4, "kind": "regional_press", "languages": ["fr", "en"], "focus": "Pan-African defense, AES alliance, and foreign military presence coverage", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-ocha-rowca", "name": "UN OCHA West & Central Africa (ROWCA)", "tier": 7, "kind": "un_agency", "languages": ["en", "fr"], "focus": "Regional humanitarian snapshots, displacement, and civilian protection alerts", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-iss-africa", "name": "Institute for Security Studies (ISS Africa)", "tier": 7, "kind": "research_tracker", "languages": ["en", "fr"], "focus": "Sahel & Lake Chad counter-terrorism and armed group trend analysis", "default_grade": "B", "chokepoints": [] },
-        { "id": "sah-aes-state-media", "name": "AES State Broadcasters (ORTM Mali, RTB Burkina, Tele Sahel)", "tier": 3, "kind": "combatant_state_media", "languages": ["fr"], "focus": "Official FAMa, Burkina Faso, and Nigerien military operation communiques (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "sah-jnim-isgs-iswap", "name": "JNIM (Az-Zallaqa) & ISGS/ISWAP Telegram Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar", "fr"], "focus": "Insurgent ambush and raid claims across Sahel & Lake Chad (strictly quarantined Grade C)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] }
+        {
+          "id": "sah-humangle",
+          "name": "HumAngle",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Dedicated Lake Chad Basin, Sahel insurgency, and humanitarian security reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-premium-times",
+          "name": "Premium Times Nigeria",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Independent investigative coverage of Borno, Zamfara, and Nigerian Armed Forces airstrikes",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-studio-tamani",
+          "name": "Studio Tamani (Fondation Hirondelle)",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "fr",
+            "bm"
+          ],
+          "focus": "Mali local radio network covering Mopti, Gao, Timbuktu, and Kidal security",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-lefaso",
+          "name": "Lefaso.net",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "fr"
+          ],
+          "focus": "Burkina Faso national security, displacement, and governance reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-actuniger",
+          "name": "ActuNiger",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "fr"
+          ],
+          "focus": "Nigerien national security, Tillaberi/Diffa frontlines, and border corridors",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-maliweb",
+          "name": "Maliweb",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "fr"
+          ],
+          "focus": "Malian news aggregation covering Bamako and northern regions",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-rfi-afrique",
+          "name": "RFI Afrique",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "fr"
+          ],
+          "focus": "Primary Francophone international broadcast verification across the Sahel",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-france24-af",
+          "name": "France 24 Africa & The Observers",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "fr",
+            "en"
+          ],
+          "focus": "Geolocated visual verification and Sahel conflict reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-jeune-afrique",
+          "name": "Jeune Afrique",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "fr",
+            "en"
+          ],
+          "focus": "Pan-African defense, AES alliance, and foreign military presence coverage",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-ocha-rowca",
+          "name": "UN OCHA West & Central Africa (ROWCA)",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "focus": "Regional humanitarian snapshots, displacement, and civilian protection alerts",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-iss-africa",
+          "name": "Institute for Security Studies (ISS Africa)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "focus": "Sahel & Lake Chad counter-terrorism and armed group trend analysis",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sah-aes-state-media",
+          "name": "AES State Broadcasters (ORTM Mali, RTB Burkina, Tele Sahel)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "fr"
+          ],
+          "focus": "Official FAMa, Burkina Faso, and Nigerien military operation communiques (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "sah-jnim-isgs-iswap",
+          "name": "JNIM (Az-Zallaqa) & ISGS/ISWAP Telegram Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar",
+            "fr"
+          ],
+          "focus": "Insurgent ambush and raid claims across Sahel & Lake Chad (strictly quarantined Grade C)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        }
       ]
     },
     "MAGHREB_LBY": {
@@ -224,18 +1655,175 @@
       "osint_coverage_note": "Tracks Libyan independent portals, Egyptian investigative/national press, Maghreb wires, UNSMIL, and quarantined LNA/GNU military communiques.",
       "non_osint_blind_spot": "Southern Libyan Fezzan desert smuggling corridors and restricted North Sinai military zones.",
       "sources": [
-        { "id": "mag-libya-herald", "name": "Libya Herald", "tier": 3, "kind": "national_press", "languages": ["en"], "focus": "Independent Libyan political, oil crescent, and security reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "mag-libya-observer", "name": "The Libya Observer", "tier": 3, "kind": "national_press", "languages": ["en", "ar"], "focus": "Tripoli, western Libya, and national military developments", "default_grade": "B", "chokepoints": [] },
-        { "id": "mag-alwasat", "name": "Al-Wasat Libya", "tier": 3, "kind": "national_press", "languages": ["ar"], "focus": "Cross-factional Arabic news covering Tripoli, Benghazi, and Fezzan", "default_grade": "B", "chokepoints": [] },
-        { "id": "mag-mada-masr", "name": "Mada Masr", "tier": 3, "kind": "investigative_press", "languages": ["en", "ar"], "focus": "Independent Egyptian investigative reporting on Sinai, Suez, and Sudan/Gaza border security", "default_grade": "B", "chokepoints": ["Suez"] },
-        { "id": "mag-ahram", "name": "Ahram Online", "tier": 3, "kind": "national_press", "languages": ["en", "ar"], "focus": "Egyptian national reporting, Suez Canal Authority updates, and regional diplomacy", "default_grade": "B", "chokepoints": ["Suez"] },
-        { "id": "mag-hespress", "name": "Hespress", "tier": 3, "kind": "national_press", "languages": ["ar", "fr", "en"], "focus": "Moroccan national security, Strait of Gibraltar, and Western Sahara developments", "default_grade": "B", "chokepoints": ["Gibraltar"] },
-        { "id": "mag-tsa-algerie", "name": "TSA Algérie (Tout sur l'Algérie)", "tier": 3, "kind": "national_press", "languages": ["fr", "ar"], "focus": "Algerian defense, Sahel border security, and energy infrastructure reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "mag-mee", "name": "Middle East Eye (Maghreb & Egypt Desk)", "tier": 4, "kind": "regional_press", "languages": ["en"], "focus": "Regional political, security, and cross-border military coverage", "default_grade": "B", "chokepoints": ["Suez"] },
-        { "id": "mag-unsmil", "name": "UNSMIL (UN Support Mission in Libya)", "tier": 7, "kind": "un_agency", "languages": ["en", "ar"], "focus": "Ceasefire monitoring, arms embargo reporting, and political track updates", "default_grade": "B", "chokepoints": [] },
-        { "id": "mag-sinai-hr", "name": "Sinai Foundation for Human Rights", "tier": 7, "kind": "human_rights", "languages": ["en", "ar"], "focus": "Field monitoring of North Sinai security incidents, buffer zones, and civilian impact", "default_grade": "B", "chokepoints": ["Suez"] },
-        { "id": "mag-lna-gnu-channels", "name": "LNA & GNU Official Military Spokespeople Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar"], "focus": "Factional Libyan military operation claims in Fezzan, Sirte, and Tripoli (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] },
-        { "id": "mag-state-wires", "name": "MENA (Egypt), APS (Algeria) & MAP (Morocco) State Wires", "tier": 3, "kind": "combatant_state_media", "languages": ["ar", "fr", "en"], "focus": "Official state security and border operation communiques (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Suez", "Gibraltar"] }
+        {
+          "id": "mag-libya-herald",
+          "name": "Libya Herald",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Independent Libyan political, oil crescent, and security reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "mag-libya-observer",
+          "name": "The Libya Observer",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Tripoli, western Libya, and national military developments",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "mag-alwasat",
+          "name": "Al-Wasat Libya",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Cross-factional Arabic news covering Tripoli, Benghazi, and Fezzan",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "mag-mada-masr",
+          "name": "Mada Masr",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Independent Egyptian investigative reporting on Sinai, Suez, and Sudan/Gaza border security",
+          "default_grade": "B",
+          "chokepoints": [
+            "Suez"
+          ]
+        },
+        {
+          "id": "mag-ahram",
+          "name": "Ahram Online",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Egyptian national reporting, Suez Canal Authority updates, and regional diplomacy",
+          "default_grade": "B",
+          "chokepoints": [
+            "Suez"
+          ]
+        },
+        {
+          "id": "mag-hespress",
+          "name": "Hespress",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "fr",
+            "en"
+          ],
+          "focus": "Moroccan national security, Strait of Gibraltar, and Western Sahara developments",
+          "default_grade": "B",
+          "chokepoints": [
+            "Gibraltar"
+          ]
+        },
+        {
+          "id": "mag-tsa-algerie",
+          "name": "TSA Algérie (Tout sur l'Algérie)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "fr",
+            "ar"
+          ],
+          "focus": "Algerian defense, Sahel border security, and energy infrastructure reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "mag-mee",
+          "name": "Middle East Eye (Maghreb & Egypt Desk)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Regional political, security, and cross-border military coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Suez"
+          ]
+        },
+        {
+          "id": "mag-unsmil",
+          "name": "UNSMIL (UN Support Mission in Libya)",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Ceasefire monitoring, arms embargo reporting, and political track updates",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "mag-sinai-hr",
+          "name": "Sinai Foundation for Human Rights",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Field monitoring of North Sinai security incidents, buffer zones, and civilian impact",
+          "default_grade": "B",
+          "chokepoints": [
+            "Suez"
+          ]
+        },
+        {
+          "id": "mag-lna-gnu-channels",
+          "name": "LNA & GNU Official Military Spokespeople Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar"
+          ],
+          "focus": "Factional Libyan military operation claims in Fezzan, Sirte, and Tripoli (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "mag-state-wires",
+          "name": "MENA (Egypt), APS (Algeria) & MAP (Morocco) State Wires",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "fr",
+            "en"
+          ],
+          "focus": "Official state security and border operation communiques (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Suez",
+            "Gibraltar"
+          ]
+        }
       ]
     },
     "LEVANT_GULF": {
@@ -244,20 +1832,530 @@
       "osint_coverage_note": "High-density media and OSINT environment balanced with strict separation of independent monitors (SOHR, Airwars, UKMTO) from state/combatant channels.",
       "non_osint_blind_spot": "Restricted military zones in Gaza, southern Lebanon, eastern Syria, and covert naval operations.",
       "sources": [
-        { "id": "lev-lorient", "name": "L'Orient Today (L'Orient-Le Jour)", "tier": 3, "kind": "national_press", "languages": ["en", "fr"], "focus": "Independent Lebanese reporting on Blue Line clashes, Beirut, and regional escalation", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-enab-baladi", "name": "Enab Baladi", "tier": 3, "kind": "investigative_press", "languages": ["ar", "en"], "focus": "Independent Syrian conflict, governance, and airstrike reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-sohr", "name": "Syrian Observatory for Human Rights (SOHR)", "tier": 7, "kind": "osint_tracker", "languages": ["ar", "en"], "focus": "Daily Syrian airstrike, shelling, and casualty tracking", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-shafaq", "name": "Shafaq News", "tier": 3, "kind": "national_press", "languages": ["ar", "en", "ku"], "focus": "Iraqi federal and Kurdistan Region security, drone attacks, and oil infrastructure", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-rudaw", "name": "Rudaw Media Network", "tier": 4, "kind": "regional_press", "languages": ["ku", "en", "ar"], "focus": "Northern Iraq, Erbil, northeastern Syria, and Turkey-PKK border strikes", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-haaretz", "name": "Haaretz", "tier": 3, "kind": "national_press", "languages": ["he", "en"], "focus": "Independent Israeli security, defense, and Gaza/Lebanon investigative journalism", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-times-of-israel", "name": "The Times of Israel", "tier": 3, "kind": "national_press", "languages": ["en", "he"], "focus": "Real-time Israeli security, rocket/missile alerts, and regional defense coverage", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-aljazeera", "name": "Al Jazeera (Arabic & English)", "tier": 4, "kind": "regional_press", "languages": ["ar", "en"], "focus": "Pan-MENA field reporting across Gaza, Lebanon, Syria, Iraq, and Gulf", "default_grade": "B", "chokepoints": ["Hormuz", "Bab al-Mandab"] },
-        { "id": "lev-asharq", "name": "Asharq Al-Awsat", "tier": 4, "kind": "regional_press", "languages": ["ar", "en"], "focus": "Gulf, Saudi, Levant, and Iran regional political-security reporting", "default_grade": "B", "chokepoints": ["Hormuz", "Jeddah"] },
-        { "id": "lev-airwars", "name": "Airwars", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Forensic civilian harm and airstrike/munitions attribution across Levant and Iraq", "default_grade": "A", "chokepoints": [] },
-        { "id": "lev-ukmto-hormuz", "name": "UKMTO & IMB Piracy / Gulf Maritime Advisories", "tier": 7, "kind": "maritime_tracker", "languages": ["en"], "focus": "Strait of Hormuz and Gulf of Oman vessel seizures, mines, and UAV incidents", "default_grade": "A", "chokepoints": ["Hormuz", "Gulf of Oman"] },
-        { "id": "lev-ocha-opt", "name": "UN OCHA oPt, Lebanon & Syria", "tier": 7, "kind": "un_agency", "languages": ["en", "ar"], "focus": "Verified humanitarian flash updates, displacement, and infrastructure impact", "default_grade": "B", "chokepoints": [] },
-        { "id": "lev-idf-irgc-state", "name": "IDF Spokesperson & IRGC / IRNA / Tasnim Official Feeds", "tier": 6, "kind": "combatant_state_media", "languages": ["he", "fa", "en", "ar"], "focus": "Official Israeli and Iranian military strike claims and missile/air-defense statements (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Hormuz", "Gulf of Oman"] },
-        { "id": "lev-axis-channels", "name": "Hezbollah (Al-Manar), Hamas & Iraqi PMF Resistance Channels", "tier": 6, "kind": "combatant_channel", "languages": ["ar", "en"], "focus": "Non-state rocket, UAV, and cross-border attack claims (strictly quarantined Grade C)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] }
+        {
+          "id": "lev-lorient",
+          "name": "L'Orient Today (L'Orient-Le Jour)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "focus": "Independent Lebanese reporting on Blue Line clashes, Beirut, and regional escalation",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-enab-baladi",
+          "name": "Enab Baladi",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Independent Syrian conflict, governance, and airstrike reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-sohr",
+          "name": "Syrian Observatory for Human Rights (SOHR)",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Daily Syrian airstrike, shelling, and casualty tracking",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-shafaq",
+          "name": "Shafaq News",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "en",
+            "ku"
+          ],
+          "focus": "Iraqi federal and Kurdistan Region security, drone attacks, and oil infrastructure",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-rudaw",
+          "name": "Rudaw Media Network",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "ku",
+            "en",
+            "ar"
+          ],
+          "focus": "Northern Iraq, Erbil, northeastern Syria, and Turkey-PKK border strikes",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-haaretz",
+          "name": "Haaretz",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "he",
+            "en"
+          ],
+          "focus": "Independent Israeli security, defense, and Gaza/Lebanon investigative journalism",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-times-of-israel",
+          "name": "The Times of Israel",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "he"
+          ],
+          "focus": "Real-time Israeli security, rocket/missile alerts, and regional defense coverage",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-aljazeera",
+          "name": "Al Jazeera (Arabic & English)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Pan-MENA field reporting across Gaza, Lebanon, Syria, Iraq, and Gulf",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "lev-asharq",
+          "name": "Asharq Al-Awsat",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Gulf, Saudi, Levant, and Iran regional political-security reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Jeddah"
+          ]
+        },
+        {
+          "id": "lev-airwars",
+          "name": "Airwars",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Forensic civilian harm and airstrike/munitions attribution across Levant and Iraq",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-ukmto-hormuz",
+          "name": "UKMTO & IMB Piracy / Gulf Maritime Advisories",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Strait of Hormuz and Gulf of Oman vessel seizures, mines, and UAV incidents",
+          "default_grade": "A",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "lev-ocha-opt",
+          "name": "UN OCHA oPt, Lebanon & Syria",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Verified humanitarian flash updates, displacement, and infrastructure impact",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-idf-irgc-state",
+          "name": "IDF Spokesperson & IRGC / IRNA / Tasnim Official Feeds",
+          "tier": 6,
+          "kind": "combatant_state_media",
+          "languages": [
+            "he",
+            "fa",
+            "en",
+            "ar"
+          ],
+          "focus": "Official Israeli and Iranian military strike claims and missile/air-defense statements (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "lev-axis-channels",
+          "name": "Hezbollah (Al-Manar), Hamas & Iraqi PMF Resistance Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Non-state rocket, UAV, and cross-border attack claims (strictly quarantined Grade C)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "lev-isw-ctp",
+          "name": "ISW & Critical Threats Project (Iran Update / Middle East)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Daily open-source operational assessments across Iran, Israel, Gaza, Lebanon, Syria, Iraq, and Yemen",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "lev-carter-syria",
+          "name": "Carter Center Syria Conflict Mapping Project",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Geolocated weekly territorial control maps and kinetic event tracking across Syria",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-alma-center",
+          "name": "Alma Research & Education Center",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en",
+            "he"
+          ],
+          "focus": "Northern Israel, southern Lebanon, and Syrian border security and rocket/UAV threat mapping",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-jpost",
+          "name": "The Jerusalem Post",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Israeli defense, regional security, and Middle East diplomatic reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-iran-intl",
+          "name": "Iran International",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "fa",
+            "en"
+          ],
+          "focus": "Independent Persian and English reporting on Iran domestic security, IRGC activity, and regional strikes",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "lev-tasnim-irna",
+          "name": "Tasnim News Agency & IRNA (Iran State Media)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "fa",
+            "en",
+            "ar"
+          ],
+          "focus": "Official Iranian state and IRGC-affiliated military statements (strictly Grade C claim only)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "lev-fars-presstv",
+          "name": "Fars News Agency & Press TV",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "fa",
+            "en"
+          ],
+          "focus": "Iranian state-aligned security narratives and missile/naval claims (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "lev-hengaw-hrana",
+          "name": "HRANA & Hengaw Organization for Human Rights",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "fa",
+            "ku",
+            "en"
+          ],
+          "focus": "Verified human rights, border security, and internal unrest documentation inside Iran",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-al-monitor",
+          "name": "Al-Monitor",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Cross-regional Middle East security, Gulf diplomacy, Levant frontlines, and Iran-Turkey analysis",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "lev-naharnet",
+          "name": "Naharnet",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Real-time Lebanese political, Blue Line security, and Beirut news portal",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-roya-news",
+          "name": "Roya News (Jordan)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Jordanian national security, border air-defense alerts, and Levant regional coverage",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-jordan-times",
+          "name": "The Jordan Times & Petra News Agency",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Jordanian official diplomacy, Syria/Iraq border anti-smuggling operations, and regional security",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-snhr",
+          "name": "Syrian Network for Human Rights (SNHR)",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Verified civilian casualty, detention, and munition documentation across Syria",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-syria-direct",
+          "name": "Syria Direct",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en",
+            "ar"
+          ],
+          "focus": "Independent investigative reporting on southern Syria, Jordan border, and northeast frontlines",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-npasyria",
+          "name": "North Press Agency (NPA Syria)",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "ar",
+            "en",
+            "ku"
+          ],
+          "focus": "Northeast Syria, Euphrates valley, and Turkish-Syrian border security reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-972mag",
+          "name": "+972 Magazine",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Independent Israeli-Palestinian investigative journalism covering Gaza, West Bank, and security policy",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-btselem-alhaq",
+          "name": "B'Tselem & Al-Haq Field Documentation",
+          "tier": 7,
+          "kind": "human_rights",
+          "languages": [
+            "en",
+            "he",
+            "ar"
+          ],
+          "focus": "Field-verified human rights and civilian harm documentation in Israel, West Bank, and Gaza",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-maan-news",
+          "name": "Ma'an News Agency",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Independent Palestinian news agency covering West Bank and Gaza incidents",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-wafa",
+          "name": "WAFA Palestinian News & Info Agency",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Palestinian Authority news wire (Propaganda Watch / Grade C claim until corroborated)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "lev-iraq-body-count",
+          "name": "Iraq Body Count (IBC)",
+          "tier": 7,
+          "kind": "dataset",
+          "languages": [
+            "en"
+          ],
+          "focus": "Long-running open-source database of violent civilian deaths in Iraq",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-ina-iraq",
+          "name": "Iraqi News Agency (INA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Iraqi federal government and security forces communiques (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "lev-kurdistan24",
+          "name": "Kurdistan 24",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "ku",
+            "en",
+            "ar"
+          ],
+          "focus": "Iraqi Kurdistan, Erbil, Sinjar, and cross-border drone/artillery incident reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-unifil-undof",
+          "name": "UNIFIL & UNDOF Peacekeeping Mission Reports",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Verified Blue Line (Lebanon-Israel) and Golan separation zone ceasefire violation reports",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "lev-forensic-arch",
+          "name": "Forensic Architecture (Levant & Gaza Unit)",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Spatial, architectural, and satellite-verified kinetic incident reconstruction",
+          "default_grade": "A",
+          "chokepoints": []
+        }
       ]
     },
     "BLACKSEA_EUR": {
@@ -266,19 +2364,203 @@
       "osint_coverage_note": "Highest-volume geolocated visual OSINT theater globally; strict separation between independent trackers (Oryx, DeepState, ISW, Bellingcat) and warring MoD/milblogger claims.",
       "non_osint_blind_spot": "Electronic warfare blackouts and censored casualty figures in occupied territories.",
       "sources": [
-        { "id": "bs-ukrainska-pravda", "name": "Ukrainska Pravda", "tier": 3, "kind": "national_press", "languages": ["uk", "en", "ru"], "focus": "Independent Ukrainian national security, frontline, and Black Sea strike reporting", "default_grade": "B", "chokepoints": ["Odesa", "Kerch Strait"] },
-        { "id": "bs-kyiv-independent", "name": "The Kyiv Independent", "tier": 3, "kind": "national_press", "languages": ["en"], "focus": "English-language Ukrainian investigative and battlefield coverage", "default_grade": "B", "chokepoints": ["Odesa"] },
-        { "id": "bs-suspilne", "name": "Suspilne News (Public Broadcasting)", "tier": 2, "kind": "subnational_press", "languages": ["uk", "en"], "focus": "Oblast-level regional reporting on missile/drone impacts and air alerts", "default_grade": "B", "chokepoints": ["Odesa"] },
-        { "id": "bs-meduza", "name": "Meduza", "tier": 4, "kind": "exiled_press", "languages": ["ru", "en"], "focus": "Independent exiled Russian journalism covering Russian military, energy strikes, and domestic security", "default_grade": "B", "chokepoints": ["Kerch Strait"] },
-        { "id": "bs-mediazona", "name": "Mediazona", "tier": 7, "kind": "investigative_press", "languages": ["ru", "en"], "focus": "Open-source verified casualty and mobilization documentation", "default_grade": "A", "chokepoints": [] },
-        { "id": "bs-deepstate", "name": "DeepStateMap.Live", "tier": 7, "kind": "osint_tracker", "languages": ["uk", "en"], "focus": "Daily geolocated frontline control changes and unit positioning", "default_grade": "B", "chokepoints": ["Kerch Strait"] },
-        { "id": "bs-oryx-warspotting", "name": "Oryx & WarSpotting OSINT", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Visually confirmed and geolocated military equipment and naval vessel losses", "default_grade": "A", "chokepoints": ["Kerch Strait", "Odesa"] },
-        { "id": "bs-isw", "name": "Institute for the Study of War (ISW)", "tier": 7, "kind": "research_tracker", "languages": ["en"], "focus": "Daily campaign assessments synthesizing geolocated footage and open-source reporting", "default_grade": "B", "chokepoints": ["Kerch Strait", "Odesa"] },
-        { "id": "bs-bellingcat", "name": "Bellingcat", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Forensic geolocation, munitions identification, and satellite verification", "default_grade": "A", "chokepoints": ["Kerch Strait", "Bosporus"] },
-        { "id": "bs-uk-mod-di", "name": "UK MoD Defence Intelligence Updates", "tier": 7, "kind": "official_defense_release", "languages": ["en"], "focus": "Public intelligence assessments on Black Sea Fleet, air-defense, and logistics", "default_grade": "B", "chokepoints": ["Kerch Strait", "Odesa"] },
-        { "id": "bs-ohchr-hrmmu", "name": "UN OHCHR Human Rights Monitoring Mission in Ukraine (HRMMU)", "tier": 7, "kind": "un_agency", "languages": ["en", "uk"], "focus": "Independently verified civilian casualties from long-range missile and drone strikes", "default_grade": "A", "chokepoints": ["Odesa"] },
-        { "id": "bs-ua-genstaff", "name": "Ukrainian General Staff & Air Force Official Channels", "tier": 6, "kind": "combatant_channel", "languages": ["uk", "en"], "focus": "Official Ukrainian strike, USV naval drone, and air-defense interception claims (Propaganda Watch)", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Odesa", "Kerch Strait"] },
-        { "id": "bs-ru-mod-milbloggers", "name": "Russian MoD, TASS, RIA Novosti & Pro-War Milblogger Channels", "tier": 6, "kind": "combatant_state_media", "languages": ["ru", "en"], "focus": "Official Russian strike claims and battlefield assertions (strictly quarantined Grade C)", "default_grade": "C", "propaganda_watch": true, "chokepoints": ["Kerch Strait"] }
+        {
+          "id": "bs-ukrainska-pravda",
+          "name": "Ukrainska Pravda",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "uk",
+            "en",
+            "ru"
+          ],
+          "focus": "Independent Ukrainian national security, frontline, and Black Sea strike reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Odesa",
+            "Kerch Strait"
+          ]
+        },
+        {
+          "id": "bs-kyiv-independent",
+          "name": "The Kyiv Independent",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "English-language Ukrainian investigative and battlefield coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-suspilne",
+          "name": "Suspilne News (Public Broadcasting)",
+          "tier": 2,
+          "kind": "subnational_press",
+          "languages": [
+            "uk",
+            "en"
+          ],
+          "focus": "Oblast-level regional reporting on missile/drone impacts and air alerts",
+          "default_grade": "B",
+          "chokepoints": [
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-meduza",
+          "name": "Meduza",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "ru",
+            "en"
+          ],
+          "focus": "Independent exiled Russian journalism covering Russian military, energy strikes, and domestic security",
+          "default_grade": "B",
+          "chokepoints": [
+            "Kerch Strait"
+          ]
+        },
+        {
+          "id": "bs-mediazona",
+          "name": "Mediazona",
+          "tier": 7,
+          "kind": "investigative_press",
+          "languages": [
+            "ru",
+            "en"
+          ],
+          "focus": "Open-source verified casualty and mobilization documentation",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "bs-deepstate",
+          "name": "DeepStateMap.Live",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "uk",
+            "en"
+          ],
+          "focus": "Daily geolocated frontline control changes and unit positioning",
+          "default_grade": "B",
+          "chokepoints": [
+            "Kerch Strait"
+          ]
+        },
+        {
+          "id": "bs-oryx-warspotting",
+          "name": "Oryx & WarSpotting OSINT",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Visually confirmed and geolocated military equipment and naval vessel losses",
+          "default_grade": "A",
+          "chokepoints": [
+            "Kerch Strait",
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-isw",
+          "name": "Institute for the Study of War (ISW)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Daily campaign assessments synthesizing geolocated footage and open-source reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Kerch Strait",
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-bellingcat",
+          "name": "Bellingcat",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Forensic geolocation, munitions identification, and satellite verification",
+          "default_grade": "A",
+          "chokepoints": [
+            "Kerch Strait",
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "bs-uk-mod-di",
+          "name": "UK MoD Defence Intelligence Updates",
+          "tier": 7,
+          "kind": "official_defense_release",
+          "languages": [
+            "en"
+          ],
+          "focus": "Public intelligence assessments on Black Sea Fleet, air-defense, and logistics",
+          "default_grade": "B",
+          "chokepoints": [
+            "Kerch Strait",
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-ohchr-hrmmu",
+          "name": "UN OHCHR Human Rights Monitoring Mission in Ukraine (HRMMU)",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en",
+            "uk"
+          ],
+          "focus": "Independently verified civilian casualties from long-range missile and drone strikes",
+          "default_grade": "A",
+          "chokepoints": [
+            "Odesa"
+          ]
+        },
+        {
+          "id": "bs-ua-genstaff",
+          "name": "Ukrainian General Staff & Air Force Official Channels",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "uk",
+            "en"
+          ],
+          "focus": "Official Ukrainian strike, USV naval drone, and air-defense interception claims (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Odesa",
+            "Kerch Strait"
+          ]
+        },
+        {
+          "id": "bs-ru-mod-milbloggers",
+          "name": "Russian MoD, TASS, RIA Novosti & Pro-War Milblogger Channels",
+          "tier": 6,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ru",
+            "en"
+          ],
+          "focus": "Official Russian strike claims and battlefield assertions (strictly quarantined Grade C)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Kerch Strait"
+          ]
+        }
       ]
     },
     "ASIA_MACRO": {
@@ -287,19 +2569,904 @@
       "osint_coverage_note": "Blends exiled Afghan and Myanmar investigative newsrooms, Pakistani national press, CSIS AMTI maritime tracking, UNAMA/OCHA, and quarantined insurgent/junta channels.",
       "non_osint_blind_spot": "Internet blackouts in Myanmar's Sagaing/Rakhine/Chin states and restricted rural districts in Afghanistan and Balochistan.",
       "sources": [
-        { "id": "asia-amu-tv", "name": "Amu TV", "tier": 4, "kind": "exiled_press", "languages": ["fa", "ps", "en"], "focus": "Independent exiled Afghan reporting on security incidents, border clashes, and Taliban governance", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-tolonews", "name": "TOLOnews", "tier": 3, "kind": "national_press", "languages": ["fa", "ps", "en"], "focus": "Afghanistan national news and border security developments", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-hasht-e-subh", "name": "Hasht-e Subh (8am Media)", "tier": 4, "kind": "exiled_press", "languages": ["fa", "en"], "focus": "Investigative Afghan human rights and conflict reporting", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-dawn", "name": "Dawn Pakistan", "tier": 3, "kind": "national_press", "languages": ["en"], "focus": "Pakistan national security, Khyber Pakhtunkhwa, Balochistan, and regional defense", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-khorasan-diary", "name": "The Khorasan Diary", "tier": 7, "kind": "osint_tracker", "languages": ["en"], "focus": "Specialist OSINT tracking of Durand Line, TTP, IS-K, and Baloch insurgency incidents", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-irrawaddy", "name": "The Irrawaddy", "tier": 4, "kind": "exiled_press", "languages": ["en", "my"], "focus": "Independent Myanmar civil war, junta airstrike, and ethnic armed organization coverage", "default_grade": "B", "chokepoints": ["Malacca"] },
-        { "id": "asia-myanmar-now", "name": "Myanmar Now", "tier": 3, "kind": "investigative_press", "languages": ["en", "my"], "focus": "Investigative reporting on Myanmar frontline clashes, airstrikes, and civilian harm", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-dvb", "name": "Democratic Voice of Burma (DVB)", "tier": 4, "kind": "exiled_press", "languages": ["my", "en"], "focus": "Subnational Myanmar broadcast and digital conflict monitoring", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-rfa", "name": "Radio Free Asia (RFA)", "tier": 5, "kind": "international_service", "languages": ["en", "my", "zh"], "focus": "Independent regional reporting across Myanmar, South China Sea, and East Asia", "default_grade": "B", "chokepoints": ["Malacca"] },
-        { "id": "asia-diplomat", "name": "The Diplomat", "tier": 4, "kind": "regional_press", "languages": ["en"], "focus": "Indo-Pacific defense, naval deployments, and South/Central Asian geopolitics", "default_grade": "B", "chokepoints": ["Malacca"] },
-        { "id": "asia-amti-csis", "name": "CSIS Asia Maritime Transparency Initiative (AMTI)", "tier": 7, "kind": "maritime_tracker", "languages": ["en"], "focus": "Satellite imagery and AIS tracking of South China Sea, Malacca, and Indo-Pacific maritime flashpoints", "default_grade": "A", "chokepoints": ["Malacca"] },
-        { "id": "asia-ocha-unama", "name": "UN OCHA Asia-Pacific & UNAMA", "tier": 7, "kind": "un_agency", "languages": ["en"], "focus": "Verified civilian protection and humanitarian impact reports in Afghanistan and Myanmar", "default_grade": "B", "chokepoints": [] },
-        { "id": "asia-combatant-channels", "name": "IEA/Taliban, IS-K (Al-Azaim), TTP & Myanmar SAC State Media (GNLM)", "tier": 6, "kind": "combatant_channel", "languages": ["ps", "fa", "ur", "my", "en"], "focus": "Combatant and junta operational claims across AfPak and Myanmar (strictly quarantined Grade C)", "default_grade": "C", "propaganda_watch": true, "chokepoints": [] }
+        {
+          "id": "asia-amu-tv",
+          "name": "Amu TV",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "fa",
+            "ps",
+            "en"
+          ],
+          "focus": "Independent exiled Afghan reporting on security incidents, border clashes, and Taliban governance",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-tolonews",
+          "name": "TOLOnews",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "fa",
+            "ps",
+            "en"
+          ],
+          "focus": "Afghanistan national news and border security developments",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-hasht-e-subh",
+          "name": "Hasht-e Subh (8am Media)",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "fa",
+            "en"
+          ],
+          "focus": "Investigative Afghan human rights and conflict reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-dawn",
+          "name": "Dawn Pakistan",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Pakistan national security, Khyber Pakhtunkhwa, Balochistan, and regional defense",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-khorasan-diary",
+          "name": "The Khorasan Diary",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Specialist OSINT tracking of Durand Line, TTP, IS-K, and Baloch insurgency incidents",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-irrawaddy",
+          "name": "The Irrawaddy",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "en",
+            "my"
+          ],
+          "focus": "Independent Myanmar civil war, junta airstrike, and ethnic armed organization coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Malacca"
+          ]
+        },
+        {
+          "id": "asia-myanmar-now",
+          "name": "Myanmar Now",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en",
+            "my"
+          ],
+          "focus": "Investigative reporting on Myanmar frontline clashes, airstrikes, and civilian harm",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-dvb",
+          "name": "Democratic Voice of Burma (DVB)",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "my",
+            "en"
+          ],
+          "focus": "Subnational Myanmar broadcast and digital conflict monitoring",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-rfa",
+          "name": "Radio Free Asia (RFA)",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "en",
+            "my",
+            "zh"
+          ],
+          "focus": "Independent regional reporting across Myanmar, South China Sea, and East Asia",
+          "default_grade": "B",
+          "chokepoints": [
+            "Malacca"
+          ]
+        },
+        {
+          "id": "asia-diplomat",
+          "name": "The Diplomat",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Indo-Pacific defense, naval deployments, and South/Central Asian geopolitics",
+          "default_grade": "B",
+          "chokepoints": [
+            "Malacca"
+          ]
+        },
+        {
+          "id": "asia-amti-csis",
+          "name": "CSIS Asia Maritime Transparency Initiative (AMTI)",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Satellite imagery and AIS tracking of South China Sea, Malacca, and Indo-Pacific maritime flashpoints",
+          "default_grade": "A",
+          "chokepoints": [
+            "Malacca"
+          ]
+        },
+        {
+          "id": "asia-ocha-unama",
+          "name": "UN OCHA Asia-Pacific & UNAMA",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Verified civilian protection and humanitarian impact reports in Afghanistan and Myanmar",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "asia-combatant-channels",
+          "name": "IEA/Taliban, IS-K (Al-Azaim), TTP & Myanmar SAC State Media (GNLM)",
+          "tier": 6,
+          "kind": "combatant_channel",
+          "languages": [
+            "ps",
+            "fa",
+            "ur",
+            "my",
+            "en"
+          ],
+          "focus": "Combatant and junta operational claims across AfPak and Myanmar (strictly quarantined Grade C)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        }
+      ]
+    },
+    "GULF_GCC": {
+      "country_name": "Gulf Cooperation Council (SAU, ARE, QAT, KWT, BHR, OMN) & Maritime",
+      "theater_focus": "Strait of Hormuz, Gulf of Oman, Persian Gulf energy corridors, Red Sea Saudi coast (Jeddah/Yanbu) & GCC air-defense",
+      "osint_coverage_note": "Combines Grade A naval security centers (UKMTO, JMIC, TankerTrackers), CENTCOM releases, major Gulf English/Arabic dailies, and strictly quarantined Grade C official state news agencies.",
+      "non_osint_blind_spot": "Classified GCC air-defense telemetry, private maritime insurer logs, and restricted military airbases.",
+      "sources": [
+        {
+          "id": "gcc-ukmto",
+          "name": "UK Maritime Trade Operations (UKMTO)",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Real-time merchant vessel attack warnings, advisories, and suspicious approaches across Red Sea, Gulf of Aden, Gulf of Oman, and Hormuz",
+          "default_grade": "A",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman",
+            "Bab al-Mandab",
+            "Aden"
+          ]
+        },
+        {
+          "id": "gcc-jmic",
+          "name": "Joint Maritime Information Center (JMIC / CMF Bahrain)",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Verified naval coalition incident bulletins, bridge-to-bridge attribution, and chokepoint transit risk advisories",
+          "default_grade": "A",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman",
+            "Bab al-Mandab",
+            "Aden"
+          ]
+        },
+        {
+          "id": "gcc-centcom",
+          "name": "U.S. Central Command (CENTCOM) Official Releases",
+          "tier": 7,
+          "kind": "official_defense_release",
+          "languages": [
+            "en"
+          ],
+          "focus": "Attributed kinetic strike disclosures, naval interceptions, and counter-UAS/missile defense reports across CENTCOM AOR",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "gcc-tankertrackers",
+          "name": "TankerTrackers.com & Maritime AIS OSINT",
+          "tier": 7,
+          "kind": "maritime_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Satellite-corroborated crude tanker movements, AIS spoofing detection, and Hormuz/Gulf anchorage monitoring",
+          "default_grade": "A",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman",
+            "Jeddah",
+            "Yanbu"
+          ]
+        },
+        {
+          "id": "gcc-spa",
+          "name": "Saudi Press Agency (SPA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Saudi royal court, MoD air-defense interceptions, and border security communiques (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Jeddah",
+            "Yanbu",
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-arab-news",
+          "name": "Arab News",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Saudi and Gulf regional security, energy infrastructure, and Red Sea diplomacy coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Jeddah",
+            "Yanbu",
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-saudi-gazette",
+          "name": "Saudi Gazette",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Saudi domestic security, civil defense alerts, and Red Sea port operations",
+          "default_grade": "B",
+          "chokepoints": [
+            "Jeddah",
+            "Yanbu"
+          ]
+        },
+        {
+          "id": "gcc-wam-uae",
+          "name": "Emirates News Agency (WAM)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official UAE federal government and MoD statements (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "gcc-the-national",
+          "name": "The National (UAE)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Abu Dhabi-based regional security, Gulf maritime, and Levant/Red Sea reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman",
+            "Bab al-Mandab"
+          ]
+        },
+        {
+          "id": "gcc-gulf-news",
+          "name": "Gulf News (UAE)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Dubai-based Gulf shipping, aviation, and regional security reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "gcc-khaleej-times",
+          "name": "Khaleej Times",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "UAE national news, maritime logistics, and Gulf security alerts",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "gcc-qna",
+          "name": "Qatar News Agency (QNA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Qatari state diplomacy, ceasefire mediation, and defense announcements (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-gulf-times",
+          "name": "Gulf Times & The Peninsula Qatar",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Qatari national news, LNG maritime export security, and regional mediation updates",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-kuna",
+          "name": "Kuwait News Agency (KUNA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Kuwaiti state security, northern Gulf maritime border, and defense releases (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-kuwait-times",
+          "name": "Kuwait Times",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Kuwaiti national security, energy export terminals, and GCC regional reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-bna",
+          "name": "Bahrain News Agency (BNA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Bahraini state statements, US 5th Fleet host-nation security, and Gulf maritime alerts (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-gdnonline",
+          "name": "Gulf Daily News (GDN Bahrain)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Bahraini national news, Manama maritime security conferences, and Gulf shipping",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz"
+          ]
+        },
+        {
+          "id": "gcc-ona",
+          "name": "Oman News Agency (ONA)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "ar",
+            "en"
+          ],
+          "focus": "Official Omani state releases on Strait of Hormuz maritime safety, Duqm/Salalah ports, and mediation (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "gcc-times-of-oman",
+          "name": "Times of Oman & Oman Daily Observer",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Omani national coverage of Gulf of Oman shipping, Musandam/Hormuz transit, and regional diplomacy",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Gulf of Oman"
+          ]
+        }
+      ]
+    },
+    "TURKEY_CAUCASUS": {
+      "country_name": "Turkey & South Caucasus (TUR, AZE, ARM)",
+      "theater_focus": "Turkish Straits (Bosporus/Dardanelles), Turkey-Syria-Iraq border operations, Armenia-Azerbaijan border & Zangezur/Lachin corridors",
+      "osint_coverage_note": "Pairs independent regional investigative outlets (OC Media, Eurasianet, CivilNet, Turan, Bianet) and EUMA/Crisis Group reports with quarantined state media.",
+      "non_osint_blind_spot": "Restricted military border zones in southeastern Turkey, Nakhchivan, and high-altitude Armenia-Azerbaijan demarcation lines.",
+      "sources": [
+        {
+          "id": "tc-icg-turkey-caucasus",
+          "name": "International Crisis Group (Turkey & South Caucasus)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Field-verified tracking of Turkey-PKK clashes and Armenia-Azerbaijan border escalation dynamics",
+          "default_grade": "A",
+          "chokepoints": [
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "tc-anadolu-sabah",
+          "name": "Anadolu Agency & Daily Sabah",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "tr",
+            "en",
+            "ar"
+          ],
+          "focus": "Official Turkish state wire and pro-government defense/cross-border operation claims (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": [
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "tc-hurriyet-daily",
+          "name": "Hurriyet Daily News",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "tr"
+          ],
+          "focus": "Turkish national security, Black Sea/Bosporus maritime transit, and foreign policy coverage",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "tc-bianet",
+          "name": "Bianet (Independent Communication Network)",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "tr",
+            "en",
+            "ku"
+          ],
+          "focus": "Independent Turkish human rights, southeastern security, and civil liberties reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-duvar-turkishminute",
+          "name": "Duvar English & Turkish Minute",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "en",
+            "tr"
+          ],
+          "focus": "Independent Turkish political-security and cross-border military reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "tc-oc-media",
+          "name": "OC Media (Open Caucasus Media)",
+          "tier": 4,
+          "kind": "investigative_press",
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "focus": "Premier independent South Caucasus newsroom covering Armenia-Azerbaijan border clashes and governance",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-eurasianet",
+          "name": "Eurasianet (Caucasus & Turkey Desk)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en",
+            "ru"
+          ],
+          "focus": "Independent regional reporting on Azerbaijan, Armenia, Turkey, energy pipelines, and border demarcation",
+          "default_grade": "B",
+          "chokepoints": [
+            "Bosporus"
+          ]
+        },
+        {
+          "id": "tc-civilnet",
+          "name": "CivilNet (Armenia)",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "hy",
+            "en",
+            "ru"
+          ],
+          "focus": "Independent Armenian investigative security, border monitoring, and regional diplomacy reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-hetq",
+          "name": "Hetq Investigative Journalists (Armenia)",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "hy",
+            "en"
+          ],
+          "focus": "Armenian investigative reporting on defense, border incidents, and displacement",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-azatutyun-armenpress",
+          "name": "Azatutyun (RFE/RL Armenian Service)",
+          "tier": 5,
+          "kind": "international_service",
+          "languages": [
+            "hy",
+            "en"
+          ],
+          "focus": "Verified breaking security and diplomatic reporting across Armenia and border provinces",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-turan-az",
+          "name": "Turan Information Agency (Azerbaijan)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "focus": "Independent Azerbaijani news agency covering security, energy corridors, and South Caucasus diplomacy",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-caliber-az",
+          "name": "Caliber.az & APA (Azerbaijan Defense Media)",
+          "tier": 3,
+          "kind": "combatant_state_media",
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "focus": "Azerbaijani defense-aligned reporting and border skirmish claims (strictly Grade C Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "tc-meydan-azadliq",
+          "name": "Meydan TV & Azadliq Radiosu (RFE/RL Azerbaijani)",
+          "tier": 5,
+          "kind": "exiled_press",
+          "languages": [
+            "az",
+            "en",
+            "ru"
+          ],
+          "focus": "Independent Azerbaijani exiled and international service reporting on domestic security and border events",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-jamnews",
+          "name": "JAMnews (South Caucasus)",
+          "tier": 4,
+          "kind": "regional_press",
+          "languages": [
+            "en",
+            "ru",
+            "az",
+            "hy"
+          ],
+          "focus": "Cross-border South Caucasus news network covering Baku, Yerevan, and regional transit corridors",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "tc-euma",
+          "name": "EU Mission in Armenia (EUMA) Border Monitoring",
+          "tier": 7,
+          "kind": "regional_org",
+          "languages": [
+            "en"
+          ],
+          "focus": "Unarmed international civilian patrols verifying ceasefire compliance along the Armenia-Azerbaijan border",
+          "default_grade": "A",
+          "chokepoints": []
+        }
+      ]
+    },
+    "SOUTH_ASIA": {
+      "country_name": "South Asia (PAK, AFG, IND)",
+      "theater_focus": "Durand Line, Khyber Pakhtunkhwa, Balochistan, Afghanistan insurgency, Line of Control (Kashmir), Indian Ocean & Arabian Sea approaches",
+      "osint_coverage_note": "Combines specialist South Asia conflict datasets (SATP, PIPS, CRSS, Afghan Witness, India Today OSINT) with major national dailies and quarantined military/insurgent channels.",
+      "non_osint_blind_spot": "Remote tribal districts along the Durand Line, rural Balochistan, and restricted Line of Control sectors.",
+      "sources": [
+        {
+          "id": "sa-satp",
+          "name": "South Asia Terrorism Portal (SATP)",
+          "tier": 7,
+          "kind": "dataset",
+          "languages": [
+            "en"
+          ],
+          "focus": "Structured open-source incident and fatality database covering India, Pakistan, and South Asian insurgencies",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-pips",
+          "name": "Pak Institute for Peace Studies (PIPS)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en",
+            "ur"
+          ],
+          "focus": "Monthly and annual empirical tracking of militant attacks and counter-terrorism operations in Pakistan",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-crss",
+          "name": "Center for Research and Security Studies (CRSS Pakistan)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Quarterly security violence tracking across Khyber Pakhtunkhwa, Balochistan, and Sindh",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-the-hindu",
+          "name": "The Hindu",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Premier Indian national daily covering defense, maritime security in the Arabian Sea, and border developments",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-indian-express",
+          "name": "The Indian Express",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Investigative Indian defense, Kashmir/LAC security, and regional foreign policy reporting",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-india-today-osint",
+          "name": "India Today OSINT",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Satellite imagery, geolocation, and naval/border open-source intelligence across South Asia and Indian Ocean",
+          "default_grade": "B",
+          "chokepoints": [
+            "Hormuz",
+            "Malacca"
+          ]
+        },
+        {
+          "id": "sa-the-wire",
+          "name": "The Wire (India)",
+          "tier": 3,
+          "kind": "investigative_press",
+          "languages": [
+            "en"
+          ],
+          "focus": "Independent Indian investigative reporting on defense, border tensions, and internal security",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-express-tribune",
+          "name": "The Express Tribune & Geo News (Pakistan)",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "ur"
+          ],
+          "focus": "Pakistani national security, Balochistan/Gwadar maritime corridor, and AfPak border reporting",
+          "default_grade": "B",
+          "chokepoints": [
+            "Gulf of Oman"
+          ]
+        },
+        {
+          "id": "sa-ispr-pib",
+          "name": "ISPR (Pakistan Military) & PIB Defence (India) Releases",
+          "tier": 6,
+          "kind": "combatant_state_media",
+          "languages": [
+            "en",
+            "ur",
+            "hi"
+          ],
+          "focus": "Official Pakistani and Indian military operation and border-skirmish claims (Propaganda Watch)",
+          "default_grade": "C",
+          "propaganda_watch": true,
+          "chokepoints": []
+        },
+        {
+          "id": "sa-pajhwok",
+          "name": "Pajhwok Afghan News",
+          "tier": 3,
+          "kind": "national_press",
+          "languages": [
+            "en",
+            "fa",
+            "ps"
+          ],
+          "focus": "Afghanistan provincial news agency tracking security incidents and cross-border clashes",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-afghan-witness",
+          "name": "Afghan Witness (Centre for Information Resilience)",
+          "tier": 7,
+          "kind": "osint_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Forensic geolocated verification of strikes, IS-K bombings, and human rights abuses in Afghanistan",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-kabul-now",
+          "name": "KabulNow",
+          "tier": 4,
+          "kind": "exiled_press",
+          "languages": [
+            "en",
+            "fa"
+          ],
+          "focus": "Independent Afghan digital newsroom reporting on Durand Line clashes and internal security",
+          "default_grade": "B",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-icg-south-asia",
+          "name": "International Crisis Group (South Asia)",
+          "tier": 7,
+          "kind": "research_tracker",
+          "languages": [
+            "en"
+          ],
+          "focus": "Field research on Afghanistan-Pakistan border tensions, Balochistan, and India-Pakistan crisis stability",
+          "default_grade": "A",
+          "chokepoints": []
+        },
+        {
+          "id": "sa-unhcr-afpak",
+          "name": "UNHCR & UN OCHA Afghanistan / Pakistan",
+          "tier": 7,
+          "kind": "un_agency",
+          "languages": [
+            "en"
+          ],
+          "focus": "Verified cross-border displacement, humanitarian access, and civilian harm monitoring",
+          "default_grade": "B",
+          "chokepoints": []
+        }
       ]
     }
   }

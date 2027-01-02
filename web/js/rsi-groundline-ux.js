@@ -57,6 +57,11 @@ window.RSIGroundline = (() => {
     'rsi-port-shallow': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="#0D9488" stroke="#0B0F14" stroke-width="1.5"/><circle cx="10" cy="10" r="2.8" fill="#F8FAFC"/></svg>',
     'rsi-airport': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.4"/><path d="M10 4.5l1.4 4.3 4.1 1.6v1.2l-4.1-.8v2.8l1.4 1v.9L10 14.8l-2.8.7v-.9l1.4-1v-2.8l-4.1.8v-1.2l4.1-1.6z" fill="#F8FAFC"/></svg>',
     'rsi-ev-air': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#EF4444" stroke="#F8FAFC" stroke-width="1.6"/><path d="M11 5.5v11M5.5 11h11" stroke="#F8FAFC" stroke-width="1.8"/></svg>',
+    'rsi-ev-drone': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="#0B0F14" stroke="#EF4444" stroke-width="1.8"/><path d="M11 4.5l4.5 9.5-4.5-2-4.5 2z" fill="#EF4444"/></svg>',
+    'rsi-ev-missile': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,1.5 20.5,11 11,20.5 1.5,11" fill="#AE3929" stroke="#F8FAFC" stroke-width="1.5"/><path d="M11 5.5l2.5 5.5h-1.5v5.5h-2V11H8.5z" fill="#F8FAFC"/></svg>',
+    'rsi-ev-ad': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#0B0F14" stroke="#38BDF8" stroke-width="1.8"/><path d="M6.5 13.5a5 5 0 0 1 9 0M11 7v5" stroke="#38BDF8" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+    'rsi-ev-airdrop': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#0B0F14" stroke="#2DD4BF" stroke-width="1.8"/><path d="M6.5 10a4.5 4.5 0 0 1 9 0zM8 10l3 4 3-4M9.2 14h3.6v2.6H9.2z" fill="#2DD4BF"/></svg>',
+    'rsi-ev-maritime': '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"><polygon points="11,2 19,11 11,20 3,11" fill="#0B0F14" stroke="#F59E0B" stroke-width="1.8"/><path d="M7 12c1.3-1.8 2.7-1.8 4 0s2.7 1.8 4 0" stroke="#F59E0B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
     'rsi-ev-clash': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><polygon points="10,2 18,10 10,18 2,10" fill="#F97316" stroke="#0B0F14" stroke-width="1.6"/><path d="M7 7l6 6M13 7l-6 6" stroke="#0B0F14" stroke-width="1.8"/></svg>',
     'rsi-ev-art': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#F59E0B" stroke="#0B0F14" stroke-width="1.6"/><circle cx="10" cy="10" r="3" fill="#0B0F14"/></svg>',
     'rsi-capital': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5" fill="#F8FAFC" stroke="#0B0F14" stroke-width="1.8"/><circle cx="9" cy="9" r="2.2" fill="#AE3929"/></svg>',
@@ -300,8 +305,15 @@ window.RSIGroundline = (() => {
         }
         return true;
       }).map(f => {
-        const et = f.properties?.event_type || 'ground_clash';
-        const icon = et === 'airstrike_uav' ? 'rsi-ev-air' : et === 'artillery_missile' ? 'rsi-ev-art' : 'rsi-ev-clash';
+        const et = String(f.properties?.event_type || 'ground_clash').toLowerCase();
+        const icon = et === 'drone_strike' ? 'rsi-ev-drone'
+          : et === 'missile_strike' ? 'rsi-ev-missile'
+          : et === 'air_defense' ? 'rsi-ev-ad'
+          : et === 'weapon_airdrop' || et === 'airlift' ? 'rsi-ev-airdrop'
+          : et === 'maritime_strike' || et === 'naval_mine' ? 'rsi-ev-maritime'
+          : et === 'airstrike_uav' ? 'rsi-ev-air'
+          : et === 'artillery_missile' ? 'rsi-ev-art'
+          : 'rsi-ev-clash';
         return { ...f, properties: { ...f.properties, _icon: icon } };
       }),
     };
