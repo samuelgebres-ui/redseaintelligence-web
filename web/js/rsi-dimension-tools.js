@@ -972,7 +972,114 @@ window.RSIDimensionTools = (() => {
   /* --------------------------------------------------------------------------
    * TOOL REGISTRY & LAUNCHER
    * -------------------------------------------------------------------------- */
+  const contagion = (h, b) => {
+    // Fractions of normal transits lost. Exposures are route-specific, not additive barrels.
+    const freight = 100 * (10 / 30) * (1 - (1 - h) * (1 - b));
+    const brent = 25 * h + 5 * b;
+    return [freight, brent, 0.15 * freight, 0.1 * freight + 0.9 * brent];
+  };
+
+  const renderContagion = body => {
+    body.innerHTML = `
+      <div class="spec-card">
+        <strong>Transit decline from normal</strong>
+        <div class="filter-pills">
+          <button type="button" data-shock="0,0">Reset</button>
+          <button type="button" data-shock="0,50">Bab −50%</button>
+          <button type="button" data-shock="50,50">Both −50%</button>
+        </div>
+        ${['Strait of Hormuz', 'Bab el-Mandeb'].map((name, i) => `
+          <p><label>${name} <output></output><br>
+          <input type="range" min="0" max="100" step="1" value="${i ? 50 : 20}" aria-label="${name} transit decline"></label></p>`).join('')}
+        <div class="kpi-grid" aria-live="polite">
+          ${['Freight surcharge', 'Brent sensitivity', 'Horn food imports', 'Horn fuel imports'].map(label =>
+            `<div class="kpi-box"><span class="k-lbl">${label}</span><span class="k-val"></span></div>`).join('')}
+        </div>
+        <p class="small">Illustrative landed costs on exposed Horn routes. Scenario only. No live prices or national forecasts.</p>
+      </div>
+      <div class="spec-card">
+        <strong>Oil flow exposed · million barrels/day</strong>
+        <p data-flow></p>
+        <p class="small"><a href="https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints" target="_blank" rel="noopener">EIA, 2024</a> · Hormuz 20.7 and Bab 4.1. Assumes unchanged cargo mix. Shipments may cross both, so flows are shown separately.</p>
+        <p class="small"><a href="https://www.imf.org/en/Blogs/Articles/2024/03/07/red-sea-attacks-disrupt-global-trade" target="_blank" rel="noopener">IMF PortWatch, March 2024</a> · Suez trade fell 50% year over year in Jan–Feb. Cape diversions added 10 days or more on average.</p>
+        <details><summary>Scenario assumptions</summary>
+          <p class="small">Freight assumes independent disruptions on a 30-day voyage, with one 10-day delay if either passage fails. Delay probability equals one minus the product of the two remaining transit shares.</p>
+          <p class="small">Assume full disruption adds 25% to Brent at Hormuz and 5% at Bab, scaled linearly and added. Food imports have a 15% freight share. Fuel has 10% freight and 90% crude exposure. These are illustrative assumptions, not IMF or EIA estimates.</p>
+        </details>
+      </div>`;
+    const sliders = [...body.querySelectorAll('input')];
+    const update = () => {
+      const [h, b] = sliders.map(input => Number(input.value) / 100);
+      body.querySelectorAll('output').forEach((out, i) => { out.value = sliders[i].value + '%'; });
+      const values = contagion(h, b);
+      body.querySelectorAll('.k-val').forEach((el, i) => { el.textContent = '+' + values[i].toFixed(1) + '%'; });
+      body.querySelector('[data-flow]').textContent = `Hormuz ${(20.7 * h).toFixed(2)} · Bab ${(4.1 * b).toFixed(2)}`;
+    };
+    sliders.forEach(el => { el.oninput = update; });
+    body.querySelectorAll('[data-shock]').forEach(btn => {
+      btn.onclick = () => {
+        btn.dataset.shock.split(',').forEach((v, i) => { sliders[i].value = v; });
+        update();
+      };
+    });
+    update();
+  };
+
+  const spillNodes = {
+    saf: ['SDN · SAF', 37.22, 19.62], rsf: ['SDN · RSF', 24.89, 12.05],
+    endf: ['ETH · ENDF', 38.75, 9.03], regional: ['ETH · Regional', 39.47, 13.5],
+    eri: ['ERI · Eritrea', 38.93, 15.33], ber: ['SOM · Berbera', 45.01, 10.44],
+    bos: ['SOM · Bosaso', 49.18, 11.28], mgq: ['SOM · Mogadishu', 45.32, 2.04],
+    houthi: ['YEM · Houthis', 44.21, 15.35], plc: ['YEM · PLC', 45.03, 12.8],
+  };
+
+  // Analytical channels to monitor, not assertions of funding, affiliation or command.
+  const spillRows = {
+    IRN: ['Maritime escalation', ['houthi', 'saf'], ['eri', 'bos']],
+    ISR: ['Red Sea shipping security', ['houthi'], ['eri', 'ber', 'plc']],
+    USA: ['Diplomacy and security assistance', ['mgq', 'saf', 'rsf'], ['endf', 'regional', 'plc']],
+    SAU: ['Ceasefire diplomacy', ['plc', 'houthi', 'saf', 'rsf'], ['eri', 'mgq']],
+    ARE: ['Ports and logistics', ['ber', 'bos', 'plc'], ['rsf', 'saf', 'endf']],
+    QAT: ['Mediation and development finance', ['mgq', 'saf'], ['rsf', 'regional']],
+    TUR: ['Defence cooperation and access', ['mgq', 'endf'], ['ber', 'regional', 'eri']],
+  };
+
+  const renderSpillover = body => {
+    body.innerHTML = `<div class="spec-card">
+      <strong>Cross-theater exposure paths</strong>
+      <p class="small">Select a city or port to focus the map. Secondary nodes are the first places to monitor. Tertiary nodes may see indirect effects. These scenarios imply no sponsorship or territorial control.</p>
+      <div class="filter-pills">${['All', ...Object.keys(spillRows)].map(key =>
+        `<button type="button" data-primary="${key}" aria-pressed="${key === 'All'}">${key}</button>`).join('')}</div>
+      </div>` + Object.entries(spillRows).map(([actor, [channel, ...tiers]]) => `
+      <div class="spec-card" data-row="${actor}">
+        <strong>${actor} · ${channel}</strong>
+        <div class="kpi-grid">${tiers.map((nodes, i) => `
+          <div class="kpi-box"><span class="k-lbl">${i ? 'Tertiary' : 'Secondary'}</span>
+            <div class="filter-pills">${nodes.map(id =>
+              `<button type="button" data-node="${id}">${spillNodes[id][0]}</button>`).join('')}</div>
+          </div>`).join('')}</div>
+      </div>`).join('');
+    body.querySelectorAll('[data-primary]').forEach(btn => {
+      btn.onclick = () => {
+        const selected = btn.dataset.primary;
+        body.querySelectorAll('[data-primary]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        body.querySelectorAll('[data-row]').forEach(row => { row.hidden = selected !== 'All' && row.dataset.row !== selected; });
+      };
+    });
+    body.querySelectorAll('[data-node]').forEach(btn => {
+      btn.onclick = () => {
+        const [label, lon, lat] = spillNodes[btn.dataset.node];
+        const actor = btn.closest('[data-row]').dataset.row;
+        const focus = actor + ' → ' + label;
+        $('drawer').hidden = true;
+        flyToPoint(lon, lat, 6.5, `<strong>${esc(focus)}</strong><p class="small">${esc(spillRows[actor][0])} · scenario focus only</p>`, focus);
+      };
+    });
+  };
+
   const open = toolId => {
+    if (toolId === 'spillover' && getDim() === 'political') return openDrawerShell(toolId, 'Cross-Theater Spillover Matrix', renderSpillover);
+    if (toolId === 'contagion' && getDim() === 'economic') return openDrawerShell(toolId, 'Dual-Chokepoint Contagion Calculator', renderContagion);
     if (toolId === 'minerals') {
       openDrawerShell('minerals', 'Critical Minerals & Economic Hubs', renderMineralsDrawer);
     } else if (toolId === 'chokepoints') {
@@ -1026,6 +1133,11 @@ window.RSIDimensionTools = (() => {
   const DECK_CARDS = {
     economic: [
       {
+        id: 'contagion', cls: '', title: 'Dual-Chokepoint Contagion Calculator',
+        desc: 'Stress-test Hormuz and Bab el-Mandeb transit declines against freight, Brent and Horn import costs.',
+        cta: 'Open Dual-Chokepoint Contagion Calculator',
+      },
+      {
         id: 'minerals',
         cls: '',
         title: 'Critical Minerals & Economic Hubs Explorer',
@@ -1048,6 +1160,11 @@ window.RSIDimensionTools = (() => {
       },
     ],
     political: [
+      {
+        id: 'spillover', cls: '', title: 'Cross-Theater Spillover Matrix',
+        desc: 'Trace seven regional actors to secondary and tertiary exposure in the Horn and Yemen.',
+        cta: 'Open Cross-Theater Spillover Matrix',
+      },
       {
         id: 'regimes',
         cls: '',
@@ -1092,6 +1209,11 @@ window.RSIDimensionTools = (() => {
     const pane = $('pane');
     if (!pane) return;
     const dim = getDim();
+    if ((state.activeTool === 'contagion' && dim !== 'economic') ||
+        (state.activeTool === 'spillover' && dim !== 'political')) {
+      if ($('bodyPanel')?.querySelector('[data-flow],[data-primary]')) $('drawer').hidden = true;
+      state.activeTool = '';
+    }
     const toolsTabActive = document.querySelector('#inspector [data-tab="tools"]')?.getAttribute('aria-pressed') === 'true';
     const isSubTool = Boolean(pane.querySelector('button[data-tab="tools"]'));
     const cards = DECK_CARDS[dim];
